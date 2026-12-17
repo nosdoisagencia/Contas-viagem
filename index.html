@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contas da viagem</title>
+<meta name="description" content="Controle financeiro da viagem: despesas, quem paga quem e recibos.">
+<meta name="theme-color" content="#ffd84a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#101418;--mut:#56616b;--line:#e2e5e9;--card:#f4f5f7;--y:#ffd84a;--ok:#1b7f3b;--okb:#e7f5ec;--due:#a35a00;--dueb:#fff3dc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:16px 16px 120px}
+h1{font-size:clamp(28px,7.5vw,40px);line-height:1.05;margin:0;font-weight:800}
+h2{font-size:21px;margin:40px 0 2px;font-weight:800}
+.lead{color:var(--mut);font-size:15px;margin:0 0 14px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:700}
+button:disabled{opacity:.5}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.mut{color:var(--mut)}.sm{font-size:14px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.okb{background:var(--ok);color:#fff;border-color:var(--ok)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:var(--y)}
+.gate .box{background:#fff;border-radius:20px;padding:24px 20px;width:100%;max-width:420px}
+.gate h1{margin-bottom:8px}
+.gate input{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:18px;background:var(--card);margin:12px 0}
+.gate .who{display:grid;gap:8px;margin-top:14px}
+.gate .who button{min-height:52px;font-size:18px;text-align:left}
+</style>
+<div class="gate" id="gcode" hidden><div class="box">
+<h1>Contas da viagem</h1><p class="mut">Digite o código da viagem que veio no link do grupo.</p>
+<input id="incode" autocomplete="off" autocapitalize="off" placeholder="Código"><button class="pri" id="okcode" style="width:100%">Entrar</button>
+<p class="sm mut" id="codemsg"></p></div></div>
+<div class="gate" id="gwho" hidden><div class="box">
+<h1>Quem é você?</h1><p class="mut">Assim a página mostra primeiro o que é com você. Fica salvo neste celular.</p>
+<div class="who" id="wholist"></div></div></div>
+
+<main id="app" hidden>
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.me{font-size:14px;color:var(--mut)}
+.me button{min-height:36px;padding:0 10px;font-size:14px;margin-left:6px}
+.mine{background:var(--y);border-radius:18px;padding:18px;margin-top:14px}
+.mine .k{font-size:15px;font-weight:700}
+.mine .big{font-variant-numeric:tabular-nums;font-size:clamp(28px,8vw,42px);line-height:1.1;font-weight:800;margin:2px 0 4px}
+.act{background:#fff;border-radius:14px;padding:12px 14px;margin-top:10px;display:grid;gap:8px}
+.act .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.act .row b{font-size:17px}
+.act .row .num{margin-left:auto;font-weight:800;font-size:18px}
+.pix{display:flex;gap:8px;align-items:center;background:var(--card);border-radius:10px;padding:6px 6px 6px 12px;font-size:15px}
+.pix span{flex:1;overflow-wrap:anywhere}
+.pix button{min-height:38px;padding:0 12px;font-size:14px;background:#fff}
+.btns{display:flex;gap:8px;flex-wrap:wrap}.btns button{flex:1}
+.stats{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;font-size:15px}
+.stats b{display:block;font-size:22px;font-weight:800}
+.warn{margin-top:12px;background:var(--dueb);color:var(--due);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:600}
+</style>
+<div class="top"><h1>Contas da viagem</h1><div class="me">Você é <b id="mename"></b><button id="chwho">trocar</button></div></div>
+<div class="mine" id="mine"></div>
+<div class="stats"><div><span class="mut">Total gasto</span><b class="num" id="ktot">R$ 0,00</b></div><div><span class="mut">Falta acertar no grupo</span><b class="num" id="kfalta">R$ 0,00</b></div></div>
+<div class="warn" id="warn" hidden></div>
+
+<style>
+.pay{display:grid;gap:8px}
+.pi{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line)}
+.pi .who{flex:1}.pi .who b{font-weight:800}
+.pi .v{font-weight:800;font-size:17px}
+.pi .when{display:block;font-size:13px;color:var(--mut)}
+.pi.wait{background:var(--dueb);border-color:transparent}
+.pi.done{background:var(--okb);border-color:transparent}.pi.done .v{color:var(--ok)}
+.pi button{min-height:40px;padding:0 12px;font-size:14px}
+.empty{padding:14px;border-radius:14px;background:var(--card);color:var(--mut);font-size:15px}
+.sub{font-size:15px;font-weight:800;margin:18px 0 8px}
+</style>
+<h2>Pagamentos do grupo</h2>
+<p class="lead">Quem fez o Pix toca em “Já paguei”. O pagamento só fica verde quando quem recebeu confirma.</p>
+<div class="sub">Falta pagar</div><div class="pay" id="pend"></div>
+<div id="waitbox" hidden><div class="sub">Aguardando confirmação</div><div class="pay" id="wait"></div></div>
+<div id="donebox" hidden><div class="sub">Pago e confirmado</div><div class="pay" id="done"></div></div>
+
+<style>
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.pc{border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column}
+.pc.isme{border:2px solid var(--ink)}
+.pc h3{margin:0 0 8px;font-size:18px}
+.pc dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:15px}
+.pc dt{color:var(--mut)}.pc dd{margin:0;text-align:right;font-weight:700}
+.st{margin-top:10px;padding:8px 10px;border-radius:10px;font-weight:800;font-size:15px}
+.st.ok{background:var(--okb);color:var(--ok)}.st.due{background:var(--dueb);color:var(--due)}.st.rec{background:var(--card)}
+.pc .pixl{margin-top:10px;font-size:14px;display:flex;gap:6px;align-items:center;justify-content:space-between}
+.pc .pixl span{overflow-wrap:anywhere}
+.pc .pixl button{min-height:36px;padding:0 10px;font-size:13px;flex:none}
+</style>
+<h2>Situação de cada um</h2>
+<p class="lead">“Parte nos gastos” é quanto a pessoa consumiu. “Passou no cartão” é quanto saiu do bolso dela.</p>
+<div class="ppl" id="ppl"></div>
+
+<style>
+.list{border-top:1px solid var(--line)}
+.ex{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 2px;min-height:64px;font-weight:400}
+.ex .t{flex:1}.ex .t b{display:block;font-weight:700}
+.ex .v{font-weight:800}
+.miss{color:var(--due);font-weight:700}
+.bar2{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+#status{margin-top:10px;min-height:1.5em}
+</style>
+<h2>Despesas</h2>
+<p class="lead">Qualquer um pode adicionar ou corrigir. Toque numa despesa para editar, marcar o cartão ou anexar o recibo.</p>
+<div class="list" id="list"><p class="mut">Carregando…</p></div>
+<div class="bar2"><button class="pri" id="add">+ Nova despesa</button><button id="copy">Copiar resumo pro WhatsApp</button></div>
+<div class="sm mut" id="status"></div>
+<textarea id="copytxt" readonly hidden style="width:100%;min-height:160px;margin-top:10px;font:14px/1.4 Manrope,sans-serif;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card)"></textarea>
+
+<div id="galbox" hidden><h2>Recibos e notas</h2><p class="lead">Toque para ver em tamanho grande. Antes de enviar, corte números de cartão e CPF da foto.</p><div class="gal" id="gal"></div></div>
+<style>.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}.gal figure{margin:0}.gal figcaption{font-size:13px;color:var(--mut);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}</style>
+
+<style>
+details{margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
+summary{font-weight:800;font-size:18px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.log{list-style:none;padding:0;margin:8px 0 0;font-size:14px}
+.log li{padding:8px 0;border-bottom:1px solid var(--line)}
+.log time{color:var(--mut);margin-right:6px}
+</style>
+<details id="logbox"><summary>Histórico de alterações</summary><ul class="log" id="log"></ul></details>
+<p class="sm mut" style="margin-top:24px">Link do grupo: <span id="link"></span> <button id="cplink" style="min-height:36px;font-size:13px;padding:0 10px">Copiar</button></p>
+</main>
+
+<style>
+.sheet{position:fixed;inset:0;background:rgb(0 0 0/.45);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.pan{background:var(--bg);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:20px 16px 28px;max-height:92vh;overflow:auto}
+.pan h3{margin:0 0 14px;font-size:22px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+.pan input,.pan select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);font-size:16px}
+.seg{display:flex;gap:6px}.seg button{flex:1}
+.on{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.hint{font-size:14px;color:var(--mut);margin-top:8px}
+.del{color:#c62828;margin-right:auto}
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.rc{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;padding:4px}
+.rc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rc .x{position:absolute;top:4px;right:4px;min-height:32px;width:32px;padding:0;border-radius:16px;background:rgb(0 0 0/.65);color:#fff;border:0;z-index:1}
+.upl{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;border:2px dashed var(--line);border-radius:12px;cursor:pointer;font-weight:700}
+</style>
+<div class="sheet" id="sheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="sh">
+<h3 id="sh">Despesa</h3>
+<label for="fd">Descrição</label><input id="fd" placeholder="Ex.: Gasolina">
+<label for="fv">Valor (R$)</label><input id="fv" inputmode="decimal" placeholder="Deixe vazio se ainda não sabe">
+<label for="fq">Quando (opcional)</label><input id="fq" placeholder="Ex.: Primeiro dia, quarta à noite">
+<label for="fp">Passado no cartão de quem?</label><select id="fp"></select>
+<label>Dividir</label><div class="seg"><button type="button" id="mp">Por pessoa</button><button type="button" id="mc">Por casal</button></div>
+<label>Entre quem</label><div class="chips" id="chips"></div>
+<div class="hint" id="prev"></div>
+<label>Recibos e notas fiscais</label>
+<div class="recs" id="recs"></div>
+<label class="upl" for="ff">+ Adicionar foto ou PDF</label><input type="file" id="ff" accept="image/*,application/pdf" multiple hidden>
+<div class="hint" id="upst"></div>
+<div class="bar2"><button class="del" id="fx">Excluir</button><button id="fc">Cancelar</button><button class="pri" id="fs">Salvar</button></div>
+</div></div>
+
+<div class="sheet" id="pixsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="psh">
+<h3 id="psh">Chave Pix</h3>
+<label for="pixin">Chave Pix (celular, e-mail, CPF ou aleatória)</label><input id="pixin" autocomplete="off">
+<div class="bar2"><button id="pixc" style="margin-left:auto">Cancelar</button><button class="pri" id="pixs">Salvar</button></div>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const SB_URL='https://xawhcmrtevihcedfwjrk.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhhd2hjbXJ0ZXZpaGNlZGZ3anJrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NzQ1MTQsImV4cCI6MjExMzA1MDUxNH0.tnItM9Kg7NS_jglMyIHZ486G_Zkkq_VfDWANc1UufFU';
+const DEF=[{id:'D',nome:'Diego'},{id:'N',nome:'Nathalia'},{id:'B',nome:'Brenno'},{id:'L',nome:'Larissa'},{id:'M',nome:'Marco'}];
+const U=[{id:'c1',n:'Diego & Nathalia',m:['D','N']},{id:'c2',n:'Brenno & Larissa',m:['B','L']},{id:'M',n:'Marco',m:['M']}];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const brl=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const r2=v=>Math.round(v*100)/100;
+const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+let CODE='',EU='',sb=null,P=DEF.map(x=>({...x,pix:''})),items=[],pays=[],logs=[],draft=null,pixFor=null,busy=false,loaded=false;
+const nm=id=>(P.find(p=>p.id===id)||{}).nome||id||'';
+const cart=id=>'cartão '+(/[NL]/.test(id)?'da ':'do ')+nm(id);
+const units=m=>m==='casal'?U:P.map(p=>({id:p.id,n:p.nome}));
+const isImg=r=>/^image\//.test(r.tipo||'');
+const urlOf=r=>sb?sb.storage.from('recibos').getPublicUrl(r.path).data.publicUrl:'';
+const fdate=t=>{try{return new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch{return ''}};
+const status=t=>{$('status').textContent=t};
+
+/* ---------- cálculo ---------- */
+function shares(e){
+ const r={};P.forEach(p=>r[p.id]=0);
+ if(!(e.valor>0)||!e.quem?.length)return r;
+ const per=e.valor/e.quem.length;
+ e.quem.forEach(q=>{const u=e.modo==='casal'?U.find(x=>x.id===q):{m:[q]};if(u)u.m.forEach(m=>{if(m in r)r[m]+=per/u.m.length})});
+ return r;
+}
+function calc(){
+ const z=()=>Object.fromEntries(P.map(p=>[p.id,0]));
+ const owe=z(),paid=z(),op=z(),sent=z(),recv=z();let tot=0,pend=0;
+ items.forEach(e=>{
+  if(!(e.valor>0)){pend++;return}
+  tot+=+e.valor;const s=shares(e);P.forEach(p=>owe[p.id]+=s[p.id]);
+  if(e.pagou&&e.pagou in paid){paid[e.pagou]+=+e.valor;P.forEach(p=>op[p.id]+=s[p.id])}
+ });
+ pays.forEach(x=>{if(x.de in sent)sent[x.de]+=+x.valor;if(x.para in recv)recv[x.para]+=+x.valor});
+ const bal={},d=[],c=[];
+ P.forEach(p=>{const v=r2(paid[p.id]+sent[p.id]-recv[p.id]-op[p.id]);bal[p.id]=v;if(v<-0.009)d.push({id:p.id,v:-v});else if(v>0.009)c.push({id:p.id,v})});
+ d.sort((a,b)=>b.v-a.v);c.sort((a,b)=>b.v-a.v);
+ const tr=[];let i=0,j=0;
+ while(i<d.length&&j<c.length){const x=r2(Math.min(d[i].v,c[j].v));if(x>0)tr.push({de:d[i].id,para:c[j].id,v:x});d[i].v-=x;c[j].v-=x;if(d[i].v<0.01)i++;if(c[j].v<0.01)j++}
+ return{owe,paid,sent,recv,bal,tot,pend,tr};
+}
+function splitLabel(e){
+ if(e.modo==='casal')return 'dividido entre '+(e.quem||[]).map(q=>(U.find(u=>u.id===q)||{}).n).filter(Boolean).join(' e ');
+ return (e.quem||[]).length===P.length?'dividido entre os '+P.length:'dividido entre '+(e.quem||[]).map(nm).join(', ');
+}
+function thumb(r,i){
+ const u=esc(urlOf(r));
+ return `<a class="rc" href="${u}" target="_blank" rel="noopener">${isImg(r)?`<img src="${u}" alt="${esc(r.nome)}" loading="lazy">`:esc(r.nome||'PDF')}${i!=null?`<button type="button" class="x" data-rm="${i}" aria-label="Remover recibo">×</button>`:''}</a>`;
+}
+const pixBox=id=>{const k=(P.find(p=>p.id===id)||{}).pix;return k?`<div class="pix"><span>Pix de ${esc(nm(id))}: <b>${esc(k)}</b></span><button data-copy="${esc(k)}">Copiar</button></div>`:`<div class="pix"><span class="mut">${esc(nm(id))} ainda não cadastrou a chave Pix.</span></div>`};
+
+/* ---------- tela ---------- */
+function render(){
+ if(!loaded)return;
+ const r=calc();
+ $('mename').textContent=nm(EU);
+ // minha situação
+ const b=r.bal[EU]||0,devo=r.tr.filter(t=>t.de===EU),recebo=r.tr.filter(t=>t.para===EU);
+ const conf=pays.filter(x=>x.status!=='confirmado'&&x.para===EU),meus=pays.filter(x=>x.status!=='confirmado'&&x.de===EU);
+ let h=`<div class="k">Sua situação, ${esc(nm(EU))}</div>`;
+ h+=b<-0.009?`<div class="big">Você deve ${brl(-b)}</div>`:b>0.009?`<div class="big">Você tem a receber ${brl(b)}</div>`:`<div class="big">Você está quite ✓</div>`;
+ h+=devo.map(t=>`<div class="act"><div class="row">Pagar <b>${esc(nm(t.para))}</b><span class="num">${brl(t.v)}</span></div>${pixBox(t.para)}<div class="btns"><button class="pri" data-ipaid="${esc(t.para)}|${t.v}">Já fiz o Pix</button></div></div>`).join('');
+ h+=conf.map(x=>`<div class="act"><div class="row"><b>${esc(nm(x.de))}</b> diz que te pagou<span class="num">${brl(x.valor)}</span></div><div class="btns"><button class="okb" data-confirm="${esc(x.id)}">Confirmar que recebi</button><button data-undo="${esc(x.id)}">Não recebi</button></div></div>`).join('');
+ h+=recebo.map(t=>`<div class="act"><div class="row"><b>${esc(nm(t.de))}</b> te deve<span class="num">${brl(t.v)}</span></div></div>`).join('');
+ h+=meus.map(x=>`<div class="act"><div class="row">Você pagou <b>${esc(nm(x.para))}</b><span class="num">${brl(x.valor)}</span></div><span class="sm mut">Esperando ${esc(nm(x.para))} confirmar.</span></div>`).join('');
+ $('mine').innerHTML=h;
+ $('ktot').textContent=brl(r.tot);
+ $('kfalta').textContent=brl(r.tr.reduce((s,t)=>s+t.v,0));
+ const sem=items.filter(e=>e.valor>0&&!e.pagou).map(e=>e.descricao),semv=items.filter(e=>!(e.valor>0)).map(e=>e.descricao);
+ const w=[];if(sem.length)w.push(`Falta marcar o cartão de: ${sem.join(', ')}. Até lá, não entra nos pagamentos.`);if(semv.length)w.push(`Sem valor ainda: ${semv.join(', ')}.`);
+ $('warn').hidden=!w.length;$('warn').textContent=w.join(' ');
+ // grupo
+ $('pend').innerHTML=r.tr.length?r.tr.map(t=>`<div class="pi"><span class="who"><b>${esc(nm(t.de))}</b> paga <b>${esc(nm(t.para))}</b></span><span class="v num">${brl(t.v)}</span><button data-paid="${esc(t.de)}|${esc(t.para)}|${t.v}">Já pagou</button></div>`).join('')
+  :`<div class="empty">${items.some(e=>e.valor>0&&e.pagou)?'Nada pendente. Todo mundo está quite.':'Marque em qual cartão cada despesa foi passada para aparecerem os pagamentos.'}</div>`;
+ const wt=pays.filter(x=>x.status!=='confirmado'),dn=pays.filter(x=>x.status==='confirmado');
+ $('waitbox').hidden=!wt.length;$('donebox').hidden=!dn.length;
+ $('wait').innerHTML=wt.map(x=>`<div class="pi wait"><span class="who"><b>${esc(nm(x.de))}</b> pagou <b>${esc(nm(x.para))}</b><span class="when">Falta ${esc(nm(x.para))} confirmar · ${fdate(x.criado_em)}</span></span><span class="v num">${brl(x.valor)}</span><button data-confirm="${esc(x.id)}">Confirmar</button></div>`).join('');
+ $('done').innerHTML=dn.map(x=>`<div class="pi done"><span class="who"><b>${esc(nm(x.de))}</b> pagou <b>${esc(nm(x.para))}</b><span class="when">Confirmado ${fdate(x.confirmado_em)}</span></span><span class="v num">${brl(x.valor)}</span><button data-undo="${esc(x.id)}" aria-label="Desfazer">Desfazer</button></div>`).join('');
+ // pessoas
+ $('ppl').innerHTML=P.map(p=>{
+  const v=r.bal[p.id];
+  const st=v<-0.009?`<div class="st due">Falta pagar ${brl(-v)}</div>`:v>0.009?`<div class="st rec">Tem a receber ${brl(v)}</div>`:`<div class="st ok">✓ Tudo certo</div>`;
+  return `<div class="pc${p.id===EU?' isme':''}"><h3>${esc(p.nome)}${p.id===EU?' (você)':''}</h3><dl><dt>Parte nos gastos</dt><dd class="num">${brl(r.owe[p.id])}</dd><dt>Passou no cartão</dt><dd class="num">${brl(r.paid[p.id])}</dd>${r.sent[p.id]?`<dt>Já transferiu</dt><dd class="num">${brl(r.sent[p.id])}</dd>`:''}${r.recv[p.id]?`<dt>Já recebeu</dt><dd class="num">${brl(r.recv[p.id])}</dd>`:''}</dl>${st}<div class="pixl"><span class="mut">Pix: ${p.pix?esc(p.pix):'não cadastrado'}</span><button data-pix="${esc(p.id)}">${p.pix?'Editar':'Cadastrar'}</button></div></div>`;
+ }).join('');
+ // despesas
+ $('list').innerHTML=items.length?items.map(e=>`<button class="ex" data-id="${esc(e.id)}"><span class="t"><b>${esc(e.descricao)}</b><span class="sm mut">${e.quando?esc(e.quando)+' · ':''}${esc(splitLabel(e))} · ${e.pagou?esc(cart(e.pagou)):'<span class="miss">cartão de quem?</span>'}${e.recibos?.length?' · '+e.recibos.length+(e.recibos.length>1?' recibos':' recibo'):''}</span></span><span class="v num">${e.valor>0?brl(e.valor):'<span class="miss">falta valor</span>'}</span></button>`).join(''):'<p class="mut">Nenhuma despesa ainda.</p>';
+ const all=items.flatMap(e=>(e.recibos||[]).map(x=>({r:x,d:e.descricao})));
+ $('galbox').hidden=!all.length;
+ $('gal').innerHTML=all.map(x=>`<figure>${thumb(x.r)}<figcaption>${esc(x.d)}</figcaption></figure>`).join('');
+ $('log').innerHTML=logs.length?logs.map(l=>`<li><time>${fdate(l.em)}</time><b>${esc(nm(l.quem))}</b> ${esc(l.acao)}</li>`).join(''):'<li class="mut">Nada ainda.</li>';
+}
+
+/* ---------- dados ---------- */
+async function load(){
+ if(!sb)return;
+ const [a,b,c,d]=await Promise.all([
+  sb.from('pessoas').select('*'),
+  sb.from('despesas').select('*').order('ordem'),
+  sb.from('pagamentos').select('*').order('criado_em'),
+  sb.from('historico').select('*').order('em',{ascending:false}).limit(40)]);
+ const err=a.error||b.error||c.error||d.error;
+ if(err){status('Não deu para carregar: '+err.message);return{ok:false,msg:err.message}}
+ if(a.data.length)P=DEF.map(x=>({...x,pix:''})).map(x=>({...x,...(a.data.find(y=>y.id===x.id)||{})}));
+ items=b.data.map(e=>({...e,valor:e.valor==null?null:+e.valor}));pays=c.data.map(x=>({...x,valor:+x.valor}));logs=d.data;
+ loaded=true;render();return{ok:true,has:a.data.length>0||b.data.length>0};
+}
+async function log(acao){try{await sb.from('historico').insert({viagem:CODE,quem:EU,acao})}catch{}}
+async function run(fn,ok){
+ if(busy)return;busy=true;
+ try{const res=await fn();if(res?.error)throw res.error;if(ok)status(ok)}catch(e){status('Não deu: '+(e.message||'erro')+'. Tente de novo.')}
+ busy=false;await load();
+}
+const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+
+function addPay(de,para,v){
+ const st=EU===para?'confirmado':'enviado';
+ return run(async()=>{const r=await sb.from('pagamentos').insert({viagem:CODE,id:newId('p'),de,para,valor:v,status:st,marcado_por:EU,confirmado_em:st==='confirmado'?new Date().toISOString():null});if(!r.error)log(`marcou que ${nm(de)} pagou ${brl(v)} a ${nm(para)}`);return r},st==='confirmado'?'Pagamento registrado.':`Pronto. Agora ${nm(para)} precisa confirmar.`);
+}
+
+/* ---------- editor ---------- */
+function drawRecs(){$('recs').innerHTML=draft.recibos.map((r,i)=>thumb(r,i)).join('')}
+function open(e){
+ draft=e?{...e,quem:[...(e.quem||[])]}:{id:'',descricao:'',valor:null,pagou:'',modo:'pessoa',quem:P.map(p=>p.id),quando:''};
+ $('sh').textContent=e?'Editar despesa':'Nova despesa';
+ $('fd').value=draft.descricao;$('fq').value=draft.quando||'';$('fv').value=draft.valor>0?String(draft.valor).replace('.',','):'';
+ $('fp').innerHTML='<option value="">Ainda não sei</option>'+P.map(p=>`<option value="${esc(p.id)}">${esc(p.nome)}</option>`).join('');
+ $('fp').value=draft.pagou||'';$('fx').hidden=!e;
+ draft.recibos=[...(e?.recibos||[])];draft.novos=[];draft.removidos=[];$('upst').textContent='';
+ drawForm();drawRecs();$('sheet').hidden=false;$('fd').focus();
+}
+function parse(s){s=String(s||'').replace(/\s|R\$/g,'');if(!s)return null;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const v=parseFloat(s);return isFinite(v)&&v>0?r2(v):null}
+function drawForm(){
+ $('mp').classList.toggle('on',draft.modo==='pessoa');$('mc').classList.toggle('on',draft.modo==='casal');
+ $('chips').innerHTML=units(draft.modo).map(u=>`<button type="button" data-u="${esc(u.id)}" class="${draft.quem.includes(u.id)?'on':''}" aria-pressed="${draft.quem.includes(u.id)}">${esc(u.n)}</button>`).join('');
+ const v=parse($('fv').value),n=draft.quem.length;
+ $('prev').textContent=!n?'Escolha pelo menos uma pessoa.':v?`${brl(v/n)} para cada ${draft.modo==='casal'?'casal':'pessoa'} (${n}).`:`Vai dividir entre ${n} ${draft.modo==='casal'?'casal(is)':'pessoa(s)'}.`;
+}
+function rmFiles(paths){if(paths.length)sb.storage.from('recibos').remove(paths).catch(()=>{})}
+function close(){if(draft)rmFiles(draft.novos);$('sheet').hidden=true;draft=null}
+function shrink(f){
+ return new Promise(res=>{
+  if(!/^image\/(jpeg|png|webp|heic|heif)/.test(f.type)){res(f);return}
+  const img=new Image(),u=URL.createObjectURL(f);
+  img.onload=()=>{const m=1800,s=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b&&b.size<f.size?new File([b],f.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):f),'image/jpeg',.82)};
+  img.onerror=()=>{URL.revokeObjectURL(u);res(f)};img.src=u;
+ });
+}
+async function upload(files){
+ const d=draft,list=[...files];let ok=0;
+ for(let k=0;k<list.length;k++){
+  $('upst').textContent=`Enviando ${k+1} de ${list.length}…`;
+  const f=await shrink(list[k]),ext=(f.name.match(/\.(\w+)$/)||[,'bin'])[1].toLowerCase(),path=`${CODE}/${newId('r')}.${ext}`;
+  const r=await sb.storage.from('recibos').upload(path,f,{contentType:f.type||undefined});
+  if(r.error){$('upst').textContent='Não deu para enviar '+list[k].name+': '+r.error.message;return}
+  if(draft!==d){rmFiles([path]);return}
+  d.recibos.push({path,nome:list[k].name||'recibo',tipo:f.type});d.novos.push(path);ok++;drawRecs();
+ }
+ $('upst').textContent=ok?'Pronto. Toque em Salvar para guardar.':'';
+}
+async function save(){
+ const desc=$('fd').value.trim();if(!desc){$('fd').focus();return}
+ if(!draft.quem.length)return;
+ const isNew=!draft.id,id=draft.id||newId('e');
+ const row={viagem:CODE,id,descricao:desc,quando:$('fq').value.trim(),valor:parse($('fv').value),pagou:$('fp').value,modo:draft.modo,quem:draft.quem,recibos:draft.recibos,ordem:draft.ordem??(Math.max(0,...items.map(x=>x.ordem||0))+1),atualizado_por:EU,atualizado_em:new Date().toISOString()};
+ const old=items.find(x=>x.id===id),rm=draft.removidos;draft.novos=[];close();
+ await run(async()=>{const r=await sb.from('despesas').upsert(row);if(!r.error){rmFiles(rm);
+  let a=isNew?`adicionou “${desc}” (${row.valor?brl(row.valor):'sem valor'})`:`editou “${desc}”`;
+  if(old&&old.valor!==row.valor)a+=`: valor de ${old.valor?brl(old.valor):'vazio'} para ${row.valor?brl(row.valor):'vazio'}`;
+  if(old&&old.pagou!==row.pagou&&row.pagou)a+=`: ${cart(row.pagou)}`;
+  log(a)}return r},'Salvo.');
+}
+async function remove(){
+ if(!draft?.id)return;
+ const id=draft.id,desc=draft.descricao,paths=draft.recibos.map(r=>r.path).concat(draft.removidos);draft.novos=[];close();
+ await run(async()=>{const r=await sb.from('despesas').delete().eq('viagem',CODE).eq('id',id);if(!r.error){rmFiles(paths);log(`excluiu “${desc}”`)}return r},'Despesa excluída.');
+}
+
+function summary(){
+ const r=calc();
+ let t='*Contas da viagem*\n\n*Despesas*\n';
+ items.forEach(e=>{t+=`• ${e.descricao}: ${e.valor>0?brl(e.valor):'(falta valor)'}, ${splitLabel(e)}${e.pagou?', '+cart(e.pagou):''}\n`});
+ t+=`\nTotal gasto: ${brl(r.tot)}\n\n*Falta pagar*\n`;
+ t+=r.tr.length?r.tr.map(x=>{const k=(P.find(p=>p.id===x.para)||{}).pix;return `⬜ ${nm(x.de)} → ${nm(x.para)}: ${brl(x.v)}${k?' (Pix: '+k+')':''}`}).join('\n')+'\n':'Nada pendente\n';
+ const wt=pays.filter(x=>x.status!=='confirmado'),dn=pays.filter(x=>x.status==='confirmado');
+ if(wt.length)t+='\n*Aguardando confirmação*\n'+wt.map(x=>`🕓 ${nm(x.de)} → ${nm(x.para)}: ${brl(x.valor)}`).join('\n')+'\n';
+ if(dn.length)t+='\n*Pago*\n'+dn.map(x=>`✅ ${nm(x.de)} → ${nm(x.para)}: ${brl(x.valor)}`).join('\n')+'\n';
+ return t+'\n'+groupLink();
+}
+const groupLink=()=>location.origin+location.pathname+'#'+CODE;
+async function copy(t,ok){try{await navigator.clipboard.writeText(t);status(ok)}catch{const a=$('copytxt');a.value=t;a.hidden=false;a.select();status('Copie o texto abaixo.')}}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',ev=>{
+ const t=ev.target.closest('button');if(!t)return;
+ const ds=t.dataset;
+ if(ds.copy)copy(ds.copy,'Chave Pix copiada.');
+ else if(ds.ipaid){const [para,v]=ds.ipaid.split('|');addPay(EU,para,+v)}
+ else if(ds.paid){const [de,para,v]=ds.paid.split('|');addPay(de,para,+v)}
+ else if(ds.confirm){const x=pays.find(p=>p.id===ds.confirm);if(x)run(async()=>{const r=await sb.from('pagamentos').update({status:'confirmado',confirmado_em:new Date().toISOString()}).eq('viagem',CODE).eq('id',x.id);if(!r.error)log(`confirmou que ${nm(x.de)} pagou ${brl(x.valor)} a ${nm(x.para)}`);return r},'Recebimento confirmado.')}
+ else if(ds.undo){const x=pays.find(p=>p.id===ds.undo);if(x)run(async()=>{const r=await sb.from('pagamentos').delete().eq('viagem',CODE).eq('id',x.id);if(!r.error)log(`desfez o pagamento de ${nm(x.de)} para ${nm(x.para)} (${brl(x.valor)})`);return r},'Pagamento desfeito.')}
+ else if(ds.pix){pixFor=ds.pix;$('psh').textContent='Chave Pix de '+nm(pixFor);$('pixin').value=(P.find(p=>p.id===pixFor)||{}).pix||'';$('pixsheet').hidden=false;$('pixin').focus()}
+});
+$('pixc').onclick=()=>{$('pixsheet').hidden=true};
+$('pixs').onclick=()=>{const k=$('pixin').value.trim(),id=pixFor,p=P.find(x=>x.id===id);$('pixsheet').hidden=true;
+ run(async()=>{const r=await sb.from('pessoas').upsert({viagem:CODE,id,nome:p.nome,pix:k});if(!r.error)log(`atualizou a chave Pix de ${nm(id)}`);return r},'Chave Pix salva.')};
+$('add').onclick=()=>open(null);
+$('list').onclick=ev=>{const b=ev.target.closest('.ex');if(b)open(items.find(x=>x.id===b.dataset.id))};
+$('mp').onclick=()=>{if(draft.modo!=='pessoa'){draft.modo='pessoa';draft.quem=P.map(p=>p.id);drawForm()}};
+$('mc').onclick=()=>{if(draft.modo!=='casal'){draft.modo='casal';draft.quem=U.map(u=>u.id);drawForm()}};
+$('chips').onclick=ev=>{const b=ev.target.closest('[data-u]');if(!b)return;ev.stopPropagation();const u=b.dataset.u;draft.quem=draft.quem.includes(u)?draft.quem.filter(x=>x!==u):[...draft.quem,u];drawForm()};
+$('fv').oninput=()=>draft&&drawForm();
+$('ff').onchange=ev=>{const f=ev.target.files;if(f?.length)upload(f).finally(()=>{ev.target.value=''})};
+$('recs').onclick=ev=>{const b=ev.target.closest('[data-rm]');if(!b)return;ev.preventDefault();ev.stopPropagation();
+ const [r]=draft.recibos.splice(+b.dataset.rm,1);
+ if(r){if(draft.novos.includes(r.path)){draft.novos=draft.novos.filter(x=>x!==r.path);rmFiles([r.path])}else draft.removidos.push(r.path)}
+ drawRecs()};
+$('fs').onclick=save;$('fc').onclick=close;$('fx').onclick=remove;
+$('sheet').onclick=ev=>{if(ev.target.id==='sheet')close()};
+$('pixsheet').onclick=ev=>{if(ev.target.id==='pixsheet')$('pixsheet').hidden=true};
+addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(draft)close();$('pixsheet').hidden=true}});
+$('copy').onclick=()=>copy(summary(),'Resumo copiado. É só colar no grupo.');
+$('cplink').onclick=()=>copy(groupLink(),'Link copiado.');
+$('chwho').onclick=()=>askWho();
+
+/* ---------- entrada ---------- */
+function askWho(){
+ $('app').hidden=true;$('gwho').hidden=false;
+ $('wholist').innerHTML=P.map(p=>`<button data-eu="${esc(p.id)}">${esc(p.nome)}</button>`).join('');
+}
+$('wholist').onclick=ev=>{const b=ev.target.closest('[data-eu]');if(!b)return;ev.stopPropagation();EU=b.dataset.eu;ls.set('cv-eu',EU);$('gwho').hidden=true;$('app').hidden=false;render()};
+async function start(code){
+ CODE=code.trim().toLowerCase();
+ if(!window.supabase){$('gcode').hidden=false;$('codemsg').textContent='Não deu para carregar. Confira a internet e recarregue a página.';return}
+ sb=window.supabase.createClient(SB_URL,SB_KEY,{global:{headers:{'x-viagem':CODE}},auth:{persistSession:false}});
+ $('codemsg').textContent='Entrando…';
+ let res;try{res=await load()}catch(e){res={ok:false,msg:e.message}}
+ if(!res.ok||!res.has){$('gcode').hidden=false;$('codemsg').textContent=res.ok?'Código não encontrado. Confira o link do grupo.':'Não deu para conectar: '+res.msg;sb=null;loaded=false;return}
+ ls.set('cv-code',CODE);if(location.hash.slice(1)!==CODE)history.replaceState(null,'','#'+CODE);
+ $('gcode').hidden=true;$('link').textContent=groupLink();
+ EU=ls.get('cv-eu')||'';
+ if(!P.some(p=>p.id===EU))askWho();else{$('app').hidden=false;render()}
+ setInterval(()=>{if(document.visibilityState==='visible'&&!busy)load()},8000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
+}
+$('okcode').onclick=()=>{const c=$('incode').value;if(c.trim())start(c)};
+$('incode').onkeydown=ev=>{if(ev.key==='Enter')$('okcode').click()};
+const first=decodeURIComponent(location.hash.slice(1))||ls.get('cv-code')||'';
+if(first)start(first);else $('gcode').hidden=false;
+}
+</script>
+</body></html>
