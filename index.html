@@ -223,14 +223,27 @@ th{font-size:13px;color:var(--mut);font-weight:700;border-top:0}
 .mx tfoot td{font-weight:800;border-top:2px solid var(--ink)}
 .mx .pg{color:var(--pri);font-weight:700}
 .zero{color:#cbd0d6}
-.ent{padding:4px 16px 14px;font-size:15px}
-.ent h4{font-size:15px;margin:16px 0 6px}
-.rule{background:var(--pril);border-radius:12px;padding:12px 14px;font-weight:700;color:#1e3a8a}
-.rule small{display:block;font-weight:500;color:#334155;margin-top:4px}
-.sumline{font-size:14px;color:#374151;line-height:1.7}
-.sumline b{color:var(--ink)}
-.ent ul{margin:4px 0;padding-left:18px}.ent li{margin:4px 0}
-.ent .res{font-weight:800;margin-top:6px}
+.ent{padding:4px 16px 14px}
+.eqv{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:center}
+.eqv div{background:var(--bg);border-radius:12px;padding:10px 8px;text-align:center}
+.eqv span{display:block;font-size:12px;color:var(--mut);line-height:1.2}
+.eqv b{display:block;font-size:15px;font-weight:800;margin-top:4px}
+.eqv i{font-style:normal;font-weight:800;color:var(--mut)}
+.eqv .dv{background:var(--rl)}.eqv .dv b{color:var(--r)}.eqv .ok{background:var(--gl)}.eqv .ok b{color:var(--g)}
+.cap{font-size:13px;color:var(--mut);margin:8px 0 0}
+.mini{border-top:1px solid var(--line);margin-top:12px}
+.mini summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-weight:700;font-size:15px;cursor:pointer;list-style:none}
+.mini summary::-webkit-details-marker{display:none}
+.mini summary span{font-weight:600;font-size:13px;color:var(--mut)}
+.mini summary::after{content:"▾";color:var(--mut);margin-left:8px}.mini[open] summary::after{content:"▴"}
+.pvc{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.pvc .lg{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-bottom:6px}
+.pvc .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.k1{background:var(--pri)}.k2{background:#c7ccd4}
+.pvc .pr{display:grid;grid-template-columns:28px 5.2em minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
+.pvc .nm{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvc .bars{display:grid;gap:3px}.pvc .bars i{display:block;height:7px;border-radius:4px;min-width:2px}
+.pvc .chip{font-size:12px;padding:3px 8px}
 </style>
 <section id="v-resu" hidden>
  <div class="rs-h"><span>Total gasto na viagem</span><b class="num" id="rs-tot"></b><span id="rs-sub"></span></div>
@@ -581,35 +594,23 @@ function renderResumo(r){
 }
 
 function renderEntenda(r){
- const val=items.filter(e=>e.valor>0&&!isParc(e)&&e.pagou),fmt=v=>brl(v).replace('R$','').trim();
- const short=d=>d.length>26?d.slice(0,24)+'…':d;
- let h=`<div class="rule">Saldo = o que passou no seu cartão − o que você consumiu<small>Positivo: pagou mais do que consumiu, tem a receber. Negativo: consumiu mais do que pagou, deve.</small></div>`;
- // tipos de divisão com exemplos reais
- const exP=val.find(e=>e.modo!=='casal'&&e.quem.length===P.length),exC=val.find(e=>e.modo==='casal'&&e.quem.length===U.length),exS=val.find(e=>e.modo!=='casal'&&e.quem.length<P.length)||val.find(e=>e.modo==='casal'&&e.quem.length<U.length);
- const li=[];
- if(exP)li.push(`<li><b>Por pessoa:</b> divide igual entre quem foi marcado. ${esc(exP.descricao)}: ${brl(exP.valor)} ÷ ${P.length} = <b>${brl(exP.valor/P.length)}</b> para cada um.</li>`);
- if(exC&&hasCasais()){const part=exC.valor/U.length,sol=U.find(u=>u.m.length===1),cas=U.find(u=>u.m.length>1);li.push(`<li><b>Por casal:</b> cada casal conta como 1 parte${sol?' e quem está sozinho também':''}. ${esc(exC.descricao)}: ${brl(exC.valor)} ÷ ${U.length} = ${brl(part)} por parte.${sol?` ${esc(sol.n)} paga <b>${brl(part)}</b>;`:''} ${cas?`${esc(cas.n)} pagam <b>${brl(part/2)}</b> cada.`:''}</li>`)}
- if(exS){const s=shares(exS),q=P.filter(p=>s[p.id]>0.004);li.push(`<li><b>Só algumas pessoas:</b> entra só quem foi marcado. ${esc(exS.descricao)}: ${brl(exS.valor)} entre ${q.map(p=>esc(p.nome)).join(', ').replace(/, ([^,]*)$/,' e $1')}${q.length>1&&q.every(p=>Math.abs(s[p.id]-s[q[0].id])<0.01)?`, <b>${brl(s[q[0].id])}</b> cada`:''}.</li>`)}
- if(li.length)h+=`<h4>Como cada despesa é dividida</h4><ul>${li.join('')}</ul>`;
- // passo a passo de EU
- const me=EU,cons=val.map(e=>({e,v:shares(e)[me]||0})).filter(x=>x.v>0.004),pg=val.filter(e=>e.pagou===me),b=r.bal[me]||0;
- h+=`<h4>A sua conta, passo a passo (${esc(nm(me))})</h4>
- <div class="sumline"><b>O que consumiu:</b> ${cons.map(x=>`${esc(short(x.e.descricao).toLowerCase())} ${fmt(x.v)}`).join(' + ')||'nada'} = <b>${brl(r.consV[me])}</b></div>
- <div class="sumline"><b>O que passou no seu cartão:</b> ${pg.map(e=>`${esc(short(e.descricao).toLowerCase())} ${fmt(e.valor)}`).join(' + ')||'nada'} = <b>${brl(r.paid[me])}</b></div>
- ${r.sent[me]?`<div class="sumline"><b>Pix que já enviou:</b> + ${brl(r.sent[me])}</div>`:''}${r.recv[me]?`<div class="sumline"><b>Pix que já recebeu:</b> − ${brl(r.recv[me])}</div>`:''}
- <div class="res">Saldo: ${brl(r.paid[me])}${r.sent[me]?' + '+fmt(r.sent[me]):''}${r.recv[me]?' − '+fmt(r.recv[me]):''} − ${fmt(r.consV[me])} = <span class="${b<-0.009?'neg':'pos'}">${b<-0.009?'você deve '+brl(-b):b>0.009?'você recebe '+brl(b):'você está quite'}</span></div>`;
- // a soma fecha
- const dev=P.filter(p=>r.bal[p.id]<-0.009),rec=P.filter(p=>r.bal[p.id]>0.009);
- if(dev.length&&rec.length)h+=`<h4>A conta sempre fecha em zero</h4><div class="sumline">O que ${dev.map(p=>esc(p.nome)).join(', ').replace(/, ([^,]*)$/,' e $1')} devem (${dev.map(p=>fmt(-r.bal[p.id])).join(' + ')}) dá exatamente os <b>${brl(rec.reduce((a,p)=>a+r.bal[p.id],0))}</b> que ${rec.map(p=>esc(p.nome)).join(' e ')} ${rec.length>1?'recebem':'recebe'}.</div>`;
- // por que cada um
- const why=P.map(p=>{const v=r.bal[p.id],mine=val.filter(e=>e.pagou===p.id).sort((a,b)=>b.valor-a.valor),top=mine.slice(0,3).map(e=>`${esc(e.descricao.toLowerCase())} (${brl(e.valor)})`).join(', ');
-  const u=unitOf(p.id),par=u&&u.m.length>1?u.m.find(m=>m!==p.id):null;
-  if(v>0.009)return `<li><b>${esc(p.nome)} recebe ${brl(v)}</b> porque passou no cartão ${top}${mine.length>3?' e outras':''}: ${brl(r.paid[p.id])} no total, contra ${brl(r.consV[p.id])} de consumo.</li>`;
-  if(v<-0.009&&!mine.length)return `<li><b>${esc(p.nome)} deve ${brl(-v)}</b> porque não passou nada no cartão${par&&r.bal[par]>0.009?`. Como é o casal de ${esc(nm(par))}, esse acerto pode ficar dentro de casa`:''}.</li>`;
-  if(v<-0.009)return `<li><b>${esc(p.nome)} deve ${brl(-v)}</b>: passou no cartão ${top} (${brl(r.paid[p.id])} no total), mas consumiu ${brl(r.consV[p.id])}.</li>`;
-  return `<li><b>${esc(p.nome)} está quite:</b> pagou o mesmo que consumiu.</li>`}).join('');
- h+=`<h4>Por que cada um está nessa situação</h4><ul>${why}</ul>`;
- if(items.some(isParc))h+=`<p class="sm mut" style="margin:8px 0 0">As compras parceladas ficam fora desta conta e seguem o calendário da aba Parcelas.</p>`;
+ const val=items.filter(e=>e.valor>0&&!isParc(e)&&e.pagou),me=EU,b=r.bal[me]||0;
+ const cons=val.map(e=>({e,v:shares(e)[me]||0})).filter(x=>x.v>0.004).sort((a,c)=>c.v-a.v),pg=val.filter(e=>e.pagou===me).sort((a,c)=>c.valor-a.valor);
+ const adj=(r.sent[me]||0)-(r.recv[me]||0);
+ let h=`<div class="eqv"><div><span>Passou no seu cartão</span><b class="num">${brl(r.paid[me]+adj)}</b></div><i>−</i><div><span>Você consumiu</span><b class="num">${brl(r.consV[me])}</b></div><i>=</i><div class="${b<-0.009?'dv':'ok'}"><span>${b<-0.009?'Você deve':b>0.009?'Você recebe':'Saldo'}</span><b class="num">${Math.abs(b)<0.01?'quite ✓':brl(Math.abs(b))}</b></div></div>
+ ${adj?`<p class="cap">Inclui os Pix que você já fez ou recebeu.</p>`:''}
+ <details class="mini"><summary>O que você consumiu <span>${cons.length} itens</span></summary>${cons.map(x=>`<div class="li"><span>${esc(x.e.descricao)}</span><b class="num">${brl(x.v)}</b></div>`).join('')||'<p class="sm mut">Nada.</p>'}</details>
+ <details class="mini"><summary>O que passou no seu cartão <span>${pg.length} itens</span></summary>${pg.map(e=>`<div class="li"><span>${esc(e.descricao)}</span><b class="num">${brl(e.valor)}</b></div>`).join('')||'<p class="sm mut">Nada.</p>'}</details>`;
+ const mx=Math.max(1,...P.map(p=>Math.max(r.paid[p.id]+r.sent[p.id]-r.recv[p.id],r.consV[p.id])));
+ h+=`<div class="pvc"><div class="lg"><span><i class="k1"></i>Passou no cartão</span><span><i class="k2"></i>Consumiu</span></div>${P.map(p=>{const pa=r.paid[p.id]+r.sent[p.id]-r.recv[p.id],v=r.bal[p.id];return `<div class="pr">${av(p.id,'s')}<span class="nm">${esc(p.nome)}</span><div class="bars"><i class="k1" style="width:${(pa/mx*100).toFixed(1)}%"></i><i class="k2" style="width:${(r.consV[p.id]/mx*100).toFixed(1)}%"></i></div><span class="chip ${v<-0.009?'late':v>0.009?'ok':''}">${v<-0.009?'−'+brl(-v):v>0.009?'+'+brl(v):'quite'}</span></div>`}).join('')}</div>`;
+ const dev=P.filter(p=>r.bal[p.id]<-0.009),rec=P.filter(p=>r.bal[p.id]>0.009),td=dev.reduce((a,p)=>a-r.bal[p.id],0);
+ if(dev.length&&rec.length)h+=`<p class="cap">✓ Quem deve soma ${brl(td)}, o mesmo que ${rec.map(p=>esc(p.nome)).join(' e ')} ${rec.length>1?'recebem':'recebe'}.</p>`;
+ const exP=val.find(e=>e.modo!=='casal'&&e.quem.length===P.length),exC=hasCasais()&&val.find(e=>e.modo==='casal'&&e.quem.length===U.length),exS=val.find(e=>e.modo!=='casal'&&e.quem.length<P.length);
+ const rows=[];
+ if(exP)rows.push(`<div class="li"><span><b>Por pessoa</b><br><span class="mut">${esc(exP.descricao)} ${brl(exP.valor)} ÷ ${P.length}</span></span><b class="num">${brl(exP.valor/P.length)} cada</b></div>`);
+ if(exC)rows.push(`<div class="li"><span><b>Por casal</b><br><span class="mut">${esc(exC.descricao)} ${brl(exC.valor)} ÷ ${U.length} partes</span></span><b class="num">${brl(exC.valor/U.length)} por parte</b></div>`);
+ if(exS){const s=shares(exS),q=P.filter(p=>s[p.id]>0.004);rows.push(`<div class="li"><span><b>Só alguns</b><br><span class="mut">${esc(exS.descricao)} ${brl(exS.valor)} ÷ ${q.length}</span></span><b class="num">${brl(exS.valor/q.length)} cada</b></div>`)}
+ if(rows.length)h+=`<details class="mini"><summary>Como as despesas são divididas</summary>${rows.join('')}</details>`;
  $('ent').innerHTML=h;
 }
 function setTab(t){['desp','sald','parc','resu','foto'].forEach(k=>{$('v-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t)});ls.set('cv-tab',t);scrollTo({top:0})}
