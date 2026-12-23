@@ -1,4 +1,4 @@
-# Contas da viagem
+# Tá Pago — contas da viagem
 
 Controle financeiro da viagem: despesas, divisão por pessoa ou por casal, quem paga quem (com confirmação de quem recebe), chaves Pix e recibos.
 

@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Contas da viagem</title>
-<meta name="description" content="Despesas da viagem, saldos e quem paga quem.">
+<title>Tá Pago · contas da viagem</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231a56db'/%3E%3Cpath d='M18 33.5l9.5 9.5L46 22' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231a56db'/%3E%3Cpath d='M18 33.5l9.5 9.5L46 22' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="description" content="Tá Pago: as contas da viagem em grupo, sem confusão. Despesas, saldos, parcelas e quem paga quem.">
 <meta name="theme-color" content="#1a56db">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -20,6 +21,30 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </style></head><body>
 
 <style>
+.logo{width:64px;height:64px;display:block}
+.lk{stroke-dasharray:44;stroke-dashoffset:0}
+.brand{display:flex;align-items:center;gap:12px;color:#fff}
+.brand b{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.brand small{display:block;font-size:14px;opacity:.85;margin-top:4px;font-weight:500}
+#splash{position:fixed;inset:0;z-index:20;background:var(--pri);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;transition:opacity .35s}
+#splash .logo{width:96px;height:96px;animation:pop .5s ease-out both}
+#splash .lk{stroke-dashoffset:44;animation:draw .5s .35s ease-out forwards}
+#splash b{font-size:44px;font-weight:800;letter-spacing:-.02em;animation:up .5s .2s ease-out both}
+#splash p{margin:0;opacity:.85;font-size:16px;animation:up .5s .35s ease-out both}
+#splash.out{opacity:0;pointer-events:none}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{from{transform:scale(.6);opacity:0}}@keyframes up{from{transform:translateY(10px);opacity:0}}
+.gw{min-height:100vh;background:var(--pri);display:flex;flex-direction:column}
+.gw .top{padding:40px 20px 28px;max-width:520px;margin:0 auto;width:100%}
+.gw .top h1{color:#fff;font-size:26px;margin:28px 0 4px}
+.gw .top p{color:#fff;opacity:.85;margin:0}
+.gw .bot{background:var(--bg);border-radius:24px 24px 0 0;flex:1;padding:22px 16px 40px}
+.gw .in{max-width:520px;margin:0 auto}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.wgrid button{min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:17px;border:0;box-shadow:0 1px 3px rgb(0 0 0/.08)}
+.wgrid button .av{width:60px;height:60px;border-radius:30px;font-size:24px}
+.wstats{display:flex;gap:10px;margin-top:16px}
+.wstats div{flex:1;background:var(--card);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--mut)}
+.wstats b{display:block;font-size:18px;color:var(--ink)}
 .gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:var(--pri)}
 .gate .box{background:#fff;border-radius:20px;padding:24px 20px;width:100%;max-width:420px}
 .gate h1{margin:0 0 6px;font-size:28px}
@@ -27,9 +52,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .gate .who{display:grid;gap:8px;margin-top:14px}
 .gate .who button{min-height:54px;font-size:18px;text-align:left}
 </style>
-<div class="gate" id="gcode" hidden><div class="box"><h1>Contas da viagem</h1><p class="mut">Digite o código da viagem.</p>
+<div id="splash"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="18" fill="#fff"/><path class="lk" d="M18 33.5l9.5 9.5L46 22" fill="none" stroke="#1a56db" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Tá Pago</b><p>As contas da viagem, sem confusão</p></div>
+<div class="gate" id="gcode" hidden><div class="box"><div class="brand" style="color:var(--ink);margin-bottom:14px"><svg class="logo" style="width:48px;height:48px" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="18" fill="#1a56db"/><path class="lk" d="M18 33.5l9.5 9.5L46 22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b style="font-size:28px">Tá Pago</b><small style="color:var(--mut)">As contas da viagem, sem confusão</small></div></div><p class="mut">Digite o código da viagem que veio no link do grupo.</p>
 <input id="incode" autocomplete="off" autocapitalize="off" placeholder="Código"><button class="pri" id="okcode" style="width:100%">Entrar</button><p class="sm mut" id="codemsg"></p></div></div>
-<div class="gate" id="gwho" hidden><div class="box"><h1>Quem é você?</h1><p class="mut">Fica salvo neste celular. Dá para trocar depois.</p><div class="who" id="wholist"></div></div></div>
+<div class="gw" id="gwho" hidden><div class="top"><div class="brand"><svg class="logo" style="width:52px;height:52px" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="18" fill="#fff"/><path class="lk" d="M18 33.5l9.5 9.5L46 22" fill="none" stroke="#1a56db" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Tá Pago</b><small>As contas da viagem, sem confusão</small></div></div><h1>Quem é você?</h1><p>Toque no seu nome. Fica salvo neste celular e dá para trocar depois.</p></div><div class="bot"><div class="in"><div class="wgrid" id="wholist"></div><div class="wstats" id="wstats"></div></div></div></div>
 
 <div id="app" hidden>
 <style>
@@ -52,7 +78,7 @@ main{max-width:680px;margin:0 auto;padding:14px 12px 120px}
 #status{text-align:center;font-size:14px;color:var(--mut);min-height:1.4em;margin-top:8px}
 </style>
 <header><div class="hin">
- <div class="hrow"><div><h1>Viagem</h1><div class="names">Diego, Nathalia, Brenno, Larissa e Marco</div></div><button class="mebtn" id="chwho">Eu: <span id="mename"></span></button></div>
+ <div class="hrow"><div><div style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;opacity:.9;margin-bottom:4px"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="18" fill="#fff"/><path d="M18 33.5l9.5 9.5L46 22" fill="none" stroke="#1a56db" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>Tá Pago</div><h1>Viagem</h1><div class="names">Diego, Nathalia, Brenno, Larissa e Marco</div></div><button class="mebtn" id="chwho">Eu: <span id="mename"></span></button></div>
  <div class="kpis"><div class="kpi"><span>Minha parte</span><b class="num" id="kme">R$ 0,00</b></div><div class="kpi"><span>Total do grupo</span><b class="num" id="ktot">R$ 0,00</b></div></div>
  <div class="tabs" role="tablist"><button role="tab" id="t-desp" aria-selected="true">Despesas</button><button role="tab" id="t-sald" aria-selected="false">Saldos</button><button role="tab" id="t-parc" aria-selected="false">Parcelas</button><button role="tab" id="t-resu" aria-selected="false">Resumo</button><button role="tab" id="t-foto" aria-selected="false">Recibos</button></div>
 </div></header>
@@ -649,14 +675,17 @@ $('copy').onclick=()=>copy(summary(),'Resumo copiado. É só colar no grupo.');
 $('chwho').onclick=()=>askWho();
 
 /* ---------- entrada ---------- */
-function askWho(){$('app').hidden=true;$('gwho').hidden=false;$('wholist').innerHTML=P.map(p=>`<button data-eu="${esc(p.id)}" style="display:flex;align-items:center;gap:12px">${av(p.id)}${esc(p.nome)}</button>`).join('')}
+function askWho(){$('app').hidden=true;$('gwho').hidden=false;$('wholist').innerHTML=P.map(p=>`<button data-eu="${esc(p.id)}">${av(p.id)}${esc(p.nome)}</button>`).join('');
+ const r=calc();$('wstats').innerHTML=`<div>Total da viagem<b class="num">${brl(r.tot)}</b></div><div>Despesas lançadas<b>${items.filter(e=>e.valor>0).length}</b></div>`}
+const T0=Date.now();function hideSplash(){const sp=$('splash');if(!sp||sp.classList.contains('out'))return;setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),400)},Math.max(0,1300-(Date.now()-T0)))}
 $('wholist').onclick=ev=>{const b=ev.target.closest('[data-eu]');if(!b)return;ev.stopPropagation();EU=b.dataset.eu;ls.set('cv-eu',EU);$('gwho').hidden=true;$('app').hidden=false;render()};
 async function start(code){
  CODE=code.trim().toLowerCase().replace(/^#/,'');
- if(!window.supabase){$('gcode').hidden=false;$('codemsg').textContent='Não carregou. Confira a internet e recarregue.';return}
+ if(!window.supabase){hideSplash();$('gcode').hidden=false;$('codemsg').textContent='Não carregou. Confira a internet e recarregue.';return}
  sb=window.supabase.createClient(SB_URL,SB_KEY,{global:{headers:{'x-viagem':CODE}},auth:{persistSession:false}});
  $('codemsg').textContent='Entrando…';
  let res;try{res=await load()}catch(e){res={ok:false,msg:e.message}}
+ hideSplash();
  if(!res.ok||!res.has){$('gcode').hidden=false;$('codemsg').textContent=res.ok?'Código não encontrado. Confira o link do grupo.':'Não deu para conectar: '+res.msg;sb=null;loaded=false;return}
  ls.set('cv-code',CODE);if(location.hash.slice(1)!==CODE)history.replaceState(null,'','#'+CODE);
  $('gcode').hidden=true;EU=ls.get('cv-eu')||'';
@@ -667,7 +696,7 @@ async function start(code){
 $('okcode').onclick=()=>{const c=$('incode').value;if(c.trim())start(c)};
 $('incode').onkeydown=ev=>{if(ev.key==='Enter')$('okcode').click()};
 const first=decodeURIComponent(location.hash.slice(1))||ls.get('cv-code')||'';
-if(first)start(first);else $('gcode').hidden=false;
+if(first)start(first);else{$('gcode').hidden=false;hideSplash()}
 }
 </script>
 </body></html>
