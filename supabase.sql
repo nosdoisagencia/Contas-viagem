@@ -77,3 +77,9 @@ drop policy if exists "recibos apagar" on storage.objects;
 create policy "recibos ler"    on storage.objects for select to anon using (bucket_id = 'recibos');
 create policy "recibos enviar" on storage.objects for insert to anon with check (bucket_id = 'recibos');
 create policy "recibos apagar" on storage.objects for delete to anon using (bucket_id = 'recibos');
+
+-- Parcelas, categorias e fotos
+alter table public.despesas add column if not exists parcelas int default 1;
+alter table public.despesas add column if not exists vencimento date;
+alter table public.despesas add column if not exists categoria text default '';
+alter table public.pessoas  add column if not exists foto text default '';
