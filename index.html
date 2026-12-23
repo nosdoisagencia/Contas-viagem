@@ -223,9 +223,18 @@ th{font-size:13px;color:var(--mut);font-weight:700;border-top:0}
 .mx tfoot td{font-weight:800;border-top:2px solid var(--ink)}
 .mx .pg{color:var(--pri);font-weight:700}
 .zero{color:#cbd0d6}
+.ent{padding:4px 16px 14px;font-size:15px}
+.ent h4{font-size:15px;margin:16px 0 6px}
+.rule{background:var(--pril);border-radius:12px;padding:12px 14px;font-weight:700;color:#1e3a8a}
+.rule small{display:block;font-weight:500;color:#334155;margin-top:4px}
+.sumline{font-size:14px;color:#374151;line-height:1.7}
+.sumline b{color:var(--ink)}
+.ent ul{margin:4px 0;padding-left:18px}.ent li{margin:4px 0}
+.ent .res{font-weight:800;margin-top:6px}
 </style>
 <section id="v-resu" hidden>
  <div class="rs-h"><span>Total gasto na viagem</span><b class="num" id="rs-tot"></b><span id="rs-sub"></span></div>
+ <div class="card" id="rs-ent"><h2>Entenda a conta</h2><div class="ent" id="ent"></div></div>
  <div class="card"><h2 id="rs-acth">Acerto à vista, na prática</h2><div id="rs-casal"></div></div>
  <div class="card" id="rs-unbox"><h2 id="rs-unh">Despesas por casal</h2><p class="sm mut" style="padding:0 16px;margin:0 0 6px">Toque para ver tudo o que cada um consumiu.</p><div id="rs-un"></div></div>
  <div class="card"><h2>A conta de cada pessoa</h2><p class="sm mut" style="padding:0 16px;margin:0 0 6px">Toque no nome para ver o cálculo e a lista completa.</p><div id="rs-pes"></div></div>
@@ -535,6 +544,7 @@ function renderResumo(r){
  const inner=U.filter(u=>u.m.length>1).map(u=>{const t=settle(Object.fromEntries(u.m.map(m=>[m,r.bal[m]])));return t.length?`${nm(t[0].de)} e ${nm(t[0].para)} acertam ${brl(t[0].v)} entre eles, dentro de casa.`:''}).filter(Boolean);
  h+=`<p class="sm mut" style="padding:8px 16px 12px;margin:0">${tc.length?`${tc.length} Pix resolvem tudo.`:''}${inner.length?' '+esc(inner.join(' ')):''} A aba Saldos mostra o acerto pessoa por pessoa${items.some(isParc)?'; as compras parceladas seguem o calendário da aba Parcelas':''}.</p>`;
  $('rs-casal').innerHTML=h;
+ renderEntenda(r);
  // por casal
  if(hasCasais())$('rs-un').innerHTML=U.map(u=>{
   const cons=val.map(e=>({e,v:partOf(e,u.m)})).filter(x=>x.v>0.004).sort((a,b)=>b.v-a.v);
@@ -568,6 +578,39 @@ function renderResumo(r){
  // matriz
  const tot=Object.fromEntries(P.map(p=>[p.id,0]));
  $('rs-mx').innerHTML=`<thead><tr><th>Despesa</th><th>Valor</th>${P.map(p=>`<th>${esc(p.nome)}</th>`).join('')}</tr></thead><tbody>${val.map(e=>{const s=shares(e);P.forEach(p=>tot[p.id]+=s[p.id]);return `<tr><td>${esc(e.descricao)}</td><td class="num">${brl(e.valor)}</td>${P.map(p=>`<td class="num ${e.pagou===p.id?'pg':''} ${s[p.id]<0.005?'zero':''}">${s[p.id]<0.005?'—':brl(s[p.id])}</td>`).join('')}</tr>`}).join('')}</tbody><tfoot><tr><td>Total consumido</td><td class="num">${brl(r.tot)}</td>${P.map(p=>`<td class="num">${brl(tot[p.id])}</td>`).join('')}</tr><tr><td>Passou no cartão</td><td></td>${P.map(p=>`<td class="num">${brl(r.paidAll[p.id])}</td>`).join('')}</tr></tfoot>`;
+}
+
+function renderEntenda(r){
+ const val=items.filter(e=>e.valor>0&&!isParc(e)&&e.pagou),fmt=v=>brl(v).replace('R$','').trim();
+ const short=d=>d.length>26?d.slice(0,24)+'…':d;
+ let h=`<div class="rule">Saldo = o que passou no seu cartão − o que você consumiu<small>Positivo: pagou mais do que consumiu, tem a receber. Negativo: consumiu mais do que pagou, deve.</small></div>`;
+ // tipos de divisão com exemplos reais
+ const exP=val.find(e=>e.modo!=='casal'&&e.quem.length===P.length),exC=val.find(e=>e.modo==='casal'&&e.quem.length===U.length),exS=val.find(e=>e.modo!=='casal'&&e.quem.length<P.length)||val.find(e=>e.modo==='casal'&&e.quem.length<U.length);
+ const li=[];
+ if(exP)li.push(`<li><b>Por pessoa:</b> divide igual entre quem foi marcado. ${esc(exP.descricao)}: ${brl(exP.valor)} ÷ ${P.length} = <b>${brl(exP.valor/P.length)}</b> para cada um.</li>`);
+ if(exC&&hasCasais()){const part=exC.valor/U.length,sol=U.find(u=>u.m.length===1),cas=U.find(u=>u.m.length>1);li.push(`<li><b>Por casal:</b> cada casal conta como 1 parte${sol?' e quem está sozinho também':''}. ${esc(exC.descricao)}: ${brl(exC.valor)} ÷ ${U.length} = ${brl(part)} por parte.${sol?` ${esc(sol.n)} paga <b>${brl(part)}</b>;`:''} ${cas?`${esc(cas.n)} pagam <b>${brl(part/2)}</b> cada.`:''}</li>`)}
+ if(exS){const s=shares(exS),q=P.filter(p=>s[p.id]>0.004);li.push(`<li><b>Só algumas pessoas:</b> entra só quem foi marcado. ${esc(exS.descricao)}: ${brl(exS.valor)} entre ${q.map(p=>esc(p.nome)).join(', ').replace(/, ([^,]*)$/,' e $1')}${q.length>1&&q.every(p=>Math.abs(s[p.id]-s[q[0].id])<0.01)?`, <b>${brl(s[q[0].id])}</b> cada`:''}.</li>`)}
+ if(li.length)h+=`<h4>Como cada despesa é dividida</h4><ul>${li.join('')}</ul>`;
+ // passo a passo de EU
+ const me=EU,cons=val.map(e=>({e,v:shares(e)[me]||0})).filter(x=>x.v>0.004),pg=val.filter(e=>e.pagou===me),b=r.bal[me]||0;
+ h+=`<h4>A sua conta, passo a passo (${esc(nm(me))})</h4>
+ <div class="sumline"><b>O que consumiu:</b> ${cons.map(x=>`${esc(short(x.e.descricao).toLowerCase())} ${fmt(x.v)}`).join(' + ')||'nada'} = <b>${brl(r.consV[me])}</b></div>
+ <div class="sumline"><b>O que passou no seu cartão:</b> ${pg.map(e=>`${esc(short(e.descricao).toLowerCase())} ${fmt(e.valor)}`).join(' + ')||'nada'} = <b>${brl(r.paid[me])}</b></div>
+ ${r.sent[me]?`<div class="sumline"><b>Pix que já enviou:</b> + ${brl(r.sent[me])}</div>`:''}${r.recv[me]?`<div class="sumline"><b>Pix que já recebeu:</b> − ${brl(r.recv[me])}</div>`:''}
+ <div class="res">Saldo: ${brl(r.paid[me])}${r.sent[me]?' + '+fmt(r.sent[me]):''}${r.recv[me]?' − '+fmt(r.recv[me]):''} − ${fmt(r.consV[me])} = <span class="${b<-0.009?'neg':'pos'}">${b<-0.009?'você deve '+brl(-b):b>0.009?'você recebe '+brl(b):'você está quite'}</span></div>`;
+ // a soma fecha
+ const dev=P.filter(p=>r.bal[p.id]<-0.009),rec=P.filter(p=>r.bal[p.id]>0.009);
+ if(dev.length&&rec.length)h+=`<h4>A conta sempre fecha em zero</h4><div class="sumline">O que ${dev.map(p=>esc(p.nome)).join(', ').replace(/, ([^,]*)$/,' e $1')} devem (${dev.map(p=>fmt(-r.bal[p.id])).join(' + ')}) dá exatamente os <b>${brl(rec.reduce((a,p)=>a+r.bal[p.id],0))}</b> que ${rec.map(p=>esc(p.nome)).join(' e ')} ${rec.length>1?'recebem':'recebe'}.</div>`;
+ // por que cada um
+ const why=P.map(p=>{const v=r.bal[p.id],mine=val.filter(e=>e.pagou===p.id).sort((a,b)=>b.valor-a.valor),top=mine.slice(0,3).map(e=>`${esc(e.descricao.toLowerCase())} (${brl(e.valor)})`).join(', ');
+  const u=unitOf(p.id),par=u&&u.m.length>1?u.m.find(m=>m!==p.id):null;
+  if(v>0.009)return `<li><b>${esc(p.nome)} recebe ${brl(v)}</b> porque passou no cartão ${top}${mine.length>3?' e outras':''}: ${brl(r.paid[p.id])} no total, contra ${brl(r.consV[p.id])} de consumo.</li>`;
+  if(v<-0.009&&!mine.length)return `<li><b>${esc(p.nome)} deve ${brl(-v)}</b> porque não passou nada no cartão${par&&r.bal[par]>0.009?`. Como é o casal de ${esc(nm(par))}, esse acerto pode ficar dentro de casa`:''}.</li>`;
+  if(v<-0.009)return `<li><b>${esc(p.nome)} deve ${brl(-v)}</b>: passou no cartão ${top} (${brl(r.paid[p.id])} no total), mas consumiu ${brl(r.consV[p.id])}.</li>`;
+  return `<li><b>${esc(p.nome)} está quite:</b> pagou o mesmo que consumiu.</li>`}).join('');
+ h+=`<h4>Por que cada um está nessa situação</h4><ul>${why}</ul>`;
+ if(items.some(isParc))h+=`<p class="sm mut" style="margin:8px 0 0">As compras parceladas ficam fora desta conta e seguem o calendário da aba Parcelas.</p>`;
+ $('ent').innerHTML=h;
 }
 function setTab(t){['desp','sald','parc','resu','foto'].forEach(k=>{$('v-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t)});ls.set('cv-tab',t);scrollTo({top:0})}
 
