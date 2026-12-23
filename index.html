@@ -43,7 +43,7 @@ header h1{margin:0;font-size:26px;line-height:1.1}
 .kpi{background:rgb(255 255 255/.14);border-radius:14px;padding:10px 12px}
 .kpi span{font-size:13px;opacity:.9}.kpi b{display:block;font-size:22px;font-weight:800}
 .tabs{display:flex;gap:4px}
-.tabs button{flex:1;background:none;border:0;border-radius:0;color:rgb(255 255 255/.75);border-bottom:3px solid transparent;min-height:48px}
+.tabs button{flex:1;padding:0 4px;font-size:15px;background:none;border:0;border-radius:0;color:rgb(255 255 255/.75);border-bottom:3px solid transparent;min-height:48px}
 .tabs button[aria-selected=true]{color:#fff;border-bottom-color:#fff}
 main{max-width:680px;margin:0 auto;padding:14px 12px 120px}
 .card{background:var(--card);border-radius:16px;padding:4px 0;margin-bottom:12px}
@@ -54,7 +54,7 @@ main{max-width:680px;margin:0 auto;padding:14px 12px 120px}
 <header><div class="hin">
  <div class="hrow"><div><h1>Viagem</h1><div class="names">Diego, Nathalia, Brenno, Larissa e Marco</div></div><button class="mebtn" id="chwho">Eu: <span id="mename"></span></button></div>
  <div class="kpis"><div class="kpi"><span>Minha parte</span><b class="num" id="kme">R$ 0,00</b></div><div class="kpi"><span>Total do grupo</span><b class="num" id="ktot">R$ 0,00</b></div></div>
- <div class="tabs" role="tablist"><button role="tab" id="t-desp" aria-selected="true">Despesas</button><button role="tab" id="t-sald" aria-selected="false">Saldos</button><button role="tab" id="t-foto" aria-selected="false">Recibos</button></div>
+ <div class="tabs" role="tablist"><button role="tab" id="t-desp" aria-selected="true">Despesas</button><button role="tab" id="t-sald" aria-selected="false">Saldos</button><button role="tab" id="t-resu" aria-selected="false">Resumo</button><button role="tab" id="t-foto" aria-selected="false">Recibos</button></div>
 </div></header>
 <main>
 
@@ -127,6 +127,44 @@ td button{min-height:32px;font-size:12px;padding:0 10px}
 .rc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .rc .x{position:absolute;top:4px;right:4px;min-height:32px;width:32px;padding:0;border-radius:16px;background:rgb(0 0 0/.65);color:#fff;border:0;z-index:1}
 </style>
+<style>
+.rs-h{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px}
+.rs-h b{font-size:30px;font-weight:800;display:block;line-height:1.15}
+.rs-h span{color:var(--mut);font-size:14px}
+.cat{padding:6px 16px 12px}
+.crow{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.ctrack{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}.ctrack i{display:block;height:100%;background:var(--pri);border-radius:6px}
+.step{padding:12px 16px;border-top:1px solid var(--line);font-size:15px}
+.step:first-of-type{border-top:0}
+.step b{font-weight:800}
+.eq{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin-top:6px;font-size:15px}
+.eq .tot{border-top:1px solid var(--line);padding-top:4px;font-weight:800}
+.pd{border-top:1px solid var(--line)}
+.pd summary{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;list-style:none;min-height:56px}
+.pd summary::-webkit-details-marker{display:none}
+.pd summary .n{flex:1;font-weight:800}
+.pd summary .v{font-weight:800}
+.pd summary::after{content:"▾";color:var(--mut);margin-left:6px}
+.pd[open] summary::after{content:"▴"}
+.pd .in{padding:0 16px 14px}
+.li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px;border-top:1px dashed var(--line)}
+.li span:first-child{color:var(--ink)}
+.sec{font-size:13px;font-weight:800;color:var(--mut);margin:12px 0 2px}
+.mx{overflow-x:auto}
+.mx table{font-size:13px;min-width:640px}
+.mx th,.mx td{padding:8px 10px}
+.mx td:first-child,.mx th:first-child{position:sticky;left:0;background:var(--card);max-width:150px}
+.mx tfoot td{font-weight:800;border-top:2px solid var(--ink)}
+.mx .pg{color:var(--pri);font-weight:700}
+.zero{color:#cbd0d6}
+</style>
+<section id="v-resu" hidden>
+ <div class="rs-h"><span>Total gasto na viagem</span><b class="num" id="rs-tot"></b><span id="rs-sub"></span></div>
+ <div class="card"><h2>Acerto final, na prática</h2><div id="rs-casal"></div></div>
+ <div class="card"><h2>A conta de cada um</h2><p class="sm mut" style="padding:0 16px;margin:0 0 6px">Toque no nome para ver tudo o que a pessoa consumiu e o que passou no cartão dela.</p><div id="rs-pes"></div></div>
+ <div class="card"><h2>No que o dinheiro foi gasto</h2><div class="cat" id="rs-cat"></div></div>
+ <div class="card"><h2>Tabela completa: quanto cada um deve de cada despesa</h2><div class="mx"><table id="rs-mx"></table></div><p class="sm mut" style="padding:8px 16px 10px;margin:0">Em azul, quem passou no cartão. Arraste a tabela para o lado para ver todos.</p></div>
+</section>
 <section id="v-foto" hidden>
  <p class="sm mut">Para adicionar, abra a despesa e toque em Editar. Antes de enviar, corte número de cartão e CPF da foto.</p>
  <div class="gal" id="gal"></div><p class="empty" id="galempty">Nenhum recibo ainda.</p>
@@ -281,9 +319,52 @@ function render(){
  const all=items.flatMap(e=>(e.recibos||[]).map(x=>({r:x,d:e.descricao})));
  $('galempty').hidden=!!all.length;
  $('gal').innerHTML=all.map(x=>`<figure>${thumb(x.r)}<figcaption>${esc(x.d)}</figcaption></figure>`).join('');
+ renderResumo(r);
  if(cur&&!$('dsheet').hidden){const e=items.find(x=>x.id===cur);if(e)showDetail(e)}
 }
-function setTab(t){tab=t;['desp','sald','foto'].forEach(k=>{$('v-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t)})}
+
+/* ---------- resumo ---------- */
+const CATS=[['Hospedagem',/casa|hosped|airbnb|pousada|hotel/i],['Transporte',/carro|gasolina|uber|estacion|ped[áa]gio|t[áa]xi|combust/i],['Alimentação',/mercado|almo[çc]o|jantar|comida|caf[ée]|lanche|camar|calabresa|bebida|restaurante/i]];
+const catOf=d=>(CATS.find(c=>c[1].test(d))||['Outros'])[0];
+function settle(bal){const d=[],c=[];Object.entries(bal).forEach(([id,v])=>{v=r2(v);if(v<-0.009)d.push({id,v:-v});else if(v>0.009)c.push({id,v})});d.sort((a,b)=>b.v-a.v);c.sort((a,b)=>b.v-a.v);const tr=[];let i=0,j=0;while(i<d.length&&j<c.length){const x=r2(Math.min(d[i].v,c[j].v));if(x>0)tr.push({de:d[i].id,para:c[j].id,v:x});d[i].v-=x;c[j].v-=x;if(d[i].v<0.01)i++;if(c[j].v<0.01)j++}return tr}
+function renderResumo(r){
+ const val=items.filter(e=>e.valor>0);
+ $('rs-tot').textContent=brl(r.tot);
+ $('rs-sub').textContent=`${val.length} despesas · ${pays.length?pays.length+' pagamento(s) já feito(s) entre vocês':'nenhum Pix feito entre vocês ainda'}`;
+ // por casal
+ const un={c1:'Diego e Nathalia',c2:'Brenno e Larissa',M:'Marco'},ub={c1:r.bal.D+r.bal.N,c2:r.bal.B+r.bal.L,M:r.bal.M};
+ const tc=settle(ub);
+ const recOf=u=>({c1:['D','N'],c2:['B','L'],M:['M']})[u];
+ const who=u=>{const m=recOf(u),best=m.slice().sort((a,b)=>r.bal[b]-r.bal[a])[0];return m.length>1?nm(best):nm(m[0])};
+ let h=tc.length?tc.map(t=>`<div class="mv"><span class="t"><b>${esc(un[t.de])}</b> ${t.de==='M'?'paga':'pagam'} para <b>${esc(un[t.para])}</b><br><span class="sm mut">Pix para ${esc(who(t.para))}</span></span><span class="v num">${brl(t.v)}</span></div>`).join(''):'<p class="empty">Ninguém deve nada entre os casais.</p>';
+ const inner=[['D','N'],['B','L']].map(([a,b])=>{const t=settle({[a]:r.bal[a],[b]:r.bal[b]});return t.length?`${nm(t[0].de)} e ${nm(t[0].para)} acertam ${brl(t[0].v)} entre eles, dentro de casa.`:''}).filter(Boolean);
+ h+=`<p class="sm mut" style="padding:8px 16px 12px;margin:0">Somando cada casal, ${tc.length} Pix resolvem tudo.${inner.length?' '+esc(inner.join(' ')):''} A aba Saldos mostra o acerto pessoa por pessoa.</p>`;
+ $('rs-casal').innerHTML=h;
+ // por pessoa
+ $('rs-pes').innerHTML=P.map(p=>{
+  const b=r.bal[p.id];
+  const cons=val.map(e=>({e,v:shares(e)[p.id]})).filter(x=>x.v>0.004).sort((a,b)=>b.v-a.v);
+  const pg=val.filter(e=>e.pagou===p.id);
+  const consNoCard=val.filter(e=>!e.pagou).reduce((a,e)=>a+shares(e)[p.id],0);
+  const st=b<-0.009?`<span class="v num neg">deve ${brl(-b)}</span>`:b>0.009?`<span class="v num pos">recebe ${brl(b)}</span>`:`<span class="v pos">quite</span>`;
+  return `<details class="pd"><summary>${av(p.id)}<span class="n">${esc(p.nome)}${p.id===EU?' <span class="mut" style="font-weight:400">(você)</span>':''}</span>${st}</summary><div class="in">
+   <div class="eq"><span>Consumiu na viagem</span><span class="num">${brl(r.cons[p.id]-consNoCard)}</span>
+   <span>Passou no cartão (abatido)</span><span class="num">− ${brl(r.paid[p.id])}</span>
+   ${r.sent[p.id]?`<span>Pix que já enviou</span><span class="num">− ${brl(r.sent[p.id])}</span>`:''}
+   ${r.recv[p.id]?`<span>Pix que já recebeu</span><span class="num">+ ${brl(r.recv[p.id])}</span>`:''}
+   <span class="tot">${b<-0.009?'Falta pagar':b>0.009?'Falta receber':'Saldo'}</span><span class="tot num ${b<-0.009?'neg':'pos'}">${brl(Math.abs(b))}</span></div>
+   <div class="sec">O que consumiu (${cons.length})</div>${cons.map(x=>`<div class="li"><span>${esc(x.e.descricao)}<br><span class="mut">${x.e.pagou?'cartão de '+esc(nm(x.e.pagou)):'cartão não marcado'} · ${esc(splitTag(x.e))}</span></span><b class="num">${brl(x.v)}</b></div>`).join('')||'<p class="sm mut">Nada.</p>'}
+   <div class="sec">Passou no cartão (${pg.length})</div>${pg.map(e=>`<div class="li"><span>${esc(e.descricao)}</span><b class="num">${brl(e.valor)}</b></div>`).join('')||'<p class="sm mut">Nada.</p>'}
+  </div></details>`}).join('');
+ // categorias
+ const cat={};val.forEach(e=>{const k=catOf(e.descricao);cat[k]=(cat[k]||0)+e.valor});
+ const cs=Object.entries(cat).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...cs.map(c=>c[1]));
+ $('rs-cat').innerHTML=cs.map(([k,v])=>`<div class="crow"><span>${esc(k)}</span><div class="ctrack"><i style="width:${(v/mx*100).toFixed(1)}%"></i></div><b class="num">${brl(v)}</b></div>`).join('')+'<p class="sm mut" style="margin:6px 0 0">Categoria pelo nome da despesa.</p>';
+ // matriz
+ const tot=Object.fromEntries(P.map(p=>[p.id,0]));
+ $('rs-mx').innerHTML=`<thead><tr><th>Despesa</th><th>Valor</th>${P.map(p=>`<th>${esc(p.nome)}</th>`).join('')}</tr></thead><tbody>${val.map(e=>{const s=shares(e);P.forEach(p=>tot[p.id]+=s[p.id]);return `<tr><td>${esc(e.descricao)}</td><td class="num">${brl(e.valor)}</td>${P.map(p=>`<td class="num ${e.pagou===p.id?'pg':''} ${s[p.id]<0.005?'zero':''}">${s[p.id]<0.005?'—':brl(s[p.id])}</td>`).join('')}</tr>`}).join('')}</tbody><tfoot><tr><td>Total consumido</td><td class="num">${brl(r.tot)}</td>${P.map(p=>`<td class="num">${brl(tot[p.id])}</td>`).join('')}</tr><tr><td>Passou no cartão</td><td></td>${P.map(p=>`<td class="num">${brl(r.paid[p.id])}</td>`).join('')}</tr></tfoot>`;
+}
+function setTab(t){tab=t;['desp','sald','resu','foto'].forEach(k=>{$('v-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t)})}
 
 /* ---------- detalhe ---------- */
 function showDetail(e){
@@ -394,7 +475,7 @@ function summary(){
 async function copy(t,ok){try{await navigator.clipboard.writeText(t);status(ok)}catch{prompt?.('Copie:',t)}}
 
 /* ---------- eventos ---------- */
-['desp','sald','foto'].forEach(k=>$('t-'+k).onclick=()=>setTab(k));
+['desp','sald','resu','foto'].forEach(k=>$('t-'+k).onclick=()=>setTab(k));
 document.addEventListener('click',ev=>{
  const t=ev.target.closest('button');if(!t)return;const ds=t.dataset;
  if(ds.copy)copy(ds.copy,'Chave Pix copiada.');
