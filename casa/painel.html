@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel · Contas da casa</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F6FA;--ink:#1B1D2A;--mut:#5C6177;--line:#ECEEF3;--pri:#0E8A74;--prid:#0B6E5D;--pril:#DDF5EE;--sh:0 1px 3px rgb(27 29 42/.06),0 6px 18px rgb(27 29 42/.04)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}button{cursor:pointer;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;min-height:40px;padding:0 14px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.pri{background:var(--pri);border-color:var(--pri);color:#fff}[hidden]{display:none!important}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.top h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em}.top small{color:var(--mut)}
+.login{max-width:380px;margin:60px auto;background:#fff;border-radius:24px;box-shadow:var(--sh);padding:24px;display:grid;gap:10px}
+.login input{min-height:48px;border:1px solid var(--line);border-radius:14px;padding:0 12px;background:#F8F9FB}
+.msg{margin:0;font-size:14px;font-weight:600;color:#B23A14}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:18px}
+.kpi{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:14px 16px}.kpi span{display:block;font-size:12.5px;color:var(--mut);font-weight:600}.kpi b{font-size:24px;font-weight:800;letter-spacing:-.02em}.kpi small{display:block;font-size:12px;color:var(--mut)}
+.tabs{display:flex;gap:6px;background:#E9ECF2;border-radius:14px;padding:4px;margin-bottom:12px;width:max-content;max-width:100%;overflow-x:auto}
+.tabs button{border:0;background:none;color:var(--mut);min-height:36px}.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(27 29 42/.1)}
+.card{background:#fff;border-radius:20px;box-shadow:var(--sh);overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:12px;color:var(--mut);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}
+.tag{display:inline-flex;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.t-novo{background:#FFE3DA;color:#B23A14}.t-contatado{background:#FFF1CF;color:#7A5200}.t-pago{background:var(--pril);color:var(--prid)}.t-perdido{background:#EEF0F4;color:var(--mut)}
+.t-teste{background:#FFF1CF;color:#7A5200}.t-premium,.t-vitalicio,.t-familia,.t-essencial{background:var(--pril);color:var(--prid)}.t-gratis,.t-fim{background:#EEF0F4;color:var(--mut)}
+td select{min-height:34px;border:1px solid var(--line);border-radius:10px;padding:0 6px;background:#fff}
+.stars{color:#F2B33D;letter-spacing:1px;white-space:nowrap}.mut{color:var(--mut)}.empty{padding:24px;text-align:center;color:var(--mut)}
+a{color:var(--prid)}
+.dlg{position:fixed;inset:0;background:rgb(27 29 42/.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.dlg>div{background:#fff;border-radius:22px;padding:20px;width:100%;max-width:380px;display:grid;gap:10px}.dlg h3{margin:0}.dlg select,.dlg input{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px}
+.row{display:flex;gap:8px;justify-content:flex-end}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;transition:.2s;pointer-events:none}#toast.on{opacity:1}
+</style></head><body>
+<main>
+ <div id="vlogin" class="login" hidden>
+  <h1 style="margin:0;font-size:22px">Painel do Contas da casa</h1><p class="mut" style="margin:0">Entre com a conta de administrador.</p>
+  <label for="em">E-mail</label><input id="em" type="email" autocomplete="email">
+  <label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password">
+  <p class="msg" id="lmsg" role="alert"></p><button class="pri" id="lgo">Entrar</button>
+ </div>
+ <div id="vapp" hidden>
+  <div class="top"><div><h1>Painel</h1><small id="quem"></small></div><div style="display:flex;gap:8px"><button id="rel">Atualizar</button><button id="sair">Sair</button></div></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="tabs" role="tablist"><button role="tab" data-t="int" aria-selected="true">Interessados</button><button role="tab" data-t="cas" aria-selected="false">Casas</button><button role="tab" data-t="ava" aria-selected="false">Avaliações</button></div>
+  <div class="card" id="tab"></div>
+ </div>
+</main>
+<div class="dlg" id="dlg" hidden><div role="dialog" aria-modal="true" aria-labelledby="dh"><h3 id="dh">Liberar plano</h3><p class="mut" id="dsub" style="margin:0"></p>
+ <label for="dp">Plano</label><select id="dp"><option value="premium">Premium</option><option value="familia">Família</option><option value="essencial">Essencial</option><option value="vitalicio">Acesso total (sem prazo)</option><option value="gratis">Voltar ao grátis</option></select>
+ <label for="da">Válido até</label><input type="date" id="da">
+ <div class="row"><button id="dx">Cancelar</button><button class="pri" id="dok">Salvar</button></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const SB_URL='https://xawhcmrtevihcedfwjrk.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhhd2hjbXJ0ZXZpaGNlZGZ3anJrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NzQ1MTQsImV4cCI6MjExMzA1MDUxNH0.tnItM9Kg7NS_jglMyIHZ486G_Zkkq_VfDWANc1UufFU';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const dt=s=>s?new Date(s).toLocaleDateString('pt-BR'):'—',dth=s=>s?new Date(s).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
+let tt;const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2400)};
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,storageKey:'cc-painel'}});
+let D={int:[],cas:[],ava:[]},TAB='int',SEL=null;
+const PL={vitalicio:'Acesso total',premium:'Premium',familia:'Família',essencial:'Essencial',teste:'Teste',gratis:'Grátis',antigo:'Acesso total'};
+function planoDe(c){const p=c.plano||'antigo';if(p==='teste'){const d=c.teste_ate?Math.ceil((new Date(c.teste_ate+'T23:59')-Date.now())/864e5):0;return d>=0?['teste',`Teste · ${d}d`]:['fim','Teste acabou']}if(['premium','familia','essencial'].includes(p)&&c.plano_ate&&new Date(c.plano_ate+'T23:59')<Date.now())return['fim',PL[p]+' vencido'];return[p,PL[p]||p]}
+async function carregar(){const [a,b,c]=await Promise.all([sb.from('casa_interesse').select('*').order('criado_em',{ascending:false}),sb.from('casa_feedback').select('*').order('criado_em',{ascending:false}),sb.rpc('admin_casas')]);
+ const err=a.error||b.error||c.error;if(err){toast('Erro: '+err.message);if(/permission|not allowed|admin/i.test(err.message)){$('vapp').hidden=true;$('vlogin').hidden=false;$('lmsg').textContent='Esta conta não é de administrador.'}return}
+ D={int:a.data||[],ava:b.data||[],cas:(c.data||[]).filter(x=>x.viagem!=='demo')};kpis();tab()}
+function kpis(){const cs=D.cas,sem=Date.now()-7*864e5,pl=cs.map(c=>planoDe(c.dados||{})[0]),pag=pl.filter(p=>['premium','familia','essencial'].includes(p)).length,te=pl.filter(p=>p==='teste').length,nota=D.ava.length?D.ava.reduce((s,x)=>s+x.nota,0)/D.ava.length:0,novos=D.int.filter(x=>(x.status||'novo')==='novo').length;
+ const mrr=cs.reduce((s,c)=>{const [p]=planoDe(c.dados||{});return s+({premium:15.9,familia:29.9,essencial:9.9}[p]||0)},0);
+ $('kpis').innerHTML=[['Casas',cs.length,`${cs.filter(c=>new Date(c.criado_em||0)>sem).length} nos últimos 7 dias`],['Em teste grátis',te,'14 dias do Premium'],['Pagantes',pag,'R$ '+mrr.toFixed(2).replace('.',',')+' por mês'],['Interessados novos',novos,`${D.int.length} no total`],['Avaliação média',nota?nota.toFixed(1).replace('.',',')+' ★':'—',`${D.ava.length} avaliações`]].map(([a,b,c])=>`<div class="kpi"><span>${a}</span><b class="num">${b}</b><small>${c}</small></div>`).join('')}
+function zap(c){const d=String(c).replace(/\D/g,'');return /@/.test(c)?`<a href="mailto:${esc(c)}">${esc(c)}</a>`:d.length>=10?`<a href="https://wa.me/${d.length<=11?'55'+d:d}" target="_blank" rel="noopener">${esc(c)}</a>`:esc(c)}
+function tab(){document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===TAB));const e=$('tab');
+ if(TAB==='int')e.innerHTML=D.int.length?`<table><thead><tr><th>Quando</th><th>Nome</th><th>Contato</th><th>Plano</th><th>Pagamento</th><th>Situação</th></tr></thead><tbody>${D.int.map(x=>`<tr><td class="mut">${dth(x.criado_em)}</td><td><b>${esc(x.nome)}</b>${x.origem==='demo'?' <span class="mut">(demo)</span>':''}</td><td>${zap(x.contato)}</td><td>${esc(x.plano||'—')}</td><td>${esc({pix:'Pix',cartao:'Cartão',boleto:'Boleto'}[x.pagamento]||x.pagamento||'—')}</td><td><select data-st="${x.id}" aria-label="Situação de ${esc(x.nome)}">${['novo','contatado','pago','perdido'].map(s=>`<option value="${s}"${(x.status||'novo')===s?' selected':''}>${s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table>`:'<p class="empty">Ninguém pediu assinatura ainda.</p>';
+ if(TAB==='cas')e.innerHTML=D.cas.length?`<table><thead><tr><th>Criada</th><th>Pessoas</th><th>Código</th><th>Plano</th><th>Válido até</th><th></th></tr></thead><tbody>${D.cas.map(x=>{const c=x.dados||{},[k,l]=planoDe(c);return `<tr><td class="mut">${dt(x.criado_em||c.criado_em)}</td><td><b>${esc((c.pessoas||[]).map(p=>p.nome).join(' e ')||'—')}</b></td><td class="mut">${esc(x.viagem)}</td><td><span class="tag t-${k}">${esc(l)}</span></td><td class="mut">${esc(c.plano==='teste'?dt(c.teste_ate):c.plano_ate?dt(c.plano_ate):'—')}</td><td><button data-pl="${esc(x.viagem)}">Plano</button></td></tr>`}).join('')}</tbody></table>`:'<p class="empty">Nenhuma casa ainda.</p>';
+ if(TAB==='ava')e.innerHTML=D.ava.length?`<table><thead><tr><th>Quando</th><th>Nota</th><th>Comentário</th><th>Nome</th><th>Pode mostrar?</th></tr></thead><tbody>${D.ava.map(x=>`<tr><td class="mut">${dth(x.criado_em)}</td><td class="stars">${'★'.repeat(x.nota)}<span style="color:#DADCE3">${'★'.repeat(5-x.nota)}</span></td><td>${esc(x.comentario||'—')}</td><td>${esc(x.nome||'—')}</td><td>${x.publico?'Sim':'Não'}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Nenhuma avaliação ainda.</p>'}
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-t]');if(t){TAB=t.dataset.t;tab();return}
+ const p=ev.target.closest('[data-pl]');if(p){SEL=D.cas.find(x=>x.viagem===p.dataset.pl);const c=SEL.dados||{};$('dsub').textContent=(c.pessoas||[]).map(x=>x.nome).join(' e ')+' · '+SEL.viagem;$('dp').value=['premium','familia','essencial','vitalicio'].includes(c.plano)?c.plano:'premium';const d=new Date();d.setMonth(d.getMonth()+1);$('da').value=c.plano_ate||d.toISOString().slice(0,10);$('dlg').hidden=false}});
+document.addEventListener('change',async ev=>{const s=ev.target.closest('[data-st]');if(!s)return;const r=await sb.from('casa_interesse').update({status:s.value}).eq('id',s.dataset.st);toast(r.error?'Erro: '+r.error.message:'Situação salva.');if(!r.error){const x=D.int.find(i=>i.id==s.dataset.st);if(x)x.status=s.value;kpis()}});
+$('dp').onchange=()=>{$('da').disabled=['vitalicio','gratis'].includes($('dp').value)};
+$('dx').onclick=()=>{$('dlg').hidden=true};
+$('dok').onclick=async()=>{const r=await sb.rpc('admin_plano',{v:SEL.viagem,p:$('dp').value,ate:$('da').disabled?null:$('da').value||null});if(r.error){toast('Erro: '+r.error.message);return}$('dlg').hidden=true;toast('Plano atualizado. A casa já vê a mudança.');carregar()};
+$('lgo').onclick=async()=>{const r=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});if(r.error){$('lmsg').textContent=/Invalid/i.test(r.error.message)?'E-mail ou senha incorretos.':r.error.message;return}entrar(r.data.user)};
+$('sair').onclick=async()=>{await sb.auth.signOut();location.reload()};$('rel').onclick=carregar;
+function entrar(u){$('vlogin').hidden=true;$('vapp').hidden=false;$('quem').textContent=u.email;carregar()}
+sb.auth.getSession().then(({data})=>{if(data.session)entrar(data.session.user);else $('vlogin').hidden=false});
+}
+</script>
+</body></html>
