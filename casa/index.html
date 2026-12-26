@@ -3,6 +3,10 @@
 <title>Contas da casa</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230E8A74'/%3E%3Cpath d='M16 31L32 18l16 13v15H16z' fill='none' stroke='white' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M25 36l5 5 9-10' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#F5F6FA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Contas da casa"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f2f5f4;--card:#fff;--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--pri:#0f766e;--pril:#e6f4f2;--g:#15803d;--gl:#dcfce7;--r:#dc2626;--rl:#fee2e2;--a:#b45309;--al:#fef3c7}
@@ -59,7 +63,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
   <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
   <h1>As contas da casa, em dia e sem briga.</h1>
   <p class="lead">Veja o que vence, quem paga o quê e quanto sobra no mês. Tudo num lugar só, para os dois.</p>
-  <div id="wbtns" class="wstack"><button class="pri bigb" id="wnew">Começar minha casa</button><button class="ghost" id="whave">Tenho um convite</button></div>
+  <div id="wbtns" class="wstack"><button class="gbtn bigb" id="wgoogle"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continuar com Google</button><button class="pri bigb" id="wemail">Entrar ou criar conta com e-mail</button><div class="wrow"><button class="ghost" id="whave">Tenho um convite</button><button class="ghost" id="wnew">Testar sem conta</button></div></div>
   <div class="wstack" id="wcode" hidden><label for="incode">Código ou link do convite</label><input id="incode" autocomplete="off" autocapitalize="off" placeholder="Cole aqui o link que recebeu"><button class="pri bigb" id="okcode">Entrar na casa</button><button class="ghost" data-wback>Voltar</button></div>
   <div class="wstack" id="wform" hidden><label for="n1">Seu nome</label><input id="n1" autocomplete="given-name" placeholder="Ex.: Diego"><label for="n2">Com quem você divide as contas</label><input id="n2" placeholder="Ex.: Nathalia"><button class="pri bigb" id="wcreate">Criar a casa</button><button class="ghost" data-wback>Voltar</button></div>
   <p class="sm" id="codemsg" style="margin:0;color:#B23A14;font-weight:600"></p>
@@ -186,6 +190,7 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
 </div></header>
 <main>
 <section id="v-mes">
+ <div id="ibanner" class="ibn" hidden><img src="icon-192.png" alt="" width="40" height="40"><span><b>Instale o app</b><small>Abre em tela cheia, direto da tela inicial</small></span><button class="pri" id="ibgo">Instalar</button><button class="x" id="ibx" aria-label="Agora não"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <div id="alerts"></div>
  <div class="who2" id="who2"></div>
  <div class="filt"><div class="hs" id="fst"></div><div class="hs" id="fcat"></div><div id="fsum" class="sm mut"></div></div>
@@ -214,6 +219,8 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
  <div class="ph"><h1>Nossa casa</h1></div>
  <div class="card pc"><div class="pch"><span class="duo big" id="pduo"></span><div><b id="pnames"></b><small>Código da casa: <b id="pcode"></b></small></div></div>
   <div class="g2b"><button class="soft" id="pinv"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5M19 8v6M16 11h6"/></svg>Convidar</button><button class="soft2" id="pedit"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Editar fotos</button></div></div>
+ <div class="card list" id="acct"></div>
+ <button class="inst" id="pinst" hidden><span class="ico" style="background:#0E8A74;color:#fff"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg></span><span class="tx"><b>Instalar o app no celular</b><small>Ícone na tela inicial e tela cheia</small></span></button>
  <h2 class="sl">Organização</h2>
  <div class="card list">
   <button class="li" data-go="con"><span class="ico" style="background:#FFF1CF;color:#7A5200"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="tx"><b>Contas fixas</b><small id="ncon"></small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -336,6 +343,22 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <div id="vlist" class="vlist"></div>
  <label for="vn">Nome de quem vai acompanhar</label><input id="vn" placeholder="Ex.: Brenno" autocomplete="off">
  <div class="bar2"><button class="grow" id="vc">Fechar</button><button class="pri" id="vs">Criar link e enviar</button></div>
+</div></div>
+<div class="sheet" id="asheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="ah">
+ <h3 id="ah">Entrar</h3><p class="sm mut" id="asub" style="margin:0 0 12px">Com uma conta você abre a casa em qualquer celular e não perde nada.</p>
+ <div id="aopts"><button class="gbtn bigb wide" id="agoogle"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continuar com Google</button><div class="or"><span>ou com e-mail</span></div></div>
+ <div id="aembox"><label for="aem">E-mail</label><input id="aem" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com"></div>
+ <label for="apw" id="apwl">Senha</label><input id="apw" type="password" autocomplete="current-password" placeholder="Pelo menos 6 caracteres">
+ <p class="amsg" id="amsg" role="alert"></p>
+ <button class="pri bigb wide" id="ago" style="margin-top:12px">Entrar</button>
+ <div class="wrow"><button class="ghost" id="amode">Criar conta</button><button class="ghost" id="aforgot">Esqueci a senha</button></div>
+ <div class="bar2" style="margin-top:6px"><button class="grow" id="ac">Fechar</button></div>
+</div></div>
+<div class="sheet" id="instsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="insth">
+ <h3 id="insth">Instalar no celular</h3><p class="sm mut" style="margin:0">Fica com ícone na tela inicial e abre em tela cheia, como um app.</p>
+ <ol class="steps"><li><span class="n">1</span><span>Toque no botão <b>Compartilhar</b> do navegador <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span></li><li><span class="n">2</span><span>Role e toque em <b>Adicionar à Tela de Início</b></span></li><li><span class="n">3</span><span>Toque em <b>Adicionar</b>. Pronto!</span></li></ol>
+ <p class="sm mut">No Android, abra o menu ⋮ do Chrome e toque em <b>Instalar app</b>.</p>
+ <div class="bar2"><button class="pri grow" id="instok">Entendi</button></div>
 </div></div>
 <!-- perfil -->
 <div class="sheet" id="psheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="ph">
@@ -491,6 +514,17 @@ main{padding:16px 16px 130px}
 .kind button .ico{display:inline-flex;width:44px;height:44px}.kind button .tx{display:block;flex:1;color:var(--ink);font-size:16px}.kind button .tx span{display:block}.acts svg{flex:none}
 .kind .tx b{display:block;font-size:16px}.kind .tx span{font-size:13px}
 .sw button{border-radius:14px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1px solid #DADCE3;color:var(--ink);font-weight:700}
+.wrow{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.wrow .ghost{min-height:44px;padding:0 6px}
+.or{display:flex;align-items:center;gap:10px;margin:14px 0 2px;color:var(--mut);font-size:13px;font-weight:600}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.amsg{margin:8px 0 0;font-size:14px;font-weight:600;min-height:0}.amsg.err{color:#B23A14}.amsg.ok{color:var(--prid)}
+.inst{width:100%;display:flex;align-items:center;gap:14px;text-align:left;border:0;border-radius:24px;background:#E9F7F2;min-height:68px;padding:12px 16px;margin-top:10px;color:var(--ink)}
+.inst .tx{flex:1}.inst .tx b{display:block;font-size:15px}.inst .tx small{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.ibn{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;box-shadow:var(--sh);padding:10px 8px 10px 12px;margin-bottom:12px}
+.ibn img{border-radius:11px}.ibn span{flex:1}.ibn b{display:block;font-size:14px}.ibn small{display:block;font-size:12px;color:var(--mut)}
+.ibn .pri{min-height:38px;padding:0 14px;font-size:13px;box-shadow:none}.ibn .x{width:36px;height:36px;min-height:36px;padding:0;border:0;background:none;color:var(--mut)}
+.steps{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}.steps li{display:flex;gap:12px;align-items:center;background:#F6F7FA;border-radius:16px;padding:12px}
+.steps .n{width:28px;height:28px;border-radius:14px;background:var(--pri);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:none}
 .shr{width:calc(100% - 20px);margin:6px 10px 6px;display:flex;align-items:center;gap:10px;text-align:left;background:#F3F5FA;border:0;border-radius:16px;min-height:52px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--ink)}
 .shr>svg:first-child{color:var(--pri);flex:none}.shr span{flex:1}.shr>svg:last-child{color:#B4B8C6;flex:none}
 .recv{display:inline-flex!important;align-items:center;gap:5px;font-size:12.5px!important;font-weight:700;color:var(--prid)!important;margin-top:4px}
@@ -519,6 +553,7 @@ const parse=s=>{s=String(s||'').replace(/\s|R\$/g,'');if(!s)return null;if(s.inc
 const fin=v=>v>0?String(v).replace('.',','):'';
 let tt;const toast=(t,act)=>{const e=$('toast');e.textContent=t;if(act){const b=document.createElement('button');b.textContent=act.label;b.onclick=()=>{e.classList.remove('on');act.fn()};e.appendChild(b)}e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),act?5000:2600)};
 let FM={st:'',cat:'',dono:''};
+let USER=null;const au=window.supabase?window.supabase.createClient('https://xawhcmrtevihcedfwjrk.supabase.co',SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce',storageKey:'cc-auth'}}):null;
 let CODE='',EU='',sb=null,ROWS=[],P=[{id:'D',nome:'Diego'},{id:'N',nome:'Nathalia'}],busy=false,loaded=false;
 const now=new Date(),ym=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`,ymd=d=>`${ym(d)}-${String(d.getDate()).padStart(2,'0')}`;
 let M=ym(now);
@@ -608,7 +643,7 @@ function render(){
  const gs=of('gasto').filter(g=>g.data.slice(0,7)===M&&!g.cartao&&(!FM.cat||g.cat===FM.cat)&&(!FM.dono||g.quem===FM.dono||g.quem==='A')).sort((a,b)=>b.data.localeCompare(a.data));
  $('gbox').hidden=!gs.length&&!!act;
  $('glist').innerHTML=gs.length?gs.map(g=>`<div class="row" data-gasto="${esc(g.id)}" style="cursor:pointer">${ic(g.cat)}<span class="t"><b>${esc(g.desc)}</b><span>${fdia(new Date(g.data+'T12:00'))} · ${esc(g.cat)} · ${g.cartao?'cartão '+esc((of('cartao').find(k=>k.id===g.cartao)||{}).nome||''):'à vista / Pix'}</span></span><b class="num">${brl(g.valor)}</b></div>`).join(''):'<p class="empty">Nenhum gasto avulso. Toque no + para lançar.</p>';
- renderCards();renderOrc();renderContas();
+ renderCards();renderOrc();renderContas();drawAcct();updInstall();
 }
 const CCOL=[['#820ad1','#4b0a82'],['#ec7000','#a84b00'],['#1f4fa8','#0b2558'],['#0f766e','#134e4a'],['#334155','#0f172a'],['#be123c','#7f1d1d'],['#a16207','#713f12']];
 const cDefault=k=>/nubank|nu\b/i.test(k.nome)?0:/azul/i.test(k.nome)?2:/ita[uú]/i.test(k.nome)?1:/brenno/i.test(k.nome)?4:3;
@@ -720,6 +755,48 @@ TABS.forEach(k=>$('t-'+k).onclick=()=>show(k));
 document.addEventListener('click',ev=>{const g=ev.target.closest('[data-go]');if(g){show(g.dataset.go);return}const mv=ev.target.closest('[data-mv]');if(mv){M=addM(M,+mv.dataset.mv);render()}if(ev.target.closest('[data-gocur]')&&M!==ym(new Date())){M=ym(new Date())}});
 $('bell').onclick=()=>{show('mes');M=ym(new Date());FM={st:'apagar',cat:'',dono:''};render();toast($('belln').hidden?'Nenhum aviso agora.':'Mostrando o que falta pagar.')};
 $('pedit').onclick=()=>openPerfil();
+/* ---------- conta (login) ---------- */
+const REDIR=location.origin+location.pathname;
+let amode='in';
+function drawAcct(){const e=$('acct');if(!e)return;
+ e.innerHTML=USER?`<div class="li" style="cursor:default"><span class="ico" style="background:#DDF5EE;color:#0B6E5D">${svg('user',20)}</span><span class="tx"><b>${esc((USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name))||USER.email)}</b><small>${esc(USER.email||'')} · conta conectada</small></span></div><button class="li" id="alogout"><span class="ico" style="background:#EEF0F4;color:#5C6177">${svg('swap',20)}</span><span class="tx"><b>Sair da conta</b><small>A casa continua salva neste celular</small></span></button>`
+ :`<button class="li" data-auth="in"><span class="ico" style="background:#DDF5EE;color:#0B6E5D">${svg('user',20)}</span><span class="tx"><b>Entrar ou criar conta</b><small>Para abrir a casa em qualquer celular</small></span>${svg('right',18,2)}</button>`}
+function aMode(m){amode=m;const t={in:['Entrar','Entrar','current-password',true],up:['Criar conta','Criar conta','new-password',true],reset:['Nova senha','Salvar nova senha','new-password',false]}[m];
+ $('ah').textContent=t[0];$('ago').textContent=t[1];$('apw').autocomplete=t[2];$('aopts').hidden=!t[3];$('aembox').hidden=!t[3];$('amode').hidden=!t[3];$('aforgot').hidden=m!=='in';
+ $('amode').textContent=m==='up'?'Já tenho conta':'Criar conta';$('apwl').textContent=m==='reset'?'Nova senha':'Senha';amsg('')}
+function amsg(t,ok){$('amsg').textContent=t;$('amsg').className='amsg '+(ok?'ok':t?'err':'')}
+function openAuth(m='in'){if(!au){toast('Não carregou. Confira a internet.');return}aMode(m);$('asheet').hidden=false;setTimeout(()=>(m==='reset'?$('apw'):$('aem')).focus(),50)}
+const aErr=e=>{const m=(e&&e.message)||'';return /Invalid login/i.test(m)?'E-mail ou senha incorretos.':/not confirmed/i.test(m)?'Confirme seu e-mail pelo link que enviamos e tente de novo.':/already registered|already been registered/i.test(m)?'Esse e-mail já tem conta. Toque em “Já tenho conta”.':/at least 6|Password should/i.test(m)?'A senha precisa ter pelo menos 6 caracteres.':/rate limit|too many/i.test(m)?'Muitas tentativas. Espere alguns minutos.':/valid email|invalid email/i.test(m)?'Confira o e-mail digitado.':'Não deu: '+m};
+async function google(){if(!au)return;const {data,error}=await au.auth.signInWithOAuth({provider:'google',options:{redirectTo:REDIR,skipBrowserRedirect:true}});if(error){amsg(aErr(error));toast(aErr(error));return}
+ try{const r=await fetch(data.url,{redirect:'manual'});if(r.type==='opaqueredirect'||(r.status>=300&&r.status<400)){location.href=data.url;return}const j=await r.json().catch(()=>({}));const t=/not enabled|provider/i.test(JSON.stringify(j))?'O login com Google ainda não foi ativado. Use o e-mail por enquanto.':'Não deu para abrir o Google agora.';amsg(t);toast(t)}catch{location.href=data.url}}
+$('agoogle').onclick=google;$('wgoogle').onclick=google;$('wemail').onclick=()=>openAuth('in');
+$('amode').onclick=()=>aMode(amode==='up'?'in':'up');$('ac').onclick=()=>{$('asheet').hidden=true};
+$('aforgot').onclick=async()=>{const em=$('aem').value.trim();if(!em){amsg('Escreva seu e-mail acima primeiro.');$('aem').focus();return}const {error}=await au.auth.resetPasswordForEmail(em,{redirectTo:REDIR});amsg(error?aErr(error):'Enviamos um link para criar uma nova senha. Confira seu e-mail.',!error)};
+$('ago').onclick=async()=>{const em=$('aem').value.trim(),pw=$('apw').value;
+ if(amode==='reset'){if(pw.length<6){amsg('A senha precisa ter pelo menos 6 caracteres.');return}const {error}=await au.auth.updateUser({password:pw});if(error){amsg(aErr(error));return}$('asheet').hidden=true;toast('Senha atualizada.');return}
+ if(!em||!pw){amsg('Preencha e-mail e senha.');return}$('ago').disabled=true;
+ const r=amode==='up'?await au.auth.signUp({email:em,password:pw,options:{emailRedirectTo:REDIR}}):await au.auth.signInWithPassword({email:em,password:pw});$('ago').disabled=false;
+ if(r.error){amsg(aErr(r.error));return}
+ if(amode==='up'&&!r.data.session){amsg(`Quase lá! Enviamos um link para ${em}. Abra o e-mail para confirmar e depois entre aqui.`,true);aMode('in');amsg(`Quase lá! Enviamos um link para ${em}. Abra o e-mail para confirmar e depois entre aqui.`,true);return}
+ USER=r.data.user||r.data.session?.user;$('asheet').hidden=true;$('apw').value='';
+ if(CODE&&loaded){await linkMember();toast('Conta conectada a esta casa.');drawAcct()}else await afterLogin()};
+document.addEventListener('click',async ev=>{const a=ev.target.closest('[data-auth]');if(a){openAuth(a.dataset.auth);return}
+ if(ev.target.closest('#alogout')){await au.auth.signOut();USER=null;drawAcct();toast('Você saiu da conta. A casa continua neste celular.')}});
+async function linkMember(){if(!USER||!CODE||!au)return;try{await au.from('casa_membros').upsert({user_id:USER.id,viagem:CODE,nome:nm(EU)||null},{onConflict:'user_id,viagem',ignoreDuplicates:true})}catch{}}
+async function afterLogin(){const r=await au.from('casa_membros').select('viagem,criado_em').eq('user_id',USER.id).order('criado_em');
+ if(!r.error&&r.data&&r.data.length){ls.set('cc-code',r.data[0].viagem);location.hash=r.data[0].viagem;location.reload();return}
+ $('gcode').hidden=false;$('app').hidden=true;wstep('wform');const nmu=(USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name)||'').split(' ')[0];if(nmu)$('n1').value=nmu;
+ $('codemsg').style.color='var(--prid)';$('codemsg').textContent=r.error?'':'Conta pronta! Agora crie a sua casa, ou volte e use “Tenho um convite”.';}
+/* ---------- instalar ---------- */
+let DP=null;const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function updInstall(){const can=!standalone()&&(DP||isIOS);$('pinst').hidden=!can;$('ibanner').hidden=!(can&&!ls.get('cc-inst-x')&&+(ls.get('cc-visits')||0)>=2)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;updInstall()});
+addEventListener('appinstalled',()=>{DP=null;updInstall();toast('App instalado!')});
+async function doInstall(){if(DP){DP.prompt();const c=await DP.userChoice.catch(()=>({}));DP=null;updInstall();if(c.outcome==='accepted')ls.set('cc-inst-x','1')}else $('instsheet').hidden=false}
+$('pinst').onclick=doInstall;$('ibgo').onclick=doInstall;$('instok').onclick=()=>{$('instsheet').hidden=true};
+$('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
+ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 let shareK=null;
 const convLink=t=>new URL('convite.html',location.href).href.split('#')[0]+'#'+t;
 function drawShare(){const k=of('cartao').find(x=>x.id===shareK);if(!k){$('vsheet').hidden=true;return}$('vh').textContent='Compartilhar '+k.nome;
@@ -765,8 +842,8 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('[data-p]');if(
 });
 $('fab').onclick=()=>{$('fsheet').hidden=false};$('fc').onclick=()=>{$('fsheet').hidden=true};
 $('addconta').onclick=()=>openConta(null);$('addcard').onclick=()=>openCard(null);$('addbuy').onclick=()=>openBuy(null);
-for(const s of ['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet','vsheet'])$(s).addEventListener('click',ev=>{if(ev.target.id===s)$(s).hidden=true});
-addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('[data-orc],[data-fd]')){ev.preventDefault();ev.target.click();return}if(ev.key==='Escape')['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet','vsheet'].forEach(s=>$(s).hidden=true)});
+for(const s of ['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet','vsheet','asheet','instsheet'])$(s).addEventListener('click',ev=>{if(ev.target.id===s)$(s).hidden=true});
+addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('[data-orc],[data-fd]')){ev.preventDefault();ev.target.click();return}if(ev.key==='Escape')['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet','vsheet','asheet','instsheet'].forEach(s=>$(s).hidden=true)});
 $('cc').onclick=()=>{$('csheet').hidden=true};$('uc').onclick=()=>{$('usheet').hidden=true};
 $('us').onclick=async()=>{const nome=$('un').value.trim(),v=$('ud').value;if(!nome||!v){toast('Preencha o nome e o vencimento.');return}const id=ed.id||newId('u');$('usheet').hidden=true;await put(id,'unica',{nome,valor:parse($('uv').value),venc:v,dono:ed.dono,cat:$('ucat').value},ed.id?'Conta atualizada.':'Conta única criada.');M=v.slice(0,7);render()};
 $('ux').onclick=async()=>{if(!arm($('ux')))return;$('usheet').hidden=true;const r=await sb.from('casa').delete().eq('viagem',CODE).in('id',[ed.id,'pag:'+ed.id]);if(r.error){toast('Não deu: '+r.error.message);return}toast('Conta excluída.');await load()};$('kc').onclick=()=>{$('ksheet').hidden=true};$('bc').onclick=()=>{$('bsheet').hidden=true};$('gc').onclick=()=>{$('gsheet').hidden=true};$('oc').onclick=()=>{$('osheet').hidden=true};
@@ -829,6 +906,7 @@ async function start(code){
  ls.set('cc-code',CODE);if(location.hash.slice(1)!==CODE)history.replaceState(null,'','#'+CODE);
  EU=ls.get('cc-eu');show(ls.get('cc-tab')||'mes');
  if(!P.some(p=>p.id===EU))askWho();else{$('app').hidden=false;render()}
+ if(USER)linkMember();
  setInterval(()=>{if(document.visibilityState==='visible'&&!busy&&[...document.querySelectorAll('.sheet')].every(s=>s.hidden))load()},10000);
 }
 function wstep(k){['wbtns','wcode','wform'].forEach(i=>$(i).hidden=i!==k);$('codemsg').textContent=''}
@@ -841,9 +919,13 @@ $('wcreate').onclick=async()=>{const a=$('n1').value.trim(),b=$('n2').value.trim
  const c=window.supabase.createClient(SB_URL,SB_KEY,{global:{headers:{'x-viagem':code}},auth:{persistSession:false}});
  $('wcreate').disabled=true;const r=await c.from('casa').insert({viagem:code,id:'cfg',tipo:'cfg',dados:{pessoas:[{id:'P',nome:a},{id:'Q',nome:b}]},atualizado_em:new Date().toISOString()});$('wcreate').disabled=false;
  if(r.error){$('codemsg').textContent='Não deu para criar: '+r.error.message;return}
- ls.set('cc-eu','P');ls.set('cc-tab','mes');location.hash=code;location.reload()};
+ if(USER){try{await au.from('casa_membros').insert({user_id:USER.id,viagem:code,nome:a})}catch{}}
+ ls.set('cc-eu','P');ls.set('cc-tab','mes');ls.set('cc-code',code);location.hash=code;location.reload()};
 const first=decodeURIComponent(location.hash.slice(1))||ls.get('cc-code')||'';
-if(first)start(first);else{hideSplash();$('gcode').hidden=false;wstep('wbtns')}
+(async()=>{let ses=null;if(au){try{ses=(await au.auth.getSession()).data.session}catch{}
+  au.auth.onAuthStateChange((ev,se)=>{if(ev==='PASSWORD_RECOVERY'){hideSplash();openAuth('reset')}if(se)USER=se.user})}
+ USER=ses?ses.user:null;if(location.search.includes('code=')&&history.replaceState)history.replaceState(null,'',location.pathname+location.hash);
+ if(first)start(first);else if(USER){hideSplash();await afterLogin()}else{hideSplash();$('gcode').hidden=false;wstep('wbtns')}})();
 }
 </script>
 </body></html>

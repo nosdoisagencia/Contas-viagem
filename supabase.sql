@@ -173,3 +173,17 @@ revoke all on function public.casa_convite_lancar(text, text, numeric, int, text
 revoke all on function public.casa_convite_cancelar(text, text) from public;
 grant execute on function public.casa_convite_lancar(text, text, numeric, int, text) to anon;
 grant execute on function public.casa_convite_cancelar(text, text) to anon;
+
+-- Contas da casa: login (liga cada conta às casas dela). Não apaga nada que já existe.
+create table if not exists public.casa_membros (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  viagem text not null,
+  nome text,
+  criado_em timestamptz default now(),
+  primary key (user_id, viagem)
+);
+alter table public.casa_membros enable row level security;
+drop policy if exists membro_proprio on public.casa_membros;
+create policy membro_proprio on public.casa_membros for all to authenticated
+  using (user_id = auth.uid()) with check (user_id = auth.uid());
+grant select, insert, update, delete on public.casa_membros to authenticated;
