@@ -193,18 +193,20 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
  <div id="ibanner" class="ibn" hidden><img src="icon-192.png" alt="" width="40" height="40"><span><b>Instale o app</b><small>Abre em tela cheia, direto da tela inicial</small></span><button class="pri" id="ibgo">Instalar</button><button class="x" id="ibx" aria-label="Agora não"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <div id="alerts"></div>
  <div class="diac" id="diacard" hidden></div>
- <h2 class="sl hl" data-hq="pessoa" style="margin-top:4px">Quanto cada um paga</h2>
- <div class="who2" id="who2"></div>
  <div class="filt"><div class="hs" id="fst"></div><div class="hs" id="fcat"></div><div id="fsum" class="sm mut"></div></div>
  <div id="mlist"></div>
- <div class="card" id="gbox"><h2>Gastos avulsos do mês</h2><div id="glist"></div></div>
 </section>
 <section id="v-car" hidden>
  <div class="ph"><h1>Contas</h1><div class="mp"><button data-mv="-1" aria-label="Mês anterior"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><b class="mpl"></b><button data-mv="1" aria-label="Próximo mês"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
- <div class="seg" role="tablist" aria-label="Tipo de conta"><button role="tab" data-seg="car" aria-selected="true">Cartões</button><button role="tab" data-seg="fix" aria-selected="false">Fixas do mês</button></div>
+ <div class="seg seg3" role="tablist" aria-label="Tipo de conta"><button role="tab" data-seg="car" aria-selected="true">Cartões</button><button role="tab" data-seg="fix" aria-selected="false">Fixas</button><button role="tab" data-seg="avu" aria-selected="false">Avulsas</button></div>
  <div id="seg-car">
  <div id="cards"></div>
  <div class="g2b"><button id="addcard" class="soft2"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/></svg>Novo cartão</button><button id="addbuy" class="soft"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="15" height="11" rx="2.5"/><path d="M7 4h12a2 2 0 0 1 2 2v9"/></svg>Parcelado</button></div>
+ </div>
+ <div id="seg-avu" hidden>
+  <div class="card" id="ubox"><h2>Contas únicas do mês</h2><div id="ulist"></div></div>
+ <div class="card" id="gbox"><h2>Gastos avulsos do mês</h2><div id="glist"></div></div>
+  <div class="g2b"><button class="soft2" data-new="unica">Nova conta única</button><button class="soft" data-new="gasto">Novo gasto</button></div>
  </div>
  <div id="seg-fix" hidden>
   <div id="fixas"></div>
@@ -212,19 +214,37 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
  </div>
 </section>
 <section id="v-orc" hidden>
- <div class="ph"><h1>Análise</h1><div class="mp"><button data-mv="-1" aria-label="Mês anterior"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><b class="mpl"></b><button data-mv="1" aria-label="Próximo mês"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+ <div class="ph"><h1>Planejar</h1><div class="mp"><button data-mv="-1" aria-label="Mês anterior"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><b class="mpl"></b><button data-mv="1" aria-label="Próximo mês"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+ <div class="seg seg3" role="tablist" aria-label="Planejar"><button role="tab" data-pseg="comprar" aria-selected="true">Posso comprar?</button><button role="tab" data-pseg="mes" aria-selected="false">Mês</button><button role="tab" data-pseg="futuro" aria-selected="false">Futuro</button></div>
+ <div id="ps-comprar">
+  <div class="lockc" data-pw="1"><span class="dl" style="background:#FFF1CF;color:#7A5200">Premium</span><b>Simulador “Posso comprar?”</b><small>Toque para conhecer o Premium</small></div>
+  <div class="card simc" id="simc">
+   <b class="simt">Vai fazer uma compra?</b><p class="simh">Coloque o valor e em quantas vezes. O app mostra se cabe no orçamento dos próximos meses. Nada é salvo.</p>
+   <label for="simv">Valor total (R$)</label><input id="simv" inputmode="decimal" placeholder="0,00" class="simbig">
+   <div class="g2"><div><label for="simn">Parcelas</label><select id="simn"><option value="1">À vista</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option><option value="5">5×</option><option value="6">6×</option><option value="7">7×</option><option value="8">8×</option><option value="9">9×</option><option value="10">10×</option><option value="11">11×</option><option value="12">12×</option><option value="13">13×</option><option value="14">14×</option><option value="15">15×</option><option value="16">16×</option><option value="17">17×</option><option value="18">18×</option><option value="19">19×</option><option value="20">20×</option><option value="21">21×</option><option value="22">22×</option><option value="23">23×</option><option value="24">24×</option></select></div><div><label for="simm">Primeira parcela</label><select id="simm"></select></div></div>
+   <div id="simres"></div>
+  </div>
+ </div>
+ <div id="ps-mes" hidden>
  <div class="lockc" data-pw="1"><span class="dl" style="background:#FFF1CF;color:#7A5200">Premium</span><b>Renda, sobra, sugestões e projeção</b><small>Toque para conhecer o Premium</small></div>
  <div class="card bal" id="bal"></div>
- <h2 class="sl hl" data-hq="sug">Sugestões para vocês</h2><div id="sglist"></div>
+ <h2 class="sl hl" data-hq="pessoa">Quanto cada um paga</h2>
+ <div class="who2" id="who2"></div>
  <h2 class="sl hl" data-hq="renda">Renda do mês</h2><div class="card" id="rlist"></div>
  <button class="soft wide" id="addrenda" style="margin-bottom:6px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nova renda</button>
- <h2 class="sl hl" data-hq="proj">Próximos 6 meses</h2><div class="card" style="padding:14px 16px" id="projc"><div id="proj"></div>
-  <div class="simb"><b>Simular uma compra nova</b><small class="simh">Antes de comprar, veja quanto sobraria em cada mês. Nada é salvo.</small><div class="g2"><input id="simv" inputmode="decimal" placeholder="Valor total (R$)" aria-label="Valor total da compra simulada"><select id="simn" aria-label="Parcelas"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option><option value="5">5×</option><option value="6">6×</option><option value="7">7×</option><option value="8">8×</option><option value="9">9×</option><option value="10">10×</option><option value="11">11×</option><option value="12">12×</option></select></div></div></div>
+
  <h2 class="sl">Para onde vai o dinheiro</h2>
  <div class="card donut"><svg id="donut" viewBox="0 0 100 100" role="img" aria-label="Gastos por categoria"></svg><div class="dt"><span>Gasto no mês</span><b class="num" id="dtot"></b><small id="dsub"></small></div></div>
  <div class="leg" id="dleg"></div>
  <div class="card"><h2 id="orch" class="hl">Por categoria</h2><div id="olist"></div><p class="sub">Toque numa categoria para definir o limite. Conta como gasto: contas do mês, parcelas que caem no mês e gastos avulsos.</p></div>
  <div class="card"><h2>Últimos 6 meses</h2><div id="hist" class="hist"></div><p class="sub">Total das contas de cada mês. A parte verde é o que já foi pago.</p></div>
+ </div>
+ <div id="ps-futuro" hidden>
+  <div class="lockc" data-pw="1"><span class="dl" style="background:#FFF1CF;color:#7A5200">Premium</span><b>Próximos meses e sugestões</b><small>Toque para conhecer o Premium</small></div>
+ <h2 class="sl hl" data-hq="proj">Próximos 6 meses</h2><div class="card" style="padding:14px 16px" id="projc"><div id="proj"></div>
+</div>
+ <h2 class="sl hl" data-hq="sug">Sugestões para vocês</h2><div id="sglist"></div>
+ </div>
 </section>
 <section id="v-con" hidden>
  <div class="ph"><button class="back" data-go="per" aria-label="Voltar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1>Contas fixas</h1><span style="width:44px"></span></div>
@@ -240,16 +260,9 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
  <div class="card list" id="pushc"></div>
  <div class="card list" id="acct"></div>
  <button class="inst" id="pinst" hidden><span class="ico" style="background:#0E8A74;color:#fff"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg></span><span class="tx"><b>Instalar o app no celular</b><small>Ícone na tela inicial e tela cheia</small></span></button>
- <h2 class="sl">Organização</h2>
- <div class="card list">
-  <button class="li" data-go="con"><span class="ico" style="background:#FFF1CF;color:#7A5200"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="tx"><b>Contas fixas</b><small id="ncon"></small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-  <button class="li" data-go="car"><span class="ico" style="background:#E3ECFA;color:#1F4FA8"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/></svg></span><span class="tx"><b>Cartões</b><small id="ncar"></small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-  <button class="li" data-go="orc"><span class="ico" style="background:#E9E3FF;color:#4B3A99"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg></span><span class="tx"><b>Categorias e limites</b><small>Quanto cada categoria pode gastar</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
- </div>
- <h2 class="sl">Lembrar e compartilhar</h2>
+ <h2 class="sl">Compartilhar</h2>
  <div class="card list">
   <button class="li" data-menu="resumo"><span class="ico" style="background:#DDF5EE;color:#0B6E5D"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7l-5.2 1.4 1.4-5.1A8 8 0 1 1 21 12z"/></svg></span><span class="tx"><b>Mandar resumo do mês</b><small>Pelo WhatsApp, com o que falta pagar</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-  <button class="li" data-go="con"><span class="ico" style="background:#FFE3DA;color:#B23A14"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="tx"><b>Lembretes no Google Agenda</b><small>Um lembrete mensal para cada conta</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
   <button class="li" data-menu="link"><span class="ico" style="background:#EEF0F4;color:#5C6177"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="tx"><b>Copiar link da casa</b><small>Para abrir em outro celular</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
  </div>
 <h2 class="sl">Divisão das contas</h2>
@@ -268,7 +281,7 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
  <button role="tab" id="t-mes" aria-selected="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button>
  <button role="tab" id="t-car" aria-selected="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/></svg><span>Contas</span></button>
  <button class="plus" id="fab" aria-label="Lançar"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
- <button role="tab" id="t-orc" aria-selected="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg><span>Análise</span></button>
+ <button role="tab" id="t-orc" aria-selected="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg><span>Planejar</span></button>
  <button role="tab" id="t-per" aria-selected="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Perfil</span></button>
 </nav>
 </div>
@@ -459,7 +472,7 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 <!-- o que lançar -->
 <div class="sheet" id="fsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="fh">
  <h3 id="fh">O que você quer lançar?</h3>
- <div class="kind"><button data-new="ler" class="kler"><span class="ico" style="background:#0E8A74;color:#fff"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M16 8v8"/></svg></span><span class="tx"><b>Ler boleto ou recibo</b><span>Tire uma foto e o app preenche para você</span></span></button><button data-new="gasto"><span class="ico" style="background:#DDF5EE;color:#0B6E5D"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="tx"><b>Gasto avulso</b><span>Feira, farmácia, um jantar: algo que já foi pago</span></span></button><button data-new="compra"><span class="ico" style="background:#E3ECFA;color:#1F4FA8"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="15" height="11" rx="2.5"/><path d="M7 4h12a2 2 0 0 1 2 2v9"/></svg></span><span class="tx"><b>Compra parcelada</b><span>Algo no cartão dividido em várias vezes</span></span></button><button data-new="conta"><span class="ico" style="background:#FFF1CF;color:#7A5200"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></span><span class="tx"><b>Conta fixa</b><span>Algo que vence todo mês: luz, internet, aluguel</span></span></button><button data-new="unica"><span class="ico" style="background:#FFE3DA;color:#B23A14"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="tx"><b>Conta única</b><span>Vence uma vez só: IPVA, IPTU, um boleto</span></span></button></div>
+ <div class="kind"><button data-new="sim" class="ksim"><span class="ico" style="background:#1B1D2A;color:#fff"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span><span class="tx"><b>Posso comprar isso?</b><span>Veja se cabe no orçamento antes de comprar</span></span></button><button data-new="ler" class="kler"><span class="ico" style="background:#0E8A74;color:#fff"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M16 8v8"/></svg></span><span class="tx"><b>Ler boleto ou recibo</b><span>Tire uma foto e o app preenche para você</span></span></button><button data-new="gasto"><span class="ico" style="background:#DDF5EE;color:#0B6E5D"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="tx"><b>Gasto avulso</b><span>Feira, farmácia, um jantar: algo que já foi pago</span></span></button><button data-new="compra"><span class="ico" style="background:#E3ECFA;color:#1F4FA8"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="15" height="11" rx="2.5"/><path d="M7 4h12a2 2 0 0 1 2 2v9"/></svg></span><span class="tx"><b>Compra parcelada</b><span>Algo no cartão dividido em várias vezes</span></span></button><button data-new="conta"><span class="ico" style="background:#FFF1CF;color:#7A5200"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></span><span class="tx"><b>Conta fixa</b><span>Algo que vence todo mês: luz, internet, aluguel</span></span></button><button data-new="unica"><span class="ico" style="background:#FFE3DA;color:#B23A14"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="tx"><b>Conta única</b><span>Vence uma vez só: IPVA, IPTU, um boleto</span></span></button></div>
  <div class="bar2"><button class="grow" id="fc">Cancelar</button></div>
 </div></div>
 
@@ -604,6 +617,16 @@ main{padding:16px 16px 130px}
 .kind button .ico{display:inline-flex;width:44px;height:44px}.kind button .tx{display:block;flex:1;color:var(--ink);font-size:16px}.kind button .tx span{display:block}.acts svg{flex:none}
 .kind .tx b{display:block;font-size:16px}.kind .tx span{font-size:13px}
 .sw button{border-radius:14px}
+.seg.seg3{grid-template-columns:1.35fr 1fr 1fr}.seg.seg3 button{white-space:nowrap;padding:0 6px}.seg3 button{font-size:13px}
+.simc{padding:18px;display:grid;gap:4px}.simt{font-size:19px;font-weight:800;letter-spacing:-.02em}.simc .simh{margin:2px 0 4px;font-size:13.5px;color:var(--mut)}
+.simc label{margin:10px 0 4px}.simc input,.simc select{width:100%;min-height:50px;border:1px solid var(--line);border-radius:14px;padding:0 12px;background:#F8F9FB;font:inherit}
+.simbig{font-size:24px!important;font-weight:800}
+.simr{border-radius:18px;padding:14px;margin-top:14px}.simr b{font-size:17px}.simr p{margin:4px 0 0;font-size:14px}.simr.ok{background:#DDF5EE;color:#0B6E5D}.simr.warn{background:#FFF1CF;color:#7A5200}.simr.bad{background:#FFE3DA;color:#B23A14}.simr.neu{background:#F6F7FA}.simr .soft{margin-top:10px}
+.simg{display:flex;gap:6px;align-items:flex-end;height:140px;margin-top:14px;overflow-x:auto}.sgc{flex:1;min-width:40px;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.sgc em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--prid)}.sgc em.neg2{color:#B23A14}.sgb{width:100%;max-width:34px;flex:1;display:flex;flex-direction:column-reverse;justify-content:flex-start}
+.sgb i{display:block;width:100%}.sgb .b1{background:#0E8A74;border-radius:0 0 8px 8px}.sgb .b2{background:#FFC24B;border-radius:8px 8px 0 0}.sgc small{font-size:11px;font-weight:700;color:var(--mut);text-transform:capitalize}
+.sgl{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:6px}.sgl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}.sgl .b1{background:#0E8A74}.sgl .b2{background:#FFC24B}
+.ksim{background:#F3F4F8!important;border-color:#DADCE3!important}
 .bnav button.dot{position:relative}.bnav button.dot::after{content:"";position:absolute;top:6px;right:calc(50% - 16px);width:9px;height:9px;border-radius:5px;background:#FF7A59;border:2px solid #fff}
 .nsg{margin:18px 2px 6px;font-size:13px;color:var(--mut)}
 .demobar{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:10px;justify-content:space-between;background:#1B1D2A;color:#fff;padding:8px 12px 8px 16px;font-size:13px}
@@ -614,7 +637,7 @@ main{padding:16px 16px 130px}
 .fbpub{display:flex!important;align-items:center;gap:8px;font-size:14px!important;font-weight:500!important;margin-top:10px!important}.fbpub input{width:20px;height:20px;accent-color:var(--pri)}
 .pwl{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}.pwl li{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
 .lockc{display:none;background:#fff;border-radius:22px;box-shadow:var(--sh);padding:16px;margin-bottom:12px;cursor:pointer;gap:4px}.lockc b{font-size:16px}.lockc small{color:var(--mut)}
-#v-orc.locked .lockc{display:grid}#v-orc.locked #bal,#v-orc.locked #rlist,#v-orc.locked #addrenda,#v-orc.locked #sglist,#v-orc.locked #projc,#v-orc.locked [data-hq=renda],#v-orc.locked [data-hq=sug],#v-orc.locked [data-hq=proj]{display:none!important}
+#v-orc.locked .lockc{display:grid}#v-orc.locked #bal,#v-orc.locked #rlist,#v-orc.locked #addrenda,#v-orc.locked #sglist,#v-orc.locked #projc,#v-orc.locked #simc,#v-orc.locked [data-hq=renda],#v-orc.locked [data-hq=sug],#v-orc.locked [data-hq=proj]{display:none!important}
 #app:has(#v-orc.locked) #sghome{display:none}
 .tour{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;justify-content:center}
 .tin{width:100%;max-width:520px;display:flex;flex-direction:column;padding:16px 24px calc(28px + env(safe-area-inset-bottom))}
@@ -679,7 +702,7 @@ main{padding:16px 16px 130px}
 .fxhist i{width:100%;max-width:38px;height:8px;border-radius:4px;background:#E3E7EC}.fxhist .ok i{background:var(--pri)}.fxhist .late i{background:#FF7A59}.fxhist .na2 i{background:#D3D7E0}.fxhist .na i{background:repeating-linear-gradient(45deg,#EEF0F4 0 4px,#fff 4px 8px)}
 .fxhist small{font-size:10.5px;font-weight:700;color:var(--mut);text-transform:uppercase}.fxhist .cur small{color:var(--ink)}
 .fxleg{display:flex;gap:12px;font-size:11.5px;color:var(--mut);margin-top:-6px}.fxleg i{display:inline-block;width:10px;height:6px;border-radius:3px;margin-right:4px;vertical-align:1px}.fxleg .o{background:var(--pri)}.fxleg .l{background:#FF7A59}.fxleg .n{background:#D3D7E0}
-.fxa{display:grid;grid-template-columns:1fr auto;gap:8px}.fxa button{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.fxa{display:grid;grid-template-columns:1fr auto auto;gap:8px}.fxcal{display:inline-flex;align-items:center;justify-content:center;width:46px;min-height:46px;border-radius:14px;border:1px solid var(--line);color:var(--prid);background:#fff}.fxa button{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .fxa .done{background:var(--pril);color:var(--prid);border:0}.fxa .done svg{width:16px;height:16px}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1px solid #DADCE3;color:var(--ink);font-weight:700}
 .wrow{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.wrow .ghost{min-height:44px;padding:0 6px}
@@ -788,7 +811,7 @@ function render(){
  $('mename').textContent=nm(EU);{const h=new Date().getHours();$('greet').textContent=h<12?'Bom dia,':h<18?'Boa tarde,':'Boa noite,'}
  document.querySelectorAll('.mpl').forEach(e=>e.textContent=mLabel(M));
  $('pduo').innerHTML=P.map(p=>av(p.id)).join('');$('pnames').textContent=P.map(p=>p.nome).join(' e ');$('pcode').textContent=CODE;
- {const nc=of('conta').filter(c=>c.ativa!==false&&(!c.ate||c.ate>=ym(new Date()))).length,nk=of('cartao').length;$('ncon').textContent=nc?nc+' conta'+(nc>1?'s':'')+' todo mês':'Nenhuma ainda';$('ncar').textContent=nk?nk+' cartõ'+(nk>1?'es':'ão'):'Nenhum ainda'}$('duo').innerHTML=[EU,...P.map(p=>p.id).filter(i=>i!==EU)].map((id,i)=>av(id,i?'':'me')).join('');$('mlabel').textContent=mLabel(M);
+
  const its=monthItems(M),tot=its.reduce((a,x)=>a+(+x.valor||0),0),paid=its.filter(x=>x.pago).reduce((a,x)=>a+(+x.valor||0),0);
  $('ktot').textContent=brl(tot);$('kpaid').textContent=brl(paid);$('kopen').textContent=brl(tot-paid);const pc=tot?paid/tot:0;$('ringv').setAttribute('stroke-dashoffset',String(302*(1-pc)));$('ringv').style.opacity=pc>0.005?1:0;$('ringt').textContent=Math.round(pc*100)+'%';{const e=rendaTot(M),so=r2(e-tot);$('ksob').hidden=!e;$('ksob').innerHTML=e?`Sobra do mês: <b class="num">${brl(so)}</b>`:''}
  // alertas (sempre olhando para hoje, não para o mês aberto)
@@ -820,7 +843,7 @@ function render(){
  const gs=of('gasto').filter(g=>g.data.slice(0,7)===M&&!g.cartao&&(!FM.cat||g.cat===FM.cat)&&(!FM.dono||g.quem===FM.dono||g.quem==='A')).sort((a,b)=>b.data.localeCompare(a.data));
  $('gbox').hidden=!gs.length&&!!act;
  $('glist').innerHTML=gs.length?gs.map(g=>`<div class="row" data-gasto="${esc(g.id)}" style="cursor:pointer">${ic(g.cat)}<span class="t"><b>${esc(g.desc)}</b><span>${fdia(new Date(g.data+'T12:00'))} · ${esc(g.cat)} · ${g.cartao?'cartão '+esc((of('cartao').find(k=>k.id===g.cartao)||{}).nome||''):'à vista / Pix'}</span></span><b class="num">${brl(g.valor)}</b></div>`).join(''):'<p class="empty">Nenhum gasto avulso. Toque no + para lançar.</p>';
- renderCards();renderOrc();renderRenda();renderSug();drawPlano();renderContas();renderFixas();{const t=rendaTot(M);$('divpref').value=divMode();$('divtxt').textContent=divMode()==='renda'&&t?'Cada um paga pelo que ganha: '+P.map(p=>`${p.nome.split(' ')[0]} ${Math.round(rendaDe(p.id,M)/t*100)}%`).join(', '):(t?'Conta de R$ 100: '+P.map(p=>`${p.nome.split(' ')[0]} paga R$ 50`).join(', ')+'. Pela renda: '+P.map(p=>`${p.nome.split(' ')[0]} R$ ${Math.round(rendaDe(p.id,M)/t*100)}`).join(', '):'Meio a meio entre vocês')}showSeg(SEG);drawAcct();updInstall();if(!window.__push){window.__push=1;drawPush()}if(!window.__dia){window.__dia=1;drawDia();if(!ls.get('cc-tour'))setTimeout(openTour,500);else if(!ls.get('cc-fb-ask')&&+(ls.get('cc-visits')||0)>=6)setTimeout(()=>{if(document.querySelectorAll('.sheet:not([hidden])').length===0)openFb()},4000)}$('diapref').value=ls.get('cc-dia')||'tudo';
+ renderCards();renderOrc();renderRenda();renderSug();drawPlano();renderSim();renderAvulsas();showPseg(PSEG);renderContas();renderFixas();{const t=rendaTot(M);$('divpref').value=divMode();$('divtxt').textContent=divMode()==='renda'&&t?'Cada um paga pelo que ganha: '+P.map(p=>`${p.nome.split(' ')[0]} ${Math.round(rendaDe(p.id,M)/t*100)}%`).join(', '):(t?'Conta de R$ 100: '+P.map(p=>`${p.nome.split(' ')[0]} paga R$ 50`).join(', ')+'. Pela renda: '+P.map(p=>`${p.nome.split(' ')[0]} R$ ${Math.round(rendaDe(p.id,M)/t*100)}`).join(', '):'Meio a meio entre vocês')}showSeg(SEG);drawAcct();updInstall();if(!window.__push){window.__push=1;drawPush()}if(!window.__dia){window.__dia=1;drawDia();if(!ls.get('cc-tour'))setTimeout(openTour,500);else if(!ls.get('cc-fb-ask')&&+(ls.get('cc-visits')||0)>=6)setTimeout(()=>{if(document.querySelectorAll('.sheet:not([hidden])').length===0)openFb()},4000)}$('diapref').value=ls.get('cc-dia')||'tudo';
 }
 const CCOL=[['#820ad1','#4b0a82'],['#ec7000','#a84b00'],['#1f4fa8','#0b2558'],['#0f766e','#134e4a'],['#334155','#0f172a'],['#be123c','#7f1d1d'],['#a16207','#713f12']];
 const cDefault=k=>/nubank|nu\b/i.test(k.nome)?0:/azul/i.test(k.nome)?2:/ita[uú]/i.test(k.nome)?1:/brenno/i.test(k.nome)?4:3;
@@ -948,7 +971,7 @@ function drawAvisos(){const a=avisos(),late=a.filter(x=>x.t==='late').length;
  $('nlist').innerHTML=(a.length?a.map(v=>v.t==='pend'?`<div class="nv pend"><span class="ico" style="background:#E9E3FF;color:#4B3A99">${svg('invite',20)}</span><span class="tx"><b>${esc(v.c.criado_por||'Convidado')} lançou ${esc(v.c.desc)}</b><small>${v.c.n>1?`${v.c.n}× de ${brl(v.c.valor/v.c.n)}`:brl(v.c.valor)} no ${esc(v.k.nome)} · a partir de ${mLabel(v.c.m1).toLowerCase()}</small><span class="pb"><button class="pri" data-acc="${esc(v.c.id)}">Aceitar</button><button data-rej="${esc(v.c.id)}">Recusar</button></span></span></div>`
   :v.t==='rec'?`<button class="nv" data-goit="${esc(v.r.id)}|${v.m}"><span class="ico" style="background:#DDF5EE;color:#0B6E5D">${svg('check',20,2.4)}</span><span class="tx"><b>${esc(v.r.dados.recebido_por||'Convidado')} confirmou que recebeu</b><small>Fatura de ${mLabel(v.m).toLowerCase()} do ${esc(v.k.nome)} · ${fdia(new Date(v.r.dados.recebido_em))}</small></span>${svg('right',18,2)}</button>`
   :`<button class="nv" data-goit="${esc(v.x.key)}|${v.m}"><span class="db ${v.t}"><b>${String(v.x.due.getDate()).padStart(2,'0')}</b><small>${['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][v.x.due.getMonth()]}</small></span><span class="tx"><b>${esc(v.x.nome)}</b><small>${v.t==='late'?'<span style="color:#B23A14;font-weight:700">'+v.st+'</span>':v.st} · ${esc(nm(v.x.dono))}</small></span><b class="num">${v.x.valor!=null?brl(v.x.valor):'—'}</b></button>`).join('')
-  :`<div class="nempty"><span class="ico" style="background:#DDF5EE;color:#0B6E5D;width:56px;height:56px;border-radius:18px">${svg('check',28,2.4)}</span><b>Tudo em dia</b><span>Nada atrasado, nada vencendo nos próximos dias.</span></div>`)+(sgs.length?`<h4 class="nsg">Sugestões</h4>`+sgs.map(sugCard).join('')+`<button class="lnk" data-sga="go-orc-sug" style="margin-top:4px">Ver todas na Análise</button>`:'')}
+  :`<div class="nempty"><span class="ico" style="background:#DDF5EE;color:#0B6E5D;width:56px;height:56px;border-radius:18px">${svg('check',28,2.4)}</span><b>Tudo em dia</b><span>Nada atrasado, nada vencendo nos próximos dias.</span></div>`)+(sgs.length?`<h4 class="nsg">Sugestões</h4>`+sgs.map(sugCard).join('')+`<button class="lnk" data-sga="go-orc-sug" style="margin-top:4px">Ver todas em Planejar</button>`:'')}
 $('bell').onclick=()=>{drawAvisos();$('nsheet').hidden=false};$('nc').onclick=()=>{$('nsheet').hidden=true};
 document.addEventListener('click',ev=>{const g=ev.target.closest('[data-goit]');if(!g)return;const [key,m]=g.dataset.goit.split('|');$('nsheet').hidden=true;show('mes');M=m;render();
  let i=window.__its.findIndex(x=>x.key===key);if(i<0)i=window.__its.findIndex(x=>key.startsWith('pag:fat-')&&x.key===key);if(i>=0)openItem(i)});
@@ -1014,7 +1037,7 @@ $('vc').onclick=()=>{$('vsheet').hidden=true};
 function cParH(){const n=+$('cpar').value,d=$('cdes').value;$('cdbox').style.visibility=n?'visible':'hidden';$('cparh').textContent=n&&d?`Termina em ${mLabel(addM(d,n-1)).toLowerCase()}. O app mostra em qual parcela vocês estão.`:''}
 $('cpar').addEventListener('change',cParH);$('cdes').addEventListener('input',cParH);
 let SEG=ls.get('cc-seg')||'car';
-function showSeg(k){SEG=k;ls.set('cc-seg',k);$('seg-car').hidden=k!=='car';$('seg-fix').hidden=k!=='fix';document.querySelectorAll('[data-seg]').forEach(b=>b.setAttribute('aria-selected',b.dataset.seg===k))}
+function showSeg(k){SEG=k;ls.set('cc-seg',k);$('seg-car').hidden=k!=='car';$('seg-fix').hidden=k!=='fix';$('seg-avu').hidden=k!=='avu';document.querySelectorAll('[data-seg]').forEach(b=>b.setAttribute('aria-selected',b.dataset.seg===k))}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-seg]');if(b)showSeg(b.dataset.seg);const fp=ev.target.closest('[data-fxpay]');if(fp){fp.classList.add('pop');togglePay(window.__its[+fp.dataset.fxpay])}const fo=ev.target.closest('[data-fxopen]');if(fo)openItem(+fo.dataset.fxopen)});
 $('addfixa').onclick=()=>openConta(null);
 const parcN=(c,m)=>c.parcelas?diffM(c.desde,m)+1:null;
@@ -1027,7 +1050,7 @@ function renderFixas(){const its=window.__its||[],fx=its.filter(x=>x.kind==='con
   return `<div class="card fx${x.pago?' paid':''}"><div class="fxh">${ic(c.cat)}<span class="t" data-fxopen="${i}"><b>${esc(c.nome)}</b><span>${av(c.dono,'xs')} ${esc(nm(c.dono))} · todo dia ${c.dia}</span></span><span class="r"><b class="num">${x.valor!=null?brl(x.valor):'—'}</b><span class="chip ${cl}">${x.pago?'paga':st}</span></span></div>
    ${k?`<div class="fxp"><div class="h"><span>Parcela <b>${k} de ${c.parcelas}</b></span><span>termina em ${mLabel(c.ate).toLowerCase()}</span></div><div class="bt"><i style="width:${Math.min(100,k/c.parcelas*100)}%"></i></div><small>Faltam ${c.parcelas-k} depois desta${c.valor?' · '+brl(c.valor*(c.parcelas-k)):''}</small></div>`:''}
    <div class="fxhist" aria-label="Últimos 6 meses">${hist}</div><div class="fxleg"><span><i class="o"></i>paga</span><span><i class="l"></i>atrasada</span><span><i class="n"></i>antes do app</span></div>
-   <div class="fxa"><button class="${x.pago?'done':'pri'}" data-fxpay="${i}">${x.pago?CKS+'Paga':'Marcar como paga'}</button><button data-fxopen="${i}">Detalhes</button></div></div>`}).join(''):'<div class="card"><p class="empty">Nenhuma conta fixa fora do cartão neste mês. Cadastre aluguel, carro, luz, internet…</p></div>');
+   <div class="fxa"><button class="${x.pago?'done':'pri'}" data-fxpay="${i}">${x.pago?CKS+'Paga':'Marcar como paga'}</button><a class="fxcal" href="${calUrl(c)}" target="_blank" rel="noopener" aria-label="Lembrete de ${esc(c.nome)} no Google Agenda">${svg('cal',18)}</a><button data-fxopen="${i}">Detalhes</button></div></div>`}).join(''):'<div class="card"><p class="empty">Nenhuma conta fixa fora do cartão neste mês. Cadastre aluguel, carro, luz, internet…</p></div>');
 }
 document.addEventListener('click',ev=>{const f=ev.target.closest('[data-fatval]');if(!f)return;const i=(window.__its||[]).findIndex(x=>x.kind==='fatura'&&x.ref.id===f.dataset.fatval);if(i<0){toast('Sem fatura neste mês.');return}openItem(i);setTimeout(()=>{$('ival').focus();$('ival').select()},80)});
 document.addEventListener('click',async ev=>{const a=ev.target.closest('[data-acc]');if(a){const c=of('compra').find(x=>x.id===a.dataset.acc);if(!c)return;const {id,...d}=c;await put(id,'compra',{...d,pendente:false,aceito_por:EU,aceito_em:new Date().toISOString()},`${c.desc} entrou na conta.`);if(!$('nsheet').hidden)drawAvisos();return}
@@ -1036,7 +1059,7 @@ $('vs').onclick=async()=>{const nome=$('vn').value.trim();if(!nome){toast('Escre
  const t=Array.from(crypto.getRandomValues(new Uint8Array(20)),x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join(''),id='conv:'+t,v={cartao:shareK,nome,criado_em:new Date().toISOString()};
  const ok=await put(id,'convite',v,'Link criado.');if(!ok)return;drawShare();sendConv({id,...v})};
 $('pinv').onclick=async()=>{const l=location.origin+location.pathname+'#'+CODE,t='Vem organizar as contas da casa comigo: '+l;if(navigator.share){try{await navigator.share({title:'Contas da casa',text:t});return}catch(e){if(e.name==='AbortError')return}}navigator.clipboard?.writeText(l).then(()=>toast('Link do convite copiado.'),()=>toast(l))};
-document.addEventListener('click',ev=>{const a=ev.target.closest('[data-fs]');if(a){if(a.dataset.gocur)M=ym(new Date());FM.st=a.dataset.fs;render();return}const c=ev.target.closest('[data-fc]');if(c){FM.cat=c.dataset.fc;render();return}const d=ev.target.closest('[data-fd]');if(d){FM.dono=FM.dono===d.dataset.fd?'':d.dataset.fd;render();return}if(ev.target.closest('[data-fclr]')){FM={st:'',cat:'',dono:''};render()}});
+document.addEventListener('click',ev=>{const a=ev.target.closest('[data-fs]');if(a){if(a.dataset.gocur)M=ym(new Date());FM.st=a.dataset.fs;render();return}const c=ev.target.closest('[data-fc]');if(c){FM.cat=c.dataset.fc;render();return}const d=ev.target.closest('[data-fd]');if(d){FM.dono=FM.dono===d.dataset.fd?'':d.dataset.fd;if(FM.dono)show('mes');render();return}if(ev.target.closest('[data-fclr]')){FM={st:'',cat:'',dono:''};render()}});
 document.addEventListener('click',ev=>{const g=ev.target.closest('[data-gom]');if(g){M=g.dataset.gom;render()}});
 $('mprev').onclick=()=>{M=addM(M,-1);render()};$('mnext').onclick=()=>{M=addM(M,1);render()};
 $('mlist').onclick=ev=>{const b=ev.target.closest('[data-pay]');if(b){b.classList.add('pop');if(b.getAttribute('aria-pressed')==='false'){b.innerHTML=CKS;b.style.background='var(--pri)';b.style.borderColor='var(--pri)'}togglePay(window.__its[+b.dataset.pay]);return}const o=ev.target.closest('[data-open]');if(o)openItem(+o.dataset.open)};
@@ -1052,7 +1075,7 @@ $('ivencs').onclick=async()=>{const v=$('ivenc').value;if(!v){toast('Escolha a d
 $('ipay').onclick=async()=>{const it=curIt;$('isheet').hidden=true;const v=parse($('ival').value);if(v!=null&&v!==it.valor)it.valor=v;await togglePay(it)};
 $('ivals').onclick=async()=>{const v=parse($('ival').value);if(v==null){toast('Valor inválido.');return}const it=curIt;$('isheet').hidden=true;const base=(rowById(it.key)||{}).dados||{};await put(it.key,'pag',{...base,valor:v},'Valor salvo.')};
 document.addEventListener('click',ev=>{const t=ev.target.closest('[data-p]');if(t&&ed){ed[t.closest('#gquem')?'quem':'dono']=t.dataset.p;t.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t))}
- const n=ev.target.closest('[data-new]');if(n){$('fsheet').hidden=true;({ler:()=>gate(openScan),gasto:()=>openGasto(null),compra:()=>openBuy(null),conta:()=>openConta(null),unica:()=>openUnica(null)})[n.dataset.new]()}
+ const n=ev.target.closest('[data-new]');if(n){$('fsheet').hidden=true;({sim:()=>{show('orc');showPseg('comprar');setTimeout(()=>$('simv').focus(),80)},ler:()=>gate(openScan),gasto:()=>openGasto(null),compra:()=>openBuy(null),conta:()=>openConta(null),unica:()=>openUnica(null)})[n.dataset.new]()}
  const g=ev.target.closest('[data-gasto]');if(g)openGasto(of('gasto').find(x=>x.id===g.dataset.gasto));
  const ec=ev.target.closest('[data-ec]');if(ec){$('isheet').hidden=true;}if(ec)openConta(of('conta').find(x=>x.id===ec.dataset.ec));
  const ek=ev.target.closest('[data-ek]');if(ek){$('isheet').hidden=true;}if(ek)openCard(of('cartao').find(x=>x.id===ek.dataset.ek));
@@ -1103,6 +1126,32 @@ function shrinkImg(f,m=400){return new Promise(res=>{const img=new Image(),u=URL
 $('plist').addEventListener('change',async ev=>{const i=ev.target.dataset.pfi;if(i===undefined)return;const f=ev.target.files?.[0];if(!f)return;const b=await shrinkImg(f);if(!b){toast('Não deu para ler a foto.');return}PF[+i]._blob=b;PF[+i]._prev=URL.createObjectURL(b);delete PF[+i].avatar;drawPerfil()});
 $('plist').addEventListener('input',ev=>{const i=ev.target.dataset.pfn;if(i!==undefined)PF[+i].nome=ev.target.value});
 $('pclose').onclick=()=>{$('psheet').hidden=true};
+/* ---------- Planejar: abas e simulador ---------- */
+let PSEG=ls.get('cc-pseg')||'comprar';
+function showPseg(k){PSEG=k;ls.set('cc-pseg',k);['comprar','mes','futuro'].forEach(j=>$('ps-'+j).hidden=j!==k);document.querySelectorAll('[data-pseg]').forEach(b=>b.setAttribute('aria-selected',b.dataset.pseg===k))}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-pseg]');if(b)showPseg(b.dataset.pseg)});
+function simMonths(){const e=$('simm'),cur=e.value,base=ym(new Date());e.innerHTML=[0,1,2,3].map(k=>{const m=addM(base,k);return `<option value="${m}">${mLabel(m).replace(' de ','/').replace(/(\d{2})(\d{2})$/,'$2')}</option>`}).join('');e.value=cur&&[...e.options].some(o=>o.value===cur)?cur:base}
+function renderSim(){if(!$('simres'))return;if(!$('simm').options.length)simMonths();
+ const v=parse($('simv').value),n=+$('simn').value||1,m1=$('simm').value||ym(new Date());
+ if(!rendaTot(ym(new Date()))){$('simres').innerHTML=`<div class="simr neu"><b>Falta a renda de vocês</b><p>Para o app dizer se cabe, cadastre quanto cada um recebe em Planejar → Mês.</p><button class="soft" data-pseg="mes">Cadastrar renda</button></div>`;return}
+ const span=Math.max(6,n),ms=Array.from({length:span},(_,i)=>addM(m1,i)),parc=v?v/n:0;
+ const rows=ms.map((m,i)=>{const e=rendaTot(m),s=monthItems(m).reduce((a,x)=>a+(+x.valor||0),0),p=i<n?parc:0;return{m,e,s,p,o:r2(e-s-p),ob:r2(e-s)}});
+ if(!v){$('simres').innerHTML=`<p class="simh" style="margin:12px 0 0">Hoje sobra ${brl(rows[0].ob)} em ${mLabel(rows[0].m).toLowerCase()}, antes de qualquer compra nova.</p>`;return}
+ const afet=rows.slice(0,n),pior=afet.reduce((a,r)=>r.o<a.o?r:a,afet[0]),ePior=pior.e||1,folga=pior.o/ePior;
+ const [cl,tit,txt]=pior.o<0?['bad','Não cabe no orçamento',`Em ${mLabel(pior.m).split(' ')[0].toLowerCase()} faltariam ${brl(-pior.o)}. Tente mais parcelas, um valor menor ou deixar para depois.`]
+  :folga<.1?['warn','Cabe, mas fica apertado',`No mês mais apertado (${mLabel(pior.m).split(' ')[0].toLowerCase()}) sobraria só ${brl(pior.o)}. Qualquer imprevisto pode faltar.`]
+  :['ok','Cabe no orçamento',`${n>1?`${n}× de ${brl(parc)}. `:''}No mês mais apertado (${mLabel(pior.m).split(' ')[0].toLowerCase()}) ainda sobram ${brl(pior.o)}.`];
+ const mx=Math.max(1,...rows.map(r=>Math.max(r.ob,0)));
+ $('simres').innerHTML=`<div class="simr ${cl}"><b>${tit}</b><p>${txt}</p></div>
+  <div class="simg">${rows.map(r=>`<div class="sgc" title="${mLabel(r.m)}: sobra ${brl(r.o)}"><em class="num ${r.o<0?'neg2':''}">${r.o<0?'−':''}${Math.abs(Math.round(r.o)).toLocaleString('pt-BR')}</em><span class="sgb"><i class="b1" style="height:${Math.max(0,r.o)/mx*100}%"></i><i class="b2" style="height:${Math.min(r.p,Math.max(r.ob,0))/mx*100}%"></i></span><small>${mLabel(r.m).slice(0,3)}</small></div>`).join('')}</div>
+  <div class="sgl"><span><i class="b1"></i>sobra</span><span><i class="b2"></i>parcela da compra</span></div>
+  <p class="sub" style="padding:6px 0 0">Considera a renda e tudo que já está lançado. Faturas futuras que ainda não foram informadas podem mudar a conta.</p>
+  <button class="pri wide" id="simgo" style="margin-top:10px">Vou comprar: lançar ${n>1?`${n}× de ${brl(parc)}`:brl(v)}</button>`;
+ $('simgo').onclick=()=>{if(n>1){openBuy(null);$('bv').value=fin(v);$('bp').value=String(n);$('bm').value=m1;$('bp').dispatchEvent(new Event('change'));$('bn').focus()}else{openGasto(null);$('gv').value=fin(v);$('gn').focus()}}}
+['simv','simn','simm'].forEach(i=>$(i).addEventListener('input',renderSim));$('simn').addEventListener('change',renderSim);$('simm').addEventListener('change',renderSim);
+function renderAvulsas(){if(!$('ulist'))return;const us=(window.__its||[]).filter(x=>x.kind==='unica');
+ $('ulist').innerHTML=us.length?us.map(x=>{const [cl,st]=statusOf(x),i=window.__its.indexOf(x);return `<div class="row" data-open="${i}" style="cursor:pointer">${ic(x.ref.cat)}<span class="t"><b>${esc(x.nome)}</b><span>${esc(nm(x.dono))} · <span class="chip ${cl}" style="padding:1px 8px">${x.pago?'paga':st}</span></span></span><b class="num">${x.valor!=null?brl(x.valor):'—'}</b></div>`}).join(''):'<p class="empty">Nenhuma conta única neste mês. Boleto avulso, IPVA, presente… entra aqui.</p>'}
+
 /* ---------- avaliação ---------- */
 let FBN=0;const FBL=['','Não gostei','Pode melhorar','Bom','Muito bom','Amei!'];
 function setStars(n){FBN=n;$('fbstars').querySelectorAll('[data-st]').forEach(b=>{const on=+b.dataset.st<=n;b.classList.toggle('on',on);b.setAttribute('aria-checked',String(+b.dataset.st===n))});$('fbst').textContent=FBL[n]||'';$('fbt').placeholder=n&&n<=3?'O que podemos melhorar?':'Do que você mais gostou? O que está faltando?'}
@@ -1190,7 +1239,7 @@ const TOUR=[
  ['check','O mês num olhar','No Início você vê quanto falta pagar, o que está atrasado e quanto cada um paga. Toque no círculo de uma conta para marcar como paga.'],
  ['card','Cartões e contas fixas','Em Contas ficam as faturas, as parcelas e o que vence todo mês, como aluguel e financiamento. Informe o total da fatura e o app calcula o resto.'],
  ['plus','Lançar é rápido','No botão + você lança um gasto, uma compra parcelada, uma conta fixa ou lê um boleto pela foto.'],
- ['pie','Renda e sugestões','Com a renda cadastrada, o app mostra quanto sobra e sugere o que fazer. Na dúvida, toque no ? ao lado de cada coisa.']];
+ ['pie','Planejar','Antes de comprar, pergunte ao app “Posso comprar?”. Ele mostra se cabe no orçamento dos próximos meses. Lá também ficam a renda, quanto cada um paga e as sugestões.']];
 let TI=0;
 function drawTour(){const [ic,t,x]=TOUR[TI],last=TI===TOUR.length-1;
  $('tour').innerHTML=`<div class="tin"><button class="tskip" id="tskip">${last?'':'Pular'}</button>
@@ -1212,6 +1261,7 @@ const FAQ=[
  ['Como a outra pessoa da casa entra?','No Perfil, toque em “Convidar” e mande o link. Ela abre, escolhe quem é e pronto. Se ela criar uma conta, a casa abre em qualquer celular.'],
  ['Como compartilho um cartão com alguém de fora?','Em Contas, no fim do cartão, toque em “Compartilhar com quem acompanha este cartão”. A pessoa vê só aquele cartão, pode confirmar quando receber e lançar contas para vocês aceitarem.'],
  ['Como leio um boleto pela foto?','Toque no + e em “Ler boleto ou recibo”. Tire uma foto ou cole o código do boleto. O app preenche o valor e o vencimento para você conferir. A leitura acontece no próprio celular.'],
+ ['Como sei se posso comprar algo?','Toque no + e em “Posso comprar isso?”, ou vá em Planejar. Coloque o valor e as parcelas: o app diz se cabe, se fica apertado ou se não cabe, mês a mês.'],
  ['Para que serve a renda?','Para o app mostrar quanto sobra no mês, quanto cada um compromete da renda e quanto dá para parcelar sem apertar.'],
  ['Como instalo o app no celular?','No Perfil, toque em “Instalar o app no celular”. No iPhone: Safari → Compartilhar → Adicionar à Tela de Início.'],
  ['Esqueci a senha. E agora?','Na tela de entrar, escreva seu e-mail e toque em “Esqueci a senha”. Chega um link para criar uma nova.'],
@@ -1248,8 +1298,8 @@ document.addEventListener('click',async ev=>{const x=ev.target.closest('[data-sg
  else if(k.startsWith('lim:')){const c=k.slice(4);ed={cat:c};$('oh').textContent=c;$('ov').value=fin((of('orc').find(o=>o.cat===c)||{}).limite);$('osheet').hidden=false}
  else if(k==='go-av'){drawAvisos();$('nsheet').hidden=false}
  else if(k==='go-car')show('car');
- else if(k==='go-orc'||k==='go-orc-sug'){$('nsheet').hidden=true;show('orc');if(k==='go-orc-sug')setTimeout(()=>$('sglist').scrollIntoView({block:'start'}),60)}
- else if(k==='go-sim'){show('orc');setTimeout(()=>{$('simv').scrollIntoView({block:'center'});$('simv').focus()},80)}});
+ else if(k==='go-orc'||k==='go-orc-sug'){$('nsheet').hidden=true;show('orc');showPseg(k==='go-orc-sug'?'futuro':'mes');if(k==='go-orc-sug')setTimeout(()=>$('sglist').scrollIntoView({block:'start'}),60)}
+ else if(k==='go-sim'){show('orc');showPseg('comprar');setTimeout(()=>$('simv').focus(),80)}});
 
 /* ---------- renda, sobra e projeção ---------- */
 const rendas=m=>of('renda').filter(r=>r.ativa!==false&&(!r.desde||r.desde<=m)&&(!r.ate||r.ate>=m)).map(r=>{const rc=(rowById(`rec:${r.id}:${m}`)||{}).dados||{};return{...r,val:rc.valor??r.valor,recebido:!!rc.recebido,key:`rec:${r.id}:${m}`}});
@@ -1262,7 +1312,7 @@ function renderRenda(){if(!$('rlist'))return;$('v-orc').classList.toggle('locked
  $('rlist').innerHTML=rs.length?rs.map(r=>`<div class="row"><span data-erenda="${esc(r.id)}" style="display:contents;cursor:pointer">${av(r.dono,'s')}<span class="t"><b>${esc(r.nome)}</b><span>${esc(nm(r.dono))} · ${TIPOR[r.tipo]||'Todo mês'}${r.dia?' · dia '+r.dia:''}</span></span><b class="num">${brl(r.val)}</b></span><button class="rck${r.recebido?' on3':''}" data-rrec="${esc(r.id)}" aria-pressed="${r.recebido}" aria-label="${r.recebido?'Desmarcar':'Marcar'} ${esc(r.nome)} como recebido">${r.recebido?CKS:''}</button></div>`).join('')
   :'<p class="empty">Nenhuma renda cadastrada.</p>';
  // projeção
- const sim=parse($('simv')&&$('simv').value),sn=+($('simn')&&$('simn').value)||1;
+ const sim=0,sn=1;
  const ms=Array.from({length:6},(_,i)=>addM(M,i)),rows=ms.map((m,i)=>{const e=rendaTot(m),s=monthItems(m).reduce((a,x)=>a+(+x.valor||0),0)+(sim&&i<sn?sim/sn:0),fim=of('compra').filter(c=>!c.pendente&&addM(c.m1,c.n-1)===addM(m,-1)).map(c=>c.desc).concat(of('conta').filter(c=>c.ate===addM(m,-1)).map(c=>c.nome));return{m,e,s,o:r2(e-s),fim}});
  const mx=Math.max(1,...rows.map(r=>Math.abs(r.o)));
  $('proj').innerHTML=`<div class="pj">${rows.map(r=>`<div class="pc${r.m===M?' cur':''}" title="${mLabel(r.m)}: entra ${brl(r.e)}, sai ${brl(r.s)}"><em class="num ${r.o<0?'neg2':''}">${r.o>=0?'+':'−'}${Math.abs(Math.round(r.o)).toLocaleString('pt-BR')}</em><span class="pb2"><i class="${r.o<0?'neg':''}" style="height:${Math.max(4,Math.abs(r.o)/mx*100)}%"></i></span><small>${mLabel(r.m).slice(0,3)}</small></div>`).join('')}</div>
@@ -1281,7 +1331,7 @@ $('es').onclick=async()=>{const nome=$('en').value.trim(),valor=parse($('ev').va
  await put(id,'renda',{...old,nome,valor,dono:ed.dono,tipo:$('et').value,dia:+$('ed2').value||null,ativa:true,desde:old.desde||ym(new Date())},ed.id?'Renda atualizada.':'Renda adicionada.');
  const mv=parse($('emv').value);if(ed.id&&$('emv').value.trim()!==''){const k=`rec:${id}:${M}`,base=(rowById(k)||{}).dados||{};await put(k,'rec',{...base,valor:mv})}};
 $('ex').onclick=async()=>{if(!arm($('ex')))return;$('esheet').hidden=true;await del(ed.id,'Renda excluída.')};
-['simv','simn'].forEach(i=>$(i).addEventListener('input',renderRenda));
+
 document.addEventListener('change',async ev=>{if(ev.target.id==='divpref'){if(!isPrem()){ev.target.value='meio';gate(()=>{});return}const cfg=(rowById('cfg')||{}).dados||{};await put('cfg','cfg',{...cfg,divisao:ev.target.value},ev.target.value==='renda'?'Agora “Os dois” divide pela renda de cada um.':'Agora “Os dois” divide meio a meio.')}});
 
 /* ---------- ajuda "?" ---------- */
@@ -1296,7 +1346,7 @@ const HELP={
  dono:['Quem paga','Escolha quem é responsável por esta conta. “Os dois” divide meio a meio entre vocês.'],
  sug:['Sugestões','O app olha as contas e a renda de vocês e sugere o que fazer. São regras simples feitas no próprio app, sem enviar nada para fora. Dá para dispensar uma sugestão pelo X.'],
  renda:['Renda do mês','Quanto cada um recebe. Marque o check quando o dinheiro cair. Freela pode ter um valor diferente em cada mês.'],
- proj:['Próximos 6 meses','Quanto sobra em cada mês, considerando a renda e tudo que já está lançado: parcelas, contas fixas e faturas. Use o simulador para ver o efeito de uma compra parcelada antes de fazer.'],
+ proj:['Próximos 6 meses','Quanto sobra em cada mês, considerando a renda e tudo que já está lançado: parcelas, contas fixas e faturas. Para testar uma compra nova, use “Posso comprar?”.'],
  ler:['Ler boleto ou recibo','Tire uma foto do boleto ou cole o código de barras. O app lê o valor e o vencimento e já preenche a conta para você conferir. Tudo acontece no seu celular, nada é enviado para fora.']
 };
 const hq=k=>`<button type="button" class="hq" data-help="${k}" aria-label="O que é isso?">?</button>`;
