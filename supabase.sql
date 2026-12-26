@@ -187,3 +187,17 @@ drop policy if exists membro_proprio on public.casa_membros;
 create policy membro_proprio on public.casa_membros for all to authenticated
   using (user_id = auth.uid()) with check (user_id = auth.uid());
 grant select, insert, update, delete on public.casa_membros to authenticated;
+
+-- Contas da casa: notificações no celular. Não apaga nada que já existe.
+create table if not exists public.casa_push (
+  endpoint text primary key,
+  viagem text not null,
+  pessoa text,
+  sub jsonb not null,
+  criado_em timestamptz default now()
+);
+alter table public.casa_push enable row level security;
+drop policy if exists push_da_casa on public.casa_push;
+create policy push_da_casa on public.casa_push for all to anon, authenticated
+  using (viagem = public.codigo_viagem()) with check (viagem = public.codigo_viagem());
+grant select, insert, update, delete on public.casa_push to anon, authenticated;
