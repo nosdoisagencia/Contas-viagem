@@ -421,6 +421,7 @@ main{padding:16px 16px 130px}
 .alert{border-radius:20px;padding:12px 12px 12px 14px;font-weight:500;gap:12px;align-items:center}
 .ai{width:38px;height:38px;border-radius:13px;background:rgb(255 255 255/.6);display:flex;align-items:center;justify-content:center;flex:none}
 .at{flex:1}.at b{display:block;font-size:15px;font-weight:800}.at span{font-size:13px;opacity:.95}
+.alert.pend{background:#EFEBFF;color:#3B2D80;align-items:flex-start}.alert .pb{display:flex!important;gap:8px;margin-top:10px}.alert .pb button{min-height:40px;font-size:14px;padding:0 16px;opacity:1}
 .alert.late{background:#FFE3DA;color:#B23A14}.alert.soon{background:#FFF1CF;color:#7A5200}.alert.ok{background:#DDF5EE;color:#0B6E5D}
 .alert .lnk{color:inherit;font-weight:800}
 /* filtros */
@@ -536,7 +537,7 @@ const rowById=id=>ROWS.find(r=>r.id===id);
 const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 
 /* ---------- modelo do mês ---------- */
-function parcelsIn(m){return of('compra').flatMap(c=>{const k=diffM(c.m1,m)+1;if(k<1||k>c.n)return[];const base=r2(c.valor/c.n);return[{c,k,amt:k<c.n?base:r2(c.valor-base*(c.n-1))}]})}
+function parcelsIn(m){return of('compra').filter(c=>!c.pendente).flatMap(c=>{const k=diffM(c.m1,m)+1;if(k<1||k>c.n)return[];const base=r2(c.valor/c.n);return[{c,k,amt:k<c.n?base:r2(c.valor-base*(c.n-1))}]})}
 const activeContas=m=>of('conta').filter(c=>c.ativa!==false&&(!c.desde||c.desde<=m)&&(!c.ate||c.ate>=m));
 const contaVal=(c,m)=>{const pg=(rowById(`pag:${c.id}:${m}`)||{}).dados||{};return pg.valor??c.valor??null};
 function monthItems(m){
@@ -584,7 +585,8 @@ function render(){
  let a='';if(late.length)a+=`<div class="alert late"><span class="ai">${svg('warn',20,2)}</span><span class="at"><b>${late.length} conta${late.length>1?'s':''} atrasada${late.length>1?'s':''}</b><span>${late.map(x=>esc(x.nome)).join(', ')}</span></span><button class="lnk" data-fs="atrasadas" data-gocur="1">Ver</button></div>`;
  if(soon.length)a+=`<div class="alert soon"><span class="ai">${svg('clock',20,2)}</span><span class="at"><b>Vencendo logo</b><span>${soon.map(x=>`${esc(x.nome)} ${statusOf(x)[1]}`).join(' · ')}</span></span></div>`;
  if(!late.length&&!soon.length&&its.length&&M===ym(new Date()))a+=`<div class="alert ok"><span class="ai">${svg('check',20,2.4)}</span><span class="at"><b>Tudo em dia</b><span>Nada atrasado e nada vencendo nos próximos 3 dias.</span></span></div>`;
- const nb=late.length+soon.length;$('belln').hidden=!nb;$('belln').textContent=nb;$('bell').setAttribute('aria-label',nb?`${nb} aviso${nb>1?'s':''}`:'Sem avisos');
+ const nb=late.length+soon.length+of('compra').filter(c=>c.pendente).length;$('belln').hidden=!nb;$('belln').textContent=nb;$('bell').setAttribute('aria-label',nb?`${nb} aviso${nb>1?'s':''}`:'Sem avisos');
+ const pd=of('compra').filter(c=>c.pendente);a=pd.map(c=>{const k=of('cartao').find(x=>x.id===c.cartao)||{nome:'cartão'};return `<div class="alert pend"><span class="ai">${svg('invite',20,2)}</span><span class="at"><b>${esc(c.criado_por||'Convidado')} lançou ${esc(c.desc)}</b><span>${c.n>1?`${c.n}× de ${brl(c.valor/c.n)} (total ${brl(c.valor)})`:brl(c.valor)} no ${esc(k.nome)}, a partir de ${mLabel(c.m1).toLowerCase()}</span><span class="pb"><button class="pri" data-acc="${esc(c.id)}">Aceitar</button><button data-rej="${esc(c.id)}">Recusar</button></span></span></div>`}).join('')+a;
  $('alerts').innerHTML=a;
  // por pessoa
  $('who2').innerHTML=P.map(p=>{const t=its.reduce((a,x)=>a+(+x.valor||0)*share(x,p.id),0),pg=its.filter(x=>x.pago).reduce((a,x)=>a+(+x.valor||0)*share(x,p.id),0);
@@ -615,7 +617,7 @@ const imgUrl=p=>sb?sb.storage.from('recibos').getPublicUrl(p).data.publicUrl:'';
 function renderCards(){
  const ks=of('cartao');
  $('cards').innerHTML=ks.length?ks.map(k=>{const ps=parcelsIn(M).filter(x=>x.c.cartao===k.id),gs=of('gasto').filter(g=>g.cartao===k.id&&g.data.slice(0,7)===M),cs=activeContas(M).filter(c=>c.cartao===k.id),tot=ps.reduce((a,x)=>a+x.amt,0)+gs.reduce((a,g)=>a+g.valor,0)+cs.reduce((a,c)=>a+(+contaVal(c,M)||0),0);
-  const ativas=of('compra').filter(c=>c.cartao===k.id&&diffM(c.m1,M)<c.n);const futuro=ativas.reduce((a,c)=>{const k0=Math.max(diffM(c.m1,M)+1,1);const rest=c.n-k0;return a+rest*(c.valor/c.n)},0);
+  const ativas=of('compra').filter(c=>!c.pendente&&c.cartao===k.id&&diffM(c.m1,M)<c.n);const futuro=ativas.reduce((a,c)=>{const k0=Math.max(diffM(c.m1,M)+1,1);const rest=c.n-k0;return a+rest*(c.valor/c.n)},0);
   const fk=monthItems(M).find(x=>x.kind==='fatura'&&x.ref.id===k.id),[fcl,fst]=fk?statusOf(fk):['','sem fatura'];
   return `<div class="card ccard"><div class="cc" style="${ccBg(k)}"><div class="cc-top"><b class="cc-name">${esc(k.nome)}</b>${k.img?`<span class="cc-logo" style="background-image:url('${esc(imgUrl(k.img))}')"></span>`:''}</div>
     <div class="cc-chip" aria-hidden="true"></div>
@@ -732,6 +734,8 @@ document.addEventListener('click',async ev=>{
  const vs=ev.target.closest('[data-vsend]');if(vs){const v=of('convite').find(x=>x.id===vs.dataset.vsend);if(v)sendConv(v);return}
  const vo=ev.target.closest('[data-voff]');if(vo){if(!arm(vo))return;await del(vo.dataset.voff,'Link desativado. Quem tinha o link não vê mais o cartão.');drawShare()}});
 $('vc').onclick=()=>{$('vsheet').hidden=true};
+document.addEventListener('click',async ev=>{const a=ev.target.closest('[data-acc]');if(a){const c=of('compra').find(x=>x.id===a.dataset.acc);if(!c)return;const {id,...d}=c;await put(id,'compra',{...d,pendente:false,aceito_por:EU,aceito_em:new Date().toISOString()},`${c.desc} entrou na conta.`);return}
+ const r=ev.target.closest('[data-rej]');if(r){if(!arm(r))return;await del(r.dataset.rej,'Lançamento recusado.')}});
 $('vs').onclick=async()=>{const nome=$('vn').value.trim();if(!nome){toast('Escreva o nome de quem vai acompanhar.');$('vn').focus();return}
  const t=Array.from(crypto.getRandomValues(new Uint8Array(20)),x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join(''),id='conv:'+t,v={cartao:shareK,nome,criado_em:new Date().toISOString()};
  const ok=await put(id,'convite',v,'Link criado.');if(!ok)return;drawShare();sendConv({id,...v})};

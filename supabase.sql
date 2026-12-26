@@ -137,3 +137,39 @@ revoke all on function public.casa_convite(text) from public;
 revoke all on function public.casa_convite_recebi(text, text, boolean) from public;
 grant execute on function public.casa_convite(text) to anon;
 grant execute on function public.casa_convite_recebi(text, text, boolean) to anon;
+
+-- Contas da casa: convidado pode lançar uma compra no cartão compartilhado
+-- (entra como "aguardando confirmação" até a casa aceitar). Não apaga nada que já existe.
+
+create or replace function public.casa_convite_lancar(t text, descr text, valor numeric, n int, m1 text) returns boolean
+language plpgsql security definer set search_path = public as $$
+declare cv record;
+begin
+  select viagem, dados into cv from casa where tipo = 'convite' and id = 'conv:' || t limit 1;
+  if cv is null or length(trim(coalesce(descr, ''))) not between 1 and 80
+     or valor is null or valor <= 0 or valor > 100000 or n is null or n < 1 or n > 48
+     or m1 !~ '^\d{4}-\d{2}$' then return false; end if;
+  insert into casa (viagem, id, tipo, dados, atualizado_em) values (
+    cv.viagem, 'cv-' || substr(md5(random()::text || clock_timestamp()::text), 1, 12), 'compra',
+    jsonb_build_object('desc', trim(descr), 'valor', round(valor, 2), 'n', n, 'm1', m1,
+                       'cartao', cv.dados->>'cartao', 'cat', 'Outros', 'pendente', true,
+                       'criado_por', cv.dados->>'nome', 'criado_em', now()),
+    now());
+  return true;
+end $$;
+
+create or replace function public.casa_convite_cancelar(t text, cid text) returns boolean
+language plpgsql security definer set search_path = public as $$
+declare cv record;
+begin
+  select viagem, dados into cv from casa where tipo = 'convite' and id = 'conv:' || t limit 1;
+  if cv is null then return false; end if;
+  delete from casa where viagem = cv.viagem and id = cid and tipo = 'compra'
+    and (dados->>'pendente')::boolean is true and dados->>'cartao' = cv.dados->>'cartao';
+  return found;
+end $$;
+
+revoke all on function public.casa_convite_lancar(text, text, numeric, int, text) from public;
+revoke all on function public.casa_convite_cancelar(text, text) from public;
+grant execute on function public.casa_convite_lancar(text, text, numeric, int, text) to anon;
+grant execute on function public.casa_convite_cancelar(text, text) to anon;

@@ -48,6 +48,19 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 48px}
 .rec{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--prid);background:var(--pril);border-radius:999px;padding:3px 9px}
 .mini{min-height:34px;padding:0 12px;font-size:13px;border-radius:999px}
 .more{width:100%;margin-top:6px;border:0;background:none;color:var(--prid)}
+.addb{width:100%;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:18px;border:2px dashed #BFE3D9;background:#fff;color:var(--prid);font-size:15px}
+.form{display:grid;gap:4px;margin-top:12px}.form .ft{font-size:17px}
+.form label{font-size:13px;font-weight:700;margin-top:10px}
+.form input,.form select{width:100%;min-height:50px;border:1px solid var(--line);border-radius:14px;padding:0 12px;font:inherit;font-size:16px;background:#F8F9FB;color:var(--ink)}
+.form .bt{display:flex;gap:8px;margin-top:14px}.form .bt .pri{flex:1}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.ok2{background:var(--pril);color:var(--prid);border-radius:22px;padding:14px 16px;margin-top:12px;display:grid;gap:8px}.ok2 b{font-size:15px}.ok2 p{margin:0;font-size:14px}
+.ok2 a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:14px;background:var(--pri);color:#fff;font-weight:800;text-decoration:none}
+.pendc{border:2px solid #E9E3FF}
+.badge{display:inline-flex;font-size:12px;font-weight:800;color:#4B3A99;background:#E9E3FF;border-radius:999px;padding:3px 10px;margin-top:10px}
+.pv{text-align:right}.pv b{display:block;font-size:18px;font-weight:800}.pv small{font-size:12px;color:var(--mut)}
+.its{display:grid;gap:2px;margin-top:4px}.its span{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--mut)}.its b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cta{background:#fff;border-radius:24px;box-shadow:var(--sh);padding:18px;margin-top:22px;display:grid;gap:10px;text-align:center}
 .cta b{font-size:17px}.cta p{margin:0;color:var(--mut);font-size:14px}
 .cta a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:16px;background:var(--pril);color:var(--prid);font-weight:800;text-decoration:none}
@@ -71,6 +84,19 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 48px}
    <div class="bar"><i id="pbar"></i></div>
    <div class="st2"><div><span>Já recebido</span><b class="num" id="pago"></b></div><div><span>Próxima</span><b class="num" id="prox"></b></div></div></div>
   <div id="asks"></div>
+  <button class="addb" id="addb"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Lançar uma conta neste cartão</button>
+  <div class="card form" id="fbox" hidden>
+   <b class="ft">Nova conta no cartão</b>
+   <p class="hint" style="margin:0">Ela aparece para <span class="who"></span> confirmar antes de entrar na conta.</p>
+   <label for="fd">O que foi</label><input id="fd" maxlength="80" placeholder="Ex.: Uber, ingresso, mercado" autocomplete="off">
+   <div class="g2"><div><label for="fv">Valor total (R$)</label><input id="fv" inputmode="decimal" placeholder="0,00"></div><div><label for="fn">Parcelas</label><select id="fn"></select></div></div>
+   <label for="fm">Entra na fatura de</label><input type="month" id="fm">
+   <p class="hint" id="fh"></p>
+   <div class="bt"><button id="fx">Cancelar</button><button class="pri" id="fs">Enviar para confirmar</button></div>
+  </div>
+  <div id="sent"></div>
+  <div id="pend"></div>
+  <h2 class="sl" id="mensh" hidden>Todo mês</h2><div id="mensais"></div>
   <h2 class="sl">Compras parceladas</h2><div id="compras"></div>
   <h2 class="sl">Mês a mês</h2><div class="card" id="meses"></div>
   <div class="cta"><b>Organize as contas da sua casa também</b><p>O que vence, quem paga o quê e quanto sobra no mês. Grátis, sem baixar nada.</p><a href="./">Criar minha casa</a></div>
@@ -113,11 +139,11 @@ async function load(){
 
 function model(){
  const rows=D.rows||[],of=t=>rows.filter(x=>x.tipo===t).map(x=>({id:x.id,...x.dados}));
- const k=of('cartao')[0]||{nome:'Cartão',dia:10},compras=of('compra'),gastos=of('gasto'),contas=of('conta'),pags={};
+ const k=of('cartao')[0]||{nome:'Cartão',dia:10},compras=of('compra').filter(c=>!c.pendente),pend=of('compra').filter(c=>c.pendente),gastos=of('gasto'),contas=of('conta'),pags={};
  rows.filter(x=>x.tipo==='pag').forEach(x=>pags[x.id.split(':').pop()]=x.dados||{});
  const starts=[...compras.map(c=>c.m1),...gastos.map(g=>g.data.slice(0,7)),...contas.map(c=>c.desde).filter(Boolean)];
  const ends=[...compras.map(c=>addM(c.m1,c.n-1)),CUR];
- if(!starts.length)return{k,compras,months:[]};
+ if(!starts.length)return{k,compras,pend,contas,months:[]};
  let a=starts.sort()[0],b=ends.sort().pop();const months=[];
  for(let m=a;m<=b;m=addM(m,1)){
   const ps=compras.map(c=>{const i=diffM(c.m1,m)+1;if(i<1||i>c.n)return null;const base=r2(c.valor/c.n);return{c,i,amt:i<c.n?base:r2(c.valor-base*(c.n-1))}}).filter(Boolean);
@@ -131,13 +157,13 @@ function model(){
   const settled=!!(pg.pago||pg.recebido);
   months.push({m,ps,gs,cs,tot,pg,due,settled,late:!settled&&due<today});
  }
- return{k,compras,months};
+ return{k,compras,pend,contas,months};
 }
 
 const av=(p,i)=>{const f=p.foto?sb.storage.from('recibos').getPublicUrl(p.foto).data.publicUrl:'';return f?`<span class="av" style="background-image:url('${esc(f)}')" role="img" aria-label="${esc(p.nome)}"></span>`:`<span class="av" style="background:${['#0E8A74','#FF7A59'][i%2]}">${esc((p.nome||'?')[0])}</span>`};
 
 function render(){
- const {k,compras,months}=model(),cv=D.convite||{},ps=D.pessoas||[],nomes=ps.map(p=>p.nome).join(' e ')||'Quem compartilhou';
+ const {k,compras,pend,contas,months}=model(),cv=D.convite||{},ps=D.pessoas||[],nomes=ps.map(p=>p.nome).join(' e ')||'Quem compartilhou';
  const quem=cv.nome||'';
  $('duo').innerHTML=ps.map(av).join('');
  $('hello').textContent=quem?`Oi, ${quem.split(' ')[0]}`:'Olá';
@@ -150,13 +176,17 @@ function render(){
  const dis=JSON.parse(ls.get('cv-nao-'+TOKEN)||'[]');
  const asks=months.filter(x=>x.pg.pago&&!x.pg.antes_app&&!x.pg.recebido&&!dis.includes(x.m));
  $('asks').innerHTML=asks.slice(-2).map(x=>`<div class="ask"><b>Você recebeu ${brl(x.tot)} de ${MESL[+x.m.slice(5)-1]}?</b><p>${esc(nameOf(x.pg.pago_por)||nomes)} marcou como pago${x.pg.pago_em?' em '+fdia(new Date(x.pg.pago_em)):''}.</p><div class="bt"><button class="pri" data-rec="${x.m}">Recebi</button><button data-nao="${x.m}">Ainda não</button></div></div>`).join('');
+ document.querySelectorAll('.who').forEach(e=>e.textContent=nomes);
+ const cs=contas.filter(c=>c.ativa!==false&&(!c.ate||c.ate>=CUR));$('mensh').hidden=!cs.length;
+ $('mensais').innerHTML=cs.map(c=>`<div class="card"><div class="ch"><span class="ico" style="background:#E9E3FF;color:#4B3A99"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></span><span class="t"><b>${esc(c.nome)}</b><small>Na fatura todo mês${c.desde?' · desde '+mShort(c.desde):''}</small></span><span class="pv"><b class="num">${c.valor?brl(c.valor):'varia'}</b><small>por mês</small></span></div></div>`).join('');
+ $('pend').innerHTML=pend.length?`<h2 class="sl">Aguardando confirmação</h2>`+pend.map(c=>{const b=r2(c.valor/c.n);return `<div class="card pendc"><div class="ch"><span class="t"><b>${esc(c.desc)}</b><small>${c.n>1?`${c.n}× · total ${brl(c.valor)}`:'à vista'} · fatura de ${mShort(c.m1)}</small></span><span class="pv"><b class="num">${brl(b)}</b><small>${c.n>1?'por mês':'uma vez'}</small></span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="badge">Lançado por ${esc(c.criado_por||'você')} · falta confirmarem</span><button class="mini" data-cancel="${esc(c.id)}">Cancelar</button></div></div>`}).join(''):'';
  // compras
  $('compras').innerHTML=compras.length?compras.map(c=>{
   const paidIdx=[],late=[];let paid=0,rest=0,restV=0;const base=r2(c.valor/c.n);
   const dots=Array.from({length:c.n},(_,j)=>{const m=addM(c.m1,j),mo=months.find(x=>x.m===m),ok=mo&&mo.settled,lt=mo&&mo.late,amt=j<c.n-1?base:r2(c.valor-base*(c.n-1));
    if(ok)paid++;else{rest++;restV+=amt}
    return `<span class="${ok?'ok':lt?'late':''}${m===CUR?' now':''}" title="Parcela ${j+1}: ${mShort(m)} · ${ok?'paga':lt?'atrasada':'a vencer'}">${j+1}</span>`}).join('');
-  return `<div class="card"><div class="ch"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="15" height="11" rx="2.5"/><path d="M7 4h12a2 2 0 0 1 2 2v9"/></svg></span><span class="t"><b>${esc(c.desc)}</b><small>${brl(c.valor)} em ${c.n}× de ${brl(base)}</small></span></div>
+  return `<div class="card"><div class="ch"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="15" height="11" rx="2.5"/><path d="M7 4h12a2 2 0 0 1 2 2v9"/></svg></span><span class="t"><b>${esc(c.desc)}</b><small>${c.n}× · total ${brl(c.valor)}</small></span><span class="pv"><b class="num">${brl(base)}</b><small>por parcela</small></span></div>
    <div class="dots" role="img" aria-label="${paid} de ${c.n} parcelas pagas">${dots}</div>
    <div class="leg"><span><i style="background:#0E8A74"></i>paga</span><span><i style="background:#EEF0F4"></i>a vencer</span>${dots.includes('late')?'<span><i style="background:#FFE3DA"></i>atrasada</span>':''}</div>
    <div class="cf"><span>${paid} de ${c.n} pagas</span><b class="num">${rest?`faltam ${rest} · ${brl(restV)}`:'quitada'}</b></div>
@@ -164,10 +194,10 @@ function render(){
  // meses
  const list=[...months],vis=showAll?list:list.filter(x=>x.m>=addM(CUR,-2)).slice(0,6);
  $('meses').innerHTML=vis.map(x=>{const [,mo]=x.m.split('-').map(Number),cl=x.settled?'ok':x.late?'late':'';
-  const what=[...x.ps.map(p=>`${p.c.desc} ${p.i}/${p.c.n}`),...x.gs.map(g=>g.desc),...x.cs.map(c=>c.nome)].join(' · ');
+  const what=[...x.ps.map(p=>[`${p.c.desc} ${p.i}/${p.c.n}`,p.amt]),...x.gs.map(g=>[g.desc,g.valor]),...x.cs.map(c=>[c.nome,c.valor])].map(([a,v])=>`<span><span>${esc(a)}</span><b>${brl(v)}</b></span>`).join('');
   const st=x.pg.pago?(x.pg.antes_app?'Pago':`Pago${x.pg.pago_por?' por '+esc(nameOf(x.pg.pago_por)):''}${x.pg.pago_em?' em '+fdia(new Date(x.pg.pago_em)):''}`):x.pg.recebido?'Você marcou como recebido':x.late?`Atrasado · venceu ${fdia(x.due)}`:`Vence ${fdia(x.due)}`;
   const canRec=!x.pg.recebido&&!x.pg.antes_app&&x.m<=CUR;
-  return `<div class="mrow"><span class="db ${cl}"><b>${MES[mo-1]}</b><small>${x.m.slice(0,4)}</small></span><span class="t"><b>${st}</b><small>${esc(what)}</small></span><span class="r"><b class="num">${brl(x.tot)}</b>${x.pg.recebido?`<button class="rec" data-unrec="${x.m}" style="border:0;min-height:auto" aria-label="Desfazer recebido de ${MESL[mo-1]}"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Recebido</button>`:canRec?`<button class="mini" data-rec="${x.m}">Recebi</button>`:''}</span></div>`}).join('')+(list.length>vis.length||showAll?`<button class="more" id="more">${showAll?'Mostrar menos':`Ver todos os ${list.length} meses, desde ${mLong(list[0].m)}`}</button>`:'');
+  return `<div class="mrow"><span class="db ${cl}"><b>${MES[mo-1]}</b><small>${x.m.slice(0,4)}</small></span><span class="t"><b>${st}</b><span class="its">${what}</span></span><span class="r"><b class="num">${brl(x.tot)}</b>${x.pg.recebido?`<button class="rec" data-unrec="${x.m}" style="border:0;min-height:auto" aria-label="Desfazer recebido de ${MESL[mo-1]}"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Recebido</button>`:canRec?`<button class="mini" data-rec="${x.m}">Recebi</button>`:''}</span></div>`}).join('')+(list.length>vis.length||showAll?`<button class="more" id="more">${showAll?'Mostrar menos':`Ver todos os ${list.length} meses, desde ${mLong(list[0].m)}`}</button>`:'');
  $('load').hidden=true;$('ok').hidden=false;
 }
 const nameOf=id=>((D.pessoas||[]).find(p=>p.id===id)||{}).nome||'';
@@ -179,6 +209,21 @@ document.addEventListener('click',ev=>{
  const n=ev.target.closest('[data-nao]');if(n){const d=JSON.parse(ls.get('cv-nao-'+TOKEN)||'[]');d.push(n.dataset.nao);ls.set('cv-nao-'+TOKEN,JSON.stringify(d));render();toast('Ok. Quando chegar, confirme na lista mês a mês.');return}
  if(ev.target.closest('#more')){showAll=!showAll;render()}
 });
+const parse=s=>{s=String(s||'').replace(/\s|R\$/g,'');if(!s)return null;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const v=parseFloat(s);return isFinite(v)&&v>0?r2(v):null};
+$('fn').innerHTML=Array.from({length:24},(_,i)=>`<option value="${i+1}">${i?i+1+'×':'À vista'}</option>`).join('');
+const fhint=()=>{const v=parse($('fv').value),n=+$('fn').value,m=$('fm').value;$('fh').textContent=v&&m?(n>1?`${n}× de ${brl(v/n)}, de ${mShort(m)} até ${mShort(addM(m,n-1))}.`:`${brl(v)} na fatura de ${mLong(m)}.`):''};
+['fv','fn','fm'].forEach(i=>$(i).addEventListener('input',fhint));
+$('addb').onclick=()=>{$('fbox').hidden=false;$('addb').hidden=true;$('sent').innerHTML='';$('fd').value='';$('fv').value='';$('fn').value='1';{const ms=model().months;let m=CUR;while(ms.some(x=>x.m===m&&x.settled))m=addM(m,1);$('fm').value=m}fhint();$('fd').focus()};
+$('fx').onclick=()=>{$('fbox').hidden=true;$('addb').hidden=false};
+$('fs').onclick=async()=>{const d=$('fd').value.trim(),v=parse($('fv').value),n=+$('fn').value,m=$('fm').value;
+ if(!d||!v||!m){toast('Preencha o que foi, o valor e a fatura.');return}
+ $('fs').disabled=true;const r=await sb.rpc('casa_convite_lancar',{t:TOKEN,descr:d,valor:v,n,m1:m});$('fs').disabled=false;
+ if(r.error||!r.data){toast(r.error&&/function/i.test(r.error.message)?'Esta função ainda não foi ativada por quem compartilhou.':'Não deu para enviar. Confira os dados.');return}
+ $('fbox').hidden=true;$('addb').hidden=false;const nomes=(D.pessoas||[]).map(p=>p.nome).join(' e ')||'a casa',k=((D.rows||[]).find(x=>x.tipo==='cartao')||{dados:{}}).dados.nome||'cartão';
+ const txt=`Oi! Lancei no ${k}: ${d}, ${n>1?`${n}× de ${brl(v/n)} (total ${brl(v)})`:brl(v)}, a partir da fatura de ${mLong(m)}. Confirma lá no app: ${new URL('./',location.href).href}`;
+ $('sent').innerHTML=`<div class="ok2"><b>Enviado para ${esc(nomes)} confirmarem</b><p>Já aparece no app deles. Quer avisar no WhatsApp também?</p><a href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Avisar no WhatsApp</a></div>`;await load()};
+document.addEventListener('click',async ev=>{const c=ev.target.closest('[data-cancel]');if(!c)return;if(!c.dataset.armed){c.dataset.armed=1;c.textContent='Confirmar?';setTimeout(()=>{if(c.isConnected){delete c.dataset.armed;c.textContent='Cancelar'}},3000);return}
+ const r=await sb.rpc('casa_convite_cancelar',{t:TOKEN,cid:c.dataset.cancel});toast(r.error||!r.data?'Não deu para cancelar.':'Lançamento cancelado.');await load()});
 if(!TOKEN)fail('Link incompleto','Abra o link inteiro que você recebeu.');
 else if(!window.supabase)fail('Não carregou','Confira a internet e abra o link de novo.');
 else{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});load().catch(e=>fail('Não deu para carregar',e.message));
