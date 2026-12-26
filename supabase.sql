@@ -83,3 +83,19 @@ alter table public.despesas add column if not exists parcelas int default 1;
 alter table public.despesas add column if not exists vencimento date;
 alter table public.despesas add column if not exists categoria text default '';
 alter table public.pessoas  add column if not exists foto text default '';
+
+-- Contas da casa
+create table if not exists public.casa (
+  viagem text not null,
+  id text not null,
+  tipo text not null,
+  dados jsonb not null default '{}',
+  atualizado_em timestamptz default now(),
+  primary key (viagem, id)
+);
+alter table public.casa enable row level security;
+drop policy if exists viagem on public.casa;
+create policy viagem on public.casa for all to anon
+  using (viagem = public.codigo_viagem()) with check (viagem = public.codigo_viagem());
+grant select, insert, update, delete on public.casa to anon;
+
