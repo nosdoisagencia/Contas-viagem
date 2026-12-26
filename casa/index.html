@@ -225,7 +225,7 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
 <section id="v-per" hidden>
  <div class="ph"><h1>Nossa casa</h1></div>
  <div class="card pc"><div class="pch"><span class="duo big" id="pduo"></span><div><b id="pnames"></b><small>Código da casa: <b id="pcode"></b></small></div></div>
-  <div class="g2b"><button class="soft" id="pinv"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5M19 8v6M16 11h6"/></svg>Convidar</button><button class="soft2" id="pedit"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Editar fotos</button></div></div>
+  <div class="g2b"><button class="soft" id="pinv"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5M19 8v6M16 11h6"/></svg>Convidar</button><button class="soft2" id="pedit"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Avatares</button></div></div>
  <div class="card list" id="acct"></div>
  <button class="inst" id="pinst" hidden><span class="ico" style="background:#0E8A74;color:#fff"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg></span><span class="tx"><b>Instalar o app no celular</b><small>Ícone na tela inicial e tela cheia</small></span></button>
  <h2 class="sl">Organização</h2>
@@ -375,9 +375,15 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <div id="nlist"></div>
  <div class="bar2"><button class="grow" id="nc">Fechar</button></div>
 </div></div>
+<div class="sheet" id="avsheet" hidden><div class="pan avpan" role="dialog" aria-modal="true" aria-labelledby="avh">
+ <h3 id="avh">Criar avatar</h3>
+ <div class="avtop"><div id="avprev" class="avprev"></div><button class="soft2" id="avrand"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/></svg>Sortear</button></div>
+ <div id="avopts" class="avopts"></div>
+ <div class="bar2"><button class="grow" id="avx">Cancelar</button><button class="pri" id="avok">Usar este avatar</button></div>
+</div></div>
 <!-- perfil -->
 <div class="sheet" id="psheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="ph">
- <h3 id="ph">Pessoas</h3><p class="sm mut" style="margin:0 0 6px">Toque na foto para trocar.</p>
+ <h3 id="ph">Fotos e avatares</h3><p class="sm mut" style="margin:0 0 6px">Crie um avatar desenhado ou use uma foto.</p>
  <div id="plist"></div>
  <div class="bar2"><button class="grow" id="pclose">Cancelar</button><button class="pri" id="psave">Salvar</button></div>
 </div></div>
@@ -529,6 +535,16 @@ main{padding:16px 16px 130px}
 .kind button .ico{display:inline-flex;width:44px;height:44px}.kind button .tx{display:block;flex:1;color:var(--ink);font-size:16px}.kind button .tx span{display:block}.acts svg{flex:none}
 .kind .tx b{display:block;font-size:16px}.kind .tx span{font-size:13px}
 .sw button{border-radius:14px}
+.pf{align-items:flex-start}.pf>.av{width:72px;height:72px;flex:none}.pfm{flex:1;display:grid;gap:8px}.pfm input{width:100%}
+.pfb{display:flex;gap:8px;flex-wrap:wrap}.pfb .soft{min-height:40px;font-size:13px;padding:0 12px}
+.pfl{display:inline-flex!important;align-items:center;gap:6px;margin:0!important;min-height:40px;padding:0 12px;border-radius:14px;background:#EEF0F4;font-size:13px!important;cursor:pointer}
+#avsheet{z-index:25}.avpan{display:flex;flex-direction:column}.avtop{display:flex;align-items:center;gap:16px;margin:6px 0 4px}
+.avprev{width:120px;height:120px;flex:none;border-radius:50%;overflow:hidden;box-shadow:var(--sh)}.avprev svg{width:100%;height:100%;display:block}
+.avopts{max-height:46vh;overflow:auto;padding-bottom:6px}.avopts label{margin:12px 0 6px}
+.avrow{display:flex;gap:8px;overflow-x:auto;padding:3px 2px 6px;scrollbar-width:none}.avrow::-webkit-scrollbar{display:none}
+.avsw{flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #DADCE3}
+.avsw.on2{box-shadow:0 0 0 3px var(--ink)}
+.avch{flex:none;min-height:38px;padding:0 14px;border-radius:999px;font-size:13px;background:#fff}.avch.on2{background:var(--ink);color:#fff;border-color:var(--ink)}
 .nv{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:#F6F7FA;border:0;border-radius:18px;padding:12px;margin-top:8px;color:var(--ink);min-height:64px}
 .nv .tx{flex:1}.nv .tx b{display:block;font-size:15px}.nv .tx small{display:block;font-size:13px;color:var(--mut);font-weight:500}.nv>svg{color:#B4B8C6;flex:none}
 .nv.pend{background:#EFEBFF;align-items:flex-start}.nv .pb{display:flex;gap:8px;margin-top:10px}.nv .pb button{min-height:40px;font-size:14px;padding:0 16px}
@@ -925,7 +941,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('[data-p]');if(
 });
 $('fab').onclick=()=>{$('fsheet').hidden=false};$('fc').onclick=()=>{$('fsheet').hidden=true};
 $('addconta').onclick=()=>openConta(null);$('addcard').onclick=()=>openCard(null);$('addbuy').onclick=()=>openBuy(null);
-for(const s of ['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet','vsheet','asheet','instsheet','nsheet'])$(s).addEventListener('click',ev=>{if(ev.target.id===s)$(s).hidden=true});
+for(const s of ['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet','vsheet','asheet','instsheet','nsheet','avsheet'])$(s).addEventListener('click',ev=>{if(ev.target.id===s)$(s).hidden=true});
 addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('[data-orc],[data-fd]')){ev.preventDefault();ev.target.click();return}if(ev.key==='Escape')['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet','vsheet','asheet','instsheet','nsheet'].forEach(s=>$(s).hidden=true)});
 $('cc').onclick=()=>{$('csheet').hidden=true};$('uc').onclick=()=>{$('usheet').hidden=true};
 $('us').onclick=async()=>{const nome=$('un').value.trim(),v=$('ud').value;if(!nome||!v){toast('Preencha o nome e o vencimento.');return}const id=ed.id||newId('u');$('usheet').hidden=true;await put(id,'unica',{nome,valor:parse($('uv').value),venc:v,dono:ed.dono,cat:$('ucat').value},ed.id?'Conta atualizada.':'Conta única criada.');M=v.slice(0,7);render()};
@@ -961,13 +977,74 @@ function monthSummary(){const its=monthItems(M);let t=`*Contas da casa · ${mLab
  return t+location.origin+location.pathname+'#'+CODE}
 let PF=null;
 function openPerfil(){PF=P.map(p=>({...p}));drawPerfil();$('psheet').hidden=false}
-function drawPerfil(){$('plist').innerHTML=PF.map((p,i)=>`<div class="pf"><label style="margin:0;cursor:pointer" title="Trocar foto">${p._prev?`<span class="av" style="background-image:url('${p._prev}')"></span>`:av(p.id)}<input type="file" accept="image/*" data-pfi="${i}" hidden></label><input data-pfn="${i}" value="${esc(p.nome)}" aria-label="Nome"></div>`).join('')}
+function drawPerfil(){$('plist').innerHTML=PF.map((p,i)=>`<div class="pf">${p._prev?`<span class="av" style="background-image:url('${p._prev}')"></span>`:av(p.id)}<div class="pfm"><input data-pfn="${i}" value="${esc(p.nome)}" aria-label="Nome"><div class="pfb"><button type="button" class="soft" data-avopen="${i}">${svg('user',18)}${p.avatar?'Editar avatar':'Criar avatar'}</button><label class="pfl">${svg('cam',18)}Usar foto<input type="file" accept="image/*" data-pfi="${i}" hidden></label></div></div></div>`).join('')}
+$('plist').addEventListener('click',ev=>{const b=ev.target.closest('[data-avopen]');if(b)openAv(+b.dataset.avopen)});
 function shrinkImg(f,m=400){return new Promise(res=>{const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const s=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=Math.min(m,s);c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b),'image/jpeg',.85)};img.onerror=()=>res(null);img.src=u})}
-$('plist').addEventListener('change',async ev=>{const i=ev.target.dataset.pfi;if(i===undefined)return;const f=ev.target.files?.[0];if(!f)return;const b=await shrinkImg(f);if(!b){toast('Não deu para ler a foto.');return}PF[+i]._blob=b;PF[+i]._prev=URL.createObjectURL(b);drawPerfil()});
+$('plist').addEventListener('change',async ev=>{const i=ev.target.dataset.pfi;if(i===undefined)return;const f=ev.target.files?.[0];if(!f)return;const b=await shrinkImg(f);if(!b){toast('Não deu para ler a foto.');return}PF[+i]._blob=b;PF[+i]._prev=URL.createObjectURL(b);delete PF[+i].avatar;drawPerfil()});
 $('plist').addEventListener('input',ev=>{const i=ev.target.dataset.pfn;if(i!==undefined)PF[+i].nome=ev.target.value});
 $('pclose').onclick=()=>{$('psheet').hidden=true};
+/* ---------- criador de avatar (desenho, sem foto) ---------- */
+const AVO={
+ pele:[['#f8dcc6','#ecc4a6'],['#efc19e','#e0a983'],['#d9a079','#c58560'],['#b97a52','#a5683f'],['#8d5a3b','#7a4b2f'],['#5e3a24','#4f2f1c']],
+ cabelo:[['curto','Curto'],['lateral','De lado'],['raspado','Raspado'],['medio','Médio'],['longo','Longo'],['cacheado','Cacheado'],['afro','Black'],['coque','Coque'],['careca','Careca']],
+ corcab:['#17120f','#4a2f22','#7a5134','#d8a84e','#a8452a','#9a9a9a','#e2559a'],
+ barba:[['nenhuma','Sem barba'],['bigode','Bigode'],['curta','Curta'],['cheia','Cheia']],
+ oculos:[['nenhum','Sem óculos'],['redondo','Redondo'],['quadrado','Quadrado']],
+ roupa:['#2f3b3f','#0E8A74','#1F4FA8','#FF7A59','#7C5CE0','#E2559A','#F2B33D','#f4f1ea'],
+ fundo:[['#b9e3f2','#6fb3d0'],['#ffd9c7','#f4a27f'],['#d9f2e6','#8fd1b3'],['#e9e3ff','#b4a2f0'],['#fff1cf','#f2c96d'],['#eceef3','#c3c8d4']]
+};
+const avDef=()=>({pele:2,cabelo:'curto',corcab:0,barba:'nenhuma',oculos:'nenhum',roupa:0,fundo:0});
+const avRand=()=>{const r=a=>a[Math.floor(Math.random()*a.length)];return{pele:Math.floor(Math.random()*6),cabelo:r(AVO.cabelo)[0],corcab:Math.floor(Math.random()*6),barba:Math.random()<.35?r(AVO.barba)[0]:'nenhuma',oculos:Math.random()<.3?r(['redondo','quadrado']):'nenhum',roupa:Math.floor(Math.random()*8),fundo:Math.floor(Math.random()*6)}};
+function avSvg(o){const [sk,sd]=AVO.pele[o.pele]||AVO.pele[2],hc=AVO.corcab[o.corcab]||AVO.corcab[0],[b1,b2]=AVO.fundo[o.fundo]||AVO.fundo[0],cl=AVO.roupa[o.roupa]||AVO.roupa[0],id='a'+Math.random().toString(36).slice(2,7);
+ const back={medio:`<path d="M64 112c-6-46 20-72 56-72s62 26 56 72l4 52c-10 6-24 6-30 0l-2-42H92l-2 42c-6 6-20 6-30 0z" fill="${hc}"/>`,
+  longo:`<path d="M58 114c-8-50 22-76 62-76s70 26 62 76l10 130H48z" fill="${hc}"/>`,
+  cacheado:[[76,96,22],[164,96,22],[70,124,18],[170,124,18],[72,150,16],[168,150,16],[120,52,30],[92,60,24],[148,60,24]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${hc}"/>`).join(''),
+  afro:`<circle cx="120" cy="96" r="68" fill="${hc}"/>`,coque:`<circle cx="120" cy="40" r="22" fill="${hc}"/>`}[o.cabelo]||'';
+ const front={curto:`<path d="M68 102c-6-36 16-60 50-60 34 0 56 20 54 52-5-14-12-22-22-26-10 8-30 10-50 6-14 4-26 12-32 28z" fill="${hc}"/>`,
+  lateral:`<path d="M68 104c-4-38 18-62 52-62 32 0 54 20 52 56-6-18-18-28-34-30-14 10-40 14-70 36z" fill="${hc}"/>`,
+  raspado:`<path d="M72 98c0-30 20-48 48-48s48 18 48 48c-8-14-26-22-48-22s-40 8-48 22z" fill="${hc}" opacity=".55"/>`,
+  medio:`<path d="M70 104c2-32 22-54 50-54s48 22 50 52c-14-14-30-22-52-22-20 6-34 12-48 24z" fill="${hc}"/>`,
+  longo:`<path d="M70 106c0-36 20-58 50-58 32 0 52 24 50 56-10-16-26-24-44-24-10 14-30 22-56 26z" fill="${hc}"/>`,
+  cacheado:[[84,72,15],[102,62,15],[120,58,16],[138,62,15],[156,72,15],[74,88,12],[166,88,12]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${hc}"/>`).join(''),
+  afro:`<path d="M70 100c4-30 24-48 50-48s46 18 50 48c-12-12-30-18-50-18s-38 6-50 18z" fill="${hc}"/>`,
+  coque:`<path d="M70 104c-2-36 20-58 50-58s52 22 50 58c-10-20-28-30-50-30s-40 10-50 30z" fill="${hc}"/>`,careca:''}[o.cabelo]||'';
+ const beard={bigode:`<path d="M100 134c6-4 14-5 20-2 6-3 14-2 20 2-6 3-14 3-20 1-6 2-14 2-20-1z" fill="${hc}"/>`,
+  curta:`<path d="M76 122c2 28 20 48 44 48s42-20 44-48c-4 6-8 10-12 12-8-5-19-7-32-7s-24 2-32 7c-4-2-8-6-12-12z" fill="${hc}" opacity=".45"/><path d="M100 134c6-4 14-5 20-2 6-3 14-2 20 2-6 3-14 3-20 1-6 2-14 2-20-1z" fill="${hc}"/>`,
+  cheia:`<path d="M74 120c2 30 20 52 46 52s44-22 46-52c-4 8-8 12-12 14-8-6-20-8-34-8s-26 2-34 8c-4-2-8-6-12-14z" fill="${hc}"/><path d="M100 134c6-4 14-5 20-2 6-3 14-2 20 2-6 3-14 3-20 1-6 2-14 2-20-1z" fill="${hc}"/>`}[o.barba]||'';
+ const gl={redondo:`<g fill="#fff" fill-opacity=".18" stroke="#1a1a1a" stroke-width="3"><circle cx="98" cy="111" r="14"/><circle cx="142" cy="111" r="14"/><path d="M112 108q8-5 16 0M84 108l-12-3M156 108l12-3" fill="none"/></g>`,
+  quadrado:`<g fill="#fff" fill-opacity=".18" stroke="#1a1a1a" stroke-width="3"><rect x="82" y="98" width="32" height="24" rx="8"/><rect x="126" y="98" width="32" height="24" rx="8"/><path d="M114 106q6-4 12 0M82 104l-10-3M158 104l10-3" fill="none"/></g>`}[o.oculos]||'';
+ const dark=cl==='#f4f1ea'||cl==='#F2B33D';
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><defs><linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${b1}"/><stop offset="1" stop-color="${b2}"/></linearGradient><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sk}"/><stop offset="1" stop-color="${sd}"/></linearGradient><clipPath id="${id}c"><circle cx="120" cy="120" r="120"/></clipPath></defs><g clip-path="url(#${id}c)">
+<rect width="240" height="240" fill="url(#${id}b)"/>${back}
+<path d="M30 240c6-46 40-68 90-68s84 22 90 68z" fill="${cl}"/><path d="M98 174q22 20 44 0" stroke="${dark?'#00000033':'#ffffff44'}" stroke-width="4" fill="none"/>
+<path d="M101 146h38v30c-9 9-29 9-38 0z" fill="${sd}"/>
+<ellipse cx="72" cy="116" rx="10" ry="15" fill="${sd}"/><ellipse cx="168" cy="116" rx="10" ry="15" fill="${sd}"/>
+<path d="M120 50c-30 0-50 22-50 56 0 34 18 58 50 58s50-24 50-58c0-34-20-56-50-56z" fill="url(#${id}s)"/>
+${front}${beard}
+<path d="M104 143c8 8 24 8 32 0-1 9-8 15-16 15s-15-6-16-15z" fill="#fff"/><path d="M104 143c8 8 24 8 32 0" stroke="#7a3b33" stroke-width="2" fill="none"/>
+<ellipse cx="98" cy="111" rx="4.5" ry="5" fill="#2a1d15"/><ellipse cx="142" cy="111" rx="4.5" ry="5" fill="#2a1d15"/><circle cx="99.5" cy="109" r="1.5" fill="#fff"/><circle cx="143.5" cy="109" r="1.5" fill="#fff"/>
+<path d="M86 92c7-5 16-5 24-2M130 90c8-3 17-3 24 2" stroke="${o.cabelo==='careca'||o.cabelo==='raspado'?'#3a2a20':hc}" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M120 112c-3 9-5 13 2 14" stroke="${sd}" stroke-width="3" fill="none" stroke-linecap="round" style="filter:brightness(.85)"/>
+<ellipse cx="88" cy="132" rx="8" ry="5" fill="#ff7a59" opacity=".18"/><ellipse cx="152" cy="132" rx="8" ry="5" fill="#ff7a59" opacity=".18"/>
+${gl}</g></svg>`}
+let AVI=null,AVC=null;
+function openAv(i){AVI=i;AVC={...avDef(),...(PF[i].avatar||{})};drawAv();$('avsheet').hidden=false}
+function drawAv(){$('avprev').innerHTML=avSvg(AVC);
+ const sw=(k,arr)=>arr.map((c,j)=>{const col=Array.isArray(c)?`linear-gradient(135deg,${c[0]},${c[1]})`:c;return `<button class="avsw${AVC[k]===j?' on2':''}" data-av="${k}:${j}" style="background:${col}" aria-label="${k} ${j+1}" aria-pressed="${AVC[k]===j}"></button>`}).join('');
+ const ch=(k,arr)=>arr.map(([v,t])=>`<button class="avch${AVC[k]===v?' on2':''}" data-av="${k}:${v}" aria-pressed="${AVC[k]===v}">${t}</button>`).join('');
+ $('avopts').innerHTML=`<label>Tom de pele</label><div class="avrow">${sw('pele',AVO.pele)}</div>
+ <label>Cabelo</label><div class="avrow">${ch('cabelo',AVO.cabelo)}</div>
+ <label>Cor do cabelo e da barba</label><div class="avrow">${sw('corcab',AVO.corcab)}</div>
+ <label>Barba</label><div class="avrow">${ch('barba',AVO.barba)}</div>
+ <label>Óculos</label><div class="avrow">${ch('oculos',AVO.oculos)}</div>
+ <label>Roupa</label><div class="avrow">${sw('roupa',AVO.roupa)}</div>
+ <label>Fundo</label><div class="avrow">${sw('fundo',AVO.fundo)}</div>`}
+$('avopts').addEventListener('click',ev=>{const b=ev.target.closest('[data-av]');if(!b)return;const [k,v]=b.dataset.av.split(':');AVC[k]=/^\d+$/.test(v)?+v:v;const sc=$('avopts').scrollTop;drawAv();$('avopts').scrollTop=sc});
+$('avrand').onclick=()=>{AVC=avRand();drawAv()};$('avx').onclick=()=>{$('avsheet').hidden=true};
+$('avok').onclick=()=>{const svgTxt=avSvg(AVC),b=new Blob([svgTxt],{type:'image/svg+xml'});PF[AVI]._blob=b;PF[AVI]._prev='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgTxt);PF[AVI].avatar={...AVC};$('avsheet').hidden=true;drawPerfil()};
+
 $('psave').onclick=async()=>{$('psave').disabled=true;
- for(const p of PF){if(p._blob){const path=`casa-${CODE}/avatar-${p.id}-${Date.now().toString(36)}.jpg`;const r=await sb.storage.from('recibos').upload(path,p._blob,{contentType:'image/jpeg'});if(r.error){toast('Não deu para enviar a foto: '+r.error.message);$('psave').disabled=false;return}p.foto=path}}
+ for(const p of PF){if(p._blob){const isSvg=p._blob.type==='image/svg+xml',path=`casa-${CODE}/avatar-${p.id}-${Date.now().toString(36)}.${isSvg?'svg':'jpg'}`;const r=await sb.storage.from('recibos').upload(path,p._blob,{contentType:isSvg?'image/svg+xml':'image/jpeg'});if(r.error){toast('Não deu para enviar a foto: '+r.error.message);$('psave').disabled=false;return}p.foto=path}}
  const pessoas=PF.map(({_blob,_prev,...p})=>({...p,nome:(p.nome||'').trim()||nm(p.id)}));$('psave').disabled=false;$('psheet').hidden=true;
  const cfg=(rowById('cfg')||{}).dados||{};await put('cfg','cfg',{...cfg,pessoas},'Pessoas atualizadas.')};
 document.addEventListener('click',ev=>{const m=ev.target.closest('[data-menu]');if(!m)return;const k=m.dataset.menu;
