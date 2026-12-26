@@ -442,9 +442,9 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 </div></div>
 <div class="sheet" id="pwsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="pwh">
  <span class="dl" style="background:#FFF1CF;color:#7A5200">Premium</span>
- <h3 id="pwh" style="margin-top:8px">Esse recurso é Premium</h3><p class="sm mut" style="margin:0">Com o Premium, a casa de vocês ganha:</p>
+ <h3 id="pwh" style="margin-top:8px">Esse recurso é Premium</h3><p class="sm mut" id="pwsub" style="margin:0">Com o Premium, a casa de vocês ganha:</p>
  <ul class="pwl" id="pwlist"></ul>
- <div class="pwp"><b class="num">R$ 15,90</b><span>por mês, para a casa toda</span></div>
+ <div class="pwp" id="pwp"><b class="num">R$ 15,90</b><span>por mês no Premium, para a casa toda</span><button class="lnk" data-planos="1" style="margin-left:auto">Ver todos os planos</button></div>
  <div id="pwform" hidden>
   <p class="sm mut" style="margin:10px 0 0">As assinaturas abrem em breve. Deixe seu contato e como prefere pagar: avisamos assim que abrir.</p>
   <label for="pwn">Seu nome</label><input id="pwn" autocomplete="name">
@@ -462,6 +462,12 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <label class="fbpub"><input type="checkbox" id="fbpub"> Pode mostrar meu comentário no site do app</label>
  <p class="amsg" id="fbmsg" role="status"></p>
  <div class="bar2"><button class="grow" id="fbc">Agora não</button><button class="pri" id="fbs">Enviar avaliação</button></div>
+</div></div>
+<div class="sheet" id="plsheet" hidden><div class="pan plpan" role="dialog" aria-modal="true" aria-labelledby="plh">
+ <h3 id="plh">Escolha seu plano</h3><p class="sm mut" id="pltrial" style="margin:0 0 6px"></p>
+ <div id="pllist"></div>
+ <p class="sm mut" style="text-align:center;margin:12px 0 0">Um plano vale para a casa toda. Cancele quando quiser.</p>
+ <div class="bar2"><button class="grow" id="plc">Fechar</button></div>
 </div></div>
 <!-- perfil -->
 <div class="sheet" id="psheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="ph">
@@ -635,6 +641,17 @@ main{padding:16px 16px 130px}
 .stars{display:flex;justify-content:center;gap:6px;margin:16px 0 6px}.stars button{width:50px;height:50px;min-height:50px;padding:0;border:0;background:none;color:#DADCE3;display:flex;align-items:center;justify-content:center}.stars button.on{color:#F2B33D!important;background:none!important;border-color:transparent!important;box-shadow:none!important}
 #fbt{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px;font:inherit;background:#F8F9FB;resize:vertical}
 .fbpub{display:flex!important;align-items:center;gap:8px;font-size:14px!important;font-weight:500!important;margin-top:10px!important}.fbpub input{width:20px;height:20px;accent-color:var(--pri)}
+.plpan{max-height:92vh}
+.plc{position:relative;border:1.5px solid var(--line);border-radius:22px;padding:16px;margin-top:12px;background:#fff}
+.plc.top{border:2px solid var(--pri);box-shadow:0 10px 26px rgb(14 138 116/.18);padding-top:26px;margin-top:22px}
+.pltag{position:absolute;top:-12px;left:16px;background:var(--pri);color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 12px}
+.plh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.plh b{font-size:18px;font-weight:800}.plh small{display:block;font-size:13px;color:var(--mut)}
+.plp{text-align:right}.plp b{font-size:22px;letter-spacing:-.02em}.plc.top .plp b{color:var(--prid);font-size:26px}
+.pld{margin:6px 0 0;font-size:12.5px;color:var(--mut)}.pld b{color:var(--prid)}
+.plc ul{list-style:none;padding:0;margin:12px 0;display:grid;gap:7px}.plc li{display:flex;gap:8px;align-items:center;font-size:14px}.plc li svg{color:var(--pri);flex:none}.plc li.no{color:#A0A4B4;text-decoration:line-through}.plc li.no svg{color:#C9CCD6}
+.plg{margin-top:12px;background:#F6F7FA;border-radius:18px;padding:12px 14px}.plg b{font-size:14px}.plg small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.plv{margin-top:10px;background:#FFF1CF;color:#7A5200;border-radius:18px;padding:12px 14px}.plv b{font-size:14px}.plv p{margin:2px 0 0;font-size:13px}
+.pwp{flex-wrap:wrap}
 .pwl{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}.pwl li{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
 .lockc{display:none;background:#fff;border-radius:22px;box-shadow:var(--sh);padding:16px;margin-bottom:12px;cursor:pointer;gap:4px}.lockc b{font-size:16px}.lockc small{color:var(--mut)}
 #v-orc.locked .lockc{display:grid}#v-orc.locked #bal,#v-orc.locked #rlist,#v-orc.locked #addrenda,#v-orc.locked #sglist,#v-orc.locked #projc,#v-orc.locked #simc,#v-orc.locked [data-hq=renda],#v-orc.locked [data-hq=sug],#v-orc.locked [data-hq=proj]{display:none!important}
@@ -1084,7 +1101,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('[data-p]');if(
 });
 $('fab').onclick=()=>{$('fsheet').hidden=false};$('fc').onclick=()=>{$('fsheet').hidden=true};
 $('addconta').onclick=()=>openConta(null);$('addcard').onclick=()=>openCard(null);$('addbuy').onclick=()=>openBuy(null);
-for(const s of ['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet','vsheet','asheet','instsheet','nsheet','avsheet','hsheet','rsheet','esheet','fqsheet','pwsheet','fbsheet'])$(s).addEventListener('click',ev=>{if(ev.target.id===s)$(s).hidden=true});
+for(const s of ['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet','vsheet','asheet','instsheet','nsheet','avsheet','hsheet','rsheet','esheet','fqsheet','pwsheet','fbsheet','plsheet'])$(s).addEventListener('click',ev=>{if(ev.target.id===s)$(s).hidden=true});
 addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('[data-orc],[data-fd]')){ev.preventDefault();ev.target.click();return}if(ev.key==='Escape')['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet','vsheet','asheet','instsheet','nsheet'].forEach(s=>$(s).hidden=true)});
 $('cc').onclick=()=>{$('csheet').hidden=true};$('uc').onclick=()=>{$('usheet').hidden=true};
 $('us').onclick=async()=>{const nome=$('un').value.trim(),v=$('ud').value;if(!nome||!v){toast('Preencha o nome e o vencimento.');return}const id=ed.id||newId('u');$('usheet').hidden=true;const anexo=await upAnexo(id);await put(id,'unica',{nome,valor:parse($('uv').value),venc:v,dono:ed.dono,cat:$('ucat').value,anexo},ed.id?'Conta atualizada.':'Conta única criada.');M=v.slice(0,7);render()};
@@ -1126,6 +1143,29 @@ function shrinkImg(f,m=400){return new Promise(res=>{const img=new Image(),u=URL
 $('plist').addEventListener('change',async ev=>{const i=ev.target.dataset.pfi;if(i===undefined)return;const f=ev.target.files?.[0];if(!f)return;const b=await shrinkImg(f);if(!b){toast('Não deu para ler a foto.');return}PF[+i]._blob=b;PF[+i]._prev=URL.createObjectURL(b);delete PF[+i].avatar;drawPerfil()});
 $('plist').addEventListener('input',ev=>{const i=ev.target.dataset.pfn;if(i!==undefined)PF[+i].nome=ev.target.value});
 $('pclose').onclick=()=>{$('psheet').hidden=true};
+/* ---------- planos ---------- */
+const PLANOS=[
+ {id:'essencial',nome:'Essencial',preco:9.90,sub:'Para começar a se organizar',itens:['Tudo do plano grátis','Ler boleto e recibo pela foto','Notificações no celular','Renda e sobra do mês'],nao:['Posso comprar?','Próximos meses e sugestões','Compartilhar cartão','Divisão pela renda']},
+ {id:'premium',nome:'Premium',preco:15.90,sub:'Tudo para decidir juntos',top:1,itens:['Tudo do Essencial','Posso comprar? (simulador)','Próximos 6 meses e sugestões','Compartilhar cartão com até 3 pessoas','Divisão pela renda']},
+ {id:'familia',nome:'Família',preco:29.90,sub:'Para quem cuida de mais de uma casa',itens:['Tudo do Premium','Até 3 casas na mesma conta','Convidados sem limite','Suporte prioritário no WhatsApp']}];
+const GRATIS=['Contas do mês e avisos no app','Cartões, parcelas e contas fixas','Avatares e mensagem do dia'];
+const dia=v=>brl(v/30).replace('R$ ','R$ ');
+function openPlanos(sel){const pi=planoInfo(),ok=svg('check',16,3),x='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+ $('pllist').innerHTML=PLANOS.map(p=>`<div class="plc${p.top?' top':''}">${p.top?'<span class="pltag">Mais escolhido · melhor custo-benefício</span>':''}
+  <div class="plh"><div><b>${p.nome}</b><small>${p.sub}</small></div><div class="plp"><b class="num">${brl(p.preco)}</b><small>por mês</small></div></div>
+  <p class="pld">${dia(p.preco)} por dia${p.id==='premium'?' · <b>R$ 6,00 a mais que o Essencial e leva 4 recursos a mais</b>':p.id==='familia'?' · para mais de uma casa':''}</p>
+  <ul>${p.itens.map(t=>`<li>${ok}${esc(t)}</li>`).join('')}${(p.nao||[]).map(t=>`<li class="no">${x}${esc(t)}</li>`).join('')}</ul>
+  <button class="${p.top?'pri':'soft2'} wide" data-plq="${p.id}">${p.top?'Quero o Premium':'Escolher '+p.nome}</button></div>`).join('')
+  +`<div class="plg"><b>Grátis para sempre</b><small>${GRATIS.join(' · ')}</small></div>
+  <div class="plv"><b>Vale a pena?</b><p>Uma multa de 2% em uma conta de R$ 800 já custa R$ 16. Evitar um único atraso por mês já paga o Premium.</p></div>`;
+ $('pltrial').innerHTML=pi.p==='teste'&&pi.ok?`Você está no teste grátis do Premium: faltam ${pi.dias} dia${pi.dias===1?'':'s'}.`:pi.p==='gratis'||(pi.p==='teste'&&!pi.ok)?'Seu teste acabou. Escolha um plano para continuar com os recursos.':'Experimente o Premium grátis por 14 dias, sem cartão.';
+ $('plsheet').hidden=false;if(sel)setTimeout(()=>{const b=document.querySelector(`[data-plq="${sel}"]`);if(b)b.scrollIntoView({block:'center'})},60)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-plq]');if(b){$('plsheet').hidden=true;PWPLANO=b.dataset.plq;openInteresse();return}if(ev.target.closest('[data-planos]'))openPlanos()});
+$('plc').onclick=()=>{$('plsheet').hidden=true};
+let PWPLANO='premium';
+const PWP0=$('pwp').innerHTML;
+function openInteresse(){const p=PLANOS.find(x=>x.id===PWPLANO)||PLANOS[1];$('pwh').textContent=`Plano ${p.nome}`;$('pwsub').hidden=true;$('pwp').innerHTML=`<b class="num">${brl(p.preco)}</b><span>por mês, para a casa toda</span><button class="lnk" data-planos="1" style="margin-left:auto">Trocar plano</button>`;$('pwlist').innerHTML='';$('pwsheet').hidden=false;$('pwform').hidden=true;$('pwgo').click()}
+
 /* ---------- Planejar: abas e simulador ---------- */
 let PSEG=ls.get('cc-pseg')||'comprar';
 function showPseg(k){PSEG=k;ls.set('cc-pseg',k);['comprar','mes','futuro'].forEach(j=>$('ps-'+j).hidden=j!==k);document.querySelectorAll('[data-pseg]').forEach(b=>b.setAttribute('aria-selected',b.dataset.pseg===k))}
@@ -1221,15 +1261,15 @@ const isPrem=()=>planoInfo().ok;
 function gate(fn){if(isPrem())return fn();$('pwlist').innerHTML=PREM_LIST.map(([t,i])=>`<li><span class="ico" style="background:#DDF5EE;color:#0B6E5D;width:34px;height:34px;border-radius:11px">${svg(i,18)}</span>${t}</li>`).join('');$('pwsheet').hidden=false}
 function drawPlano(){const e=$('plano');if(!e)return;const pi=planoInfo();
  const t={demo:['Demonstração','Todos os recursos liberados para testar.'],vitalicio:['Acesso total','Todos os recursos, para sempre.'],premium:['Premium','Todos os recursos liberados.'],antigo:['Acesso total','Todos os recursos liberados durante os testes.'],teste:[pi.ok?`Teste grátis · ${pi.dias} dia${pi.dias===1?'':'s'}`:'Teste encerrado',pi.ok?'Todos os recursos liberados até o fim do teste.':'Os recursos Premium ficaram bloqueados.'],gratis:['Plano grátis','Contas, cartões e lembretes. Recursos Premium bloqueados.']}[pi.p];
- e.innerHTML=`<div class="li" style="cursor:default"><span class="ico" style="background:${pi.ok?'#0E8A74':'#EEF0F4'};color:${pi.ok?'#fff':'#5C6177'}">${svg('check',20,2.2)}</span><span class="tx"><b>${t[0]}</b><small>${t[1]}</small></span>${pi.ok?'':'<button class="pri" data-pw="1" style="min-height:38px;padding:0 14px;font-size:13px">Ver Premium</button>'}</div>`}
+ e.innerHTML=`<div class="li" style="cursor:default"><span class="ico" style="background:${pi.ok?'#0E8A74':'#EEF0F4'};color:${pi.ok?'#fff':'#5C6177'}">${svg('check',20,2.2)}</span><span class="tx"><b>${t[0]}</b><small>${t[1]}</small></span><button class="${pi.ok?'soft':'pri'}" data-planos="1" style="min-height:38px;padding:0 14px;font-size:13px">Planos</button></div>`}
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-pw]'))gate(()=>{})});
 
-$('pwc').onclick=()=>{$('pwsheet').hidden=true;$('pwform').hidden=true;$('pwgo').textContent='Quero assinar'};
+$('pwc').onclick=()=>{$('pwsheet').hidden=true;$('pwform').hidden=true;$('pwgo').textContent='Quero assinar';$('pwh').textContent='Esse recurso é Premium';$('pwsub').hidden=false;$('pwp').innerHTML=PWP0;PWPLANO='premium'};
 let PWPG='pix';$('pwpg').addEventListener('click',ev=>{const b=ev.target.closest('[data-pg]');if(!b)return;PWPG=b.dataset.pg;$('pwpg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
 $('pwgo').onclick=async()=>{if($('pwform').hidden){$('pwform').hidden=false;$('pwgo').textContent='Enviar';if(!$('pwn').value)$('pwn').value=nm(EU)||'';$('pwct').value=$('pwct').value||(USER&&USER.email)||'';$('pwct').focus();return}
  const nome=$('pwn').value.trim(),ct=$('pwct').value.trim();if(!nome||ct.length<6){$('pwmsg').className='amsg err';$('pwmsg').textContent='Preencha seu nome e um WhatsApp ou e-mail.';return}
- $('pwgo').disabled=true;let ok=true;if(CODE!=='demo'){const c=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});const r=await c.from('casa_interesse').insert({viagem:CODE,nome,contato:ct,pagamento:PWPG,plano:'mensal 15,90',origem:CODE==='demo'?'demo':'app'});ok=!r.error}
- else{const c=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});const r=await c.from('casa_interesse').insert({viagem:'demo',nome,contato:ct,pagamento:PWPG,plano:'mensal 15,90',origem:'demo'});ok=!r.error}
+ $('pwgo').disabled=true;let ok=true;if(CODE!=='demo'){const c=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});const r=await c.from('casa_interesse').insert({viagem:CODE,nome,contato:ct,pagamento:PWPG,plano:(PLANOS.find(x=>x.id===PWPLANO)||PLANOS[1]).nome+' '+brl((PLANOS.find(x=>x.id===PWPLANO)||PLANOS[1]).preco),origem:'app'});ok=!r.error}
+ else{const c=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});const r=await c.from('casa_interesse').insert({viagem:'demo',nome,contato:ct,pagamento:PWPG,plano:(PLANOS.find(x=>x.id===PWPLANO)||PLANOS[1]).nome+' '+brl((PLANOS.find(x=>x.id===PWPLANO)||PLANOS[1]).preco),origem:'demo'});ok=!r.error}
  $('pwgo').disabled=false;if(!ok){$('pwmsg').className='amsg err';$('pwmsg').textContent='Não deu para enviar agora. Tente de novo em instantes.';return}
  ls.set('cc-quer-premium','1');$('pwsheet').hidden=true;$('pwform').hidden=true;$('pwgo').textContent='Quero assinar';toast('Recebemos! Vamos te chamar assim que o Premium abrir.')};
 $('wdemo').onclick=()=>{location.hash='demo';location.reload()};
@@ -1265,6 +1305,7 @@ const FAQ=[
  ['Para que serve a renda?','Para o app mostrar quanto sobra no mês, quanto cada um compromete da renda e quanto dá para parcelar sem apertar.'],
  ['Como instalo o app no celular?','No Perfil, toque em “Instalar o app no celular”. No iPhone: Safari → Compartilhar → Adicionar à Tela de Início.'],
  ['Esqueci a senha. E agora?','Na tela de entrar, escreva seu e-mail e toque em “Esqueci a senha”. Chega um link para criar uma nova.'],
+ ['Quanto custa?','Tem um plano grátis para sempre e três planos pagos: Essencial (R$ 9,90), Premium (R$ 15,90) e Família (R$ 29,90) por mês, para a casa toda. Toda casa nova começa com 14 dias grátis do Premium, sem cartão.'],
  ['Meus dados estão seguros?','O app está em fase de teste. Os dados ficam guardados na nuvem e só abre quem tem o link da casa ou uma conta ligada a ela. Não compartilhe o link da casa com quem não mora com vocês; para gente de fora, use o compartilhamento de cartão.']];
 function openFaq(){$('fqlist').innerHTML=FAQ.map(([q,a])=>`<details class="fq"><summary>${esc(q)}${svg('right',16,2)}</summary><p>${esc(a)}</p></details>`).join('');$('fqsheet').hidden=false}
 $('fqc').onclick=()=>{$('fqsheet').hidden=true};$('fqtour').onclick=()=>{$('fqsheet').hidden=true;openTour()};
@@ -1516,7 +1557,7 @@ $('wcreate').onclick=async()=>{const a=$('n1').value.trim(),b=$('n2').value.trim
  if(!window.supabase){$('codemsg').textContent='Não carregou. Confira a internet.';return}
  const code=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
  const c=window.supabase.createClient(SB_URL,SB_KEY,{global:{headers:{'x-viagem':code}},auth:{persistSession:false}});
- $('wcreate').disabled=true;const r=await c.from('casa').insert({viagem:code,id:'cfg',tipo:'cfg',dados:{pessoas:[{id:'P',nome:a},{id:'Q',nome:b}],plano:'teste',teste_ate:ymd(new Date(Date.now()+30*864e5)),criado_em:new Date().toISOString()},atualizado_em:new Date().toISOString()});$('wcreate').disabled=false;
+ $('wcreate').disabled=true;const r=await c.from('casa').insert({viagem:code,id:'cfg',tipo:'cfg',dados:{pessoas:[{id:'P',nome:a},{id:'Q',nome:b}],plano:'teste',teste_ate:ymd(new Date(Date.now()+14*864e5)),criado_em:new Date().toISOString()},atualizado_em:new Date().toISOString()});$('wcreate').disabled=false;
  if(r.error){$('codemsg').textContent='Não deu para criar: '+r.error.message;return}
  if(USER){try{await au.from('casa_membros').insert({user_id:USER.id,viagem:code,nome:a})}catch{}}
  ls.set('cc-eu','P');ls.set('cc-tab','mes');ls.set('cc-code',code);location.hash=code;location.reload()};
