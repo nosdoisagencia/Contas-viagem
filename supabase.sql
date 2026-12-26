@@ -201,3 +201,31 @@ drop policy if exists push_da_casa on public.casa_push;
 create policy push_da_casa on public.casa_push for all to anon, authenticated
   using (viagem = public.codigo_viagem()) with check (viagem = public.codigo_viagem());
 grant select, insert, update, delete on public.casa_push to anon, authenticated;
+
+-- Contas da casa: interessados no Premium (formulário do app). Só recebe; ninguém de fora consegue ler.
+create table if not exists public.casa_interesse (
+  id bigserial primary key,
+  criado_em timestamptz default now(),
+  viagem text, nome text not null, contato text not null,
+  pagamento text, plano text, origem text
+);
+alter table public.casa_interesse enable row level security;
+drop policy if exists interesse_insere on public.casa_interesse;
+create policy interesse_insere on public.casa_interesse for insert to anon, authenticated
+  with check (length(nome) between 1 and 80 and length(contato) between 6 and 120);
+grant insert on public.casa_interesse to anon, authenticated;
+grant usage, select on sequence public.casa_interesse_id_seq to anon, authenticated;
+
+-- Contas da casa: avaliações e comentários. Só recebe; ninguém de fora consegue ler.
+create table if not exists public.casa_feedback (
+  id bigserial primary key,
+  criado_em timestamptz default now(),
+  viagem text, nota int not null check (nota between 1 and 5),
+  comentario text, nome text, publico boolean default false, origem text
+);
+alter table public.casa_feedback enable row level security;
+drop policy if exists feedback_insere on public.casa_feedback;
+create policy feedback_insere on public.casa_feedback for insert to anon, authenticated
+  with check (coalesce(length(comentario), 0) <= 600);
+grant insert on public.casa_feedback to anon, authenticated;
+grant usage, select on sequence public.casa_feedback_id_seq to anon, authenticated;

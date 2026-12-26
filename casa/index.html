@@ -258,6 +258,7 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
  <div class="card list"><label class="li" for="diapref" style="margin:0"><span class="ico" style="background:#E9E3FF;color:#4B3A99"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span><span class="tx"><b>No início do app</b><small>Dicas com as contas de vocês, versículos e frases</small></span><select id="diapref" class="dsel"><option value="tudo">Tudo</option><option value="dica">Só dicas</option><option value="verso">Só versículos</option><option value="off">Desligado</option></select></label></div>
  <h2 class="sl">Ajuda</h2>
  <div class="card list"><button class="li" data-faq="1"><span class="ico" style="background:#E3ECFA;color:#1F4FA8"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span><span class="tx"><b>Perguntas frequentes</b><small>Como usar cada parte do app</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+ <button class="li" data-fb="1"><span class="ico" style="background:#FFF1CF;color:#7A5200"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></span><span class="tx"><b>Avaliar o app</b><small>Dê sua nota e conte o que achou</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
  <button class="li" data-tour="1"><span class="ico" style="background:#DDF5EE;color:#0B6E5D"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16l13-8z"/></svg></span><span class="tx"><b>Ver a introdução</b><small>O passo a passo de 30 segundos</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
  <button class="ghost wide" data-menu="quem"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>Trocar quem sou eu</button>
  <p class="ver">Versão de teste · os dados ficam salvos na nuvem</p>
@@ -430,8 +431,24 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <span class="dl" style="background:#FFF1CF;color:#7A5200">Premium</span>
  <h3 id="pwh" style="margin-top:8px">Esse recurso é Premium</h3><p class="sm mut" style="margin:0">Com o Premium, a casa de vocês ganha:</p>
  <ul class="pwl" id="pwlist"></ul>
- <p class="sm mut">A assinatura vai abrir em breve. Quer ser avisado quando lançar?</p>
- <div class="bar2"><button class="grow" id="pwc">Agora não</button><button class="pri" id="pwgo">Quero ser avisado</button></div>
+ <div class="pwp"><b class="num">R$ 15,90</b><span>por mês, para a casa toda</span></div>
+ <div id="pwform" hidden>
+  <p class="sm mut" style="margin:10px 0 0">As assinaturas abrem em breve. Deixe seu contato e como prefere pagar: avisamos assim que abrir.</p>
+  <label for="pwn">Seu nome</label><input id="pwn" autocomplete="name">
+  <label for="pwct">WhatsApp ou e-mail</label><input id="pwct" autocomplete="email" placeholder="(92) 9… ou voce@email.com">
+  <label>Como prefere pagar</label><div class="chips" id="pwpg"><button type="button" data-pg="pix" class="on">Pix</button><button type="button" data-pg="cartao">Cartão de crédito</button><button type="button" data-pg="boleto">Boleto</button></div>
+  <p class="amsg" id="pwmsg" role="status"></p>
+ </div>
+ <div class="bar2"><button class="grow" id="pwc">Agora não</button><button class="pri" id="pwgo">Quero assinar</button></div>
+</div></div>
+<div class="sheet" id="fbsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="fbh">
+ <h3 id="fbh">O que você está achando?</h3><p class="sm mut" style="margin:0">Sua opinião ajuda a deixar o app melhor para todo mundo.</p>
+ <div class="stars" id="fbstars" role="radiogroup" aria-label="Nota"><button type="button" role="radio" aria-checked="false" aria-label="1 estrela" data-st="1"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg></button><button type="button" role="radio" aria-checked="false" aria-label="2 estrelas" data-st="2"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg></button><button type="button" role="radio" aria-checked="false" aria-label="3 estrelas" data-st="3"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg></button><button type="button" role="radio" aria-checked="false" aria-label="4 estrelas" data-st="4"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg></button><button type="button" role="radio" aria-checked="false" aria-label="5 estrelas" data-st="5"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg></button></div>
+ <p class="sm" id="fbst" style="text-align:center;margin:0;color:var(--mut);min-height:20px"></p>
+ <label for="fbt">Comentário</label><textarea id="fbt" rows="3" maxlength="600" placeholder="Do que você mais gostou? O que está faltando?"></textarea>
+ <label class="fbpub"><input type="checkbox" id="fbpub"> Pode mostrar meu comentário no site do app</label>
+ <p class="amsg" id="fbmsg" role="status"></p>
+ <div class="bar2"><button class="grow" id="fbc">Agora não</button><button class="pri" id="fbs">Enviar avaliação</button></div>
 </div></div>
 <!-- perfil -->
 <div class="sheet" id="psheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="ph">
@@ -591,6 +608,10 @@ main{padding:16px 16px 130px}
 .nsg{margin:18px 2px 6px;font-size:13px;color:var(--mut)}
 .demobar{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:10px;justify-content:space-between;background:#1B1D2A;color:#fff;padding:8px 12px 8px 16px;font-size:13px}
 .demobar button{min-height:34px;padding:0 12px;font-size:12.5px;border:0;background:#7FE3CE;color:#0B3B32;border-radius:999px;flex:none}
+.pwp{display:flex;align-items:baseline;gap:8px;background:#E9F7F2;border-radius:16px;padding:12px 14px}.pwp b{font-size:26px;font-weight:800;color:var(--prid);letter-spacing:-.02em}.pwp span{color:var(--mut);font-size:14px}
+.stars{display:flex;justify-content:center;gap:6px;margin:16px 0 6px}.stars button{width:50px;height:50px;min-height:50px;padding:0;border:0;background:none;color:#DADCE3;display:flex;align-items:center;justify-content:center}.stars button.on{color:#F2B33D!important;background:none!important;border-color:transparent!important;box-shadow:none!important}
+#fbt{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px;font:inherit;background:#F8F9FB;resize:vertical}
+.fbpub{display:flex!important;align-items:center;gap:8px;font-size:14px!important;font-weight:500!important;margin-top:10px!important}.fbpub input{width:20px;height:20px;accent-color:var(--pri)}
 .pwl{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}.pwl li{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
 .lockc{display:none;background:#fff;border-radius:22px;box-shadow:var(--sh);padding:16px;margin-bottom:12px;cursor:pointer;gap:4px}.lockc b{font-size:16px}.lockc small{color:var(--mut)}
 #v-orc.locked .lockc{display:grid}#v-orc.locked #bal,#v-orc.locked #rlist,#v-orc.locked #addrenda,#v-orc.locked #sglist,#v-orc.locked #projc,#v-orc.locked [data-hq=renda],#v-orc.locked [data-hq=sug],#v-orc.locked [data-hq=proj]{display:none!important}
@@ -799,7 +820,7 @@ function render(){
  const gs=of('gasto').filter(g=>g.data.slice(0,7)===M&&!g.cartao&&(!FM.cat||g.cat===FM.cat)&&(!FM.dono||g.quem===FM.dono||g.quem==='A')).sort((a,b)=>b.data.localeCompare(a.data));
  $('gbox').hidden=!gs.length&&!!act;
  $('glist').innerHTML=gs.length?gs.map(g=>`<div class="row" data-gasto="${esc(g.id)}" style="cursor:pointer">${ic(g.cat)}<span class="t"><b>${esc(g.desc)}</b><span>${fdia(new Date(g.data+'T12:00'))} · ${esc(g.cat)} · ${g.cartao?'cartão '+esc((of('cartao').find(k=>k.id===g.cartao)||{}).nome||''):'à vista / Pix'}</span></span><b class="num">${brl(g.valor)}</b></div>`).join(''):'<p class="empty">Nenhum gasto avulso. Toque no + para lançar.</p>';
- renderCards();renderOrc();renderRenda();renderSug();drawPlano();renderContas();renderFixas();{const t=rendaTot(M);$('divpref').value=divMode();$('divtxt').textContent=divMode()==='renda'&&t?P.map(p=>`${p.nome.split(' ')[0]} ${Math.round(rendaDe(p.id,M)/t*100)}%`).join(' · '):'Meio a meio entre vocês'}showSeg(SEG);drawAcct();updInstall();if(!window.__push){window.__push=1;drawPush()}if(!window.__dia){window.__dia=1;drawDia();if(!ls.get('cc-tour'))setTimeout(openTour,500)}$('diapref').value=ls.get('cc-dia')||'tudo';
+ renderCards();renderOrc();renderRenda();renderSug();drawPlano();renderContas();renderFixas();{const t=rendaTot(M);$('divpref').value=divMode();$('divtxt').textContent=divMode()==='renda'&&t?P.map(p=>`${p.nome.split(' ')[0]} ${Math.round(rendaDe(p.id,M)/t*100)}%`).join(' · '):'Meio a meio entre vocês'}showSeg(SEG);drawAcct();updInstall();if(!window.__push){window.__push=1;drawPush()}if(!window.__dia){window.__dia=1;drawDia();if(!ls.get('cc-tour'))setTimeout(openTour,500);else if(!ls.get('cc-fb-ask')&&+(ls.get('cc-visits')||0)>=6)setTimeout(()=>{if(document.querySelectorAll('.sheet:not([hidden])').length===0)openFb()},4000)}$('diapref').value=ls.get('cc-dia')||'tudo';
 }
 const CCOL=[['#820ad1','#4b0a82'],['#ec7000','#a84b00'],['#1f4fa8','#0b2558'],['#0f766e','#134e4a'],['#334155','#0f172a'],['#be123c','#7f1d1d'],['#a16207','#713f12']];
 const cDefault=k=>/nubank|nu\b/i.test(k.nome)?0:/azul/i.test(k.nome)?2:/ita[uú]/i.test(k.nome)?1:/brenno/i.test(k.nome)?4:3;
@@ -1040,7 +1061,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('[data-p]');if(
 });
 $('fab').onclick=()=>{$('fsheet').hidden=false};$('fc').onclick=()=>{$('fsheet').hidden=true};
 $('addconta').onclick=()=>openConta(null);$('addcard').onclick=()=>openCard(null);$('addbuy').onclick=()=>openBuy(null);
-for(const s of ['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet','vsheet','asheet','instsheet','nsheet','avsheet','hsheet','rsheet','esheet','fqsheet'])$(s).addEventListener('click',ev=>{if(ev.target.id===s)$(s).hidden=true});
+for(const s of ['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet','vsheet','asheet','instsheet','nsheet','avsheet','hsheet','rsheet','esheet','fqsheet','pwsheet','fbsheet'])$(s).addEventListener('click',ev=>{if(ev.target.id===s)$(s).hidden=true});
 addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('[data-orc],[data-fd]')){ev.preventDefault();ev.target.click();return}if(ev.key==='Escape')['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet','vsheet','asheet','instsheet','nsheet'].forEach(s=>$(s).hidden=true)});
 $('cc').onclick=()=>{$('csheet').hidden=true};$('uc').onclick=()=>{$('usheet').hidden=true};
 $('us').onclick=async()=>{const nome=$('un').value.trim(),v=$('ud').value;if(!nome||!v){toast('Preencha o nome e o vencimento.');return}const id=ed.id||newId('u');$('usheet').hidden=true;const anexo=await upAnexo(id);await put(id,'unica',{nome,valor:parse($('uv').value),venc:v,dono:ed.dono,cat:$('ucat').value,anexo},ed.id?'Conta atualizada.':'Conta única criada.');M=v.slice(0,7);render()};
@@ -1082,6 +1103,17 @@ function shrinkImg(f,m=400){return new Promise(res=>{const img=new Image(),u=URL
 $('plist').addEventListener('change',async ev=>{const i=ev.target.dataset.pfi;if(i===undefined)return;const f=ev.target.files?.[0];if(!f)return;const b=await shrinkImg(f);if(!b){toast('Não deu para ler a foto.');return}PF[+i]._blob=b;PF[+i]._prev=URL.createObjectURL(b);delete PF[+i].avatar;drawPerfil()});
 $('plist').addEventListener('input',ev=>{const i=ev.target.dataset.pfn;if(i!==undefined)PF[+i].nome=ev.target.value});
 $('pclose').onclick=()=>{$('psheet').hidden=true};
+/* ---------- avaliação ---------- */
+let FBN=0;const FBL=['','Não gostei','Pode melhorar','Bom','Muito bom','Amei!'];
+function setStars(n){FBN=n;$('fbstars').querySelectorAll('[data-st]').forEach(b=>{const on=+b.dataset.st<=n;b.classList.toggle('on',on);b.setAttribute('aria-checked',String(+b.dataset.st===n))});$('fbst').textContent=FBL[n]||'';$('fbt').placeholder=n&&n<=3?'O que podemos melhorar?':'Do que você mais gostou? O que está faltando?'}
+function openFb(){setStars(0);$('fbt').value='';$('fbpub').checked=false;$('fbmsg').textContent='';$('fbsheet').hidden=false}
+$('fbstars').addEventListener('click',ev=>{const b=ev.target.closest('[data-st]');if(b)setStars(+b.dataset.st)});
+$('fbc').onclick=()=>{$('fbsheet').hidden=true;ls.set('cc-fb-ask','x')};
+$('fbs').onclick=async()=>{if(!FBN){$('fbmsg').className='amsg err';$('fbmsg').textContent='Escolha de 1 a 5 estrelas.';return}$('fbs').disabled=true;
+ const c=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});const r=await c.from('casa_feedback').insert({viagem:CODE,nota:FBN,comentario:$('fbt').value.trim()||null,nome:(nm(EU)||'').split(' ')[0]||null,publico:$('fbpub').checked,origem:CODE==='demo'?'demo':'app'});$('fbs').disabled=false;
+ if(r.error){$('fbmsg').className='amsg err';$('fbmsg').textContent='Não deu para enviar agora. Tente de novo em instantes.';return}
+ ls.set('cc-fb-ask','ok');$('fbsheet').hidden=true;toast(FBN>=4?'Obrigado pela avaliação!':'Obrigado! Vamos usar sua opinião para melhorar.')};
+document.addEventListener('click',ev=>{if(ev.target.closest('[data-fb]'))openFb()});
 /* ---------- notificações no celular ---------- */
 const VAPID='BAj7voE9STcXq3o1lNAxaIjhELcNjb59tsxghZOHpm6tfoV3qMt-BL5VD_SyujD7janOv5o6kkd9K3uOWwm1cuc';
 const avisar=b=>{if(CODE==='demo')return;fetch(SB_URL+'/functions/v1/avisos',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify({viagem:CODE,...b})}).catch(()=>{})};
@@ -1143,7 +1175,14 @@ function drawPlano(){const e=$('plano');if(!e)return;const pi=planoInfo();
  e.innerHTML=`<div class="li" style="cursor:default"><span class="ico" style="background:${pi.ok?'#0E8A74':'#EEF0F4'};color:${pi.ok?'#fff':'#5C6177'}">${svg('check',20,2.2)}</span><span class="tx"><b>${t[0]}</b><small>${t[1]}</small></span>${pi.ok?'':'<button class="pri" data-pw="1" style="min-height:38px;padding:0 14px;font-size:13px">Ver Premium</button>'}</div>`}
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-pw]'))gate(()=>{})});
 
-$('pwc').onclick=()=>{$('pwsheet').hidden=true};$('pwgo').onclick=()=>{ls.set('cc-quer-premium','1');$('pwsheet').hidden=true;toast('Anotado! Você vai ser avisado quando o Premium abrir.')};
+$('pwc').onclick=()=>{$('pwsheet').hidden=true;$('pwform').hidden=true;$('pwgo').textContent='Quero assinar'};
+let PWPG='pix';$('pwpg').addEventListener('click',ev=>{const b=ev.target.closest('[data-pg]');if(!b)return;PWPG=b.dataset.pg;$('pwpg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+$('pwgo').onclick=async()=>{if($('pwform').hidden){$('pwform').hidden=false;$('pwgo').textContent='Enviar';if(!$('pwn').value)$('pwn').value=nm(EU)||'';$('pwct').value=$('pwct').value||(USER&&USER.email)||'';$('pwct').focus();return}
+ const nome=$('pwn').value.trim(),ct=$('pwct').value.trim();if(!nome||ct.length<6){$('pwmsg').className='amsg err';$('pwmsg').textContent='Preencha seu nome e um WhatsApp ou e-mail.';return}
+ $('pwgo').disabled=true;let ok=true;if(CODE!=='demo'){const c=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});const r=await c.from('casa_interesse').insert({viagem:CODE,nome,contato:ct,pagamento:PWPG,plano:'mensal 15,90',origem:CODE==='demo'?'demo':'app'});ok=!r.error}
+ else{const c=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});const r=await c.from('casa_interesse').insert({viagem:'demo',nome,contato:ct,pagamento:PWPG,plano:'mensal 15,90',origem:'demo'});ok=!r.error}
+ $('pwgo').disabled=false;if(!ok){$('pwmsg').className='amsg err';$('pwmsg').textContent='Não deu para enviar agora. Tente de novo em instantes.';return}
+ ls.set('cc-quer-premium','1');$('pwsheet').hidden=true;$('pwform').hidden=true;$('pwgo').textContent='Quero assinar';toast('Recebemos! Vamos te chamar assim que o Premium abrir.')};
 $('wdemo').onclick=()=>{location.hash='demo';location.reload()};
 /* ---------- introdução e perguntas frequentes ---------- */
 const TOUR=[

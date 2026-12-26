@@ -62,7 +62,7 @@ Deno.serve(async (req) => {
   if (modo === "diario") {
     if (req.headers.get("x-cron") !== Deno.env.get("CRON_SECRET")) return json({ erro: "não autorizado" }, 401);
     const { data: subs } = await sb.from("casa_push").select("viagem");
-    const casas = [...new Set((subs || []).map((s: any) => String(s.viagem)))];
+    const casas: string[] = Array.from(new Set((subs || []).map((s: any) => String(s.viagem))));
     let enviados = 0;
     for (const v of casas) {
       const { data: rows } = await sb.from("casa").select("id,tipo,dados").eq("viagem", v);
