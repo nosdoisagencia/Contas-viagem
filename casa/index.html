@@ -98,6 +98,24 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
 .bud .bt{height:10px;background:var(--bg);border-radius:5px;overflow:hidden;margin-top:6px}.bud .bt i{display:block;height:100%;border-radius:5px}
 .bud small{color:var(--mut);font-size:13px}
 .hist{display:flex;align-items:flex-end;gap:8px;height:150px;padding:8px 16px 4px}.hist div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;cursor:pointer}.hist .b{width:100%;max-width:36px;background:#d7dedd;border-radius:8px 8px 4px 4px;position:relative;overflow:hidden;min-height:4px}.hist .b i{position:absolute;left:0;right:0;bottom:0;background:var(--g)}.hist .cur .b{outline:2px solid var(--pri)}.hist small{font-size:11px;color:var(--mut);font-weight:700}.hist em{font-style:normal;font-size:10px;color:var(--mut)}
+.ccard{overflow:hidden;padding:0 0 4px}
+.cc{position:relative;margin:12px;border-radius:18px;padding:16px 16px 14px;color:#fff;min-height:190px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 24px rgb(0 0 0/.18);overflow:hidden}
+.cc::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgb(255 255 255/.10)}
+.cc::before{content:"";position:absolute;right:30px;bottom:-90px;width:220px;height:220px;border-radius:50%;background:rgb(255 255 255/.06)}
+.cc-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.cc-name{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.cc-logo{width:64px;height:34px;background-size:contain;background-repeat:no-repeat;background-position:right center}
+.cc-chip{width:40px;height:30px;border-radius:6px;background:linear-gradient(135deg,#f5d98b,#c9a04a);position:relative;z-index:1}
+.cc-chip::after{content:"";position:absolute;inset:7px 0;border-top:1px solid rgb(0 0 0/.25);border-bottom:1px solid rgb(0 0 0/.25)}
+.cc-mid{position:relative;z-index:1}.cc-mid span{display:block;font-size:12px;opacity:.85}.cc-mid b{font-size:28px;font-weight:800;line-height:1.1}
+.cc-lim{height:6px;background:rgb(255 255 255/.25);border-radius:3px;overflow:hidden;position:relative;z-index:1}.cc-lim i{display:block;height:100%;background:#fff}
+.cc-ls{font-size:11px;opacity:.85;position:relative;z-index:1}
+.cc-bot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:600;position:relative;z-index:1;margin-top:auto;flex-wrap:wrap}
+.cc-bot .av.xs{border:1px solid #fff}
+.cc-st{background:rgb(255 255 255/.2);padding:2px 8px;border-radius:999px;font-size:12px}.cc-st.late{background:#fee2e2;color:#b91c1c}.cc-st.soon{background:#fef3c7;color:#92400e}.cc-st.ok{background:#dcfce7;color:#15803d}
+.cc-edit{position:absolute;right:12px;top:46px;z-index:2;min-height:32px;padding:0 10px;font-size:12px;background:rgb(255 255 255/.2);color:#fff;border:0;border-radius:999px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:40px;height:40px;min-height:40px;border-radius:12px;padding:0;border:3px solid transparent}.sw button.sel{outline:3px solid var(--ink);outline-offset:2px}
+.fglyph{display:inline-block;width:16px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:4px}
 .sub{font-size:13px;color:var(--mut);padding:0 16px 10px;margin:0}
 .filt{display:grid;gap:8px;margin-bottom:12px}
 .hs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.hs::-webkit-scrollbar{display:none}
@@ -223,6 +241,9 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <label for="kn">Nome do cartão</label><input id="kn" placeholder="Ex.: Nubank, Itaú">
  <div class="g2"><div><label for="kd">Fatura vence dia</label><select id="kd"></select></div><div><label for="kl">Limite (opcional)</label><input id="kl" inputmode="decimal"></div></div>
  <label>De quem é</label><div class="chips" id="kdono"></div>
+ <label>Cor do cartão</label><div class="sw" id="kcor"></div>
+ <label>Logo ou foto do cartão (opcional)</label><div style="display:flex;gap:10px;align-items:center"><span id="kimgp" class="cc-logo" style="width:80px;height:44px;border:1px dashed var(--line);border-radius:8px;background-position:center"></span><label class="upl" for="kimg" style="flex:1;margin:0">Escolher imagem</label><input type="file" id="kimg" accept="image/*" hidden><button type="button" id="kimgx" style="min-height:40px">Tirar</button></div>
+ <div class="hint">Use a imagem que você tiver do seu cartão. Ela fica guardada só no app de vocês.</div>
  <div class="bar2"><button class="del grow" id="kx">Excluir</button><button id="kc">Cancelar</button><button class="pri" id="ks">Salvar</button></div>
 </div></div>
 <!-- compra parcelada -->
@@ -378,7 +399,7 @@ function render(){
  const act=FM.st||FM.cat||FM.dono;
  $('fsum').innerHTML=act?`${vis.length} de ${its.length} contas · <b class="num">${brl(vis.reduce((a,x)=>a+(+x.valor||0)*(FM.dono?share(x,FM.dono):1),0))}</b>${FM.dono?' (parte de '+esc(nm(FM.dono))+')':''} <button class="lnk" data-fclr="1">limpar filtros</button>`:'';
  const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
- const row=x=>{const i=its.indexOf(x),[cl,txt]=statusOf(x);return `<div class="it${x.pago?' paid':''}"><span class="db ${cl}" data-open="${i}"><b>${String(x.due.getDate()).padStart(2,'0')}</b><small>${MES[x.due.getMonth()]}</small></span><span class="t" data-open="${i}"><b>${esc(x.nome)}</b><span>${av(x.dono,'xs')} ${esc(nm(x.dono))} · ${x.pago?`paga${x.pago_em?' em '+fdia(new Date(x.pago_em)):''}`:txt}${x.valor==null?' · <b style="color:var(--a)">informar valor</b>':''}</span></span><span class="r" data-open="${i}"><b class="num">${x.valor!=null?brl(x.valor):'—'}</b></span><button class="ck" data-pay="${i}" aria-pressed="${x.pago}" aria-label="${x.pago?'Desmarcar':'Marcar'} ${esc(x.nome)} como paga">${x.pago?'✓':''}</button></div>`};
+ const row=x=>{const i=its.indexOf(x),[cl,txt]=statusOf(x);return `<div class="it${x.pago?' paid':''}"><span class="db ${cl}" data-open="${i}"><b>${String(x.due.getDate()).padStart(2,'0')}</b><small>${MES[x.due.getMonth()]}</small></span><span class="t" data-open="${i}"><b>${x.kind==='fatura'?`<i class="fglyph" style="${ccBg(x.ref)}"></i>`:''}${esc(x.nome)}</b><span>${av(x.dono,'xs')} ${esc(nm(x.dono))} · ${x.pago?`paga${x.pago_em?' em '+fdia(new Date(x.pago_em)):''}`:txt}${x.valor==null?' · <b style="color:var(--a)">informar valor</b>':''}</span></span><span class="r" data-open="${i}"><b class="num">${x.valor!=null?brl(x.valor):'—'}</b></span><button class="ck" data-pay="${i}" aria-pressed="${x.pago}" aria-label="${x.pago?'Desmarcar':'Marcar'} ${esc(x.nome)} como paga">${x.pago?'✓':''}</button></div>`};
  const grp=[['Atrasadas',vis.filter(x=>stOf(x)==='atrasadas')],['A vencer',vis.filter(x=>stOf(x)==='apagar')],['Pagas',vis.filter(x=>x.pago)]].filter(g=>g[1].length);
  $('mlist').innerHTML=!its.length?'<div class="card"><p class="empty">Nenhuma conta neste mês. Cadastre as contas fixas na aba “Contas fixas”.</p></div>':!vis.length?'<div class="card"><p class="empty">Nenhuma conta com esses filtros.</p></div>':grp.map(([t,xs])=>`<div class="card"><h2>${t} <span style="font-weight:600">· ${xs.length} · ${brl(xs.reduce((a,x)=>a+(+x.valor||0),0))}</span></h2>${xs.map(row).join('')}</div>`).join('');
  window.__its=its;
@@ -387,14 +408,24 @@ function render(){
  $('glist').innerHTML=gs.length?gs.map(g=>`<div class="row" data-gasto="${esc(g.id)}" style="cursor:pointer">${av(g.quem,'s')}<span class="t"><b>${esc(g.desc)}</b><span>${fdia(new Date(g.data+'T12:00'))} · ${esc(g.cat)} · ${g.cartao?'cartão '+esc((of('cartao').find(k=>k.id===g.cartao)||{}).nome||''):'à vista / Pix'}</span></span><b class="num">${brl(g.valor)}</b></div>`).join(''):'<p class="empty">Nenhum gasto avulso. Use “+ Lançar”.</p>';
  renderCards();renderOrc();renderContas();
 }
+const CCOL=[['#820ad1','#4b0a82'],['#ec7000','#a84b00'],['#1f4fa8','#0b2558'],['#0f766e','#134e4a'],['#334155','#0f172a'],['#be123c','#7f1d1d'],['#a16207','#713f12']];
+const cDefault=k=>/nubank|nu\b/i.test(k.nome)?0:/azul/i.test(k.nome)?2:/ita[uú]/i.test(k.nome)?1:/brenno/i.test(k.nome)?4:3;
+const ccBg=k=>{const c=CCOL[k.cor??cDefault(k)]||CCOL[3];return `background:linear-gradient(135deg,${c[0]},${c[1]})`};
+const imgUrl=p=>sb?sb.storage.from('recibos').getPublicUrl(p).data.publicUrl:'';
 function renderCards(){
  const ks=of('cartao');
  $('cards').innerHTML=ks.length?ks.map(k=>{const ps=parcelsIn(M).filter(x=>x.c.cartao===k.id),gs=of('gasto').filter(g=>g.cartao===k.id&&g.data.slice(0,7)===M),cs=activeContas(M).filter(c=>c.cartao===k.id),tot=ps.reduce((a,x)=>a+x.amt,0)+gs.reduce((a,g)=>a+g.valor,0)+cs.reduce((a,c)=>a+(+contaVal(c,M)||0),0);
   const ativas=of('compra').filter(c=>c.cartao===k.id&&diffM(c.m1,M)<c.n);const futuro=ativas.reduce((a,c)=>{const k0=Math.max(diffM(c.m1,M)+1,1);const rest=c.n-k0;return a+rest*(c.valor/c.n)},0);
-  return `<div class="card"><div class="row" style="border:0"><span class="t"><b>${esc(k.nome)}</b><span>${esc(nm(k.dono))} · vence dia ${k.dia}${k.limite?' · limite '+brl(k.limite):''}</span></span><button data-ek="${esc(k.id)}">Editar</button></div>
-   <div class="row"><span class="t"><b>Fatura de ${mLabel(M).split(' ')[0].toLowerCase()}</b><span>${cs.length?cs.length+' conta(s) fixa(s), ':''}${ps.length} parcela(s) e ${gs.length} gasto(s)</span></span><b class="num">${brl(tot)}</b></div>
+  const fk=monthItems(M).find(x=>x.kind==='fatura'&&x.ref.id===k.id),[fcl,fst]=fk?statusOf(fk):['','sem fatura'];
+  return `<div class="card ccard"><div class="cc" style="${ccBg(k)}"><div class="cc-top"><b class="cc-name">${esc(k.nome)}</b>${k.img?`<span class="cc-logo" style="background-image:url('${esc(imgUrl(k.img))}')"></span>`:''}</div>
+    <div class="cc-chip" aria-hidden="true"></div>
+    <div class="cc-mid"><span>Fatura de ${mLabel(M).split(' ')[0].toLowerCase()}</span><b class="num">${brl(tot)}</b></div>
+    ${k.limite?`<div class="cc-lim"><i style="width:${Math.min(100,tot/k.limite*100)}%"></i></div><span class="cc-ls">${brl(tot)} de ${brl(k.limite)} do limite</span>`:''}
+    <div class="cc-bot"><span>${av(k.dono,'xs')} ${esc(nm(k.dono))}</span><span>vence dia ${k.dia}</span><span class="cc-st ${fcl}">${fk&&fk.pago?'paga ✓':fst}</span></div>
+    <button class="cc-edit" data-ek="${esc(k.id)}" aria-label="Editar cartão">Editar</button></div>
+   <div class="row"><span class="t"><b>O que tem nesta fatura</b><span>${cs.length?cs.length+' conta(s) fixa(s), ':''}${ps.length} parcela(s) e ${gs.length} gasto(s)</span></span></div>
    ${cs.map(c=>`<div class="row" data-ec="${esc(c.id)}" style="cursor:pointer"><span class="t"><b>${esc(c.nome)}</b><span>Conta fixa todo mês · ${esc(c.cat)}</span></span><b class="num">${contaVal(c,M)!=null?brl(contaVal(c,M)):'valor varia'}</b></div>`).join('')}
-   ${ps.map(x=>`<div class="row" data-eb=""${esc(x.c.id)}" style="cursor:pointer"><span class="t"><b>${esc(x.c.desc)}</b><span>Parcela ${x.k} de ${x.c.n} · ${esc(x.c.cat)}</span></span><b class="num">${brl(x.amt)}</b></div>`).join('')}
+   ${ps.map(x=>`<div class="row" data-eb="${esc(x.c.id)}" style="cursor:pointer"><span class="t"><b>${esc(x.c.desc)}</b><span>Parcela ${x.k} de ${x.c.n} · ${esc(x.c.cat)}</span></span><b class="num">${brl(x.amt)}</b></div>`).join('')}
    ${gs.map(g=>`<div class="row" data-gasto="${esc(g.id)}" style="cursor:pointer"><span class="t"><b>${esc(g.desc)}</b><span>Gasto à vista no cartão</span></span><b class="num">${brl(g.valor)}</b></div>`).join('')}
    ${futuro>0.01?`<p class="sub" style="padding-top:8px">Ainda faltam ${brl(futuro)} em parcelas nos próximos meses.</p>`:''}</div>`}).join(''):'<div class="card"><p class="empty">Nenhum cartão cadastrado. Cadastre para acompanhar faturas e parcelas.</p></div>';
 }
@@ -463,7 +494,7 @@ function openUnica(u){ed=u?{...u}:{id:'',nome:'',valor:null,venc:ymd(new Date())
 // conta fixa
 function openConta(c){ed=c?{...c}:{id:'',nome:'',valor:null,dia:10,dono:EU,cat:'Contas da casa'};$('ch').textContent=c?'Editar conta fixa':'Nova conta fixa';$('cn').value=ed.nome;$('cv').value=fin(ed.valor);optsDia('cd',ed.dia);chipsP('cdono',ed.dono);optsCat('ccat',ed.cat);$('ccard').innerHTML='<option value="">Boleto, Pix ou débito (conta separada)</option>'+of('cartao').map(k=>`<option value="${esc(k.id)}">No cartão ${esc(k.nome)} (entra na fatura)</option>`).join('');$('ccard').value=ed.cartao||'';$('cx').hidden=!c;$('cdel').hidden=!c;$('cxhint').hidden=!c;$('csheet').hidden=false}
 // cartão
-function openCard(k){ed=k?{...k}:{id:'',nome:'',dia:10,dono:EU,limite:null};$('kh').textContent=k?'Editar cartão':'Novo cartão';$('kn').value=ed.nome;$('kl').value=fin(ed.limite);optsDia('kd',ed.dia);chipsP('kdono',ed.dono);$('kx').hidden=!k;$('ksheet').hidden=false}
+function openCard(k){ed=k?{...k}:{id:'',nome:'',dia:10,dono:EU,limite:null};ed._img=null;drawCor();$('kimgp').style.backgroundImage=ed.img?`url('${imgUrl(ed.img)}')`:'none';$('kh').textContent=k?'Editar cartão':'Novo cartão';$('kn').value=ed.nome;$('kl').value=fin(ed.limite);optsDia('kd',ed.dia);chipsP('kdono',ed.dono);$('kx').hidden=!k;$('ksheet').hidden=false}
 // compra
 function openBuy(b){const ks=of('cartao');if(!ks.length){toast('Cadastre um cartão primeiro.');openCard(null);return}
  ed=b?{...b}:{id:'',desc:'',valor:null,n:2,cartao:ks[0].id,m1:addM(ym(new Date()),1),cat:'Compras'};$('bh').textContent=b?'Editar compra':'Compra parcelada';
@@ -512,7 +543,14 @@ $('cs').onclick=async()=>{const nome=$('cn').value.trim();if(!nome){toast('Dê u
 $('cx').onclick=async()=>{if(!arm($('cx')))return;$('csheet').hidden=true;const c=of('conta').find(x=>x.id===ed.id);if(!c)return;const {id,...d}=c;await put(id,'conta',{...d,ate:addM(M,-1)},`Conta encerrada a partir de ${mLabel(M)}. O histórico fica guardado.`)};
 $('cdel').onclick=async()=>{if(!arm($('cdel')))return;$('csheet').hidden=true;const ids=[ed.id,...ROWS.filter(r=>r.tipo==='pag'&&r.id.startsWith('pag:'+ed.id+':')).map(r=>r.id)];
  const r=await sb.from('casa').delete().eq('viagem',CODE).in('id',ids);if(r.error){toast('Não deu: '+r.error.message);return}toast('Conta excluída.');await load()};
-$('ks').onclick=async()=>{const nome=$('kn').value.trim();if(!nome){toast('Dê um nome para o cartão.');return}const id=ed.id||newId('k');$('ksheet').hidden=true;await put(id,'cartao',{nome,dia:+$('kd').value,dono:ed.dono,limite:parse($('kl').value)},'Cartão salvo.')};
+function drawCor(){const cur=ed.cor??cDefault({nome:$('kn').value||ed.nome||''});$('kcor').innerHTML=CCOL.map((c,i)=>`<button type="button" data-kc="${i}" class="${i===cur?'sel':''}" style="background:linear-gradient(135deg,${c[0]},${c[1]})" aria-label="Cor ${i+1}"></button>`).join('')}
+$('kcor').onclick=ev=>{const b=ev.target.closest('[data-kc]');if(b){ed.cor=+b.dataset.kc;drawCor()}};
+$('kn').addEventListener('input',()=>{if(ed&&ed.cor==null)drawCor()});
+$('kimg').onchange=async ev=>{const f=ev.target.files?.[0];ev.target.value='';if(!f)return;const b=await new Promise(res=>{const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const sc=Math.min(1,300/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(res,'image/png')};img.src=u});ed._img=b;$('kimgp').style.backgroundImage=`url('${URL.createObjectURL(b)}')`};
+$('kimgx').onclick=()=>{ed._img=null;ed.img=null;$('kimgp').style.backgroundImage='none'};
+$('ks').onclick=async()=>{const nome=$('kn').value.trim();if(!nome){toast('Dê um nome para o cartão.');return}const id=ed.id||newId('k');let img=ed.img||null;
+ if(ed._img){const path=`casa-${CODE}/cartao-${id}-${Date.now().toString(36)}.png`;const r=await sb.storage.from('recibos').upload(path,ed._img,{contentType:'image/png'});if(r.error){toast('Não deu para enviar a imagem: '+r.error.message);return}img=path}
+ $('ksheet').hidden=true;await put(id,'cartao',{nome,dia:+$('kd').value,dono:ed.dono,limite:parse($('kl').value),cor:ed.cor??cDefault({nome}),img},'Cartão salvo.')};
 $('kx').onclick=async()=>{if(of('compra').some(c=>c.cartao===ed.id)){toast('Esse cartão tem compras. Exclua as compras antes.');return}if(!arm($('kx')))return;$('ksheet').hidden=true;await del(ed.id,'Cartão excluído.')};
 ['bv','bp','bm'].forEach(i=>$(i).addEventListener('input',bHint));
 $('bs').onclick=async()=>{const desc=$('bn').value.trim(),valor=parse($('bv').value);if(!desc||!valor||!$('bm').value){toast('Preencha o que foi, o valor e o mês da 1ª parcela.');return}const id=ed.id||newId('b');$('bsheet').hidden=true;
