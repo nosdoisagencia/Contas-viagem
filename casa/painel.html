@@ -36,6 +36,8 @@ a{color:var(--prid)}
 <main>
  <div id="vlogin" class="login" hidden>
   <h1 style="margin:0;font-size:22px">Painel do Contas da casa</h1><p class="mut" style="margin:0">Entre com a conta de administrador.</p>
+  <button id="lgg" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar com Google</button>
+  <p class="mut" style="margin:4px 0 0;text-align:center;font-size:13px">ou com e-mail e senha</p>
   <label for="em">E-mail</label><input id="em" type="email" autocomplete="email">
   <label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password">
   <p class="msg" id="lmsg" role="alert"></p><button class="pri" id="lgo">Entrar</button>
@@ -60,7 +62,7 @@ const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZ
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const dt=s=>s?new Date(s).toLocaleDateString('pt-BR'):'—',dth=s=>s?new Date(s).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
 let tt;const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2400)};
-const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,storageKey:'cc-painel'}});
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,storageKey:'cc-painel',detectSessionInUrl:true,flowType:'pkce'}});
 let D={int:[],cas:[],ava:[]},TAB='int',SEL=null;
 const PL={vitalicio:'Acesso total',premium:'Premium',familia:'Família',essencial:'Essencial',teste:'Teste',gratis:'Grátis',antigo:'Acesso total'};
 function planoDe(c){const p=c.plano||'antigo';if(p==='teste'){const d=c.teste_ate?Math.ceil((new Date(c.teste_ate+'T23:59')-Date.now())/864e5):0;return d>=0?['teste',`Teste · ${d}d`]:['fim','Teste acabou']}if(['premium','familia','essencial'].includes(p)&&c.plano_ate&&new Date(c.plano_ate+'T23:59')<Date.now())return['fim',PL[p]+' vencido'];return[p,PL[p]||p]}
@@ -82,6 +84,7 @@ $('dp').onchange=()=>{$('da').disabled=['vitalicio','gratis'].includes($('dp').v
 $('dx').onclick=()=>{$('dlg').hidden=true};
 $('dok').onclick=async()=>{const r=await sb.rpc('admin_plano',{v:SEL.viagem,p:$('dp').value,ate:$('da').disabled?null:$('da').value||null});if(r.error){toast('Erro: '+r.error.message);return}$('dlg').hidden=true;toast('Plano atualizado. A casa já vê a mudança.');carregar()};
 $('lgo').onclick=async()=>{const r=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});if(r.error){$('lmsg').textContent=/Invalid/i.test(r.error.message)?'E-mail ou senha incorretos.':r.error.message;return}entrar(r.data.user)};
+$('lgg').onclick=async()=>{const r=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(r.error)$('lmsg').textContent=r.error.message};
 $('sair').onclick=async()=>{await sb.auth.signOut();location.reload()};$('rel').onclick=carregar;
 function entrar(u){$('vlogin').hidden=true;$('vapp').hidden=false;$('quem').textContent=u.email;carregar()}
 sb.auth.getSession().then(({data})=>{if(data.session)entrar(data.session.user);else $('vlogin').hidden=false});
