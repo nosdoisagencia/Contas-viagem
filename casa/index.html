@@ -1050,14 +1050,16 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
 /* ---------- atualização do app ---------- */
 const APP_VERSION='2026.12.26-1';
 let NOVA=null;
-async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}}catch{}}
-async function atualizar(){$('upgo').disabled=true;$('upgo').textContent='Atualizando…';try{const reg=await navigator.serviceWorker?.getRegistration();if(reg){await reg.update();if(reg.waiting)reg.waiting.postMessage('atualizar')}}catch{}
+async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
+// atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
+const silencioso=()=>document.querySelectorAll('.sheet:not([hidden])').length===0&&$('tour').hidden&&!document.activeElement?.matches?.('input,textarea,select');
+async function atualizar(quieto){if(!quieto){$('upgo').disabled=true;$('upgo').textContent='Atualizando…'}try{const reg=await navigator.serviceWorker?.getRegistration();if(reg){await reg.update();if(reg.waiting)reg.waiting.postMessage('atualizar')}}catch{}
  setTimeout(()=>location.reload(),400)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checarVersao()});
 setTimeout(checarVersao,4000);setInterval(checarVersao,15*60*1000);
 // depois de atualizar: mostra as novidades uma vez
 async function mostrarNovidades(){const vist=ls.get('cc-ver');if(vist===APP_VERSION)return;ls.set('cc-ver',APP_VERSION);if(!vist)return;
- try{const v=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(v.v!==APP_VERSION||!(v.notas||[]).length)return;
+ try{const v=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(v.v!==APP_VERSION||!v.avisar||!(v.notas||[]).length)return;
   $('nvlist').innerHTML=v.notas.map(n=>`<li>${svg('check',16,3)}<span>${esc(n)}</span></li>`).join('');$('nvsheet').hidden=false}catch{}}
 let shareK=null;
 const convLink=t=>new URL('convite.html',location.href).href.split('#')[0]+'#'+t;
