@@ -309,6 +309,7 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <div class="g2"><div><label for="bv">Valor total (R$)</label><input id="bv" inputmode="decimal"></div><div><label for="bp">Parcelas</label><select id="bp"></select></div></div>
  <div class="g2"><div><label for="bk">Cartão</label><select id="bk"></select></div><div><label for="bm">1ª parcela na fatura de</label><input type="month" id="bm"></div></div>
  <label for="bcat">Categoria</label><select id="bcat"></select>
+ <label>De quem é</label><div class="chips" id="bdono"></div>
  <div class="hint" id="bhint"></div>
  <div class="bar2"><button class="del grow" id="bx">Excluir</button><button id="bc">Cancelar</button><button class="pri" id="bs">Salvar</button></div>
 </div></div>
@@ -564,6 +565,12 @@ const mLabel=m=>{const [y,mo]=m.split('-').map(Number);const t=new Date(y,mo-1,1
 const fdia=d=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
 const nm=id=>id==='A'?'Os dois':(P.find(p=>p.id===id)||{}).nome||'';
 const share=(x,pid)=>x.dono===pid?1:x.dono==='A'?.5:0;
+const sh=(d,pid)=>d===pid?1:d==='A'?.5:0;
+// parte de cada pessoa: na fatura, cada item segue o seu dono e o que não foi detalhado segue o dono do cartão
+function amtOf(x,pid){const v=+x.valor||0;if(x.kind!=='fatura')return v*sh(x.dono,pid);
+ const kd=x.ref.dono;let parts=[...x.ps.map(p=>[p.amt,p.c.dono||kd]),...x.gs.map(g=>[+g.valor||0,g.quem||kd]),...(x.cs||[]).map(c=>[+c.v||0,c.c.dono||kd])];
+ const calc=parts.reduce((a,p)=>a+p[0],0),rest=v-calc;if(rest>=0)parts.push([rest,kd]);else if(calc>0)parts=parts.map(p=>[p[0]*v/calc,p[1]]);
+ return parts.reduce((a,[q,d])=>a+q*sh(d,pid),0)}
 const fotoUrl=id=>{const f=(P.find(p=>p.id===id)||{}).foto;return f&&sb?sb.storage.from('recibos').getPublicUrl(f).data.publicUrl:''};
 const av=(id,c='')=>id==='A'&&P.every(p=>fotoUrl(p.id))?`<span class="av ${c}" style="background-image:url('${esc(fotoUrl(P[0].id))}'),url('${esc(fotoUrl(P[1].id))}');background-size:200% 100%,200% 100%;background-position:0 0,100% 0;background-repeat:no-repeat"></span>`:fotoUrl(id)?`<span class="av ${c}" style="background-image:url('${esc(fotoUrl(id))}')" role="img" aria-label="${esc(nm(id))}"></span>`:id==='A'?`<span class="av ${c}" style="background:linear-gradient(135deg,${PAL[0]} 50%,${PAL[1]} 50%)">2</span>`:`<span class="av ${c}" style="background:${PAL[Math.max(0,P.findIndex(p=>p.id===id))%PAL.length]}">${esc((nm(id)||'?')[0])}</span>`;
 const other=()=>P.find(p=>p.id!==EU)||P[0];
@@ -602,6 +609,7 @@ function spentByCat(m){
  monthItems(m).filter(x=>x.kind==='unica').forEach(x=>add(x.cat,x.valor));
  parcelsIn(m).forEach(x=>add(x.c.cat,x.amt));
  of('gasto').filter(g=>g.data.slice(0,7)===m).forEach(g=>add(g.cat,g.valor));
+ monthItems(m).filter(x=>x.kind==='fatura').forEach(x=>{const d=r2((+x.valor||0)-(x.calc||0));if(d>0)add('Outros',d)});
  return s;
 }
 
@@ -624,7 +632,7 @@ function render(){
  const pd=of('compra').filter(c=>c.pendente);a=pd.map(c=>{const k=of('cartao').find(x=>x.id===c.cartao)||{nome:'cartão'};return `<div class="alert pend"><span class="ai">${svg('invite',20,2)}</span><span class="at"><b>${esc(c.criado_por||'Convidado')} lançou ${esc(c.desc)}</b><span>${c.n>1?`${c.n}× de ${brl(c.valor/c.n)} (total ${brl(c.valor)})`:brl(c.valor)} no ${esc(k.nome)}, a partir de ${mLabel(c.m1).toLowerCase()}</span><span class="pb"><button class="pri" data-acc="${esc(c.id)}">Aceitar</button><button data-rej="${esc(c.id)}">Recusar</button></span></span></div>`}).join('')+a;
  $('alerts').innerHTML=a;
  // por pessoa
- $('who2').innerHTML=P.map(p=>{const t=its.reduce((a,x)=>a+(+x.valor||0)*share(x,p.id),0),pg=its.filter(x=>x.pago).reduce((a,x)=>a+(+x.valor||0)*share(x,p.id),0);
+ $('who2').innerHTML=P.map(p=>{const t=its.reduce((a,x)=>a+amtOf(x,p.id),0),pg=its.filter(x=>x.pago).reduce((a,x)=>a+amtOf(x,p.id),0);
   return `<div data-fd="${p.id}" class="${FM.dono===p.id?'sel':''}" role="button" tabindex="0" aria-pressed="${FM.dono===p.id}"><span class="hd">${av(p.id,'s')}${esc(p.nome)}</span><b class="num">${brl(t-pg)} <small>a pagar</small></b><small>${brl(pg)} de ${brl(t)} pago</small><div class="track"><i style="width:${t?pg/t*100:0}%"></i></div></div>`}).join('');
  // lista
  const stOf=x=>x.pago?'pagas':statusOf(x)[0]==='late'?'atrasadas':'apagar';
@@ -632,9 +640,9 @@ function render(){
  const cnt=k=>its.filter(x=>!k||stOf(x)===k||(k==='apagar'&&stOf(x)==='atrasadas')).length;
  $('fst').innerHTML=[['','Todas'],['apagar','A pagar'],['atrasadas','Atrasadas'],['pagas','Pagas']].map(([k,t])=>`<button data-fs="${k}" class="${FM.st===k?'on':''}">${t}<small>${cnt(k)}</small></button>`).join('');
  $('fcat').innerHTML=['',...cats].map(c=>`<button data-fc="${esc(c)}" class="${FM.cat===c?'on':''}">${c?esc(c):'Todas as categorias'}</button>`).join('');
- const vis=its.filter(x=>(!FM.st||(FM.st==='apagar'?!x.pago:stOf(x)===FM.st))&&(!FM.cat||(x.cat||'Outros')===FM.cat)&&(!FM.dono||share(x,FM.dono)>0));
+ const vis=its.filter(x=>(!FM.st||(FM.st==='apagar'?!x.pago:stOf(x)===FM.st))&&(!FM.cat||(x.cat||'Outros')===FM.cat)&&(!FM.dono||amtOf(x,FM.dono)>0));
  const act=FM.st||FM.cat||FM.dono;
- $('fsum').innerHTML=act?`${vis.length} de ${its.length} contas · <b class="num">${brl(vis.reduce((a,x)=>a+(+x.valor||0)*(FM.dono?share(x,FM.dono):1),0))}</b>${FM.dono?' (parte de '+esc(nm(FM.dono))+')':''} <button class="lnk" data-fclr="1">limpar filtros</button>`:'';
+ $('fsum').innerHTML=act?`${vis.length} de ${its.length} contas · <b class="num">${brl(vis.reduce((a,x)=>a+(FM.dono?amtOf(x,FM.dono):(+x.valor||0)),0))}</b>${FM.dono?' (parte de '+esc(nm(FM.dono))+')':''} <button class="lnk" data-fclr="1">limpar filtros</button>`:'';
  const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
  const row=x=>{const i=its.indexOf(x),[cl,txt]=statusOf(x);return `<div class="it${x.pago?' paid':''}"><span class="db ${cl}" data-open="${i}"><b>${String(x.due.getDate()).padStart(2,'0')}</b><small>${MES[x.due.getMonth()]}</small></span><span class="t" data-open="${i}"><b>${x.kind==='fatura'?`<i class="fglyph" style="${ccBg(x.ref)}"></i>`:''}${esc(x.nome)}</b><span>${av(x.dono,'xs')} ${esc(nm(x.dono))} · ${x.pago?`paga${x.pago_em?' em '+fdia(new Date(x.pago_em)):''}`:txt}${x.valor==null?' · <b style="color:var(--a)">informar valor</b>':''}</span></span><span class="r" data-open="${i}"><b class="num">${x.valor!=null?brl(x.valor):'—'}</b></span><button class="ck" data-pay="${i}" aria-pressed="${x.pago}" aria-label="${x.pago?'Desmarcar':'Marcar'} ${esc(x.nome)} como paga">${x.pago?CKS:''}</button></div>`};
  const grp=[['Atrasadas',vis.filter(x=>stOf(x)==='atrasadas')],['A vencer',vis.filter(x=>stOf(x)==='apagar')],['Pagas',vis.filter(x=>x.pago)]].filter(g=>g[1].length);
@@ -654,16 +662,20 @@ function renderCards(){
  $('cards').innerHTML=ks.length?ks.map(k=>{const ps=parcelsIn(M).filter(x=>x.c.cartao===k.id),gs=of('gasto').filter(g=>g.cartao===k.id&&g.data.slice(0,7)===M),cs=activeContas(M).filter(c=>c.cartao===k.id),tot=ps.reduce((a,x)=>a+x.amt,0)+gs.reduce((a,g)=>a+g.valor,0)+cs.reduce((a,c)=>a+(+contaVal(c,M)||0),0);
   const ativas=of('compra').filter(c=>!c.pendente&&c.cartao===k.id&&diffM(c.m1,M)<c.n);const futuro=ativas.reduce((a,c)=>{const k0=Math.max(diffM(c.m1,M)+1,1);const rest=c.n-k0;return a+rest*(c.valor/c.n)},0);
   const fk=monthItems(M).find(x=>x.kind==='fatura'&&x.ref.id===k.id),[fcl,fst]=fk?statusOf(fk):['','sem fatura'];
+  const informado=!!(fk&&((rowById(fk.key)||{}).dados||{}).valor!=null),shown=fk&&fk.valor!=null?+fk.valor:tot,outros=r2(shown-tot);
   return `<div class="card ccard"><div class="cc" style="${ccBg(k)}"><div class="cc-top"><b class="cc-name">${esc(k.nome)}</b>${k.img?`<span class="cc-logo" style="background-image:url('${esc(imgUrl(k.img))}')"></span>`:''}</div>
     <div class="cc-chip" aria-hidden="true"></div>
-    <div class="cc-mid"><span>Fatura de ${mLabel(M).split(' ')[0].toLowerCase()}</span><b class="num">${brl(tot)}</b></div>
-    ${k.limite?`<div class="cc-lim"><i style="width:${Math.min(100,tot/k.limite*100)}%"></i></div><span class="cc-ls">${brl(tot)} de ${brl(k.limite)} do limite</span>`:''}
+    <div class="cc-mid"><span>Fatura de ${mLabel(M).split(' ')[0].toLowerCase()}</span><b class="num">${brl(shown)}</b></div>
+    ${k.limite?`<div class="cc-lim"><i style="width:${Math.min(100,shown/k.limite*100)}%"></i></div><span class="cc-ls">${brl(shown)} de ${brl(k.limite)} do limite</span>`:''}
     <div class="cc-bot"><span>${av(k.dono,'xs')} ${esc(nm(k.dono))}</span><span>vence dia ${k.dia}</span><span class="cc-st ${fcl}">${fk&&fk.pago?'paga':fst}</span></div>
     <button class="cc-edit" data-ek="${esc(k.id)}" aria-label="Editar cartão">Editar</button></div>
    <div class="row rh"><span class="t"><b>Nesta fatura</b><span>${cs.length?cs.length+' conta(s) fixa(s), ':''}${ps.length} parcela(s) e ${gs.length} gasto(s)</span>${fk&&((rowById(fk.key)||{}).dados||{}).recebido?`<span class="recv">${svg('check',14,3)}${esc(((rowById(fk.key)||{}).dados||{}).recebido_por||'O convidado')} confirmou que recebeu</span>`:''}</span></div>
-   ${cs.map(c=>`<div class="row" data-ec="${esc(c.id)}" style="cursor:pointer">${ic(c.cat)}<span class="t"><b>${esc(c.nome)}</b><span>Conta fixa todo mês · ${esc(c.cat)}</span></span><b class="num">${contaVal(c,M)!=null?brl(contaVal(c,M)):'valor varia'}</b></div>`).join('')}
-   ${ps.map(x=>`<div class="row" data-eb="${esc(x.c.id)}" style="cursor:pointer">${ic(x.c.cat)}<span class="t"><b>${esc(x.c.desc)}</b><span>Parcela ${x.k} de ${x.c.n} · ${esc(x.c.cat)}</span><span class="pt"><i style="width:${x.k/x.c.n*100}%"></i></span></span><b class="num">${brl(x.amt)}</b></div>`).join('')}
+   ${cs.map(c=>`<div class="row" data-ec="${esc(c.id)}" style="cursor:pointer">${ic(c.cat)}<span class="t"><b>${esc(c.nome)}</b><span>Conta fixa todo mês · ${esc(c.cat)}${c.dono&&c.dono!==k.dono?' · de '+esc(nm(c.dono).split(' ')[0]):''}</span></span><b class="num">${contaVal(c,M)!=null?brl(contaVal(c,M)):'valor varia'}</b></div>`).join('')}
+   ${ps.map(x=>`<div class="row" data-eb="${esc(x.c.id)}" style="cursor:pointer">${ic(x.c.cat)}<span class="t"><b>${esc(x.c.desc)}</b><span>Parcela ${x.k} de ${x.c.n} · ${esc(x.c.cat)}${x.c.dono&&x.c.dono!==k.dono?' · de '+esc(nm(x.c.dono).split(' ')[0]):''}</span><span class="pt"><i style="width:${x.k/x.c.n*100}%"></i></span></span><b class="num">${brl(x.amt)}</b></div>`).join('')}
    ${gs.map(g=>`<div class="row" data-gasto="${esc(g.id)}" style="cursor:pointer">${ic(g.cat)}<span class="t"><b>${esc(g.desc)}</b><span>Gasto à vista no cartão</span></span><b class="num">${brl(g.valor)}</b></div>`).join('')}
+   ${outros>0.01?`<div class="row">${ic('Outros')}<span class="t"><b>Outros gastos</b><span>O resto da fatura, sem detalhe</span></span><b class="num">${brl(outros)}</b></div>`:''}
+   ${outros<-0.01?`<p class="sub" style="padding-top:8px;color:#B23A14">Os itens somam ${brl(-outros)} a mais que o valor informado da fatura. Confira os valores.</p>`:''}
+   ${fk?`<button class="shr" data-fatval="${esc(k.id)}">${svg('receipt',18)}<span>${informado?`Valor da fatura: <b>${brl(shown)}</b> · tocar para mudar`:'Informar o valor total da fatura'}</span>${svg('right',16,2)}</button>`:''}
    ${futuro>0.01?`<p class="sub" style="padding-top:8px">Ainda faltam ${brl(futuro)} em parcelas nos próximos meses.</p>`:''}
    ${(()=>{const cv=of('convite').filter(v=>v.cartao===k.id);return `<button class="shr" data-share="${esc(k.id)}">${svg('invite',18)}<span>${cv.length?'Acompanham este cartão: <b>'+cv.map(v=>esc(v.nome)).join(', ')+'</b>':'Compartilhar com quem acompanha este cartão'}</span>${svg('right',16,2)}</button>`})()}</div>`}).join(''):'<div class="card"><p class="empty">Nenhum cartão cadastrado. Cadastre para acompanhar faturas e parcelas.</p></div>';
 }
@@ -715,7 +727,8 @@ function openItem(i){
  $('ih').textContent=it.nome;$('iamt').textContent=it.valor!=null?brl(it.valor):'Valor a informar';
  $('imeta').innerHTML=`Paga: <b>${esc(nm(it.dono))}</b> · vence ${fdia(it.due)} · <span class="chip ${cl}">${st}</span>${it.pago&&it.pago_em?`<br>Paga em ${fdia(new Date(it.pago_em))}${it.pago_por?' por '+esc(nm(it.pago_por)):''}`:''}${it.recebido?`<br><span class="recv">${svg('check',14,3)}${esc(it.recebido_por||'O convidado')} confirmou que recebeu${it.recebido_em?' em '+fdia(new Date(it.recebido_em)):''}</span>`:''}`;
  $('imeta').innerHTML+=it.kind==='fatura'?`<div style="margin-top:10px">${it.ps.map(x=>`<div class="row" style="padding:8px 0"><span class="t"><b>${esc(x.c.desc)}</b><span>Parcela ${x.k} de ${x.c.n}</span></span><b class="num">${brl(x.amt)}</b></div>`).join('')}${it.gs.map(g=>`<div class="row" style="padding:8px 0"><span class="t"><b>${esc(g.desc)}</b><span>Gasto no cartão</span></span><b class="num">${brl(g.valor)}</b></div>`).join('')}${(it.cs||[]).map(x=>`<div class="row" style="padding:8px 0"><span class="t"><b>${esc(x.c.nome)}</b><span>Conta fixa no cartão</span></span><b class="num">${x.v!=null?brl(x.v):'—'}</b></div>`).join('')}</div>`:'';
- $('ivalbox').hidden=false;$('ival').value=fin(it.valor);
+ $('ivalbox').hidden=false;$('ival').value=fin(it.valor);document.querySelector('label[for=ival]').textContent=it.kind==='fatura'?'Valor total da fatura, como está no banco (R$)':'Valor deste mês (R$)';
+ if(it.kind==='fatura'){const o=r2((+it.valor||0)-(it.calc||0));$('imeta').innerHTML+=(o>0.01?`<div class="row" style="padding:8px 0"><span class="t"><b>Outros gastos</b><span>O resto da fatura, sem detalhe</span></span><b class="num">${brl(o)}</b></div>`:'')+`<p class="sm mut" style="margin:8px 0 0">Coloque o total da fatura abaixo. O que não estiver detalhado vira “Outros gastos” e é dividido conforme o dono do cartão.</p>`}
  $('ivenc').value=ymd(it.due);$('iall').checked=it.kind==='unica';$('iallbox').hidden=it.kind==='unica';$('ialltxt').textContent=it.kind==='fatura'?'Mudar o vencimento do cartão em todos os meses':'Mudar o dia em todos os meses';
  $('idel').hidden=it.kind==='fatura';$('idel').classList.remove('armed');$('idel').textContent='Excluir';$('iedit').textContent=it.kind==='fatura'?'Editar cartão':'Editar';
  $('iacts').innerHTML=`<a href="https://wa.me/?text=${encodeURIComponent(waText(it))}" target="_blank" rel="noopener">${svg('wa',18)}${it.dono===EU?'Lembrete no WhatsApp':'Cobrar '+esc(it.dono==='A'?nm(other().id):nm(it.dono))+' no WhatsApp'}</a><a href="${esc(calOnce(it))}" target="_blank" rel="noopener">${svg('cal',18)}Lembrete na agenda</a>`;
@@ -741,7 +754,7 @@ function openCard(k){ed=k?{...k}:{id:'',nome:'',dia:10,dono:EU,limite:null};ed._
 function openBuy(b){const ks=of('cartao');if(!ks.length){toast('Cadastre um cartão primeiro.');openCard(null);return}
  ed=b?{...b}:{id:'',desc:'',valor:null,n:2,cartao:ks[0].id,m1:addM(ym(new Date()),1),cat:'Compras'};$('bh').textContent=b?'Editar compra':'Compra parcelada';
  $('bn').value=ed.desc;$('bv').value=fin(ed.valor);$('bp').innerHTML=Array.from({length:24},(_,i)=>`<option value="${i+1}" ${i+1===ed.n?'selected':''}>${i+1}×</option>`).join('');
- $('bk').innerHTML=ks.map(k=>`<option value="${esc(k.id)}" ${k.id===ed.cartao?'selected':''}>${esc(k.nome)} (${esc(nm(k.dono))})</option>`).join('');$('bm').value=ed.m1;optsCat('bcat',ed.cat);$('bx').hidden=!b;bHint();$('bsheet').hidden=false}
+ $('bk').innerHTML=ks.map(k=>`<option value="${esc(k.id)}" ${k.id===ed.cartao?'selected':''}>${esc(k.nome)} (${esc(nm(k.dono))})</option>`).join('');$('bm').value=ed.m1;optsCat('bcat',ed.cat);ed.dono=ed.dono||(ks.find(k=>k.id===ed.cartao)||ks[0]).dono||'A';chipsP('bdono',ed.dono);$('bx').hidden=!b;bHint();$('bsheet').hidden=false}
 function bHint(){const v=parse($('bv').value),n=+$('bp').value,m=$('bm').value;$('bhint').textContent=v&&n&&m?`${n}× de ${brl(v/n)}, de ${mLabel(m)} até ${mLabel(addM(m,n-1))}.`:''}
 // gasto
 function openGasto(g){const ks=of('cartao');ed=g?{...g}:{id:'',desc:'',valor:null,data:ymd(new Date()),cartao:'',cat:'Mercado',quem:EU};$('gh').textContent=g?'Editar gasto':'Gasto avulso';
@@ -811,6 +824,7 @@ document.addEventListener('click',async ev=>{
  const vs=ev.target.closest('[data-vsend]');if(vs){const v=of('convite').find(x=>x.id===vs.dataset.vsend);if(v)sendConv(v);return}
  const vo=ev.target.closest('[data-voff]');if(vo){if(!arm(vo))return;await del(vo.dataset.voff,'Link desativado. Quem tinha o link não vê mais o cartão.');drawShare()}});
 $('vc').onclick=()=>{$('vsheet').hidden=true};
+document.addEventListener('click',ev=>{const f=ev.target.closest('[data-fatval]');if(!f)return;const i=(window.__its||[]).findIndex(x=>x.kind==='fatura'&&x.ref.id===f.dataset.fatval);if(i<0){toast('Sem fatura neste mês.');return}openItem(i);setTimeout(()=>{$('ival').focus();$('ival').select()},80)});
 document.addEventListener('click',async ev=>{const a=ev.target.closest('[data-acc]');if(a){const c=of('compra').find(x=>x.id===a.dataset.acc);if(!c)return;const {id,...d}=c;await put(id,'compra',{...d,pendente:false,aceito_por:EU,aceito_em:new Date().toISOString()},`${c.desc} entrou na conta.`);return}
  const r=ev.target.closest('[data-rej]');if(r){if(!arm(r))return;await del(r.dataset.rej,'Lançamento recusado.')}});
 $('vs').onclick=async()=>{const nome=$('vn').value.trim();if(!nome){toast('Escreva o nome de quem vai acompanhar.');$('vn').focus();return}
@@ -863,7 +877,7 @@ $('ks').onclick=async()=>{const nome=$('kn').value.trim();if(!nome){toast('Dê u
 $('kx').onclick=async()=>{if(of('compra').some(c=>c.cartao===ed.id)){toast('Esse cartão tem compras. Exclua as compras antes.');return}if(!arm($('kx')))return;$('ksheet').hidden=true;await del(ed.id,'Cartão excluído.')};
 ['bv','bp','bm'].forEach(i=>$(i).addEventListener('input',bHint));
 $('bs').onclick=async()=>{const desc=$('bn').value.trim(),valor=parse($('bv').value);if(!desc||!valor||!$('bm').value){toast('Preencha o que foi, o valor e o mês da 1ª parcela.');return}const id=ed.id||newId('b');$('bsheet').hidden=true;
- await put(id,'compra',{desc,valor,n:+$('bp').value,cartao:$('bk').value,m1:$('bm').value,cat:$('bcat').value},'Compra salva.')};
+ const {id:_i,...old}=ed;await put(id,'compra',{...old,desc,valor,n:+$('bp').value,cartao:$('bk').value,m1:$('bm').value,cat:$('bcat').value,dono:ed.dono},'Compra salva.')};
 $('bx').onclick=async()=>{if(!arm($('bx')))return;$('bsheet').hidden=true;await del(ed.id,'Compra excluída.')};
 $('gs').onclick=async()=>{const desc=$('gn').value.trim(),valor=parse($('gv').value);if(!desc||!valor||!$('gd').value){toast('Preencha o que foi, o valor e a data.');return}const id=ed.id||newId('g');$('gsheet').hidden=true;
  await put(id,'gasto',{desc,valor,data:$('gd').value,cartao:$('gk').value,cat:$('gcat').value,quem:ed.quem},'Gasto lançado.')};
