@@ -99,3 +99,41 @@ create policy viagem on public.casa for all to anon
   using (viagem = public.codigo_viagem()) with check (viagem = public.codigo_viagem());
 grant select, insert, update, delete on public.casa to anon;
 
+
+-- Convidados (acompanhamento de cartão por link)
+
+create or replace function public.casa_convite(t text) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare cv record;
+begin
+  select viagem, dados into cv from casa where tipo = 'convite' and id = 'conv:' || t limit 1;
+  if cv is null then return null; end if;
+  return jsonb_build_object(
+    'convite', cv.dados,
+    'pessoas', (select dados->'pessoas' from casa where viagem = cv.viagem and id = 'cfg'),
+    'rows', (select coalesce(jsonb_agg(jsonb_build_object('id', x.id, 'tipo', x.tipo, 'dados', x.dados)), '[]'::jsonb)
+             from casa x where x.viagem = cv.viagem and (
+               (x.tipo = 'cartao' and x.id = cv.dados->>'cartao') or
+               (x.tipo in ('compra', 'gasto', 'conta') and x.dados->>'cartao' = cv.dados->>'cartao') or
+               (x.tipo = 'pag' and x.id like 'pag:fat-' || (cv.dados->>'cartao') || ':%'))));
+end $$;
+
+create or replace function public.casa_convite_recebi(t text, mes text, recebido boolean) returns boolean
+language plpgsql security definer set search_path = public as $$
+declare cv record; pid text; d jsonb;
+begin
+  select viagem, dados into cv from casa where tipo = 'convite' and id = 'conv:' || t limit 1;
+  if cv is null or mes !~ '^\d{4}-\d{2}$' then return false; end if;
+  pid := 'pag:fat-' || (cv.dados->>'cartao') || ':' || mes;
+  d := jsonb_build_object('recebido', recebido,
+                          'recebido_em', case when recebido then now() end,
+                          'recebido_por', cv.dados->>'nome');
+  insert into casa (viagem, id, tipo, dados, atualizado_em) values (cv.viagem, pid, 'pag', d, now())
+  on conflict (viagem, id) do update set dados = casa.dados || d, atualizado_em = now();
+  return true;
+end $$;
+
+revoke all on function public.casa_convite(text) from public;
+revoke all on function public.casa_convite_recebi(text, text, boolean) from public;
+grant execute on function public.casa_convite(text) to anon;
+grant execute on function public.casa_convite_recebi(text, text, boolean) to anon;

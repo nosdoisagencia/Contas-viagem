@@ -330,6 +330,13 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <div class="bar2"><button class="del grow" id="ux">Excluir</button><button id="uc">Cancelar</button><button class="pri" id="us">Salvar</button></div>
 </div></div>
 <!-- menu -->
+<div class="sheet" id="vsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="vh">
+ <h3 id="vh">Compartilhar cartão</h3>
+ <p class="sm mut" style="margin:0">A pessoa recebe um link e vê só este cartão: as compras, quantas parcelas foram pagas e quantas faltam. Ela pode tocar em “Recebi” a cada pagamento. Não vê o resto da casa e não muda nada.</p>
+ <div id="vlist" class="vlist"></div>
+ <label for="vn">Nome de quem vai acompanhar</label><input id="vn" placeholder="Ex.: Brenno" autocomplete="off">
+ <div class="bar2"><button class="grow" id="vc">Fechar</button><button class="pri" id="vs">Criar link e enviar</button></div>
+</div></div>
 <!-- perfil -->
 <div class="sheet" id="psheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="ph">
  <h3 id="ph">Pessoas</h3><p class="sm mut" style="margin:0 0 6px">Toque na foto para trocar.</p>
@@ -483,6 +490,10 @@ main{padding:16px 16px 130px}
 .kind button .ico{display:inline-flex;width:44px;height:44px}.kind button .tx{display:block;flex:1;color:var(--ink);font-size:16px}.kind button .tx span{display:block}.acts svg{flex:none}
 .kind .tx b{display:block;font-size:16px}.kind .tx span{font-size:13px}
 .sw button{border-radius:14px}
+.shr{width:calc(100% - 20px);margin:6px 10px 6px;display:flex;align-items:center;gap:10px;text-align:left;background:#F3F5FA;border:0;border-radius:16px;min-height:52px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--ink)}
+.shr>svg:first-child{color:var(--pri);flex:none}.shr span{flex:1}.shr>svg:last-child{color:#B4B8C6;flex:none}
+.recv{display:inline-flex!important;align-items:center;gap:5px;font-size:12.5px!important;font-weight:700;color:var(--prid)!important;margin-top:4px}
+.vlist{margin-top:10px}.vlist .row{padding:10px 0}.vlist .row button{min-height:38px;padding:0 12px;font-size:13px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -538,7 +549,7 @@ function monthItems(m){
   const ps=parcelsIn(m).filter(x=>x.c.cartao===k.id),gs=of('gasto').filter(g=>g.cartao===k.id&&g.data.slice(0,7)===m),cs=activeContas(m).filter(c=>c.cartao===k.id).map(c=>({c,v:contaVal(c,m)}));
   const tot=r2(ps.reduce((a,x)=>a+x.amt,0)+gs.reduce((a,g)=>a+g.valor,0)+cs.reduce((a,x)=>a+(+x.v||0),0));
   const pg=(rowById(`pag:fat-${k.id}:${m}`)||{}).dados||{};
-  if(tot>0||pg.pago)out.push({kind:'fatura',cat:'Cartões',key:`pag:fat-${k.id}:${m}`,ref:k,nome:'Fatura '+k.nome,dono:k.dono,cat:null,valor:pg.valor??tot,calc:tot,ps,gs,cs,due:pg.venc?new Date(pg.venc+'T12:00'):dueOf(m,k.dia),pago:!!pg.pago,pago_em:pg.pago_em,pago_por:pg.pago_por});
+  if(tot>0||pg.pago)out.push({kind:'fatura',cat:'Cartões',key:`pag:fat-${k.id}:${m}`,ref:k,nome:'Fatura '+k.nome,dono:k.dono,cat:null,valor:pg.valor??tot,calc:tot,ps,gs,cs,due:pg.venc?new Date(pg.venc+'T12:00'):dueOf(m,k.dia),pago:!!(pg.pago||pg.recebido),recebido:!!pg.recebido,recebido_por:pg.recebido_por,recebido_em:pg.recebido_em,pago_em:pg.pago_em,pago_por:pg.pago_por});
  });
  of('unica').filter(u=>(u.venc||'').slice(0,7)===m).forEach(u=>{const pg=(rowById(`pag:${u.id}`)||{}).dados||{};
   out.push({kind:'unica',key:`pag:${u.id}`,ref:u,nome:u.nome,dono:u.dono,cat:u.cat,valor:pg.valor??u.valor??null,due:new Date(u.venc+'T12:00'),pago:!!pg.pago,pago_em:pg.pago_em,pago_por:pg.pago_por})});
@@ -612,11 +623,12 @@ function renderCards(){
     ${k.limite?`<div class="cc-lim"><i style="width:${Math.min(100,tot/k.limite*100)}%"></i></div><span class="cc-ls">${brl(tot)} de ${brl(k.limite)} do limite</span>`:''}
     <div class="cc-bot"><span>${av(k.dono,'xs')} ${esc(nm(k.dono))}</span><span>vence dia ${k.dia}</span><span class="cc-st ${fcl}">${fk&&fk.pago?'paga':fst}</span></div>
     <button class="cc-edit" data-ek="${esc(k.id)}" aria-label="Editar cartão">Editar</button></div>
-   <div class="row rh"><span class="t"><b>Nesta fatura</b><span>${cs.length?cs.length+' conta(s) fixa(s), ':''}${ps.length} parcela(s) e ${gs.length} gasto(s)</span></span></div>
+   <div class="row rh"><span class="t"><b>Nesta fatura</b><span>${cs.length?cs.length+' conta(s) fixa(s), ':''}${ps.length} parcela(s) e ${gs.length} gasto(s)</span>${fk&&((rowById(fk.key)||{}).dados||{}).recebido?`<span class="recv">${svg('check',14,3)}${esc(((rowById(fk.key)||{}).dados||{}).recebido_por||'O convidado')} confirmou que recebeu</span>`:''}</span></div>
    ${cs.map(c=>`<div class="row" data-ec="${esc(c.id)}" style="cursor:pointer">${ic(c.cat)}<span class="t"><b>${esc(c.nome)}</b><span>Conta fixa todo mês · ${esc(c.cat)}</span></span><b class="num">${contaVal(c,M)!=null?brl(contaVal(c,M)):'valor varia'}</b></div>`).join('')}
    ${ps.map(x=>`<div class="row" data-eb="${esc(x.c.id)}" style="cursor:pointer">${ic(x.c.cat)}<span class="t"><b>${esc(x.c.desc)}</b><span>Parcela ${x.k} de ${x.c.n} · ${esc(x.c.cat)}</span><span class="pt"><i style="width:${x.k/x.c.n*100}%"></i></span></span><b class="num">${brl(x.amt)}</b></div>`).join('')}
    ${gs.map(g=>`<div class="row" data-gasto="${esc(g.id)}" style="cursor:pointer">${ic(g.cat)}<span class="t"><b>${esc(g.desc)}</b><span>Gasto à vista no cartão</span></span><b class="num">${brl(g.valor)}</b></div>`).join('')}
-   ${futuro>0.01?`<p class="sub" style="padding-top:8px">Ainda faltam ${brl(futuro)} em parcelas nos próximos meses.</p>`:''}</div>`}).join(''):'<div class="card"><p class="empty">Nenhum cartão cadastrado. Cadastre para acompanhar faturas e parcelas.</p></div>';
+   ${futuro>0.01?`<p class="sub" style="padding-top:8px">Ainda faltam ${brl(futuro)} em parcelas nos próximos meses.</p>`:''}
+   ${(()=>{const cv=of('convite').filter(v=>v.cartao===k.id);return `<button class="shr" data-share="${esc(k.id)}">${svg('invite',18)}<span>${cv.length?'Acompanham este cartão: <b>'+cv.map(v=>esc(v.nome)).join(', ')+'</b>':'Compartilhar com quem acompanha este cartão'}</span>${svg('right',16,2)}</button>`})()}</div>`}).join(''):'<div class="card"><p class="empty">Nenhum cartão cadastrado. Cadastre para acompanhar faturas e parcelas.</p></div>';
 }
 function renderHist(){const ms=Array.from({length:6},(_,i)=>addM(M,i-5)),vals=ms.map(m=>{const its=monthItems(m);return{m,t:its.reduce((a,x)=>a+(+x.valor||0),0),p:its.filter(x=>x.pago).reduce((a,x)=>a+(+x.valor||0),0)}}),mx=Math.max(1,...vals.map(v=>v.t));
  $('hist').innerHTML=vals.map(v=>`<div data-gom="${v.m}" class="${v.m===M?'cur':''}" title="${mLabel(v.m)}: ${brl(v.t)}"><em>${v.t?Math.round(v.t/100)/10+'k':''}</em><span class="b" style="height:${Math.max(3,v.t/mx*100)}%"><i style="height:${v.t?v.p/v.t*100:0}%"></i></span><small>${mLabel(v.m).slice(0,3)}</small></div>`).join('')}
@@ -664,7 +676,7 @@ let curIt=null;
 function openItem(i){
  const it=window.__its[i];curIt=it;const [cl,st]=statusOf(it);
  $('ih').textContent=it.nome;$('iamt').textContent=it.valor!=null?brl(it.valor):'Valor a informar';
- $('imeta').innerHTML=`Paga: <b>${esc(nm(it.dono))}</b> · vence ${fdia(it.due)} · <span class="chip ${cl}">${st}</span>${it.pago&&it.pago_em?`<br>Paga em ${fdia(new Date(it.pago_em))}${it.pago_por?' por '+esc(nm(it.pago_por)):''}`:''}`;
+ $('imeta').innerHTML=`Paga: <b>${esc(nm(it.dono))}</b> · vence ${fdia(it.due)} · <span class="chip ${cl}">${st}</span>${it.pago&&it.pago_em?`<br>Paga em ${fdia(new Date(it.pago_em))}${it.pago_por?' por '+esc(nm(it.pago_por)):''}`:''}${it.recebido?`<br><span class="recv">${svg('check',14,3)}${esc(it.recebido_por||'O convidado')} confirmou que recebeu${it.recebido_em?' em '+fdia(new Date(it.recebido_em)):''}</span>`:''}`;
  $('imeta').innerHTML+=it.kind==='fatura'?`<div style="margin-top:10px">${it.ps.map(x=>`<div class="row" style="padding:8px 0"><span class="t"><b>${esc(x.c.desc)}</b><span>Parcela ${x.k} de ${x.c.n}</span></span><b class="num">${brl(x.amt)}</b></div>`).join('')}${it.gs.map(g=>`<div class="row" style="padding:8px 0"><span class="t"><b>${esc(g.desc)}</b><span>Gasto no cartão</span></span><b class="num">${brl(g.valor)}</b></div>`).join('')}${(it.cs||[]).map(x=>`<div class="row" style="padding:8px 0"><span class="t"><b>${esc(x.c.nome)}</b><span>Conta fixa no cartão</span></span><b class="num">${x.v!=null?brl(x.v):'—'}</b></div>`).join('')}</div>`:'';
  $('ivalbox').hidden=false;$('ival').value=fin(it.valor);
  $('ivenc').value=ymd(it.due);$('iall').checked=it.kind==='unica';$('iallbox').hidden=it.kind==='unica';$('ialltxt').textContent=it.kind==='fatura'?'Mudar o vencimento do cartão em todos os meses':'Mudar o dia em todos os meses';
@@ -672,7 +684,7 @@ function openItem(i){
  $('iacts').innerHTML=`<a href="https://wa.me/?text=${encodeURIComponent(waText(it))}" target="_blank" rel="noopener">${svg('wa',18)}${it.dono===EU?'Lembrete no WhatsApp':'Cobrar '+esc(it.dono==='A'?nm(other().id):nm(it.dono))+' no WhatsApp'}</a><a href="${esc(calOnce(it))}" target="_blank" rel="noopener">${svg('cal',18)}Lembrete na agenda</a>`;
  $('ipay').textContent=it.pago?'Desmarcar pagamento':'Marcar como paga';$('isheet').hidden=false;
 }
-function payData(it,pago){const base=(rowById(it.key)||{}).dados||{};return pago?{...base,valor:it.valor,pago:true,pago_em:new Date().toISOString(),pago_por:EU}:{...base,pago:false,pago_em:null,pago_por:null}}
+function payData(it,pago){const base=(rowById(it.key)||{}).dados||{};return pago?{...base,valor:it.valor,pago:true,pago_em:new Date().toISOString(),pago_por:EU}:{...base,pago:false,pago_em:null,pago_por:null,recebido:false,recebido_em:null}}
 async function togglePay(it){
  if(!it.pago&&it.valor==null){openItem(window.__its.indexOf(it));toast('Informe o valor deste mês antes.');return}
  const before=(rowById(it.key)||{}).dados||null,was=it.pago;
@@ -706,6 +718,23 @@ TABS.forEach(k=>$('t-'+k).onclick=()=>show(k));
 document.addEventListener('click',ev=>{const g=ev.target.closest('[data-go]');if(g){show(g.dataset.go);return}const mv=ev.target.closest('[data-mv]');if(mv){M=addM(M,+mv.dataset.mv);render()}if(ev.target.closest('[data-gocur]')&&M!==ym(new Date())){M=ym(new Date())}});
 $('bell').onclick=()=>{show('mes');M=ym(new Date());FM={st:'apagar',cat:'',dono:''};render();toast($('belln').hidden?'Nenhum aviso agora.':'Mostrando o que falta pagar.')};
 $('pedit').onclick=()=>openPerfil();
+let shareK=null;
+const convLink=t=>new URL('convite.html',location.href).href.split('#')[0]+'#'+t;
+function drawShare(){const k=of('cartao').find(x=>x.id===shareK);if(!k){$('vsheet').hidden=true;return}$('vh').textContent='Compartilhar '+k.nome;
+ const cv=of('convite').filter(v=>v.cartao===k.id);
+ $('vlist').innerHTML=cv.map(v=>`<div class="row"><span class="av s" style="background:#E3ECFA;color:#1F4FA8">${esc((v.nome||'?')[0].toUpperCase())}</span><span class="t"><b>${esc(v.nome)}</b><span>Link criado em ${v.criado_em?fdia(new Date(v.criado_em)):'—'}</span></span><button data-vsend="${esc(v.id)}">Enviar</button><button class="del" data-voff="${esc(v.id)}">Desativar</button></div>`).join('');
+ $('vn').value='';$('vn').placeholder=cv.length?'Outra pessoa (opcional)':'Ex.: Brenno'}
+async function sendConv(v){const k=of('cartao').find(x=>x.id===v.cartao)||{nome:'cartão'},l=convLink(v.id.slice(5)),t=`Oi, ${v.nome.split(' ')[0]}! Agora dá para acompanhar as parcelas do ${k.nome}: o que já pagamos e o que falta. Quando receber um pagamento, é só tocar em “Recebi”. ${l}`;
+ if(navigator.share){try{await navigator.share({title:'Acompanhamento do '+k.nome,text:t});return}catch(e){if(e.name==='AbortError')return}}
+ window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
+document.addEventListener('click',async ev=>{
+ const sh=ev.target.closest('[data-share]');if(sh){shareK=sh.dataset.share;drawShare();$('vsheet').hidden=false;return}
+ const vs=ev.target.closest('[data-vsend]');if(vs){const v=of('convite').find(x=>x.id===vs.dataset.vsend);if(v)sendConv(v);return}
+ const vo=ev.target.closest('[data-voff]');if(vo){if(!arm(vo))return;await del(vo.dataset.voff,'Link desativado. Quem tinha o link não vê mais o cartão.');drawShare()}});
+$('vc').onclick=()=>{$('vsheet').hidden=true};
+$('vs').onclick=async()=>{const nome=$('vn').value.trim();if(!nome){toast('Escreva o nome de quem vai acompanhar.');$('vn').focus();return}
+ const t=Array.from(crypto.getRandomValues(new Uint8Array(20)),x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join(''),id='conv:'+t,v={cartao:shareK,nome,criado_em:new Date().toISOString()};
+ const ok=await put(id,'convite',v,'Link criado.');if(!ok)return;drawShare();sendConv({id,...v})};
 $('pinv').onclick=async()=>{const l=location.origin+location.pathname+'#'+CODE,t='Vem organizar as contas da casa comigo: '+l;if(navigator.share){try{await navigator.share({title:'Contas da casa',text:t});return}catch(e){if(e.name==='AbortError')return}}navigator.clipboard?.writeText(l).then(()=>toast('Link do convite copiado.'),()=>toast(l))};
 document.addEventListener('click',ev=>{const a=ev.target.closest('[data-fs]');if(a){if(a.dataset.gocur)M=ym(new Date());FM.st=a.dataset.fs;render();return}const c=ev.target.closest('[data-fc]');if(c){FM.cat=c.dataset.fc;render();return}const d=ev.target.closest('[data-fd]');if(d){FM.dono=FM.dono===d.dataset.fd?'':d.dataset.fd;render();return}if(ev.target.closest('[data-fclr]')){FM={st:'',cat:'',dono:''};render()}});
 document.addEventListener('click',ev=>{const g=ev.target.closest('[data-gom]');if(g){M=g.dataset.gom;render()}});
@@ -732,8 +761,8 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('[data-p]');if(
 });
 $('fab').onclick=()=>{$('fsheet').hidden=false};$('fc').onclick=()=>{$('fsheet').hidden=true};
 $('addconta').onclick=()=>openConta(null);$('addcard').onclick=()=>openCard(null);$('addbuy').onclick=()=>openBuy(null);
-for(const s of ['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet'])$(s).addEventListener('click',ev=>{if(ev.target.id===s)$(s).hidden=true});
-addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('[data-orc],[data-fd]')){ev.preventDefault();ev.target.click();return}if(ev.key==='Escape')['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet'].forEach(s=>$(s).hidden=true)});
+for(const s of ['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet','vsheet'])$(s).addEventListener('click',ev=>{if(ev.target.id===s)$(s).hidden=true});
+addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('[data-orc],[data-fd]')){ev.preventDefault();ev.target.click();return}if(ev.key==='Escape')['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet','vsheet'].forEach(s=>$(s).hidden=true)});
 $('cc').onclick=()=>{$('csheet').hidden=true};$('uc').onclick=()=>{$('usheet').hidden=true};
 $('us').onclick=async()=>{const nome=$('un').value.trim(),v=$('ud').value;if(!nome||!v){toast('Preencha o nome e o vencimento.');return}const id=ed.id||newId('u');$('usheet').hidden=true;await put(id,'unica',{nome,valor:parse($('uv').value),venc:v,dono:ed.dono,cat:$('ucat').value},ed.id?'Conta atualizada.':'Conta única criada.');M=v.slice(0,7);render()};
 $('ux').onclick=async()=>{if(!arm($('ux')))return;$('usheet').hidden=true;const r=await sb.from('casa').delete().eq('viagem',CODE).in('id',[ed.id,'pag:'+ed.id]);if(r.error){toast('Não deu: '+r.error.message);return}toast('Conta excluída.');await load()};$('kc').onclick=()=>{$('ksheet').hidden=true};$('bc').onclick=()=>{$('bsheet').hidden=true};$('gc').onclick=()=>{$('gsheet').hidden=true};$('oc').onclick=()=>{$('osheet').hidden=true};
