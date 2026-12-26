@@ -229,8 +229,9 @@ const diffM=(a,b)=>{const [y1,m1]=a.split('-').map(Number),[y2,m2]=b.split('-').
 const dueOf=(m,dia)=>{const [y,mo]=m.split('-').map(Number);const last=new Date(y,mo,0).getDate();return new Date(y,mo-1,Math.min(dia,last))};
 const mLabel=m=>{const [y,mo]=m.split('-').map(Number);const t=new Date(y,mo-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});return t[0].toUpperCase()+t.slice(1)};
 const fdia=d=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
-const nm=id=>(P.find(p=>p.id===id)||{}).nome||'';
-const av=(id,c='')=>`<span class="av ${c}" style="background:${PAL[Math.max(0,P.findIndex(p=>p.id===id))%PAL.length]}">${esc((nm(id)||'?')[0])}</span>`;
+const nm=id=>id==='A'?'Os dois':(P.find(p=>p.id===id)||{}).nome||'';
+const share=(x,pid)=>x.dono===pid?1:x.dono==='A'?.5:0;
+const av=(id,c='')=>id==='A'?`<span class="av ${c}" style="background:linear-gradient(135deg,${PAL[0]} 50%,${PAL[1]} 50%)">2</span>`:`<span class="av ${c}" style="background:${PAL[Math.max(0,P.findIndex(p=>p.id===id))%PAL.length]}">${esc((nm(id)||'?')[0])}</span>`;
 const other=()=>P.find(p=>p.id!==EU)||P[0];
 const of=t=>ROWS.filter(r=>r.tipo===t).map(r=>({id:r.id,...r.dados}));
 const rowById=id=>ROWS.find(r=>r.id===id);
@@ -279,7 +280,7 @@ function render(){
  if(!late.length&&!soon.length&&its.length&&M===ym(new Date()))a+=`<div class="alert ok">✓ Nada atrasado e nada vencendo nos próximos 3 dias.</div>`;
  $('alerts').innerHTML=a;
  // por pessoa
- $('who2').innerHTML=P.map(p=>{const mine=its.filter(x=>x.dono===p.id),t=mine.reduce((a,x)=>a+(+x.valor||0),0),pg=mine.filter(x=>x.pago).reduce((a,x)=>a+(+x.valor||0),0);
+ $('who2').innerHTML=P.map(p=>{const t=its.reduce((a,x)=>a+(+x.valor||0)*share(x,p.id),0),pg=its.filter(x=>x.pago).reduce((a,x)=>a+(+x.valor||0)*share(x,p.id),0);
   return `<div><span class="hd">${av(p.id,'s')}${esc(p.nome)}</span><b class="num">${brl(t-pg)} <small>a pagar</small></b><small>${brl(pg)} de ${brl(t)} pago</small><div class="track"><i style="width:${t?pg/t*100:0}%"></i></div></div>`}).join('');
  // lista
  $('mlist').innerHTML=its.length?its.map((x,i)=>{const [cl,txt]=statusOf(x);return `<div class="it${x.pago?' paid':''}"><button class="ck" data-pay="${i}" aria-pressed="${x.pago}" aria-label="${x.pago?'Desmarcar':'Marcar'} ${esc(x.nome)} como paga">${x.pago?'✓':''}</button><span class="t" data-open="${i}"><b>${esc(x.nome)}</b><span>${av(x.dono,'xs')} ${esc(nm(x.dono))} · <span class="chip ${cl}">${txt}</span></span></span><span class="r" data-open="${i}"><b class="num">${x.valor!=null?brl(x.valor):'—'}</b>${x.valor==null?'<span class="chip soon">informar valor</span>':''}</span></div>`}).join(''):'<p class="empty">Nenhuma conta neste mês. Cadastre as contas fixas na aba “Contas fixas”.</p>';
@@ -315,7 +316,7 @@ function calUrl(c){const d=dueOf(ym(new Date())>=(c.desde||'')?ym(new Date()):c.
  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Vence: '+c.nome)}&dates=${f(d)}/${f(e)}&details=${encodeURIComponent(`${c.valor?brl(c.valor):'Valor varia'} · paga: ${nm(c.dono)}\n${location.origin+location.pathname}#${CODE}`)}&recur=${encodeURIComponent('RRULE:FREQ=MONTHLY')}`}
 function calOnce(it){const d=it.due,e=new Date(d);e.setDate(e.getDate()+1);const f=x=>`${x.getFullYear()}${pad(x.getMonth()+1)}${pad(x.getDate())}`;
  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Vence: '+it.nome)}&dates=${f(d)}/${f(e)}&details=${encodeURIComponent(`${it.valor!=null?brl(it.valor):''} · paga: ${nm(it.dono)}`)}`}
-function waText(it){const p=nm(it.dono).split(' ')[0],[,st]=statusOf(it);
+function waText(it){const p=it.dono==='A'?nm(other().id):nm(it.dono).split(' ')[0],[,st]=statusOf(it);
  return it.dono===EU?`Lembrete: ${it.nome} (${it.valor!=null?brl(it.valor):'valor a confirmar'}) ${st}. Já anotei aqui no Contas da casa.`:`Oi ${p}! 😊 A conta ${it.nome} (${it.valor!=null?brl(it.valor):'valor a confirmar'}) ${st}. Quando pagar, marca lá no Contas da casa: ${location.origin+location.pathname}#${CODE}`}
 
 /* ---------- dados ---------- */
@@ -340,7 +341,7 @@ function openItem(i){
  $('ih').textContent=it.nome;$('iamt').textContent=it.valor!=null?brl(it.valor):'Valor a informar';
  $('imeta').innerHTML=`Paga: <b>${esc(nm(it.dono))}</b> · vence ${fdia(it.due)} · <span class="chip ${cl}">${st}</span>${it.pago&&it.pago_em?`<br>Paga em ${fdia(new Date(it.pago_em))}${it.pago_por?' por '+esc(nm(it.pago_por)):''}`:''}${it.kind==='fatura'?`<br>${it.ps.length} parcela(s) + ${it.gs.length} gasto(s) = ${brl(it.calc)}`:''}`;
  $('ivalbox').hidden=false;$('ival').value=fin(it.valor);
- $('iacts').innerHTML=`<a href="https://wa.me/?text=${encodeURIComponent(waText(it))}" target="_blank" rel="noopener">${it.dono===EU?'Lembrete no WhatsApp':'Cobrar '+esc(nm(it.dono))+' no WhatsApp'}</a><a href="${esc(calOnce(it))}" target="_blank" rel="noopener">Lembrete no Google Agenda</a>`;
+ $('iacts').innerHTML=`<a href="https://wa.me/?text=${encodeURIComponent(waText(it))}" target="_blank" rel="noopener">${it.dono===EU?'Lembrete no WhatsApp':'Cobrar '+esc(it.dono==='A'?nm(other().id):nm(it.dono))+' no WhatsApp'}</a><a href="${esc(calOnce(it))}" target="_blank" rel="noopener">Lembrete no Google Agenda</a>`;
  $('ipay').textContent=it.pago?'Desmarcar pagamento':'Marcar como paga';$('isheet').hidden=false;
 }
 function payData(it,pago){const base=(rowById(it.key)||{}).dados||{};return pago?{...base,valor:it.valor,pago:true,pago_em:new Date().toISOString(),pago_por:EU}:{...base,pago:false,pago_em:null,pago_por:null}}
@@ -348,7 +349,7 @@ async function togglePay(it){
  if(!it.pago&&it.valor==null){openItem(window.__its.indexOf(it));toast('Informe o valor deste mês antes.');return}
  await put(it.key,'pag',payData(it,!it.pago),it.pago?'Pagamento desmarcado.':`${it.nome} marcada como paga ✓`);
 }
-const chipsP=(el,sel)=>{$(el).innerHTML=P.map(p=>`<button type="button" data-p="${p.id}" class="${sel===p.id?'on':''}">${av(p.id)}${esc(p.nome)}</button>`).join('')};
+const chipsP=(el,sel)=>{$(el).innerHTML=[...P,{id:'A',nome:'Os dois'}].map(p=>`<button type="button" data-p="${p.id}" class="${sel===p.id?'on':''}">${av(p.id)}${esc(p.nome)}</button>`).join('')};
 const optsCat=(el,v)=>{$(el).innerHTML=CATS.map(c=>`<option ${c===v?'selected':''}>${c}</option>`).join('')};
 const optsDia=(el,v)=>{$(el).innerHTML=Array.from({length:31},(_,i)=>`<option value="${i+1}" ${i+1===v?'selected':''}>${i+1}</option>`).join('')};
 let ed=null;const arm=b=>{if(b.classList.contains('armed'))return true;b.classList.add('armed');const t=b.textContent;b.dataset.t=t;b.textContent='Toque de novo para confirmar';setTimeout(()=>{b.classList.remove('armed');b.textContent=b.dataset.t},3500);return false};
