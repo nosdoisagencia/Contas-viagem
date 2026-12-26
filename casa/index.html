@@ -1116,7 +1116,7 @@ $('fbs').onclick=async()=>{if(!FBN){$('fbmsg').className='amsg err';$('fbmsg').t
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-fb]'))openFb()});
 /* ---------- notificações no celular ---------- */
 const VAPID='BAj7voE9STcXq3o1lNAxaIjhELcNjb59tsxghZOHpm6tfoV3qMt-BL5VD_SyujD7janOv5o6kkd9K3uOWwm1cuc';
-const avisar=b=>{if(CODE==='demo')return;fetch(SB_URL+'/functions/v1/avisos',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify({viagem:CODE,...b})}).catch(()=>{})};
+const avisar=b=>{if(CODE==='demo'||!sb)return;sb.rpc('casa_avisar',{corpo:{viagem:CODE,...b}}).then(()=>{},()=>{})};
 const b64u=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
 const pushOk=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 async function pushSub(){try{const r=await navigator.serviceWorker.getRegistration();return r?await r.pushManager.getSubscription():null}catch{return null}}
@@ -1129,7 +1129,7 @@ async function drawPush(){const e=$('pushc');if(!e)return;const sub=pushOk()?awa
  else{t='Receber notificações';s='Avisos de conta vencendo e do que a outra pessoa marcar.';btn='<button class="pri" id="pushon" style="min-height:38px;padding:0 14px;font-size:13px">Ativar</button>'}
  e.innerHTML=`<div class="li" style="cursor:default;flex-wrap:wrap"><span class="ico" style="background:${sub?'#0E8A74':'#FFE3DA'};color:${sub?'#fff':'#B23A14'}">${svg('bell',20)}</span><span class="tx"><b>${t}</b><small>${s}</small></span><span style="display:flex;gap:4px">${btn}</span></div>`;
  if($('pushon'))$('pushon').onclick=pushOn;if($('pushoff'))$('pushoff').onclick=pushOff;if($('pushinst'))$('pushinst').onclick=()=>{$('instsheet').hidden=false};
- if($('pushtest'))$('pushtest').onclick=async()=>{const r=await fetch(SB_URL+'/functions/v1/avisos',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify({modo:'teste',viagem:CODE})}).then(r=>r.json()).catch(()=>null);toast(r&&r.enviados?'Notificação enviada. Deve chegar em instantes.':'Não deu para enviar. O servidor de avisos ainda não foi configurado.')}}
+ if($('pushtest'))$('pushtest').onclick=async()=>{const r=await sb.rpc('casa_avisar',{corpo:{modo:'teste',viagem:CODE}});toast(r.error?'Não deu para enviar: o servidor de avisos ainda não foi configurado.':'Enviado! A notificação deve chegar em alguns segundos.')}}
 async function pushOn(){try{const p=await Notification.requestPermission();if(p!=='granted'){toast('Sem permissão, as notificações não chegam.');drawPush();return}
  const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});
  const r=await sb.from('casa_push').upsert({endpoint:sub.endpoint,viagem:CODE,pessoa:EU,sub:sub.toJSON(),criado_em:new Date().toISOString()});

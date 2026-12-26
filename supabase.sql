@@ -229,3 +229,20 @@ create policy feedback_insere on public.casa_feedback for insert to anon, authen
   with check (coalesce(length(comentario), 0) <= 600);
 grant insert on public.casa_feedback to anon, authenticated;
 grant usage, select on sequence public.casa_feedback_id_seq to anon, authenticated;
+
+-- Contas da casa: o app pede o aviso ao banco, e o banco chama a função "avisos" por dentro.
+create extension if not exists pg_net;
+create or replace function public.casa_avisar(corpo jsonb) returns void
+language plpgsql security definer set search_path = public, extensions as $$
+begin
+  if coalesce(corpo->>'modo', '') not in ('teste', 'evento', 'convite') then return; end if;
+  perform net.http_post(
+    url := 'https://xawhcmrtevihcedfwjrk.supabase.co/functions/v1/avisos',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'Authorization', 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhhd2hjbXJ0ZXZpaGNlZGZ3anJrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NzQ1MTQsImV4cCI6MjExMzA1MDUxNH0.tnItM9Kg7NS_jglMyIHZ486G_Zkkq_VfDWANc1UufFU'),
+    body := corpo);
+end $$;
+revoke all on function public.casa_avisar(jsonb) from public;
+grant execute on function public.casa_avisar(jsonb) to anon, authenticated;
+
+create extension if not exists pg_cron;
+select cron.unschedule('avisos-diarios') where exists (select 1 from cron.job where jobname = 'avisos-diarios');

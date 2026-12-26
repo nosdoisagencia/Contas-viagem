@@ -239,7 +239,7 @@ function render(){
 }
 const nameOf=id=>((D.pessoas||[]).find(p=>p.id===id)||{}).nome||'';
 
-async function setRec(m,v){const r=await sb.rpc('casa_convite_recebi',{t:TOKEN,mes:m,recebido:v});if(r.error||!r.data){toast('Não deu para salvar. Tente de novo.');return}if(v)fetch(SB_URL+'/functions/v1/avisos',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify({modo:'convite',acao:'recebi',t:TOKEN,mes:mLong(m)})}).catch(()=>{});toast(v?'Obrigado! Avisamos que você recebeu.':'Desfeito.');await load()}
+async function setRec(m,v){const r=await sb.rpc('casa_convite_recebi',{t:TOKEN,mes:m,recebido:v});if(r.error||!r.data){toast('Não deu para salvar. Tente de novo.');return}if(v)sb.rpc('casa_avisar',{corpo:{modo:'convite',acao:'recebi',t:TOKEN,mes:mLong(m)}}).then(()=>{},()=>{});toast(v?'Obrigado! Avisamos que você recebeu.':'Desfeito.');await load()}
 document.addEventListener('click',ev=>{
  const a=ev.target.closest('[data-rec]');if(a){a.disabled=true;setRec(a.dataset.rec,true);return}
  const u=ev.target.closest('[data-unrec]');if(u){if(u.dataset.armed){setRec(u.dataset.unrec,false)}else{u.dataset.armed=1;u.textContent='Toque de novo';setTimeout(()=>{if(u.isConnected){delete u.dataset.armed;u.textContent='Desfazer'}},3000)}return}
@@ -259,7 +259,7 @@ $('fs').onclick=async()=>{const d=$('fd').value.trim(),v=parse($('fv').value),n=
  if(!d||!v||!m){toast('Preencha o que foi, o valor e a fatura.');return}
  $('fs').disabled=true;const r=await sb.rpc('casa_convite_lancar',{t:TOKEN,descr:d,valor:v,n,m1:m});$('fs').disabled=false;
  if(r.error||!r.data){toast(r.error&&/function/i.test(r.error.message)?'Esta função ainda não foi ativada por quem compartilhou.':'Não deu para enviar. Confira os dados.');return}
- fetch(SB_URL+'/functions/v1/avisos',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify({modo:'convite',t:TOKEN})}).catch(()=>{});
+ sb.rpc('casa_avisar',{corpo:{modo:'convite',t:TOKEN}}).then(()=>{},()=>{});
  $('fbox').hidden=true;$('addb').hidden=false;const nomes=(D.pessoas||[]).map(p=>p.nome).join(' e ')||'a casa',k=((D.rows||[]).find(x=>x.tipo==='cartao')||{dados:{}}).dados.nome||'cartão';
  const txt=`Oi! Lancei no ${k}: ${d}, ${n>1?`${n}× de ${brl(v/n)} (total ${brl(v)})`:brl(v)}, a partir da fatura de ${mLong(m)}. Confirma lá no app: ${new URL('./',location.href).href}`;
  $('sent').innerHTML=`<div class="ok2"><b>Enviado para ${esc(nomes)} confirmarem</b><p>Já aparece no app deles, e quem ligou as notificações recebe um aviso. Quer avisar no WhatsApp também?</p><a href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Avisar no WhatsApp</a></div>`;await load()};
