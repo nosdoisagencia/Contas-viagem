@@ -185,7 +185,7 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
  <div class="sum">
   <div class="month"><button id="mprev" aria-label="Mês anterior"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><b id="mlabel"></b><button id="mnext" aria-label="Próximo mês"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
   <div class="hero"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="none" stroke="rgb(255 255 255/.22)" stroke-width="12"/><circle id="ringv" cx="60" cy="60" r="48" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="302" stroke-dashoffset="302" transform="rotate(-90 60 60)"/><text id="ringt" x="60" y="60" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">0%</text><text x="60" y="78" text-anchor="middle" fill="#fff" opacity=".85" font-size="12" font-weight="600">pago</text></svg>
-   <div class="kv"><span data-hq="falta" class="hl">Falta pagar</span><b class="num big2" id="kopen"></b><small>de <b class="num" id="ktot"></b> no mês</small><small class="kp">Já pago: <b class="num" id="kpaid"></b></small></div></div>
+   <div class="kv"><span data-hq="falta" class="hl">Falta pagar</span><b class="num big2" id="kopen"></b><small>de <b class="num" id="ktot"></b> no mês</small><small class="kp">Já pago: <b class="num" id="kpaid"></b></small><small class="kp" id="ksob" hidden></small></div></div>
  </div>
 </div></header>
 <main>
@@ -213,6 +213,12 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
 </section>
 <section id="v-orc" hidden>
  <div class="ph"><h1>Orçamento</h1><div class="mp"><button data-mv="-1" aria-label="Mês anterior"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><b class="mpl"></b><button data-mv="1" aria-label="Próximo mês"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+ <div class="card bal" id="bal"></div>
+ <h2 class="sl hl" data-hq="renda">Renda do mês</h2><div class="card" id="rlist"></div>
+ <button class="soft wide" id="addrenda" style="margin-bottom:6px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nova renda</button>
+ <h2 class="sl hl" data-hq="proj">Próximos 6 meses</h2><div class="card" style="padding:14px 16px" id="projc"><div id="proj"></div>
+  <div class="simb"><b>E se a gente parcelar…</b><div class="g2"><input id="simv" inputmode="decimal" placeholder="Valor total (R$)" aria-label="Valor total da compra simulada"><select id="simn" aria-label="Parcelas"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option><option value="5">5×</option><option value="6">6×</option><option value="7">7×</option><option value="8">8×</option><option value="9">9×</option><option value="10">10×</option><option value="11">11×</option><option value="12">12×</option></select></div></div></div>
+ <h2 class="sl">Para onde vai o dinheiro</h2>
  <div class="card donut"><svg id="donut" viewBox="0 0 100 100" role="img" aria-label="Gastos por categoria"></svg><div class="dt"><span>Gasto no mês</span><b class="num" id="dtot"></b><small id="dsub"></small></div></div>
  <div class="leg" id="dleg"></div>
  <div class="card"><h2 id="orch" class="hl">Por categoria</h2><div id="olist"></div><p class="sub">Toque numa categoria para definir o limite. Conta como gasto: contas do mês, parcelas que caem no mês e gastos avulsos.</p></div>
@@ -242,7 +248,9 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
   <button class="li" data-go="con"><span class="ico" style="background:#FFE3DA;color:#B23A14"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="tx"><b>Lembretes no Google Agenda</b><small>Um lembrete mensal para cada conta</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
   <button class="li" data-menu="link"><span class="ico" style="background:#EEF0F4;color:#5C6177"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="tx"><b>Copiar link da casa</b><small>Para abrir em outro celular</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
  </div>
-<h2 class="sl">Mensagem do dia</h2>
+<h2 class="sl">Divisão das contas</h2>
+ <div class="card list"><label class="li" for="divpref" style="margin:0"><span class="ico" style="background:#DDF5EE;color:#0B6E5D"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg></span><span class="tx"><b>Contas de “Os dois”</b><small id="divtxt">Como dividir entre vocês</small></span><select id="divpref" class="dsel"><option value="meio">Meio a meio</option><option value="renda">Pela renda</option></select></label></div>
+ <h2 class="sl">Mensagem do dia</h2>
  <div class="card list"><label class="li" for="diapref" style="margin:0"><span class="ico" style="background:#E9E3FF;color:#4B3A99"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span><span class="tx"><b>No início do app</b><small>Dicas com as contas de vocês, versículos e frases</small></span><select id="diapref" class="dsel"><option value="tudo">Tudo</option><option value="dica">Só dicas</option><option value="verso">Só versículos</option><option value="off">Desligado</option></select></label></div>
  <button class="ghost wide" data-menu="quem"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>Trocar quem sou eu</button>
  <p class="ver">Versão de teste · os dados ficam salvos na nuvem</p>
@@ -395,6 +403,15 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <label for="rcode">Ou cole o código do boleto</label><input id="rcode" inputmode="numeric" placeholder="Linha digitável ou código de barras" autocomplete="off">
  <p class="amsg ok" id="rmsg" role="status"></p><div id="rres"></div>
  <div class="bar2"><button class="grow" id="rc">Fechar</button></div>
+</div></div>
+<div class="sheet" id="esheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="eh">
+ <h3 id="eh">Nova renda</h3>
+ <label for="en">Nome</label><input id="en" placeholder="Ex.: Salário, Freela, Vale">
+ <div class="g2"><div><label for="ev">Valor por mês (R$)</label><input id="ev" inputmode="decimal"></div><div><label for="ed2">Cai todo dia</label><select id="ed2"></select></div></div>
+ <label for="et">Tipo</label><select id="et"><option value="fixa">Todo mês, mesmo valor</option><option value="variavel">Varia (freela, comissão)</option><option value="vale">Vale-alimentação ou refeição</option></select>
+ <div id="emvbox"><label for="emv" id="emvl">Valor deste mês</label><input id="emv" inputmode="decimal" placeholder="Deixe vazio para usar o valor normal"></div>
+ <label>Quem recebe</label><div class="chips" id="edono"></div>
+ <div class="bar2"><button class="del grow" id="ex">Excluir</button><button id="ec">Cancelar</button><button class="pri" id="es">Salvar</button></div>
 </div></div>
 <!-- perfil -->
 <div class="sheet" id="psheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="ph">
@@ -550,6 +567,16 @@ main{padding:16px 16px 130px}
 .kind button .ico{display:inline-flex;width:44px;height:44px}.kind button .tx{display:block;flex:1;color:var(--ink);font-size:16px}.kind button .tx span{display:block}.acts svg{flex:none}
 .kind .tx b{display:block;font-size:16px}.kind .tx span{font-size:13px}
 .sw button{border-radius:14px}
+.bal{padding:16px 18px;display:grid;gap:10px}.b3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.b3 span{display:block;font-size:12.5px;color:var(--mut);font-weight:600}.b3 b{font-size:15px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.pos2{color:var(--prid)}.neg2{color:#B23A14}.bal small{font-size:13px;color:var(--mut)}
+.bbar{height:10px;border-radius:5px;background:#EEF0F4;overflow:hidden}.bbar i{display:block;height:100%;border-radius:5px}
+.rck{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;border:2px solid #D3D7E0;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}.rck.on3{background:var(--pri);border-color:var(--pri)}
+.pj{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;height:150px}.pc{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.pc em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--prid)}.pc em.neg2{color:#B23A14}.pb2{width:100%;max-width:38px;flex:1;display:flex;align-items:flex-end}.pb2 i{display:block;width:100%;border-radius:8px;background:var(--pri)}.pb2 i.neg{background:#FF7A59}
+.pc small{font-size:11px;font-weight:700;color:var(--mut);text-transform:capitalize}.pc.cur small{color:var(--ink)}
+.pjn{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:13px;color:var(--prid);font-weight:600}
+.simb{margin-top:14px;background:#F6F7FA;border-radius:16px;padding:12px}.simb b{font-size:14px}.simb .g2{margin-top:8px}.simb input,.simb select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:#fff;font:inherit}
+.who2 .rp{color:var(--prid);font-weight:700}
 .hq{width:22px;height:22px;min-height:22px;padding:0;border-radius:11px;border:0;background:#E3E7EC;color:var(--mut);font-size:12px;font-weight:800;margin-left:6px;vertical-align:1px;line-height:22px;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .sum .hq{background:rgb(255 255 255/.22);color:#fff;width:20px;height:20px;min-height:20px}
 #hsheet{z-index:30}.hl{display:inline-flex;align-items:center}
@@ -641,8 +668,8 @@ const dueOf=(m,dia)=>{const [y,mo]=m.split('-').map(Number);const last=new Date(
 const mLabel=m=>{const [y,mo]=m.split('-').map(Number);const t=new Date(y,mo-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});return t[0].toUpperCase()+t.slice(1)};
 const fdia=d=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
 const nm=id=>id==='A'?'Os dois':(P.find(p=>p.id===id)||{}).nome||'';
-const share=(x,pid)=>x.dono===pid?1:x.dono==='A'?.5:0;
-const sh=(d,pid)=>d===pid?1:d==='A'?.5:0;
+const sh=(d,pid)=>{if(d===pid)return 1;if(d!=='A')return 0;if(divMode()==='renda'){const t=rendaTot(M);if(t>0)return rendaDe(pid,M)/t}return .5};
+const share=(x,pid)=>sh(x.dono,pid);
 // parte de cada pessoa: na fatura, cada item segue o seu dono e o que não foi detalhado segue o dono do cartão
 function amtOf(x,pid){const v=+x.valor||0;if(x.kind!=='fatura')return v*sh(x.dono,pid);
  const kd=x.ref.dono;let parts=[...x.ps.map(p=>[p.amt,p.c.dono||kd]),...x.gs.map(g=>[+g.valor||0,g.quem||kd]),...(x.cs||[]).map(c=>[+c.v||0,c.c.dono||kd])];
@@ -701,7 +728,7 @@ function render(){
  $('pduo').innerHTML=P.map(p=>av(p.id)).join('');$('pnames').textContent=P.map(p=>p.nome).join(' e ');$('pcode').textContent=CODE;
  {const nc=of('conta').filter(c=>c.ativa!==false&&(!c.ate||c.ate>=ym(new Date()))).length,nk=of('cartao').length;$('ncon').textContent=nc?nc+' conta'+(nc>1?'s':'')+' todo mês':'Nenhuma ainda';$('ncar').textContent=nk?nk+' cartõ'+(nk>1?'es':'ão'):'Nenhum ainda'}$('duo').innerHTML=[EU,...P.map(p=>p.id).filter(i=>i!==EU)].map((id,i)=>av(id,i?'':'me')).join('');$('mlabel').textContent=mLabel(M);
  const its=monthItems(M),tot=its.reduce((a,x)=>a+(+x.valor||0),0),paid=its.filter(x=>x.pago).reduce((a,x)=>a+(+x.valor||0),0);
- $('ktot').textContent=brl(tot);$('kpaid').textContent=brl(paid);$('kopen').textContent=brl(tot-paid);const pc=tot?paid/tot:0;$('ringv').setAttribute('stroke-dashoffset',String(302*(1-pc)));$('ringv').style.opacity=pc>0.005?1:0;$('ringt').textContent=Math.round(pc*100)+'%';
+ $('ktot').textContent=brl(tot);$('kpaid').textContent=brl(paid);$('kopen').textContent=brl(tot-paid);const pc=tot?paid/tot:0;$('ringv').setAttribute('stroke-dashoffset',String(302*(1-pc)));$('ringv').style.opacity=pc>0.005?1:0;$('ringt').textContent=Math.round(pc*100)+'%';{const e=rendaTot(M),so=r2(e-tot);$('ksob').hidden=!e;$('ksob').innerHTML=e?`Sobra do mês: <b class="num">${brl(so)}</b>`:''}
  // alertas (sempre olhando para hoje, não para o mês aberto)
  const pm=addM(ym(new Date()),-1),cur=monthItems(ym(new Date())).concat(monthItems(pm).map(x=>({...x,nome:x.nome+' ('+mLabel(pm).split(' ')[0].slice(0,3).toLowerCase()+')'})));
  const late=cur.filter(x=>statusOf(x)[0]==='late'),soon=cur.filter(x=>statusOf(x)[0]==='soon');
@@ -713,7 +740,7 @@ function render(){
  $('alerts').innerHTML=a;
  // por pessoa
  $('who2').innerHTML=P.map(p=>{const t=its.reduce((a,x)=>a+amtOf(x,p.id),0),pg=its.filter(x=>x.pago).reduce((a,x)=>a+amtOf(x,p.id),0);
-  return `<div data-fd="${p.id}" class="${FM.dono===p.id?'sel':''}" role="button" tabindex="0" aria-pressed="${FM.dono===p.id}"><span class="hd">${av(p.id,'s')}${esc(p.nome)}</span><b class="num">${brl(t-pg)} <small>a pagar</small></b><small>${brl(pg)} de ${brl(t)} pago</small><div class="track"><i style="width:${t?pg/t*100:0}%"></i></div></div>`}).join('');
+  return `<div data-fd="${p.id}" class="${FM.dono===p.id?'sel':''}" role="button" tabindex="0" aria-pressed="${FM.dono===p.id}"><span class="hd">${av(p.id,'s')}${esc(p.nome)}</span><b class="num">${brl(t-pg)} <small>a pagar</small></b><small>${brl(pg)} de ${brl(t)} pago</small>${rendaDe(p.id,M)?`<small class="rp">${Math.round(t/rendaDe(p.id,M)*100)}% da renda comprometido</small>`:''}<div class="track"><i style="width:${t?pg/t*100:0}%"></i></div></div>`}).join('');
  // lista
  const stOf=x=>x.pago?'pagas':statusOf(x)[0]==='late'?'atrasadas':'apagar';
  const cats=[...new Set(its.map(x=>x.cat||'Outros'))];
@@ -731,7 +758,7 @@ function render(){
  const gs=of('gasto').filter(g=>g.data.slice(0,7)===M&&!g.cartao&&(!FM.cat||g.cat===FM.cat)&&(!FM.dono||g.quem===FM.dono||g.quem==='A')).sort((a,b)=>b.data.localeCompare(a.data));
  $('gbox').hidden=!gs.length&&!!act;
  $('glist').innerHTML=gs.length?gs.map(g=>`<div class="row" data-gasto="${esc(g.id)}" style="cursor:pointer">${ic(g.cat)}<span class="t"><b>${esc(g.desc)}</b><span>${fdia(new Date(g.data+'T12:00'))} · ${esc(g.cat)} · ${g.cartao?'cartão '+esc((of('cartao').find(k=>k.id===g.cartao)||{}).nome||''):'à vista / Pix'}</span></span><b class="num">${brl(g.valor)}</b></div>`).join(''):'<p class="empty">Nenhum gasto avulso. Toque no + para lançar.</p>';
- renderCards();renderOrc();renderContas();renderFixas();showSeg(SEG);drawAcct();updInstall();if(!window.__dia){window.__dia=1;drawDia()}$('diapref').value=ls.get('cc-dia')||'tudo';
+ renderCards();renderOrc();renderRenda();renderContas();renderFixas();{const t=rendaTot(M);$('divpref').value=divMode();$('divtxt').textContent=divMode()==='renda'&&t?P.map(p=>`${p.nome.split(' ')[0]} ${Math.round(rendaDe(p.id,M)/t*100)}%`).join(' · '):'Meio a meio entre vocês'}showSeg(SEG);drawAcct();updInstall();if(!window.__dia){window.__dia=1;drawDia()}$('diapref').value=ls.get('cc-dia')||'tudo';
 }
 const CCOL=[['#820ad1','#4b0a82'],['#ec7000','#a84b00'],['#1f4fa8','#0b2558'],['#0f766e','#134e4a'],['#334155','#0f172a'],['#be123c','#7f1d1d'],['#a16207','#713f12']];
 const cDefault=k=>/nubank|nu\b/i.test(k.nome)?0:/azul/i.test(k.nome)?2:/ita[uú]/i.test(k.nome)?1:/brenno/i.test(k.nome)?4:3;
@@ -970,7 +997,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('[data-p]');if(
 });
 $('fab').onclick=()=>{$('fsheet').hidden=false};$('fc').onclick=()=>{$('fsheet').hidden=true};
 $('addconta').onclick=()=>openConta(null);$('addcard').onclick=()=>openCard(null);$('addbuy').onclick=()=>openBuy(null);
-for(const s of ['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet','vsheet','asheet','instsheet','nsheet','avsheet','hsheet','rsheet'])$(s).addEventListener('click',ev=>{if(ev.target.id===s)$(s).hidden=true});
+for(const s of ['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet','vsheet','asheet','instsheet','nsheet','avsheet','hsheet','rsheet','esheet'])$(s).addEventListener('click',ev=>{if(ev.target.id===s)$(s).hidden=true});
 addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('[data-orc],[data-fd]')){ev.preventDefault();ev.target.click();return}if(ev.key==='Escape')['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet','vsheet','asheet','instsheet','nsheet'].forEach(s=>$(s).hidden=true)});
 $('cc').onclick=()=>{$('csheet').hidden=true};$('uc').onclick=()=>{$('usheet').hidden=true};
 $('us').onclick=async()=>{const nome=$('un').value.trim(),v=$('ud').value;if(!nome||!v){toast('Preencha o nome e o vencimento.');return}const id=ed.id||newId('u');$('usheet').hidden=true;const anexo=await upAnexo(id);await put(id,'unica',{nome,valor:parse($('uv').value),venc:v,dono:ed.dono,cat:$('ucat').value,anexo},ed.id?'Conta atualizada.':'Conta única criada.');M=v.slice(0,7);render()};
@@ -1012,16 +1039,51 @@ function shrinkImg(f,m=400){return new Promise(res=>{const img=new Image(),u=URL
 $('plist').addEventListener('change',async ev=>{const i=ev.target.dataset.pfi;if(i===undefined)return;const f=ev.target.files?.[0];if(!f)return;const b=await shrinkImg(f);if(!b){toast('Não deu para ler a foto.');return}PF[+i]._blob=b;PF[+i]._prev=URL.createObjectURL(b);delete PF[+i].avatar;drawPerfil()});
 $('plist').addEventListener('input',ev=>{const i=ev.target.dataset.pfn;if(i!==undefined)PF[+i].nome=ev.target.value});
 $('pclose').onclick=()=>{$('psheet').hidden=true};
+/* ---------- renda, sobra e projeção ---------- */
+const rendas=m=>of('renda').filter(r=>r.ativa!==false&&(!r.desde||r.desde<=m)&&(!r.ate||r.ate>=m)).map(r=>{const rc=(rowById(`rec:${r.id}:${m}`)||{}).dados||{};return{...r,val:rc.valor??r.valor,recebido:!!rc.recebido,key:`rec:${r.id}:${m}`}});
+const rendaDe=(pid,m)=>rendas(m).filter(r=>r.dono===pid).reduce((a,r)=>a+(+r.val||0),0);
+const rendaTot=m=>rendas(m).reduce((a,r)=>a+(+r.val||0),0);
+const TIPOR={fixa:'Todo mês',variavel:'Varia (freela)',vale:'Vale-alimentação'};
+function renderRenda(){if(!$('rlist'))return;const rs=rendas(M),ent=rendaTot(M),its=monthItems(M),sai=its.reduce((a,x)=>a+(+x.valor||0),0),sob=r2(ent-sai);
+ $('bal').innerHTML=ent?`<div class="b3"><div><span>Entra</span><b class="num">${brl(ent)}</b></div><div><span>Sai</span><b class="num">${brl(sai)}</b></div><div><span>Sobra</span><b class="num ${sob<0?'neg2':'pos2'}">${brl(sob)}</b></div></div><div class="bbar"><i style="width:${Math.min(100,ent?sai/ent*100:0)}%;background:${sai>ent?'#FF7A59':'#0E8A74'}"></i></div><small>${sai>ent?`As contas passam ${brl(-sob)} da renda deste mês.`:`As contas usam ${Math.round(sai/ent*100)}% da renda de ${mLabel(M).split(' ')[0].toLowerCase()}.`}</small>`
+  :`<p class="empty" style="padding:4px 0">Cadastre quanto cada um recebe para ver quanto sobra no mês.</p>`;
+ $('rlist').innerHTML=rs.length?rs.map(r=>`<div class="row"><span data-erenda="${esc(r.id)}" style="display:contents;cursor:pointer">${av(r.dono,'s')}<span class="t"><b>${esc(r.nome)}</b><span>${esc(nm(r.dono))} · ${TIPOR[r.tipo]||'Todo mês'}${r.dia?' · dia '+r.dia:''}</span></span><b class="num">${brl(r.val)}</b></span><button class="rck${r.recebido?' on3':''}" data-rrec="${esc(r.id)}" aria-pressed="${r.recebido}" aria-label="${r.recebido?'Desmarcar':'Marcar'} ${esc(r.nome)} como recebido">${r.recebido?CKS:''}</button></div>`).join('')
+  :'<p class="empty">Nenhuma renda cadastrada.</p>';
+ // projeção
+ const sim=parse($('simv')&&$('simv').value),sn=+($('simn')&&$('simn').value)||1;
+ const ms=Array.from({length:6},(_,i)=>addM(M,i)),rows=ms.map((m,i)=>{const e=rendaTot(m),s=monthItems(m).reduce((a,x)=>a+(+x.valor||0),0)+(sim&&i<sn?sim/sn:0),fim=of('compra').filter(c=>!c.pendente&&addM(c.m1,c.n-1)===addM(m,-1)).map(c=>c.desc).concat(of('conta').filter(c=>c.ate===addM(m,-1)).map(c=>c.nome));return{m,e,s,o:r2(e-s),fim}});
+ const mx=Math.max(1,...rows.map(r=>Math.abs(r.o)));
+ $('proj').innerHTML=`<div class="pj">${rows.map(r=>`<div class="pc${r.m===M?' cur':''}" title="${mLabel(r.m)}: entra ${brl(r.e)}, sai ${brl(r.s)}"><em class="num ${r.o<0?'neg2':''}">${r.o>=0?'+':'−'}${Math.abs(Math.round(r.o)).toLocaleString('pt-BR')}</em><span class="pb2"><i class="${r.o<0?'neg':''}" style="height:${Math.max(4,Math.abs(r.o)/mx*100)}%"></i></span><small>${mLabel(r.m).slice(0,3)}</small></div>`).join('')}</div>
+  ${rows.filter(r=>r.fim.length).slice(0,2).map(r=>`<p class="pjn">${svg('check',14,3)}Em ${mLabel(r.m).split(' ')[0].toLowerCase()} acaba ${esc(r.fim.join(', '))}: a sobra aumenta.</p>`).join('')}
+  <p class="sub" style="padding:6px 0 0">Conta só o que já está lançado: parcelas, contas fixas e faturas informadas.</p>`;
+}
+// divisão de "Os dois"
+const divMode=()=>((rowById('cfg')||{}).dados||{}).divisao||'meio';
+document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-rrec]');if(b){const r=rendas(M).find(x=>x.id===b.dataset.rrec);if(!r)return;const base=(rowById(r.key)||{}).dados||{};await put(r.key,'rec',{...base,recebido:!r.recebido,valor:base.valor??r.val,em:new Date().toISOString()},r.recebido?'Desmarcado.':`${r.nome} recebido.`);return}
+ const e=ev.target.closest('[data-erenda]');if(e)openRenda(of('renda').find(x=>x.id===e.dataset.erenda))});
+function openRenda(r){ed=r?{...r}:{id:'',nome:'',valor:null,dono:EU,tipo:'fixa',dia:null};$('eh').textContent=r?'Editar renda':'Nova renda';$('en').value=ed.nome;$('ev').value=fin(ed.valor);$('et').value=ed.tipo||'fixa';
+ $('edono').innerHTML=P.map(p=>`<button type="button" data-p="${p.id}" class="${ed.dono===p.id?'on':''}">${av(p.id)}${esc(p.nome)}</button>`).join('');$('ed2').innerHTML='<option value="">Não sei</option>'+Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');$('ed2').value=ed.dia||'';
+ const rc=r?((rowById(`rec:${r.id}:${M}`)||{}).dados||{}):{};$('emv').value=fin(rc.valor);$('emvbox').hidden=!r;$('emvl').textContent=`Valor em ${mLabel(M).toLowerCase()} (se for diferente)`;$('ex').hidden=!r;$('esheet').hidden=false}
+$('addrenda').onclick=()=>openRenda(null);$('ec').onclick=()=>{$('esheet').hidden=true};
+$('es').onclick=async()=>{const nome=$('en').value.trim(),valor=parse($('ev').value);if(!nome||!valor){toast('Preencha o nome e o valor.');return}const id=ed.id||newId('r'),{id:_r,...old}=ed;$('esheet').hidden=true;
+ await put(id,'renda',{...old,nome,valor,dono:ed.dono,tipo:$('et').value,dia:+$('ed2').value||null,ativa:true,desde:old.desde||ym(new Date())},ed.id?'Renda atualizada.':'Renda adicionada.');
+ const mv=parse($('emv').value);if(ed.id&&$('emv').value.trim()!==''){const k=`rec:${id}:${M}`,base=(rowById(k)||{}).dados||{};await put(k,'rec',{...base,valor:mv})}};
+$('ex').onclick=async()=>{if(!arm($('ex')))return;$('esheet').hidden=true;await del(ed.id,'Renda excluída.')};
+['simv','simn'].forEach(i=>$(i).addEventListener('input',renderRenda));
+document.addEventListener('change',async ev=>{if(ev.target.id==='divpref'){const cfg=(rowById('cfg')||{}).dados||{};await put('cfg','cfg',{...cfg,divisao:ev.target.value},ev.target.value==='renda'?'Agora “Os dois” divide pela renda de cada um.':'Agora “Os dois” divide meio a meio.')}});
+
 /* ---------- ajuda "?" ---------- */
 const HELP={
  falta:['Falta pagar','É a soma das contas do mês que ainda não foram marcadas como pagas. O círculo mostra quanto do mês já foi pago.'],
- pessoa:['Quanto cada um paga','Cada conta tem um dono. Conta de “Os dois” é dividida meio a meio. Na fatura do cartão, cada compra segue o seu dono, e o resto da fatura segue o dono do cartão.'],
+ pessoa:['Quanto cada um paga','Cada conta tem um dono. Conta de “Os dois” é dividida meio a meio, ou pela renda de cada um se vocês escolherem isso no Perfil. Na fatura do cartão, cada compra segue o seu dono, e o resto da fatura segue o dono do cartão.'],
  fatura:['Fatura do cartão','A fatura junta as parcelas, os gastos e as contas fixas que caem neste cartão. Se você informar o total que está no banco, o que não estiver detalhado vira “Outros gastos”.'],
  outros:['Outros gastos','É a diferença entre o total da fatura que você informou e os itens detalhados. Assim você não precisa lançar tudo do cartão, só o que quer acompanhar.'],
  fixas:['Contas fixas','São contas que se repetem todo mês fora do cartão, como aluguel, luz e financiamento. Se tiver prazo, o app mostra em qual parcela vocês estão e quando termina.'],
  orc:['Orçamento','Defina quanto cada categoria pode gastar no mês. O app soma as contas, parcelas e gastos de cada categoria e avisa quando passa do limite.'],
  convite:['Compartilhar cartão','A pessoa recebe um link e vê só este cartão: as compras, as parcelas pagas e as que faltam. Ela pode confirmar quando receber e lançar uma conta, que chega para vocês aceitarem.'],
  dono:['Quem paga','Escolha quem é responsável por esta conta. “Os dois” divide meio a meio entre vocês.'],
+ renda:['Renda do mês','Quanto cada um recebe. Marque o check quando o dinheiro cair. Freela pode ter um valor diferente em cada mês.'],
+ proj:['Próximos 6 meses','Quanto sobra em cada mês, considerando a renda e tudo que já está lançado: parcelas, contas fixas e faturas. Use o simulador para ver o efeito de uma compra parcelada antes de fazer.'],
  ler:['Ler boleto ou recibo','Tire uma foto do boleto ou cole o código de barras. O app lê o valor e o vencimento e já preenche a conta para você conferir. Tudo acontece no seu celular, nada é enviado para fora.']
 };
 const hq=k=>`<button type="button" class="hq" data-help="${k}" aria-label="O que é isso?">?</button>`;
