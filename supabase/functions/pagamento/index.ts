@@ -21,8 +21,8 @@ const PLANOS: Record<string, { nome: string; centavos: number }> = {
   familia: { nome: "Família", centavos: 2990 },
 };
 const DIAS = 30;
-// Oferta de boas-vindas: o 1º mês do Premium sai por R$ 7,95 (metade do preço) na primeira assinatura da casa. Depois, preço normal.
-const PROMO = { plano: "premium", centavos: 795 };
+// Oferta de boas-vindas: o 1º mês do Premium sai por metade do preço na primeira assinatura (Premium R$ 7,95, Essencial R$ 4,95) da casa. Depois, preço normal.
+const PROMO: Record<string, number> = { premium: 795, essencial: 495 }; // metade do preço no 1º mês
 try { webpush.setVapidDetails("mailto:contato@contasdacasa.app", Deno.env.get("VAPID_PUBLIC")!, Deno.env.get("VAPID_PRIVATE")!); } catch { /* sem push */ }
 
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-cron" };
@@ -48,9 +48,9 @@ async function criar(viagem: string, plano: string) {
   if (!cfg) return json({ erro: "Casa não encontrada." }, 404);
   // a oferta vale só para quem nunca pagou: sem assinatura registrada na casa e sem pagamento confirmado
   let centavos = p.centavos, promo = false;
-  if (plano === PROMO.plano && !(cfg.dados as any)?.assinado_em) {
+  if (PROMO[plano] && !(cfg.dados as any)?.assinado_em) {
     const { count } = await sb.from("casa_pagamentos").select("order_nsu", { count: "exact", head: true }).eq("viagem", viagem).eq("status", "pago");
-    if (!count) { centavos = PROMO.centavos; promo = true; }
+    if (!count) { centavos = PROMO[plano]; promo = true; }
   }
   const order_nsu = `${viagem}-${plano}-${Date.now().toString(36)}`;
   await sb.from("casa_pagamentos").insert({ order_nsu, viagem, plano, valor: centavos, status: "criado" });
@@ -124,7 +124,7 @@ Deno.serve(async (req) => {
   try {
     if (b.modo === "criar") return await criar(String(b.viagem || ""), String(b.plano || "premium"));
     if (b.modo === "confirmar") return await confirmar(b);
-    if (b.modo === "oferta") return json({ promo: true, plano: PROMO.plano, valor: PROMO.centavos });
+    if (b.modo === "oferta") return json({ promo: true, plano: "premium", valor: PROMO.premium, planos: PROMO });
     if (b.modo === "lembretes") { if (!Deno.env.get("CRON_SECRET") || req.headers.get("x-cron") !== Deno.env.get("CRON_SECRET")) return json({ erro: "Não autorizado." }, 401); return await lembretes(); }
     return json({ erro: "Modo desconhecido." }, 400);
   } catch (e) { console.log("erro", String(e)); return json({ erro: "Falha no pagamento." }, 500); }
