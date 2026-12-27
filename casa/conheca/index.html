@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>jirau · As contas da casa, em dia e sem briga</title>
-<meta name="description" content="O app para casais organizarem as contas da casa: o que vence, quem paga o quê, quanto sobra e para que vocês estão juntando. Plano grátis e Premium por R$ 1,90 no primeiro mês.">
+<meta name="description" content="O app para casais organizarem as contas da casa: o que vence, quem paga o quê, quanto sobra e para que vocês estão juntando. Plano grátis e Premium por R$ 7,95 no primeiro mês.">
 <meta property="og:title" content="jirau · As contas da casa, em dia e sem briga">
-<meta property="og:description" content="Veja o que vence, quem paga o quê e quanto sobra no mês. Tudo num lugar só, para os dois. Premium por R$ 1,90 no 1º mês.">
+<meta property="og:description" content="Veja o que vence, quem paga o quê e quanto sobra no mês. Tudo num lugar só, para os dois. Premium por R$ 7,95 no 1º mês.">
 <meta property="og:image" content="https://nosdoisagencia.github.io/Contas-viagem/casa/conheca/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#101216">
@@ -150,6 +150,20 @@ footer a{color:var(--mut)}
 @media (max-width:860px){.calc{grid-template-columns:1fr;padding:28px 20px;gap:24px}@keyframes flo{0%,100%{transform:translateX(-40%) translateY(0)}50%{transform:translateX(-40%) translateY(-8px)}}@keyframes flo2{0%,100%{transform:translateX(-100%) rotate(-6deg) scale(.86)}50%{transform:translateX(-100%) rotate(-6deg) scale(.86) translateY(8px)}}}
 @media (prefers-reduced-motion:reduce){.ph.a,.ph.b,.btn.pri::after{animation:none}}
 .pr s.was{display:block;font-size:15px;font-weight:600;color:#8A8FA3;text-decoration-thickness:1.5px;margin-bottom:-2px}.pafter{font-size:13px;color:#5C6177;margin:4px 0 10px}
+
+.cmpt{width:100%;border-collapse:collapse;font-size:13px}
+.cmpt thead th{position:sticky;top:0;background:var(--card,#fff);font-size:11.5px;font-weight:800;padding:10px 2px;text-align:center;color:var(--mut,#5C6177);z-index:1}
+.cmpt thead th.hp{color:#0B6E5D}
+.cmpt th[scope=row]{text-align:left;padding:10px 6px 10px 0;font-weight:500;vertical-align:top}
+.cmpt th[scope=row] b{display:block;font-size:13.5px;color:var(--ink,#1B1D2A)}.cmpt th[scope=row] small{display:block;font-size:12px;color:var(--mut,#5C6177);line-height:1.35;margin-top:2px}
+.cmpt td{text-align:center;width:13%;vertical-align:middle;border-top:1px solid var(--line,#EEF0F4)}
+.cmpt th[scope=row]{border-top:1px solid var(--line,#EEF0F4)}
+.cmpt td.y{color:#0E8A74;font-weight:900;font-size:16px}.cmpt td.n{color:#C7CCD4}.cmpt td.t{font-size:11px;font-weight:800;color:#0B6E5D;line-height:1.2}
+.cmpt td:nth-child(4){background:rgb(14 138 116/.06)}
+.cmpt tr.g td{background:none!important;border:0;text-align:left;padding:18px 0 4px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut,#5C6177)}
+.cmpbox{background:var(--card);border-radius:28px;padding:28px;margin-top:28px}.cmpt-h{font-size:24px;margin:0}.cmpt-s{color:var(--mut);margin:6px 0 8px}
+.cmpbox .cmpt{font-size:15px}.cmpbox .cmpt th[scope=row] b{font-size:15.5px}.cmpbox .cmpt th[scope=row] small{font-size:13.5px}.cmpbox .cmpt thead th{font-size:13px}.cmpbox .cmpt td.y{font-size:19px}
+@media (max-width:640px){.cmpbox{padding:18px 14px;border-radius:22px}.cmpbox .cmpt{font-size:13px}.cmpbox .cmpt th[scope=row] b{font-size:13.5px}.cmpbox .cmpt th[scope=row] small{font-size:12px}.cmpbox .cmpt thead th{font-size:11px}}
 </style>
 <script>try{const r=new URLSearchParams(location.search).get('ref');if(r&&/^[a-z0-9]{4,12}$/.test(r))localStorage.setItem('jr-ref',r)}catch{}</script>
 </head>
@@ -162,7 +176,7 @@ footer a{color:var(--mut)}
   <h1>As contas da casa,<br><em>em dia e sem briga.</em></h1>
   <p class="lead">Veja o que vence, quem paga o quê e quanto sobra no mês. Cartões, parcelas, contas fixas e metas, tudo num lugar só, para os dois.</p>
   <div class="ctas"><a class="btn pri" href="../">Criar nossa casa grátis</a><a class="btn gh" href="../#demo">Ver demonstração</a></div>
-  <p class="note">🎁 Premium por R$ 1,90 no primeiro mês. Sem cobrança automática.</p>
+  <p class="note">🎁 Premium com o 1º mês pela metade: R$ 7,95. Sem cobrança automática.</p>
  </div>
  <div class="phones" aria-hidden="true">
   <div class="ph b"><img src="img/cartoes.webp" alt="" width="585" height="1266"></div>
@@ -171,7 +185,7 @@ footer a{color:var(--mut)}
 </div></div>
 
 <div class="trust"><div class="w">
- <span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Sem senha de banco</span><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/></svg>Pagamento pela InfinitePay</span><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14l-4-4 4-4"/><path d="M5 10h10a4 4 0 0 1 0 8h-1"/></svg>Cancele quando quiser</span><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10.5 3 8 4s0 4 4 4M12 8s1.5-5 4-4 0 4-4 4"/></svg>Premium: 1º mês R$ 1,90</span>
+ <span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Sem senha de banco</span><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/></svg>Pagamento pela InfinitePay</span><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14l-4-4 4-4"/><path d="M5 10h10a4 4 0 0 1 0 8h-1"/></svg>Cancele quando quiser</span><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10.5 3 8 4s0 4 4 4M12 8s1.5-5 4-4 0 4-4 4"/></svg>Premium: 1º mês R$ 7,95</span>
 </div></div>
 
 <section><div class="w">
@@ -270,16 +284,17 @@ footer a{color:var(--mut)}
 <section id="planos" style="padding-top:0"><div class="w">
  <p class="kick rv" style="text-align:center">Planos</p>
  <h2 class="h2 rv" style="margin:0 auto;text-align:center">Menos que uma pizza por mês, para a casa toda.</h2>
- <p class="sub rv" style="margin:16px auto 0;text-align:center">Um plano vale para a casa inteira. Comece grátis e, quando quiser o Premium, pague só R$ 1,90 no primeiro mês.</p>
+ <p class="sub rv" style="margin:16px auto 0;text-align:center">Um plano vale para a casa inteira. Comece grátis e, quando quiser o Premium, pague só R$ 7,95 no primeiro mês.</p>
  <div class="plans">
   <div class="plan rv"><h3>Essencial</h3><p class="ps">Para começar a se organizar</p><div class="pr">R$ 9,90<small>/mês</small></div>
    <ul><li>Contas, cartões e parcelas</li><li>Ler boleto e recibo pela foto</li><li>Notificações no celular</li><li>Renda e sobra do mês</li></ul><a class="btn dk" href="../">Começar grátis</a></div>
-  <div class="plan top rv"><span class="badge">🎁 1º MÊS POR R$ 1,90</span><h3>Premium</h3><p class="ps">Tudo para decidir juntos</p><div class="pr"><s class="was">R$ 15,90</s>R$ 1,90<small>no 1º mês</small></div><p class="pafter">Depois, R$ 15,90 por mês. Sem cobrança automática.</p>
-   <ul><li>Tudo do Essencial</li><li>Calculadora de compras</li><li>Próximos 6 meses e sugestões</li><li>Divisão pela renda</li><li>Metas sem limite</li><li>Dividir cartão com até 3 pessoas</li></ul><a class="btn pri" href="../">Começar por R$ 1,90</a></div>
+  <div class="plan top rv"><span class="badge">🎁 1º MÊS PELA METADE</span><h3>Premium</h3><p class="ps">Tudo para decidir juntos</p><div class="pr"><s class="was">R$ 15,90</s>R$ 7,95<small>no 1º mês</small></div><p class="pafter">É como se a primeira quinzena fosse grátis. Depois, R$ 15,90 por mês, sem cobrança automática.</p>
+   <ul><li>Tudo do Essencial</li><li>Calculadora de compras</li><li>Próximos 6 meses e sugestões</li><li>Divisão pela renda</li><li>Metas sem limite</li><li>Dividir cartão com até 3 pessoas</li></ul><a class="btn pri" href="../">Começar por R$ 7,95</a></div>
   <div class="plan rv"><h3>Família</h3><p class="ps">Para quem cuida de mais de uma casa</p><div class="pr">R$ 29,90<small>/mês</small></div>
    <ul><li>Tudo do Premium</li><li>Até 3 casas na mesma conta</li><li>Convidados sem limite</li><li>Suporte prioritário</li></ul><a class="btn dk" href="../">Começar grátis</a></div>
  </div>
- <p class="free rv">Pagamento por Pix ou cartão. Sem fidelidade: renova só se quiser. Depois do teste, dá para continuar no plano grátis.</p>
+ <p class="free rv">Pagamento por Pix ou cartão. Sem fidelidade: renova só se quiser. E o plano grátis vale para sempre.</p>
+ <div class="cmpbox rv"><h3 class="cmpt-h">Compare o que cada plano oferece</h3><p class="cmpt-s">E o que vocês ganham com cada recurso.</p><div class="cmpscroll"><table class="cmpt"><thead><tr><th></th><th>Grátis</th><th>Essencial</th><th class="hp">Premium</th><th>Família</th></tr></thead><tbody><tr class="g"><td colspan="5">No dia a dia</td></tr><tr><th scope="row"><b>Contas do mês, fixas e únicas</b><small>Tudo o que vence num lugar só, com quem paga cada uma</small></th><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td></tr><tr><th scope="row"><b>Cartões e compras parceladas</b><small>A fatura se monta sozinha com as parcelas de cada mês</small></th><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td></tr><tr><th scope="row"><b>Calendário com arrastar</b><small>Mude um vencimento arrastando a conta para outro dia</small></th><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td></tr><tr><th scope="row"><b>Busca e categorias</b><small>Ache qualquer conta e veja quanto vai para cada área da casa</small></th><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td></tr><tr><th scope="row"><b>Ver só as minhas contas</b><small>Cada um enxerga a própria parte sem perder a visão da casa</small></th><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td></tr><tr><th scope="row"><b>Avisos dentro do app</b><small>Conta atrasada e vencendo logo aparecem na tela inicial</small></th><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td></tr><tr class="g"><td colspan="5">Para não esquecer nada</td></tr><tr><th scope="row"><b>Notificações no celular</b><small>O celular avisa antes de vencer e quando o outro paga. Evitar uma multa já paga o mês</small></th><td class="n" aria-label="Não incluso">—</td><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td></tr><tr><th scope="row"><b>Ler boleto pela foto</b><small>Tire foto do boleto e o app preenche valor, vencimento e código</small></th><td class="n" aria-label="Não incluso">—</td><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td></tr><tr class="g"><td colspan="5">Para decidir juntos</td></tr><tr><th scope="row"><b>Renda e sobra do mês</b><small>Quanto entra, quanto sai e quanto sobra para vocês</small></th><td class="n" aria-label="Não incluso">—</td><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td></tr><tr><th scope="row"><b>Calculadora de compras</b><small>Antes de passar o cartão, veja se a compra cabe nos próximos meses</small></th><td class="n" aria-label="Não incluso">—</td><td class="n" aria-label="Não incluso">—</td><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td></tr><tr><th scope="row"><b>Simulador de metas</b><small>Descubra quanto guardar por mês para chegar lá, e se cabe na sobra</small></th><td class="n" aria-label="Não incluso">—</td><td class="n" aria-label="Não incluso">—</td><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td></tr><tr><th scope="row"><b>Metas</b><small>Juntem dinheiro para a viagem, a reserva ou o carro</small></th><td class="t">1 meta</td><td class="t">1 meta</td><td class="t">Sem limite</td><td class="t">Sem limite</td></tr><tr><th scope="row"><b>Próximos 6 meses e sugestões</b><small>Veja o mês pesado antes de ele chegar e o que o app sugere fazer</small></th><td class="n" aria-label="Não incluso">—</td><td class="n" aria-label="Não incluso">—</td><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td></tr><tr><th scope="row"><b>Divisão pela renda ou do seu jeito</b><small>Quem ganha mais paga mais, na proporção que vocês escolherem</small></th><td class="n" aria-label="Não incluso">—</td><td class="n" aria-label="Não incluso">—</td><td class="y" aria-label="Incluso">✓</td><td class="y" aria-label="Incluso">✓</td></tr><tr><th scope="row"><b>Compartilhar cartão</b><small>Até 3 pessoas lançam compras no mesmo cartão, sem senha da casa</small></th><td class="n" aria-label="Não incluso">—</td><td class="n" aria-label="Não incluso">—</td><td class="t">Até 3</td><td class="t">Sem limite</td></tr><tr class="g"><td colspan="5">Para mais de uma casa</td></tr><tr><th scope="row"><b>Mais de uma casa na mesma conta</b><small>Cuide da sua casa e da casa dos pais, por exemplo</small></th><td class="n" aria-label="Não incluso">—</td><td class="n" aria-label="Não incluso">—</td><td class="n" aria-label="Não incluso">—</td><td class="t">Até 3</td></tr><tr><th scope="row"><b>Suporte prioritário no WhatsApp</b><small>Fale direto com a gente quando precisar</small></th><td class="n" aria-label="Não incluso">—</td><td class="n" aria-label="Não incluso">—</td><td class="n" aria-label="Não incluso">—</td><td class="y" aria-label="Incluso">✓</td></tr></tbody></table></div></div>
 </div></section>
 
 <section style="padding-top:0"><div class="w">
@@ -289,7 +304,7 @@ footer a{color:var(--mut)}
   <details class="rv"><summary>Precisa baixar na loja de apps?</summary><p>Não. Abra o link no celular e adicione à tela de início: ele vira um ícone, abre como app e manda notificações. No iPhone, use o Safari e toque em Compartilhar → Adicionar à Tela de Início.</p></details>
   <details class="rv"><summary>Meu par vê tudo também?</summary><p>Sim. Cada um entra com a própria conta na mesma casa. Quando um marca uma conta como paga, o outro recebe a notificação.</p></details>
   <details class="rv"><summary>Tem plano grátis?</summary><p>Tem, e vale para sempre: contas do mês, cartões, parcelas, contas fixas e lembretes no app. O Premium libera calculadora de compras, simulador de metas, próximos meses, divisão pela renda e mais.</p></details>
-   <details class="rv"><summary>Como funciona a oferta de R$ 1,90?</summary><p>Na primeira assinatura da casa, o primeiro mês do Premium sai por R$ 1,90. A partir do segundo mês, o valor é R$ 15,90. Nada é cobrado sozinho: alguns dias antes de vencer o app avisa, e vocês renovam só se quiserem. Dá para cancelar a qualquer momento no app, e o Premium continua liberado até o fim do mês já pago.</p></details>
+   <details class="rv"><summary>Como funciona a oferta de R$ 7,95?</summary><p>Na primeira assinatura da casa, o primeiro mês do Premium sai por R$ 7,95. A partir do segundo mês, o valor é R$ 15,90. Nada é cobrado sozinho: alguns dias antes de vencer o app avisa, e vocês renovam só se quiserem. Dá para cancelar a qualquer momento no app, e o Premium continua liberado até o fim do mês já pago.</p></details>
   <details class="rv"><summary>Como pago e como cancelo?</summary><p>No próprio app, por Pix ou cartão. O plano vale 30 dias, e o app avisa antes de vencer. Para cancelar, é só não renovar: os dados continuam salvos.</p></details>
   <details class="rv"><summary>Meus dados ficam seguros?</summary><p>Os dados ficam guardados em servidor protegido, e só quem faz parte da casa tem acesso. Não vendemos nem compartilhamos informações de vocês.</p></details>
  </div>
@@ -297,7 +312,7 @@ footer a{color:var(--mut)}
 
 <section style="padding-top:0"><div class="w"><div class="final rv">
  <h2 class="h2">Comece o próximo mês organizado.</h2>
- <p>Comece grátis. Premium por R$ 1,90 no primeiro mês.</p>
+ <p>Comece grátis. Premium por R$ 7,95 no primeiro mês.</p>
  <div class="ctas" style="justify-content:center"><a class="btn pri" href="../">Criar nossa casa</a><a class="btn gh" href="../#demo">Ver demonstração</a></div>
 </div></div></section>
 

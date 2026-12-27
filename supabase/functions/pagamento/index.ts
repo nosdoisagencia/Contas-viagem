@@ -21,8 +21,8 @@ const PLANOS: Record<string, { nome: string; centavos: number }> = {
   familia: { nome: "Família", centavos: 2990 },
 };
 const DIAS = 30;
-// Oferta de boas-vindas: o 1º mês do Premium sai por R$ 1,90 na primeira assinatura da casa. Depois, preço normal.
-const PROMO = { plano: "premium", centavos: 190 };
+// Oferta de boas-vindas: o 1º mês do Premium sai por R$ 7,95 (metade do preço) na primeira assinatura da casa. Depois, preço normal.
+const PROMO = { plano: "premium", centavos: 795 };
 try { webpush.setVapidDetails("mailto:contato@contasdacasa.app", Deno.env.get("VAPID_PUBLIC")!, Deno.env.get("VAPID_PRIVATE")!); } catch { /* sem push */ }
 
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-cron" };
