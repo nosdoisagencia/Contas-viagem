@@ -19,6 +19,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .pos{color:var(--g)}.neg{color:var(--r)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.aseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--bg,#F3F1EC);margin:4px 0 14px}.aseg button{min-height:42px;border:0;border-radius:11px;background:transparent;font-weight:700;color:var(--mut,#6B6F80)}.aseg button.on{background:#fff;color:var(--ink,#1B1D2A);box-shadow:0 1px 3px rgb(0 0 0/.12)}
 </style></head><body>
 
 <style>
@@ -509,13 +510,13 @@ label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
  <div class="bar2"><button class="grow" id="ajc">Fechar</button></div>
 </div></div>
 <div class="sheet" id="lgsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="lgh">
- <h3 id="lgh">Entrar</h3><p class="sm mut" style="margin:0">A mesma conta do jirau casa. Suas viagens ficam salvas e aparecem em qualquer celular.</p>
- <button class="gbtn" id="lgg" style="width:100%;margin-top:14px"></button>
+ <h3 id="lgh">Entrar</h3><div class="aseg" id="lgseg"><button type="button" data-lm="in">Entrar</button><button type="button" data-lm="up">Criar conta</button></div><p class="sm mut" style="margin:0" id="lgsub">A mesma conta do jirau casa. Suas viagens ficam salvas e aparecem em qualquer celular.</p>
+ <button class="gbtn" id="lgg" data-login="google" style="width:100%;margin-top:14px"></button>
  <p class="sm mut" style="text-align:center;margin:12px 0 0">ou com e-mail</p>
  <label for="lgem">E-mail</label><input id="lgem" type="email" autocomplete="email">
  <label for="lgpw">Senha</label><input id="lgpw" type="password" autocomplete="current-password">
  <p class="hint" id="lgmsg" role="alert"></p>
- <button class="pri" id="lgok" style="width:100%">Entrar</button><button class="ghost" id="lgsw" style="width:100%;margin-top:6px">Não tem conta? Criar agora</button>
+ <button class="pri" id="lgok" style="width:100%">Entrar</button><div style="display:flex;gap:6px;margin-top:6px"><button class="ghost" id="lgsw" style="flex:1">Não tem conta? Criar agora</button><button class="ghost" id="lgfg" style="flex:1">Esqueci a senha</button></div>
  <div class="bar2"><button class="grow" id="lgc">Fechar</button></div>
 </div></div>
 <div class="sheet" id="vjsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="vjh">
@@ -1170,18 +1171,20 @@ async function syncConta(){if(!au||!USER)return;const md=USER.user_metadata||{},
  if(!$('gcode').hidden)renderMyTrips();drawConta()}
 {const _st=saveTrip;saveTrip=function(c,n){_st(c,n);if(USER)syncConta()}}
 function drawConta(){const e=$('gacct');if(e)e.innerHTML=USER?`<div class="acc"><span class="acav">${esc((nomeU()[0]||'?').toUpperCase())}</span><span><b>${esc(nomeU().split(' ')[0])}</b><small>${esc(USER.email||'')} · viagens salvas na conta</small></span><button class="lk" data-sair="1">Sair</button></div>`
- :`<b>Entre para não perder suas viagens</b><span class="sm mut">Com a conta, suas viagens e o plano aparecem em qualquer celular. É a mesma conta do jirau casa.</span><button class="gbtn" data-login="google">${GLOGO}Entrar com Google</button><button data-login="email">Entrar com e-mail</button>`;
- const m=$('macct');if(m)m.innerHTML=USER?`<span class="mi">👤</span><b>${esc(nomeU().split(' ')[0]||'Conta')}</b><small>Conectado · toque para sair</small>`:`<span class="mi">👤</span><b>Entrar</b><small>Salve suas viagens na conta</small>`}
+ :`<b>Entre para não perder suas viagens</b><span class="sm mut">Com a conta, suas viagens e o plano aparecem em qualquer celular. É a mesma conta do jirau casa.</span><button class="gbtn" data-login="google">${GLOGO}Continuar com Google</button><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="pri" data-login="up">Criar conta</button><button data-login="in">Já tenho conta</button></div>`;
+ const m=$('macct');if(m)m.innerHTML=USER?`<span class="mi">👤</span><b>${esc(nomeU().split(' ')[0]||'Conta')}</b><small>Conectado · toque para sair</small>`:`<span class="mi">👤</span><b>Entrar ou criar conta</b><small>Salve suas viagens na conta</small>`}
 const GLOGO='<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 const lerr=e=>{const m=(e&&e.message)||String(e);return /invalid login|invalid credentials/i.test(m)?'E-mail ou senha não conferem.':/not confirmed/i.test(m)?'Confirme seu e-mail pelo link que mandamos.':/already registered/i.test(m)?'Esse e-mail já tem conta. Toque em Entrar.':/at least 6|password should/i.test(m)?'A senha precisa de pelo menos 6 caracteres.':/rate|too many/i.test(m)?'Muitas tentativas. Espere alguns minutos.':'Não deu: '+m};
 async function loginGoogle(){if(!au)return;const {data,error}=await au.auth.signInWithOAuth({provider:'google',options:{redirectTo:REDIR+location.hash}});if(error)$('lgmsg').textContent=lerr(error)}
-function abrirLogin(){LMODE='in';drawLogin();$('lgsheet').hidden=false;setTimeout(()=>$('lgem').focus(),80)}
-function drawLogin(){$('lgh').textContent=LMODE==='in'?'Entrar':'Criar conta';$('lgok').textContent=LMODE==='in'?'Entrar':'Criar conta';$('lgsw').textContent=LMODE==='in'?'Não tem conta? Criar agora':'Já tem conta? Entrar';$('lgmsg').textContent=''}
+function abrirLogin(m){LMODE=m==='up'?'up':'in';drawLogin();$('lgsheet').hidden=false;setTimeout(()=>$('lgem').focus(),80)}
+function drawLogin(){$('lgh').textContent=LMODE==='in'?'Entrar':'Criar conta';$('lgok').textContent=LMODE==='in'?'Entrar':'Criar conta';$('lgsw').textContent=LMODE==='in'?'Não tem conta? Criar agora':'Já tem conta? Entrar';$('lgmsg').textContent='';$('lgseg').querySelectorAll('[data-lm]').forEach(b=>b.classList.toggle('on',b.dataset.lm===LMODE));$('lgfg').hidden=LMODE!=='in';$('lgpw').autocomplete=LMODE==='in'?'current-password':'new-password';$('lgpw').placeholder=LMODE==='in'?'':'Pelo menos 6 caracteres';$('lgsub').textContent=LMODE==='in'?'A mesma conta do jirau casa. Suas viagens ficam salvas e aparecem em qualquer celular.':'Crie com Google ou com e-mail e senha. É grátis, e a mesma conta serve no jirau casa.';$('lgg').innerHTML=GLOGO+(LMODE==='in'?'Entrar com Google':'Criar conta com Google')}
 async function loginEmail(){const em=$('lgem').value.trim(),pw=$('lgpw').value;if(!em||!pw){$('lgmsg').textContent='Preencha e-mail e senha.';return}$('lgok').disabled=true;$('lgmsg').textContent=LMODE==='in'?'Entrando…':'Criando…';
  try{const r=LMODE==='in'?await au.auth.signInWithPassword({email:em,password:pw}):await au.auth.signUp({email:em,password:pw,options:{emailRedirectTo:REDIR}});
   if(r.error){$('lgmsg').textContent=lerr(r.error)}else if(LMODE==='up'&&!r.data.session){$('lgmsg').textContent='Pronto! Abra o e-mail que mandamos e toque no link para confirmar.'}else{USER=r.data.user;$('lgsheet').hidden=true;toast('Você entrou. Suas viagens ficam salvas na conta.');syncConta()}}
  catch(e){$('lgmsg').textContent=lerr(e)}$('lgok').disabled=false}
-document.addEventListener('click',async e=>{const l=e.target.closest('[data-login]');if(l){if(l.dataset.login==='google')loginGoogle();else abrirLogin();return}
+document.addEventListener('click',async e=>{const l=e.target.closest('[data-login]');if(l){if(l.dataset.login==='google')loginGoogle();else abrirLogin(l.dataset.login);return}
+ const lm=e.target.closest('[data-lm]');if(lm){LMODE=lm.dataset.lm;drawLogin();return}
+ if(e.target.closest('#lgfg')){const em=$('lgem').value.trim();if(!em){$('lgmsg').textContent='Escreva seu e-mail acima primeiro.';$('lgem').focus();return}const {error}=await au.auth.resetPasswordForEmail(em,{redirectTo:location.origin+'/Contas-viagem/casa/'});$('lgmsg').textContent=error?lerr(error):'Mandamos um link para criar uma nova senha. Depois é só entrar aqui.';return}
  if(e.target.closest('[data-sair]')||(e.target.closest('#macct')&&USER)){if(!confirmSair())return;await au.auth.signOut();USER=null;drawConta();toast('Você saiu. As viagens continuam neste celular.');return}
  if(e.target.closest('#macct')){$('msheet').hidden=true;abrirLogin();return}
  if(e.target.id==='lgok')loginEmail();else if(e.target.id==='lgsw'){LMODE=LMODE==='in'?'up':'in';drawLogin()}else if(e.target.id==='lgc')$('lgsheet').hidden=true;else if(e.target.id==='lgg')loginGoogle()});
