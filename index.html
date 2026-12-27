@@ -952,8 +952,8 @@ const VJP=[
  {id:'viagem_anual',nome:'Viajante anual',sub:'Para quem viaja mais de uma vez por ano',preco:'R$ 39,90',per:'por ano',
   sim:['Todas as viagens que você abrir por 12 meses','Cada viagem liberada para o grupo todo','Tudo do Passe da viagem','Sai mais barato a partir da 5ª viagem'],nao:[]}];
 function abrirPlanosV(motivo){const ok='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>',x='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
- $('vjm').textContent=motivo||'Escolha como liberar a viagem.';
- const atual=passe()?'viagem_passe':viajante()?'viagem_anual':'gratis';
+ $('vjm').textContent=motivo||(!CFG.v2?'Esta viagem foi criada antes dos planos e continua com tudo liberado, de presente. Os planos valem para as próximas.':'Escolha como liberar a viagem.');
+ const atual=!CFG.v2||passe()?'viagem_passe':viajante()?'viagem_anual':'gratis';
  $('vjlist').innerHTML=VJP.map(p=>`<div class="vjc${p.top?' top':''}">${p.top?'<span class="vjtag">Mais escolhido</span>':''}<div class="vjh"><div><b>${p.nome}</b><small>${p.sub}</small></div><div class="vjp"><b class="num">${p.preco}</b><small>${p.per}</small></div></div>
   <ul>${p.sim.map(t=>`<li>${ok}${t}</li>`).join('')}${p.nao.map(t=>`<li class="no">${x}${t}</li>`).join('')}</ul>
   ${p.id==='gratis'?(atual==='gratis'?'<p class="vjnow">Plano atual desta viagem</p>':''):atual===p.id||(p.id==='viagem_passe'&&passe())?'<p class="vjnow">✓ Já liberado</p>':`<button class="${p.top?'pri':''} wide" data-vjbuy="${p.id}">${p.id==='viagem_passe'?'Liberar esta viagem por R$ 9,90':'Assinar por R$ 39,90 no ano'}</button>`}</div>`).join('');
