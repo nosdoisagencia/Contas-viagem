@@ -60,6 +60,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
    <g><circle cx="102" cy="292" r="18" fill="#FFD57A"/><circle cx="102" cy="292" r="12" fill="none" stroke="#E0A230" stroke-width="2.5"/></g>
   </svg></div>
  <div class="wel-in">
+  <div class="wel-brand"><img src="icon-192.png" alt="" width="44" height="44"><b>jirau</b></div>
   <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
   <h1>As contas da casa, em dia e sem briga.</h1>
   <p class="lead">Veja o que vence, quem paga o quê e quanto sobra no mês. Tudo num lugar só, para os dois.</p>
@@ -986,6 +987,7 @@ button{transition:transform .12s var(--ease)}button:active{transform:scale(.97)}
 .dsth{display:flex;justify-content:space-between;align-items:baseline;margin:4px 2px 6px;gap:8px}.dsth b{font-size:15px}
 .dsth .lg{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mut);flex-wrap:wrap;justify-content:flex-end}.dsth .lg i{width:7px;height:7px;border-radius:4px;background:var(--ink);margin-left:6px}.dsth .lg i.ok{background:#14A38B}.dsth .lg i.late{background:#E5533D}
 .dd.none{opacity:.3;pointer-events:none}.dd.today.none{opacity:1}.dsth .lg{flex-wrap:nowrap}.dd.has b{font-weight:800}.dd.today small{color:var(--pri);font-weight:800}
+.wel-brand{display:flex;align-items:center;gap:10px;margin:0 0 14px}.wel-brand img{border-radius:12px}.wel-brand b{font-size:24px;font-weight:800;letter-spacing:-.03em}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>(()=>{try{const q=new URLSearchParams(location.search),p=q.get('pago');if(p&&/^[a-z0-9]{4,20}$/.test(p)){sessionStorage.setItem('cc-pago',location.search);history.replaceState(null,'',location.pathname+'#'+p)}}catch{}})()</script>
@@ -1300,7 +1302,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.27-1522';
+const APP_VERSION='2026.12.27-1523';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
