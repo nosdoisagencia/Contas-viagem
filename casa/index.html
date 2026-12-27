@@ -44,7 +44,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .gbox{background:#fff;border-radius:20px;padding:20px;display:grid;gap:10px}
 .gbox input{min-height:52px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:18px}
 </style>
-<div id="splash"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="18" fill="#fff"/><path d="M16 31L32 18l16 13v15H16z" fill="none" stroke="#0f766e" stroke-width="5" stroke-linejoin="round"/><path class="ck" d="M25 36l5 5 9-10" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>jirau</b><p>O que vence, o que foi pago e quanto sobra no mês</p></div>
+<div id="splash"><div class="spl-glow" aria-hidden="true"></div><svg xmlns="http://www.w3.org/2000/svg" class="spl-wm" role="img" aria-label="jirau" viewBox="-110 -1660 4263 2110"><g transform="scale(1,-1)"><path transform="translate(0 0)" d="M97 1056H442V-64Q442 -237 345.0 -327.5Q248 -418 56 -418H-79V-151H-9Q47 -151 72.0 -122.5Q97 -94 97 -29Z" fill="#FFFFFF"/><path transform="translate(498 0)" d="M96 0V1056H440V0Z" fill="#FFFFFF"/><path transform="translate(994 0)" d="M96 0V1056H429V870H432Q461 971 522.5 1015.5Q584 1060 690 1060Q718 1060 740.5 1059.5Q763 1059 784 1058V774Q765 775 725.0 776.0Q685 777 648 777Q555 777 497.5 715.0Q440 653 440 541V0Z" fill="#FFFFFF"/><path transform="translate(1760 0)" d="M419 -18Q260 -18 158.5 59.5Q57 137 57 295Q57 414 112.5 483.0Q168 552 261.0 585.0Q354 618 467 627Q609 639 667.0 656.0Q725 673 725 721V726Q725 773 685.5 802.5Q646 832 578 832Q506 832 463.5 800.0Q421 768 416 714H96Q107 886 233.5 982.5Q360 1079 590 1079Q820 1079 943.0 982.5Q1066 886 1066 711V0H730V148H726Q679 63 605.0 22.5Q531 -18 419 -18ZM524 207Q610 207 669.0 254.5Q728 302 728 380V476Q701 463 653.0 453.0Q605 443 541 432Q472 421 427.5 392.0Q383 363 383 311Q383 262 422.0 234.5Q461 207 524 207Z" fill="#FFFFFF"/><path transform="translate(2882 0)" d="M459 -23Q287 -23 191.5 87.0Q96 197 96 392V1056H440V464Q440 370 485.0 320.5Q530 271 612 271Q693 271 742.0 322.5Q791 374 791 482V1056H1135V0H795V171Q742 81 660.0 29.0Q578 -23 459 -23Z" fill="#FFFFFF"/><rect class="spl-plank" x="40" y="1225" width="954" height="200" rx="64" fill="#5EE6C3"/></g></svg><p class="spl-sig">as contas da casa, em ordem</p></div>
 <div class="gw wel" id="gcode" hidden>
  <div class="wel-art"><div class="wel-glow" aria-hidden="true"></div>
   <svg xmlns="http://www.w3.org/2000/svg" class="wel-wm" role="img" aria-label="jirau" viewBox="-110 -1660 4263 2110"><g transform="scale(1,-1)"><path transform="translate(0 0)" d="M97 1056H442V-64Q442 -237 345.0 -327.5Q248 -418 56 -418H-79V-151H-9Q47 -151 72.0 -122.5Q97 -94 97 -29Z" fill="#FFFFFF"/><path transform="translate(498 0)" d="M96 0V1056H440V0Z" fill="#FFFFFF"/><path transform="translate(994 0)" d="M96 0V1056H429V870H432Q461 971 522.5 1015.5Q584 1060 690 1060Q718 1060 740.5 1059.5Q763 1059 784 1058V774Q765 775 725.0 776.0Q685 777 648 777Q555 777 497.5 715.0Q440 653 440 541V0Z" fill="#FFFFFF"/><path transform="translate(1760 0)" d="M419 -18Q260 -18 158.5 59.5Q57 137 57 295Q57 414 112.5 483.0Q168 552 261.0 585.0Q354 618 467 627Q609 639 667.0 656.0Q725 673 725 721V726Q725 773 685.5 802.5Q646 832 578 832Q506 832 463.5 800.0Q421 768 416 714H96Q107 886 233.5 982.5Q360 1079 590 1079Q820 1079 943.0 982.5Q1066 886 1066 711V0H730V148H726Q679 63 605.0 22.5Q531 -18 419 -18ZM524 207Q610 207 669.0 254.5Q728 302 728 380V476Q701 463 653.0 453.0Q605 443 541 432Q472 421 427.5 392.0Q383 363 383 311Q383 262 422.0 234.5Q461 207 524 207Z" fill="#FFFFFF"/><path transform="translate(2882 0)" d="M459 -23Q287 -23 191.5 87.0Q96 197 96 392V1056H440V464Q440 370 485.0 320.5Q530 271 612 271Q693 271 742.0 322.5Q791 374 791 482V1056H1135V0H795V171Q742 81 660.0 29.0Q578 -23 459 -23Z" fill="#FFFFFF"/><rect class="wel-plank" x="40" y="1225" width="954" height="200" rx="64" fill="#5EE6C3"/></g></svg>
@@ -1142,6 +1142,21 @@ header .month.mout{background:none!important;box-shadow:none!important;min-heigh
 .hsearch svg{flex:none;width:19px;height:19px}
 [data-os=android] .hsearch{border-radius:28px}
 header .month.mout{margin-top:0}
+
+/* abertura com a marca */
+#splash{background:radial-gradient(120% 80% at 75% 0%,#1F5C50 0%,#15211F 46%,#101216 100%)!important;color:#fff!important;gap:18px}
+#splash .spl-glow{position:absolute;width:560px;height:560px;left:50%;top:50%;margin:-300px 0 0 -280px;border-radius:50%;background:radial-gradient(circle,rgb(94 230 195/.16),transparent 62%);animation:splglow 2.4s ease-out both}
+#splash .spl-wm{width:min(58vw,230px)!important;height:auto!important;overflow:visible;position:relative;animation:none!important}
+#splash .spl-wm path{fill:#fff}#splash .spl-l{opacity:0;animation:splup .7s cubic-bezier(.2,.8,.2,1) both}
+#splash .spl-l:nth-of-type(1){animation-delay:.15s}#splash .spl-l:nth-of-type(2){animation-delay:.25s}#splash .spl-l:nth-of-type(3){animation-delay:.35s}#splash .spl-l:nth-of-type(4){animation-delay:.45s}#splash .spl-l:nth-of-type(5){animation-delay:.55s}
+#splash .spl-plank{fill:#5EE6C3!important;transform-box:fill-box;transform-origin:center;animation:splplank 1s cubic-bezier(.2,.9,.25,1.25) .95s both}
+#splash p.spl-sig{position:relative;margin:0;color:#B9C4C0!important;opacity:0;font-size:16px;font-weight:600;letter-spacing:-.01em;animation:splsig .8s ease-out 1.7s both}
+@keyframes splup{from{opacity:0;transform:translateY(-140px)}to{opacity:1;transform:none}}
+@keyframes splplank{from{opacity:0;transform:translateY(-420px)}55%{opacity:1}to{opacity:1;transform:none}}
+@keyframes splsig{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes splglow{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+#splash.out{transition:opacity .5s ease}
+@media (prefers-reduced-motion:reduce){#splash *{animation:none!important;opacity:1!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>(()=>{try{const q=new URLSearchParams(location.search),p=q.get('pago');if(p&&/^[a-z0-9]{4,20}$/.test(p)){sessionStorage.setItem('cc-pago',location.search);history.replaceState(null,'',location.pathname+'#'+p)}}catch{}})()</script>
@@ -1457,7 +1472,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.27-1558';
+const APP_VERSION='2026.12.27-1602';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -2255,7 +2270,7 @@ document.addEventListener('click',ev=>{const m=ev.target.closest('[data-menu]');
 /* ---------- entrada ---------- */
 function askWho(){$('app').hidden=true;$('gwho').hidden=false;$('wholist').innerHTML=P.map(p=>`<button data-eu="${p.id}">${av(p.id)}${esc(p.nome)}</button>`).join('')}
 $('wholist').onclick=ev=>{const b=ev.target.closest('[data-eu]');if(!b)return;EU=b.dataset.eu;ls.set(CODE==='demo'?'cc-eu-demo':'cc-eu',EU);$('gwho').hidden=true;$('app').hidden=false;render()};
-const T0=Date.now();function hideSplash(){const s=$('splash');if(!s||s.classList.contains('out'))return;setTimeout(()=>{s.classList.add('out');setTimeout(()=>s.remove(),400)},Math.max(0,1200-(Date.now()-T0)))}
+const T0=Date.now();function hideSplash(){const s=$('splash');if(!s||s.classList.contains('out'))return;setTimeout(()=>{s.classList.add('out');setTimeout(()=>s.remove(),550)},Math.max(0,2900-(Date.now()-T0)))}
 async function start(code){
  CODE=code.trim().toLowerCase().replace(/^#/,'');
  if(!window.supabase){hideSplash();$('gcode').hidden=false;$('codemsg').textContent='Não carregou. Confira a internet.';return}
