@@ -183,17 +183,19 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
 <div id="ptr" class="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
 <header><div class="hin">
  <div class="hrow"><button class="hello" id="chwho" aria-label="Trocar quem sou eu"><span class="duo" id="duo"></span><span><small id="greet">Olá,</small><b id="mename"></b></span></button><span class="hbtns"><button class="bell" id="privb" aria-label="Esconder valores"></button><button class="bell" id="sugb" aria-label="Sugestões"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><i id="sugn" hidden></i></button><button class="bell" id="bell" aria-label="Avisos"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i id="belln" hidden></i></button></span></div>
+ <div class="month mout"><button id="mprev" aria-label="Mês anterior"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><b id="mlabel"></b><button id="mnext" aria-label="Próximo mês"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
  <div class="sum">
-  <div class="month"><button id="mprev" aria-label="Mês anterior"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><b id="mlabel"></b><button id="mnext" aria-label="Próximo mês"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  <div class="htabs" id="htabs" role="tablist" aria-label="Resumo"><button role="tab" aria-selected="true" data-hp="0">Falta pagar</button><button role="tab" aria-selected="false" data-hp="1">Sobra</button><button role="tab" aria-selected="false" data-hp="2">Próximos meses</button></div>
   <div class="hsl" id="hsl"><div class="hs1"><div class="hero"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="none" stroke="rgb(255 255 255/.22)" stroke-width="12"/><circle id="ringv" cx="60" cy="60" r="48" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="302" stroke-dashoffset="302" transform="rotate(-90 60 60)"/><text id="ringt" x="60" y="60" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">0%</text><text x="60" y="78" text-anchor="middle" fill="#fff" opacity=".85" font-size="12" font-weight="600">pago</text></svg>
    <div class="kv"><span data-hq="falta" class="hl">Falta pagar</span><b class="num big2" id="kopen"></b><small>de <b class="num" id="ktot"></b> no mês</small><small class="kp">Já pago: <b class="num" id="kpaid"></b></small><small class="kp" id="ksob" hidden></small></div></div>
-  <button class="streak" id="streak" hidden></button></div><div class="hs1" id="hs2"></div><div class="hs1" id="hs3"></div></div><div class="hdots" id="hdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  <button class="streak" id="streak" hidden></button></div><div class="hs1" id="hs2"></div><div class="hs1" id="hs3"></div></div><div class="hdots" id="hdots" hidden><i class="on"></i><i></i><i></i></div>
  </div>
 </div></header>
 <main>
 <section id="v-mes">
  <div id="ibanner" class="ibn" hidden><img src="icon-192.png" alt="" width="40" height="40"><span><b>Instale o app</b><small>Abre em tela cheia, direto da tela inicial</small></span><button class="pri" id="ibgo">Instalar</button><button class="x" id="ibx" aria-label="Agora não"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
- <div class="dstrip" id="dstrip" role="group" aria-label="Dias do mês"></div>
+ <div class="dsth" id="dsth"></div>
+ <div class="dstrip" id="dstrip" role="group" aria-label="Dias do mês com contas"></div>
  <div class="stk" id="stk" hidden><div id="alerts"></div>
  <div class="diac" id="diacard" hidden></div><div class="stkd" id="stkd"></div></div>
  <div class="filt"><div class="hs" id="fst"></div><div class="hs" id="fcat"></div><div id="fsum" class="sm mut"></div></div>
@@ -968,6 +970,16 @@ button{transition:transform .12s var(--ease)}button:active{transform:scale(.97)}
 .wtip{font-size:12.5px;color:var(--mut);text-align:center;margin:10px 0 0}
 /* metas como aba */
 #v-orc .ph .back[hidden]{display:none}
+.month.mout{display:flex;justify-content:space-between;align-items:center;margin:14px 0 0;background:var(--card);border-radius:16px;padding:4px;box-shadow:var(--sh),var(--hair)}
+.month.mout b{font-size:15px;font-weight:700;opacity:1;color:var(--ink)}.month.mout button{color:var(--ink);min-height:40px}
+.sum{margin-top:12px;padding-top:12px}
+.htabs{display:flex;gap:4px;background:rgb(255 255 255/.07);border-radius:12px;padding:3px;position:relative;z-index:1}
+.htabs button{flex:1;border:0;background:none;color:rgb(255 255 255/.6);font-size:12.5px;font-weight:700;min-height:32px;border-radius:9px;padding:0 4px;white-space:nowrap}
+.htabs button[aria-selected=true]{background:rgb(255 255 255/.14);color:#fff}
+.hs1 .hero{margin-top:16px}
+.dsth{display:flex;justify-content:space-between;align-items:baseline;margin:4px 2px 6px;gap:8px}.dsth b{font-size:15px}
+.dsth .lg{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mut);flex-wrap:wrap;justify-content:flex-end}.dsth .lg i{width:7px;height:7px;border-radius:4px;background:var(--ink);margin-left:6px}.dsth .lg i.ok{background:#14A38B}.dsth .lg i.late{background:#E5533D}
+.dd.none{opacity:.3;pointer-events:none}.dd.today.none{opacity:1}.dsth .lg{flex-wrap:nowrap}.dd.has b{font-weight:800}.dd.today small{color:var(--pri);font-weight:800}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -1058,7 +1070,7 @@ function spentByCat(m){
 function render(){
  if(!loaded)return;
  $('mename').textContent=nm(EU);{const h=new Date().getHours();$('greet').textContent=h<12?'Bom dia,':h<18?'Boa tarde,':'Boa noite,'}
- document.querySelectorAll('.mpl').forEach(e=>e.textContent=mLabel(M));
+ document.querySelectorAll('.mpl').forEach(e=>e.textContent=mLabel(M));$('mlabel').textContent=mLabel(M);
  $('pduo').innerHTML=P.map(p=>av(p.id)).join('');$('pnames').textContent=P.map(p=>p.nome).join(' e ');$('pcode').textContent=CODE;
 
  const its=monthItems(M),tot=its.reduce((a,x)=>a+(+x.valor||0),0),paid=its.filter(x=>x.pago).reduce((a,x)=>a+(+x.valor||0),0);
@@ -1281,7 +1293,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.27-0317';
+const APP_VERSION='2026.12.27-0319';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -1447,11 +1459,11 @@ $('dvc').onclick=()=>{$('dvsheet').hidden=true};
 $('dvs').onclick=async()=>{const cfg=(rowById('cfg')||{}).dados||{};$('dvsheet').hidden=true;await put('cfg','cfg',{...cfg,divisao:DVM,div_pct:DVP},'Divisão salva.')};
 $('divbtn').onclick=openDiv;
 /* ---------- v3: faixa de dias ---------- */
-function drawStrip(its){const el=$('dstrip');if(!el)return;const [y,mo]=M.split('-').map(Number),n=new Date(y,mo,0).getDate(),hj=new Date(),cm=M===ym(hj),WD=['D','S','T','Q','Q','S','S'];
+function drawStrip(its){const el=$('dstrip');if(!el)return;const [y,mo]=M.split('-').map(Number),n=new Date(y,mo,0).getDate(),hj=new Date(),cm=M===ym(hj),WD=['dom','seg','ter','qua','qui','sex','sáb'];
  let h='';for(let d=1;d<=n;d++){const xs=its.filter(x=>x.due.getDate()===d&&ym(x.due)===M),dt=new Date(y,mo-1,d);
   const st=!xs.length?'':xs.some(x=>!x.pago&&statusOf(x)[0]==='late')?'late':xs.every(x=>x.pago)?'ok':'due';
-  h+=`<button class="dd${cm&&d===hj.getDate()?' today':''}${DSEL===d?' sel':''}${dt.getDay()===0?' sun':''}" data-day="${d}" aria-label="Dia ${d}${xs.length?`, ${xs.length} conta${xs.length>1?'s':''}`:''}"><small>${WD[dt.getDay()]}</small><b>${d}</b><i class="${st}">${xs.length>1?`<u></u><u></u>`:''}</i></button>`}
- el.innerHTML=h;centerStrip()}
+  const td=cm&&d===hj.getDate();h+=`<button class="dd${td?' today':''}${DSEL===d?' sel':''}${xs.length?' has':' none'}" ${xs.length?`data-day="${d}"`:'tabindex="-1" aria-hidden="true"'} aria-label="Dia ${d}${xs.length?`, ${xs.length} conta${xs.length>1?'s':''}`:''}"><small>${td?'hoje':WD[dt.getDay()]}</small><b>${d}</b><i class="${st}">${xs.length>1?`<u></u><u></u>`:''}</i></button>`}
+ el.innerHTML=h;centerStrip();const nc=its.filter(x=>ym(x.due)===M).length;$('dsth').innerHTML=`<b>Vencimentos</b><span class="lg"><i class="due"></i>a pagar<i class="ok"></i>paga${its.some(x=>!x.pago&&statusOf(x)[0]==='late')?'<i class="late"></i>atrasada':''}</span>`;$('dsth').hidden=!nc}
 function centerStrip(){const el=$('dstrip');if(!el||window.__stripM===M||!el.clientWidth)return;const t=el.querySelector('.today')||el.querySelector('.dd');if(!t)return;el.scrollLeft=Math.max(0,t.offsetLeft-el.offsetLeft-el.clientWidth/2+t.offsetWidth/2);window.__stripM=M}
 try{new ResizeObserver(()=>centerStrip()).observe($('dstrip'))}catch{}
 document.addEventListener('click',e=>{const d=e.target.closest('[data-day]');if(d){const v=+d.dataset.day;DSEL=DSEL===v?0:v;vib(6);render();return}
@@ -1464,7 +1476,7 @@ let STK=0;
 function stackUp(){const w=$('stk');if(!w)return;const cards=[...$('alerts').children].filter(x=>!x.matches('.alert.ok')||true);const d=$('diacard');if(d&&!d.hidden)cards.push(d);
  const n=cards.length;w.hidden=!n;if(!n)return;if(STK>=n)STK=0;
  cards.forEach((c,i)=>{c.classList.toggle('stop',i===STK);c.classList.toggle('sgone',i!==STK)});
- w.dataset.n=n;w.classList.toggle('multi',n>1);$('stkd').innerHTML=n>1?cards.map((_,i)=>`<i class="${i===STK?'on':''}"></i>`).join('')+`<span>${STK+1} de ${n}</span>`:''}
+ w.dataset.n=n;w.classList.toggle('multi',n>1);$('stkd').innerHTML=n>1?cards.map((_,i)=>`<i class="${i===STK?'on':''}"></i>`).join('')+`<span>${STK+1} de ${n} · deslize para ver</span>`:''}
 {let x0=null,dx=0;const w=$('stk');w.addEventListener('touchstart',e=>{if(e.target.closest('button,a,input,select'))return;x0=e.touches[0].clientX;dx=0},{passive:true});
  w.addEventListener('touchmove',e=>{if(x0===null)return;dx=e.touches[0].clientX-x0;const c=w.querySelector('.stop');if(c&&Math.abs(dx)>6)c.style.transform=`translateX(${dx}px) rotate(${dx/40}deg)`},{passive:true});
  w.addEventListener('touchend',()=>{if(x0===null)return;x0=null;const c=w.querySelector('.stop');if(c)c.style.transform='';if(Math.abs(dx)>60){const n=+w.dataset.n||1;STK=(STK+(dx<0?1:n-1))%n;vib(6);stackUp()}});
@@ -1483,7 +1495,7 @@ function drawSlides(){const s2=$('hs2'),s3=$('hs3');if(!s2)return;const its=mont
  const pico=ms.reduce((a,x)=>x.t>a.t?x:a,ms[0]);
  s3.innerHTML=`<span class="hl2">Próximos 6 meses</span><div class="hch">${ms.map((x,i)=>`<div class="hcol${x.e&&x.t>x.e?' over':''}${i===0?' cur':''}"><em class="num">${x.t>=1000?(x.t/1000).toFixed(1).replace('.',',')+'k':Math.round(x.t)}</em><i style="height:${Math.max(6,x.t/mx*100)}%"></i><small>${mLabel(x.m).slice(0,3).toLowerCase()}</small></div>`).join('')}</div>
   <p class="hp">Mês mais pesado: <b>${mLabel(pico.m).split(' ')[0].toLowerCase()}</b>, ${brl(pico.t)}${pico.e?` (${Math.round(pico.t/pico.e*100)}% da renda)`:''}.</p><button class="hbtn" data-psego="futuro">Ver projeção e sugestões</button>`}
-{const sl=$('hsl');sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);$('hdots').querySelectorAll('i').forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
+{const sl=$('hsl');sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);$('htabs').querySelectorAll('[data-hp]').forEach((d,k)=>d.setAttribute('aria-selected',String(k===i)))},{passive:true});$('htabs').addEventListener('click',e=>{const b=e.target.closest('[data-hp]');if(!b)return;sl.scrollTo({left:+b.dataset.hp*sl.clientWidth,behavior:'smooth'})});
  $('hdots').addEventListener('click',e=>{const d=e.target.closest('i');if(!d)return;const k=[...$('hdots').children].indexOf(d);sl.scrollTo({left:k*sl.clientWidth,behavior:'smooth'})})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-psego]');if(!b)return;show('orc');showPseg(b.dataset.psego)});
 
