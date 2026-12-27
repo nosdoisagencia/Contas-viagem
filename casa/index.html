@@ -221,8 +221,8 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
  <div id="ps-comprar">
   <div class="lockc" data-pw="1"><span class="dl" style="background:#FFF1CF;color:#7A5200">Premium</span><b>Calculadora de compras</b><small>Toque para conhecer o Premium</small></div>
   <div class="card simc" id="simc">
-   <b class="simt">Vai fazer uma compra?</b><p class="simh">Coloque o valor e em quantas vezes. O app mostra se cabe no orçamento dos próximos meses. Nada é salvo.</p>
-   <label for="simv">Valor total (R$)</label><input id="simv" inputmode="decimal" placeholder="0,00" class="simbig">
+   <b class="simt">🛍️ Vai fazer uma compra?</b><p class="simh">Coloque o valor e em quantas vezes. O app mostra se cabe no orçamento dos próximos meses. Nada é salvo.</p>
+   <label for="simv">Valor total</label><input id="simv" inputmode="decimal" placeholder="0,00" class="simbig">
    <div class="g2"><div><label for="simn">Parcelas</label><select id="simn"><option value="1">À vista</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option><option value="5">5×</option><option value="6">6×</option><option value="7">7×</option><option value="8">8×</option><option value="9">9×</option><option value="10">10×</option><option value="11">11×</option><option value="12">12×</option><option value="13">13×</option><option value="14">14×</option><option value="15">15×</option><option value="16">16×</option><option value="17">17×</option><option value="18">18×</option><option value="19">19×</option><option value="20">20×</option><option value="21">21×</option><option value="22">22×</option><option value="23">23×</option><option value="24">24×</option></select></div><div><label for="simm">Primeira parcela</label><select id="simm"></select></div></div>
    <div id="simres"></div>
   </div>
@@ -244,13 +244,14 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
  </div>
  <div id="ps-metas" hidden>
   <div class="ptiles" id="ptiles">
-   <button class="ptile big" data-ptile="comprar"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg></span><span class="pt2"><span class="pex">Cabe?</span><b>Calculadora de compras</b><small>Veja se a compra cabe nos próximos meses antes de passar o cartão</small></span></button>
+   <button class="ptile big" data-ptile="comprar"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg></span><span class="pt2"><span class="pex">Cabe?</span><b>Calculadora de compras</b><small>Para uma compra agora: veja se cabe no orçamento dos próximos meses</small></span></button>
    <button class="ptile" data-ptile="mes"><span class="ico" style="background:#DDF5EE;color:#0B6E5D"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.7 5 3.2 5 1.4 5 3.3-2.2 3.2-5 3.2-5-1.2-5-3.2"/></svg></span><span><b>Renda e sobra</b><small>Quanto cada um ganha</small></span></button>
    <button class="ptile" data-ptile="futuro"><span class="ico" style="background:#E9E3FF;color:#4B3A99"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><span><b>Próximos meses</b><small>O que já está comprometido</small></span></button>
   </div>
+  <h2 class="sl mth2">Metas: juntar dinheiro</h2><p class="mthp">Para algo que vocês querem lá na frente. O simulador mostra quanto guardar por mês.</p>
   <div id="mtres" class="card mtrc"></div>
   <div id="mtlist"></div>
-  <button class="soft2 wide" id="mtnew" style="margin-top:12px">+ Nova meta</button>
+  <button class="soft2 wide" id="mtnew" style="margin-top:12px">+ Simular uma nova meta</button>
  </div>
  <div id="ps-futuro" hidden>
   <div class="lockc" data-pw="1"><span class="dl" style="background:#FFF1CF;color:#7A5200">Premium</span><b>Próximos meses e sugestões</b><small>Toque para conhecer o Premium</small></div>
@@ -328,7 +329,7 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 <!-- detalhe do item do mês -->
 <div class="sheet" id="isheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="ih">
  <h3 id="ih"></h3><div class="big num" id="iamt"></div><div class="mut" id="imeta"></div>
- <div id="ivalbox"><label for="ival">Valor deste mês (R$)</label><div style="display:flex;gap:8px"><input id="ival" inputmode="decimal" style="flex:1"><button id="ivals">Salvar</button></div></div>
+ <div id="ivalbox"><label for="ival">Valor deste mês</label><div style="display:flex;gap:8px"><input id="ival" inputmode="decimal" style="flex:1"><button id="ivals">Salvar</button></div></div>
  <div id="ivencbox"><label for="ivenc">Vencimento</label><div style="display:flex;gap:8px"><input type="date" id="ivenc" style="flex:1"><button id="ivencs">Salvar</button></div>
  <label class="chk" id="iallbox"><input type="checkbox" id="iall"> <span id="ialltxt">Mudar o dia em todos os meses</span></label></div>
  <div id="icodbox"></div>
@@ -339,7 +340,7 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 <div class="sheet" id="csheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="ch">
  <h3 id="ch">Conta fixa</h3>
  <label for="cn">Nome</label><input id="cn" placeholder="Ex.: Luz, Internet, Aluguel">
- <div class="g2"><div><label for="cv">Valor (R$)</label><input id="cv" inputmode="decimal" placeholder="Deixe vazio se varia"></div><div><label for="cd">Vence todo dia</label><select id="cd"></select></div></div>
+ <div class="g2"><div><label for="cv">Valor</label><input id="cv" inputmode="decimal" placeholder="Deixe vazio se varia"></div><div><label for="cd">Vence todo dia</label><select id="cd"></select></div></div>
  <div class="g2"><div><label for="cpar">Tem prazo para acabar?</label><select id="cpar"></select></div><div id="cdbox"><label for="cdes">1ª parcela em</label><input type="month" id="cdes"></div></div>
  <p class="hint" id="cparh" style="margin-top:4px"></p>
  <label class="hl" data-hq="dono">Quem paga</label><div class="chips" id="cdono"></div>
@@ -364,7 +365,7 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 <div class="sheet" id="bsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="bh">
  <h3 id="bh">Compra parcelada</h3>
  <label for="bn">O que foi</label><input id="bn" placeholder="Ex.: Geladeira">
- <div class="g2"><div><label for="bv">Valor total (R$)</label><input id="bv" inputmode="decimal"></div><div><label for="bp">Parcelas</label><select id="bp"></select></div></div>
+ <div class="g2"><div><label for="bv">Valor total</label><input id="bv" inputmode="decimal"></div><div><label for="bp">Parcelas</label><select id="bp"></select></div></div>
  <div class="g2"><div><label for="bk">Cartão</label><select id="bk"></select></div><div><label for="bm">1ª parcela na fatura de</label><input type="month" id="bm"></div></div>
  <label for="bcat">Categoria</label><select id="bcat"></select>
  <label>De quem é</label><div class="chips" id="bdono"></div>
@@ -375,7 +376,7 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 <div class="sheet" id="gsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="gh">
  <h3 id="gh">Gasto avulso</h3>
  <label for="gn">O que foi</label><input id="gn" placeholder="Ex.: Feira, farmácia">
- <div class="g2"><div><label for="gv">Valor (R$)</label><input id="gv" inputmode="decimal"></div><div><label for="gd">Data</label><input type="date" id="gd"></div></div>
+ <div class="g2"><div><label for="gv">Valor</label><input id="gv" inputmode="decimal"></div><div><label for="gd">Data</label><input type="date" id="gd"></div></div>
  <label for="gk">Como pagou</label><select id="gk"></select>
  <label for="gcat">Categoria</label><select id="gcat"></select>
  <label>Quem gastou</label><div class="chips" id="gquem"></div>
@@ -383,14 +384,14 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 </div></div>
 <!-- orçamento -->
 <div class="sheet" id="osheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="oh">
- <h3 id="oh"></h3><label for="ov">Limite por mês (R$)</label><input id="ov" inputmode="decimal" placeholder="Deixe vazio para sem limite">
+ <h3 id="oh"></h3><label for="ov">Limite por mês</label><input id="ov" inputmode="decimal" placeholder="Deixe vazio para sem limite">
  <div class="bar2"><button class="grow" id="oc">Cancelar</button><button class="pri" id="os">Salvar</button></div>
 </div></div>
 <!-- conta única -->
 <div class="sheet" id="usheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="uh">
  <h3 id="uh">Conta única</h3><p class="sm mut" style="margin:0">Algo que vence uma vez só: IPVA, IPTU, um boleto, uma consulta.</p>
  <label for="un">Nome</label><input id="un" placeholder="Ex.: IPVA 2027">
- <div class="g2"><div><label for="uv">Valor (R$)</label><input id="uv" inputmode="decimal"></div><div><label for="ud">Vencimento</label><input type="date" id="ud"></div></div>
+ <div class="g2"><div><label for="uv">Valor</label><input id="uv" inputmode="decimal"></div><div><label for="ud">Vencimento</label><input type="date" id="ud"></div></div>
  <label>Quem paga</label><div class="chips" id="udono"></div>
  <label for="ucat">Categoria</label><select id="ucat"></select>
  <div class="bar2"><button class="del grow" id="ux">Excluir</button><button id="uc">Cancelar</button><button class="pri" id="us">Salvar</button></div>
@@ -444,7 +445,7 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 <div class="sheet" id="esheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="eh">
  <h3 id="eh">Nova renda</h3>
  <label for="en">Nome</label><input id="en" placeholder="Ex.: Salário, Freela, Vale">
- <div class="g2"><div><label for="ev">Valor por mês (R$)</label><input id="ev" inputmode="decimal"></div><div><label for="ed2">Cai todo dia</label><select id="ed2"></select></div></div>
+ <div class="g2"><div><label for="ev">Valor por mês</label><input id="ev" inputmode="decimal"></div><div><label for="ed2">Cai todo dia</label><select id="ed2"></select></div></div>
  <label for="et">Tipo</label><select id="et"><option value="fixa">Todo mês, mesmo valor</option><option value="variavel">Varia (freela, comissão)</option><option value="vale">Vale-alimentação ou refeição</option></select>
  <div id="emvbox"><label for="emv" id="emvl">Valor deste mês</label><input id="emv" inputmode="decimal" placeholder="Deixe vazio para usar o valor normal"></div>
  <label>Quem recebe</label><div class="chips" id="edono"></div>
@@ -558,9 +559,11 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <h3 id="mth">Nova meta</h3>
  <div class="mtic" id="mticos" role="group" aria-label="Ícone"></div>
  <label class="fl">Para que é<input id="mtnome" maxlength="32" placeholder="Ex.: Viagem para Bogotá"></label>
- <div class="row2"><label class="fl">Quanto<input id="mtalvo" inputmode="decimal" placeholder="R$ 0,00"></label><label class="fl">Até quando<input id="mtprazo" type="month"></label></div>
+ <div class="row2"><label class="fl">Quanto querem juntar<input id="mtalvo" inputmode="decimal" placeholder="R$ 0,00"></label><label class="fl">Até quando<input id="mtprazo" type="month"></label></div>
  <label class="fl" id="mtiniw">Já têm guardado (opcional)<input id="mtini" inputmode="decimal" placeholder="R$ 0,00"></label>
- <p class="mtpv" id="mtprev"></p>
+ <div class="msim"><div class="msh"><span class="msi">🧮</span><span><b>Simulador da meta</b><small>Arraste para ver quanto guardar por mês em cada prazo</small></span></div>
+ <div class="msl"><input type="range" id="mtmeses" min="1" max="60" value="12" aria-label="Prazo em meses"><span id="mtmesl">12 meses</span></div>
+ <p class="mtpv" id="mtprev"></p></div>
  <div class="bar2"><button id="mtdel" class="dng">Excluir</button><button id="mtc">Cancelar</button><button class="pri grow" id="mts">Salvar</button></div>
 </div></div>
 <div class="sheet" id="gdsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="gdh">
@@ -1184,6 +1187,14 @@ header .month.mout{margin-top:0}
 .cdy.caiu{animation:caiu .45s ease}@keyframes caiu{40%{transform:scale(1.1)}}
 .callg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin:12px 2px 0}.callg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}.callg .due{background:var(--ink)}.callg .soon{background:#E0A230}.callg .late{background:#E2553A}.callg .pg{background:#C9EDE2}
 .dsth .calbtn{border:0;background:none;color:var(--prid);font-weight:700;font-size:13.5px;min-height:32px;padding:0 2px;display:inline-flex;align-items:center;gap:4px}
+
+.msim{background:#F2FBF8;border-radius:18px;padding:14px;margin-top:14px}
+.msh{display:flex;gap:10px;align-items:center}.msh b{display:block;font-size:15px}.msh small{display:block;font-size:12.5px;color:var(--mut)}.msi{font-size:22px}
+.msl{display:flex;align-items:center;gap:12px;margin-top:10px}.msl input{flex:1;accent-color:var(--pri)}.msl span{min-width:76px;text-align:right;font-weight:700;font-size:14px}
+.msim .mtpv{margin:8px 0 0}.mpm{display:block;font-size:15px}.mpm b{font-size:22px;letter-spacing:-.02em}
+.mbar{display:block;height:8px;border-radius:4px;background:#E2EAE7;overflow:hidden;margin:8px 0 4px}.mbar u{display:block;height:100%;border-radius:4px;transition:width .3s}
+.msim small{font-size:12.5px;color:var(--mut)}.msim small.bad{color:#B23A14;font-weight:600}
+.mth2{margin-top:4px}.mthp{margin:-4px 2px 10px;font-size:13px;color:var(--mut);line-height:1.4}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>(()=>{try{const q=new URLSearchParams(location.search),p=q.get('pago');if(p&&/^[a-z0-9]{4,20}$/.test(p)){sessionStorage.setItem('cc-pago',location.search);history.replaceState(null,'',location.pathname+'#'+p)}}catch{}})()</script>
@@ -1207,7 +1218,7 @@ const brl=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const r2=v=>Math.round(v*100)/100;
 const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
 const parse=s=>{s=String(s||'').replace(/\s|R\$/g,'');if(!s)return null;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const v=parseFloat(s);return isFinite(v)&&v>0?r2(v):null};
-const fin=v=>v>0?String(v).replace('.',','):'';
+const fmtBR=v=>(+v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});const fin=v=>v>0?'R$ '+fmtBR(v):'';
 let tt;const toast=(t,act)=>{const e=$('toast');e.textContent=t;if(act){const b=document.createElement('button');b.textContent=act.label;b.onclick=()=>{e.classList.remove('on');act.fn()};e.appendChild(b)}e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),act?5000:2600)};
 let FM={st:'',cat:'',dono:''};
 let USER=null;const au=window.supabase?window.supabase.createClient('https://xawhcmrtevihcedfwjrk.supabase.co',SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce',storageKey:'cc-auth'}}):null;
@@ -1499,7 +1510,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.27-1605';
+const APP_VERSION='2026.12.27-1610';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -1812,13 +1823,14 @@ let MTED=null,MTICO='💰';
 function openMeta(id,mod){const mt=id?metas().find(x=>x.id===id):null;
  if(!mt&&metas().length>=1&&!isPrem()){gate(()=>{});return}
  MTED=mt;MTICO=mt?mt.ico||'💰':mod?mod[0]:'💰';$('mth').textContent=mt?'Editar meta':'Nova meta';
- $('mtnome').value=mt?mt.nome:mod?mod[1]:'';$('mtalvo').value=mt?String(mt.alvo).replace('.',','):mod?String(mod[2]()):'';
+ $('mtnome').value=mt?mt.nome:mod?mod[1]:'';$('mtalvo').value=fin(mt?mt.alvo:mod?mod[2]():0);
  $('mtprazo').value=mt?mt.prazo||'':mod?addM(ym(new Date()),mod[3]):addM(ym(new Date()),6);$('mtprazo').min=ym(new Date());
  $('mtini').value='';$('mtiniw').hidden=!!mt;$('mtdel').hidden=!mt;$('mtdel').dataset.conf='';$('mtdel').textContent='Excluir';drawMtIco();prevMeta();$('mtsheet').hidden=false}
 function drawMtIco(){$('mticos').innerHTML=MICO.map(e=>`<button type="button" class="${e===MTICO?'sel':''}" data-mico="${e}" aria-label="Ícone ${e}">${e}</button>`).join('')}
-function prevMeta(){const a=num($('mtalvo').value),g=(MTED?MTED.guardado:0)+(num($('mtini').value)||0),p=$('mtprazo').value;
+function prevMeta(){const a=num($('mtalvo').value),g=(MTED?MTED.guardado:0)+(num($('mtini').value)||0),p=$('mtprazo').value;{const k=p?Math.max(1,diffM(ym(new Date()),p)):0;if(k){$('mtmeses').value=Math.min(60,k);$('mtmesl').textContent=k===1?'1 mês':k+' meses'}else $('mtmesl').textContent='sem prazo'}
  if(!a){$('mtprev').textContent='';return}const pm=porMes({alvo:a,guardado:g,prazo:p}),sob=sobraDe(ym(new Date()));
- $('mtprev').innerHTML=pm==null?'Sem prazo: vocês guardam quanto puderem.':pm===0?'Já está batida.':`Vocês vão precisar guardar <b>${brl(pm)} por mês</b>.`+(sob!=null&&sob>0?` Isso é ${Math.round(pm/sob*100)}% da sobra deste mês.`:'')}
+ $('mtprev').innerHTML=pm==null?'Sem prazo: vocês guardam quanto puderem. Escolha um prazo para ver quanto por mês.':pm===0?'Já está batida.':`<span class="mpm">Guardem <b class="num">${brl(pm)}</b> por mês</span>`+(sob!=null&&sob>0?`<i class="mbar"><u style="width:${Math.min(100,pm/sob*100).toFixed(0)}%;background:${pm>sob?'#FF7A59':pm>sob*.6?'#E0A230':'#0E8A74'}"></u></i><small class="${pm>sob?'bad':''}">${pm>sob?`Passa da sobra deste mês (${brl(sob)}). Estique o prazo.`:`Usa ${Math.round(pm/sob*100)}% da sobra deste mês (${brl(sob)}).`}</small>`:'<small>Cadastre a renda para saber se cabe na sobra.</small>')}
+$('mtmeses').addEventListener('input',()=>{const n=+$('mtmeses').value;$('mtprazo').value=addM(ym(new Date()),n);vib(3);prevMeta()});
 $('mticos').addEventListener('click',e=>{const b=e.target.closest('[data-mico]');if(b){MTICO=b.dataset.mico;drawMtIco()}});
 ['mtalvo','mtprazo','mtini'].forEach(i=>$(i).addEventListener('input',prevMeta));
 $('mtc').onclick=()=>{$('mtsheet').hidden=true};
@@ -1833,7 +1845,7 @@ function openGuardar(id,ret){const mt=metas().find(x=>x.id===id);if(!mt)return;G
  $('gdh').textContent=(ret?'Retirar de ':'Guardar em ')+mt.nome;$('gdv').value='';const pm=porMes(mt);
  $('gdsug').innerHTML=ret?`Hoje tem ${brl(mt.guardado)} guardado.`:pm?`<button class="chip" data-gdset="${pm}">${brl(pm)} · o do mês</button>`+(mt.alvo-mt.guardado>pm?`<button class="chip" data-gdset="${r2(mt.alvo-mt.guardado)}">${brl(mt.alvo-mt.guardado)} · tudo</button>`:''):'';
  $('gds').textContent=ret?'Retirar':'Guardar';$('gdsheet').hidden=false;setTimeout(()=>$('gdv').focus(),80)}
-$('gdsug').addEventListener('click',e=>{const b=e.target.closest('[data-gdset]');if(b)$('gdv').value=String(b.dataset.gdset).replace('.',',')});
+$('gdsug').addEventListener('click',e=>{const b=e.target.closest('[data-gdset]');if(b)$('gdv').value=fin(+b.dataset.gdset);$('gdv').dispatchEvent(new Event('input'))});
 $('gdc').onclick=()=>{$('gdsheet').hidden=true};
 $('gds').onclick=async()=>{let v=num($('gdv').value);if(!v)return;if(GDR)v=-Math.min(v,GDM.guardado);const d=(rowById(GDM.id)||{}).dados||{};
  const antes=GDM.guardado,depois=r2(antes+v);$('gdsheet').hidden=true;
@@ -2588,6 +2600,10 @@ async function mudarVenc(x,dia,todo){const m=ym(x.due),v=`${m}-${String(dia).pad
  g.addEventListener('mousedown',e=>{const c=e.target.closest('[data-cch]');if(!c||e.button)return;x0=e.clientX;y0=e.clientY;const mv=ev=>{if(!st&&Math.hypot(ev.clientX-x0,ev.clientY-y0)>5)ini(c,ev.clientX,ev.clientY);if(st)mov(ev.clientX,ev.clientY)},up=()=>{removeEventListener('mousemove',mv);removeEventListener('mouseup',up);fim()};addEventListener('mousemove',mv);addEventListener('mouseup',up)});
 }
 
+
+/* valores em reais: digita só números, o app põe pontos e vírgula */
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.matches||!t.matches('input[inputmode=decimal]'))return;const d=t.value.replace(/\D/g,'').replace(/^0+/,'').slice(0,11);t.value=d?'R$ '+fmtBR(parseInt(d,10)/100):'';requestAnimationFrame(()=>{try{const n=t.value.length;t.setSelectionRange(n,n)}catch{}})},true);
+document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.matches&&t.matches('input[inputmode=decimal]')){if(!t.placeholder||/^0,00$/.test(t.placeholder))t.placeholder='R$ 0,00';const v=parse(t.value);if(t.value&&!/^R\$ /.test(t.value)&&v)t.value=fin(v)}});
 /* ---------- toque com resposta: ondinha no Android ---------- */
 if(OS==='android')document.addEventListener('pointerdown',e=>{const t=e.target.closest('.li,.row,.ctile,.kgr,.mvc,.cxb button,.soft,.soft2,.pri,.grow,.ptile,.bnav button');if(!t)return;const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;if(getComputedStyle(t).position==='static')t.style.position='relative';t.style.overflow='hidden';t.appendChild(s);setTimeout(()=>s.remove(),600)},{passive:true});
 
