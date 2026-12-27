@@ -1,6 +1,7 @@
 // Contas da casa: assinatura pelo Checkout Integrado da InfinitePay.
 // Modos:
 //   "criar"     -> o app pede um link de pagamento para a casa (plano escolhido)
+//   "lembretes" -> chamado 1x por dia pelo agendamento (cabeçalho x-cron): avisa no celular antes e depois do vencimento
 //   "confirmar" -> chega pelo aviso da InfinitePay (via banco) ou pela volta do checkout;
 //                  confere com a InfinitePay e libera o plano por 30 dias.
 // Segredos no Supabase: INFINITEPAY_HANDLE (sua InfiniteTag, sem $), ADMIN_VIAGEM (código da casa que recebe o aviso de venda),
@@ -22,7 +23,7 @@ const PLANOS: Record<string, { nome: string; centavos: number }> = {
 const DIAS = 30;
 try { webpush.setVapidDetails("mailto:contato@contasdacasa.app", Deno.env.get("VAPID_PUBLIC")!, Deno.env.get("VAPID_PRIVATE")!); } catch { /* sem push */ }
 
-const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type" };
+const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-cron" };
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
 const brl = (c: number) => "R$ " + (c / 100).toFixed(2).replace(".", ",");
 const dataBR = (iso: string) => iso.slice(8, 10) + "/" + iso.slice(5, 7);
@@ -87,12 +88,34 @@ async function confirmar(b: any) {
   return json({ ok: true, ate });
 }
 
+const CARENCIA = 3; // dias de tolerância depois do vencimento
+async function lembretes() {
+  const hoje = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
+  const dif = (a: string) => Math.round((Date.parse(a + "T12:00:00Z") - Date.parse(hoje + "T12:00:00Z")) / 864e5);
+  const fim = (a: string) => dataBR(new Date(Date.parse(a + "T12:00:00Z") + CARENCIA * 864e5).toISOString());
+  const { data } = await sb.from("casa").select("viagem,dados").eq("id", "cfg");
+  let n = 0;
+  for (const r of data || []) {
+    const c = (r.dados || {}) as Record<string, any>;
+    if (!PLANOS[c.plano] || !c.plano_ate) continue;
+    const d = dif(c.plano_ate), nome = PLANOS[c.plano].nome;
+    const msg = d === 3 ? { title: `Seu ${nome} vence em 3 dias`, body: "Renove em um toque, no Pix ou no cartão." }
+      : d === 0 ? { title: `Seu ${nome} vence hoje`, body: "Renove em um toque para continuar com tudo liberado." }
+      : d === -1 ? { title: `Seu ${nome} venceu`, body: `Vocês têm até ${fim(c.plano_ate)} para renovar sem perder nada.` }
+      : d === -CARENCIA ? { title: "Último dia para renovar", body: `Amanhã os recursos ${nome} são pausados. Os dados de vocês continuam salvos.` }
+      : null;
+    if (msg) { await push(r.viagem, msg); n++; }
+  }
+  return json({ avisados: n });
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   let b: any = {}; try { b = await req.json(); } catch { /* vazio */ }
   try {
     if (b.modo === "criar") return await criar(String(b.viagem || ""), String(b.plano || "premium"));
     if (b.modo === "confirmar") return await confirmar(b);
+    if (b.modo === "lembretes") { if (!Deno.env.get("CRON_SECRET") || req.headers.get("x-cron") !== Deno.env.get("CRON_SECRET")) return json({ erro: "Não autorizado." }, 401); return await lembretes(); }
     return json({ erro: "Modo desconhecido." }, 400);
   } catch (e) { console.log("erro", String(e)); return json({ erro: "Falha no pagamento." }, 500); }
 });

@@ -1300,7 +1300,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.27-1405';
+const APP_VERSION='2026.12.27-1421';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -1480,7 +1480,8 @@ async function voltaPagamento(){let q;try{q=new URLSearchParams(sessionStorage.g
 $('pgok').onclick=()=>{$('pgsheet').hidden=true};
 function renovCard(){if(DEMO())return'';const c=(rowById('cfg')||{}).dados||{};if(!['premium','essencial','familia'].includes(c.plano)||!c.plano_ate)return'';
  const d=Math.ceil((new Date(c.plano_ate+'T23:59')-Date.now())/864e5);if(d>3||d<-15)return'';const nome=(PLANOS.find(x=>x.id===c.plano)||{nome:'Premium'}).nome;
- return `<div class="alert ${d<0?'late':'soon'}"><span class="ai">✨</span><span class="at"><b>${d<0?`Seu ${nome} venceu`:d===0?`Seu ${nome} vence hoje`:`Seu ${nome} vence em ${d} dia${d>1?'s':''}`}</b><span>${d<0?'Renove para voltar a usar tudo.':'Renove em um toque, no Pix ou no cartão.'}</span></span><button class="lnk" data-renovar="${esc(c.plano)}">Renovar</button></div>`}
+ const lim=new Date(new Date(c.plano_ate+'T12:00').getTime()+3*864e5).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+ return `<div class="alert ${d<0?'late':'soon'}"><span class="ai">✨</span><span class="at"><b>${d<0?`Seu ${nome} venceu`:d===0?`Seu ${nome} vence hoje`:`Seu ${nome} vence em ${d} dia${d>1?'s':''}`}</b><span>${d<-3?'Os recursos estão pausados. Renove para voltar a usar tudo; seus dados continuam salvos.':d<0?`Renove até ${lim} para não perder nada.`:'Renove em um toque, no Pix ou no cartão.'}</span></span><button class="lnk" data-renovar="${esc(c.plano)}">Renovar</button></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-renovar]');if(b){PWPLANO=b.dataset.renovar;openInteresse()}});
 
 /* ---------- v3: faixa de dias ---------- */
@@ -1816,7 +1817,7 @@ function demoBar(){if($('demobar'))return;document.body.insertAdjacentHTML('afte
 /* ---------- planos ---------- */
 const PREM_LIST=[['Ler boleto ou recibo pela foto','receipt'],['Compartilhar cartão com convidados','invite'],['Renda, sobra e projeção dos próximos meses','pie'],['Sugestões com base nas contas de vocês','check'],['Dividir as contas pela renda','swap'],['Metas sem limite','pie']];
 const planoInfo=()=>{const c=(rowById('cfg')||{}).dados||{};if(DEMO())return{p:'demo',ok:true};const p=c.plano||'antigo';
- if(['premium','familia','essencial'].includes(p)&&c.plano_ate&&new Date(c.plano_ate+'T23:59')<Date.now())return{p:'gratis',ok:false};if(p==='essencial')return{p,ok:false,ess:true};if(p==='vitalicio'||p==='premium'||p==='familia'||p==='antigo')return{p,ok:true};if(p==='teste'){const ate=c.teste_ate?new Date(c.teste_ate+'T23:59'):null,dias=ate?Math.ceil((ate-Date.now())/864e5):0;return{p,ok:dias>=0,dias}}return{p:'gratis',ok:false}};
+ if(['premium','familia','essencial'].includes(p)&&c.plano_ate){const v=(new Date(c.plano_ate+'T23:59')-Date.now())/864e5;if(v<-3)return{p:'gratis',ok:false};if(v<0&&p!=='essencial')return{p,ok:true,carencia:Math.ceil(3+v)}}if(p==='essencial')return{p,ok:false,ess:true};if(p==='vitalicio'||p==='premium'||p==='familia'||p==='antigo')return{p,ok:true};if(p==='teste'){const ate=c.teste_ate?new Date(c.teste_ate+'T23:59'):null,dias=ate?Math.ceil((ate-Date.now())/864e5):0;return{p,ok:dias>=0,dias}}return{p:'gratis',ok:false}};
 const isPrem=()=>planoInfo().ok;
 function gate(fn){if(isPrem())return fn();PWPLANO='premium';$('pwh').textContent='Esse recurso é Premium';$('pwsub').hidden=false;$('pwp').innerHTML=`<b class="num">R$ 15,90</b><span>por mês no Premium, para a casa toda</span><button class="lnk" data-planos="1" style="margin-left:auto">Ver todos os planos</button>`;$('pwform').hidden=true;$('pwfalar').hidden=false;$('pwgo').textContent='Assinar agora';$('pwlist').innerHTML=PREM_LIST.map(([t,i])=>`<li><span class="ico" style="background:#DDF5EE;color:#0B6E5D;width:34px;height:34px;border-radius:11px">${svg(i,18)}</span>${t}</li>`).join('');$('pwsheet').hidden=false}
 const ateTxt=()=>{const a=((rowById('cfg')||{}).dados||{}).plano_ate;return a?`Todos os recursos liberados até ${new Date(a+'T12:00').toLocaleDateString('pt-BR')}.`:'Todos os recursos liberados.'};
