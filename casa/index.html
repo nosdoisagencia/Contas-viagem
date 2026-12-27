@@ -278,7 +278,7 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
  <p class="sm mut" style="padding:0 4px">Toque em “Agenda” para criar um lembrete mensal da conta no seu Google Agenda.</p>
 </section>
 <section id="v-per" hidden>
- <div class="ph"><h1>Nossa casa</h1></div>
+ <div class="ph"><h1>Ajustes</h1></div>
  <div class="card pc"><div class="pch"><span class="duo big" id="pduo"></span><div><b id="pnames"></b><small>Código da casa: <b id="pcode"></b></small></div></div>
   <div class="g2b"><button class="soft" id="pinv"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5M19 8v6M16 11h6"/></svg>Convidar</button><button class="soft2" id="pedit"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Avatares</button></div></div>
  <h2 class="sl">Quanto cada um ganha</h2><div class="card list" id="ganha"></div>
@@ -310,7 +310,7 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
  <button role="tab" id="t-car" aria-selected="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/></svg><span>Contas</span></button>
  <button class="plus" id="fab" aria-label="Lançar"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
  <button role="tab" id="t-orc" aria-selected="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg><span>Metas</span></button>
- <button role="tab" id="t-per" aria-selected="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Casa</span></button>
+ <button role="tab" id="t-per" aria-selected="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Ajustes</span></button>
 </nav>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1580,7 +1580,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.27-1632';
+const APP_VERSION='2026.12.27-1637';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -2389,7 +2389,7 @@ async function start(code){
  hideSplash();
  if(!r.ok||!r.has){$('gcode').hidden=false;wstep('wcode');$('codemsg').textContent=r.ok?'Código não encontrado.':(/relation|does not exist|casa/.test(r.msg)?'O banco de dados ainda não foi preparado.':'Não deu para conectar: '+r.msg);return}
  if(CODE!=='demo')ls.set('cc-code',CODE);if(location.hash.slice(1)!==CODE)history.replaceState(null,'','#'+CODE);
- EU=CODE==='demo'?(ls.get('cc-eu-demo')||'P'):ls.get('cc-eu');show(ls.get('cc-tab')||'mes');
+ EU=CODE==='demo'?(ls.get('cc-eu-demo')||'P'):ls.get('cc-eu');show('mes');
  if(!P.some(p=>p.id===EU))askWho();else{$('app').hidden=false;render()}
  if(USER&&CODE!=='demo')linkMember();
  setInterval(()=>{if(CODE!=='demo'&&document.visibilityState==='visible'&&!busy&&[...document.querySelectorAll('.sheet')].every(s=>s.hidden))load()},10000);
@@ -2747,7 +2747,7 @@ function abrirPushAsk(){const par=(P.find(p=>p.id!==EU)||{}).nome;
  $('pmsheet').hidden=false;vib(8)}
 document.addEventListener('click',async e=>{if(e.target.closest('[data-pushask]')){e.stopPropagation();abrirPushAsk();return}
  if(e.target.id==='pmgo'){const k=e.target.dataset.k;$('pmsheet').hidden=true;if(k==='off'){await pushOn();await checarPush();render();if(PUSHST==='on')celebrar('🔔 Avisos ligados!')}else if(k==='blocked'){await checarPush();render();toast(PUSHST==='blocked'?'Ainda está bloqueado. Confira nos ajustes.':'Pronto! Agora é só ativar.')}return}
- if(e.target.id==='pmoff'){$('pmsheet').hidden=true;try{localStorage.setItem('jr-pm-off','1')}catch{}render();toast('Tudo bem, não vamos mais perguntar. Dá para ativar quando quiser em Casa → Notificações.');return}
+ if(e.target.id==='pmoff'){$('pmsheet').hidden=true;try{localStorage.setItem('jr-pm-off','1')}catch{}render();toast('Tudo bem, não vamos mais perguntar. Dá para ativar quando quiser em Ajustes → Notificações.');return}
  if(e.target.id==='pmno'){$('pmsheet').hidden=true;try{localStorage.setItem('jr-pm-x',String(Date.now()))}catch{}}});
 // pergunta também na hora certa: depois de marcar uma conta como paga ou cadastrar a primeira
 function talvezPedirPush(){if(PUSHST!=='off'||semAvisos())return;try{if(Date.now()-(+localStorage.getItem('jr-pm-x')||0)<2*864e5)return;localStorage.setItem('jr-pm-x',String(Date.now()))}catch{}setTimeout(abrirPushAsk,1400)}
@@ -2758,10 +2758,10 @@ document.addEventListener('visibilitychange',async()=>{if(document.visibilitySta
 
 /* ---------- ver só as minhas contas ---------- */
 try{const v=localStorage.getItem('jr-visao');if(v)FM.dono=v}catch{}
-function drawVisao(){const e=$('visao');if(!e)return;const ou=P.find(p=>p.id!==EU),ops=[['','Casa',null],[EU,'Minhas',EU],...(ou?[[ou.id,ou.nome.split(' ')[0],ou.id]]:[])];
+function drawVisao(){const e=$('visao');if(!e)return;const ou=P.find(p=>p.id!==EU),ops=[['','Os dois',null],[EU,'Minhas',EU],...(ou?[[ou.id,ou.nome.split(' ')[0],ou.id]]:[])];
  e.innerHTML=ops.map(([id,t,a])=>`<button role="tab" aria-selected="${FM.dono===id}" data-visao="${id}">${a?av(a,'xs'):'<span class="vall">'+P.map(p=>av(p.id,'xs')).join('')+'</span>'}${esc(t)}</button>`).join('');
  const hl=document.querySelector('.kv .hl');if(hl&&hl.firstChild)hl.firstChild.textContent=FM.dono?(FM.dono===EU?'Sua parte a pagar':'Parte de '+nm(FM.dono).split(' ')[0]):'Falta pagar'}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-visao]');if(!b)return;FM.dono=b.dataset.visao;vib(6);render();toast(FM.dono?(FM.dono===EU?'Mostrando só as suas contas e a sua parte das de “os dois”.':'Mostrando só as contas de '+nm(FM.dono).split(' ')[0]+'.'):'Mostrando a casa toda.')});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-visao]');if(!b)return;FM.dono=b.dataset.visao;vib(6);render();toast(FM.dono?(FM.dono===EU?'Mostrando só as suas contas e a sua parte das de “os dois”.':'Mostrando só as contas de '+nm(FM.dono).split(' ')[0]+'.'):'Mostrando as contas dos dois.')});
 /* ---------- toque com resposta: ondinha no Android ---------- */
 if(OS==='android')document.addEventListener('pointerdown',e=>{const t=e.target.closest('.li,.row,.ctile,.kgr,.mvc,.cxb button,.soft,.soft2,.pri,.grow,.ptile,.bnav button');if(!t)return;const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;if(getComputedStyle(t).position==='static')t.style.position='relative';t.style.overflow='hidden';t.appendChild(s);setTimeout(()=>s.remove(),600)},{passive:true});
 
