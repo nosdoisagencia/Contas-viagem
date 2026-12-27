@@ -510,6 +510,14 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <p class="dvex" id="dvex"></p>
  <div class="bar2"><button id="dvc">Cancelar</button><button class="pri grow" id="dvs">Salvar</button></div>
 </div></div>
+<div class="sheet" id="calsheet" hidden><div class="pan calp" role="dialog" aria-modal="true" aria-labelledby="calmes">
+ <div class="calh"><button id="calprev" aria-label="Mês anterior">‹</button><h3 id="calmes"></h3><button id="calnext" aria-label="Próximo mês">›</button></div>
+ <div class="calsum" id="calsum"></div>
+ <p class="calhint">Segure uma conta e arraste para outro dia. Toque num dia para ver ou lançar algo.</p>
+ <div class="calg" id="calgrid"></div>
+ <div class="callg"><span><i class="due"></i>a pagar</span><span><i class="soon"></i>vence logo</span><span><i class="late"></i>atrasada</span><span><i class="pg"></i>paga</span></div>
+ <div class="bar2"><button class="grow" id="calc0">Fechar</button></div>
+</div></div>
 <div class="sheet" id="lssheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="lsh">
  <h3 id="lsh"></h3><p class="sm mut" id="lss" style="margin:0 0 6px"></p>
  <div id="lslist" class="kgl"></div>
@@ -1157,6 +1165,25 @@ header .month.mout{margin-top:0}
 @keyframes splglow{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 #splash.out{transition:opacity .5s ease}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important;opacity:1!important}}
+.calp{max-height:96vh}
+.calh{display:flex;align-items:center;justify-content:space-between}.calh h3{margin:0;font-size:21px}.calh button{border:0;background:#F1F3F6;width:40px;height:40px;min-height:40px;border-radius:20px;font-size:22px;color:var(--ink)}
+.calsum{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut);margin:10px 2px 2px}.calsum b{color:var(--ink)}
+.calhint{font-size:12.5px;color:var(--mut);margin:4px 2px 10px}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cwd{text-align:center;font-size:11.5px;font-weight:700;color:var(--mut);padding-bottom:2px}
+.cdy{min-height:84px;border-radius:12px;background:#F6F7FA;padding:4px 3px;display:flex;flex-direction:column;gap:3px;cursor:pointer;transition:background .15s,transform .15s,box-shadow .15s;min-width:0}
+.cdy.vazio{background:none;cursor:default}.cdy b{font-size:12.5px;font-weight:700;padding:0 3px;color:var(--ink)}.cdy.livre b{color:#9AA0B0;font-weight:600}
+.cdy.hoje{background:#DDF5EE;box-shadow:inset 0 0 0 2px var(--pri)}.cdy.hoje b{color:var(--prid)}
+.cch{display:block;font-size:10px;font-weight:700;line-height:1.25;padding:3px 4px;border-radius:6px;background:var(--ink);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation;transition:transform .15s,opacity .15s}
+.cch.late{background:#E2553A}.cch.soon{background:#E0A230;color:#3A2600}.cch.pg,.cch.ok{background:#C9EDE2;color:#0B6E5D;text-decoration:line-through;text-decoration-color:rgb(11 110 93/.4)}.cch.na{background:#E3E5EA;color:#5C6177}
+.cmore{font-size:10px;font-weight:700;color:var(--mut);padding:0 4px}
+.cch.lpdown{transform:scale(1.08)}.cch.dragsrc{opacity:.25}
+.cghost{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-130%) rotate(-3deg) scale(1.15);box-shadow:0 12px 28px rgb(0 0 0/.28);font-size:12px!important;padding:6px 8px!important}
+.calg.arrastando .cdy:not(.vazio){background:#EEF0F4}
+.cdy.alvo{background:#C9F2E6!important;transform:scale(1.06);box-shadow:inset 0 0 0 2px var(--pri),0 6px 16px rgb(14 138 116/.25)}
+.cdy.caiu{animation:caiu .45s ease}@keyframes caiu{40%{transform:scale(1.1)}}
+.callg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin:12px 2px 0}.callg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}.callg .due{background:var(--ink)}.callg .soon{background:#E0A230}.callg .late{background:#E2553A}.callg .pg{background:#C9EDE2}
+.dsth .calbtn{border:0;background:none;color:var(--prid);font-weight:700;font-size:13.5px;min-height:32px;padding:0 2px;display:inline-flex;align-items:center;gap:4px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>(()=>{try{const q=new URLSearchParams(location.search),p=q.get('pago');if(p&&/^[a-z0-9]{4,20}$/.test(p)){sessionStorage.setItem('cc-pago',location.search);history.replaceState(null,'',location.pathname+'#'+p)}}catch{}})()</script>
@@ -1472,7 +1499,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.27-1602';
+const APP_VERSION='2026.12.27-1605';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -1661,7 +1688,7 @@ function drawStrip(its){const el=$('dstrip');if(!el)return;const [y,mo]=M.split(
  let h='';for(let d=1;d<=n;d++){const xs=its.filter(x=>x.due.getDate()===d&&ym(x.due)===M),dt=new Date(y,mo-1,d);
   const st=!xs.length?'':xs.some(x=>!x.pago&&statusOf(x)[0]==='late')?'late':xs.every(x=>x.pago)?'ok':'due';
   const td=cm&&d===hj.getDate();h+=`<button class="dd${td?' today':''}${DSEL===d?' sel':''}${xs.length?' has':' none'}" data-day="${d}" aria-label="Dia ${d}${xs.length?`, ${xs.length} conta${xs.length>1?'s':''}`:''}"><small>${td?'hoje':WD[dt.getDay()]}</small><b>${d}</b><i class="${st}">${xs.length>1?`<u></u><u></u>`:''}</i></button>`}
- el.innerHTML=h;centerStrip();const nc=its.filter(x=>ym(x.due)===M).length;$('dsth').innerHTML=`<b>Vencimentos</b><span class="lg"><i class="due"></i>a pagar<i class="ok"></i>paga${its.some(x=>!x.pago&&statusOf(x)[0]==='late')?'<i class="late"></i>atrasada':''}</span>`;$('dsth').hidden=!nc}
+ el.innerHTML=h;centerStrip();const nc=its.filter(x=>ym(x.due)===M).length;$('dsth').innerHTML=`<b>Vencimentos</b><button class="calbtn" data-calopen="1">Mês inteiro ›</button><span class="lg" hidden><i class="due"></i>a pagar<i class="ok"></i>paga${its.some(x=>!x.pago&&statusOf(x)[0]==='late')?'<i class="late"></i>atrasada':''}</span>`;$('dsth').hidden=false}
 function centerStrip(){const el=$('dstrip');if(!el||window.__stripM===M||!el.clientWidth)return;const t=el.querySelector('.today')||el.querySelector('.dd');if(!t)return;el.scrollLeft=Math.max(0,t.offsetLeft-el.offsetLeft-el.clientWidth/2+t.offsetWidth/2);window.__stripM=M}
 try{new ResizeObserver(()=>centerStrip()).observe($('dstrip'))}catch{}
 document.addEventListener('click',e=>{const d=e.target.closest('[data-day]');if(d){const v=+d.dataset.day;DSEL=DSEL===v?0:v;vib(6);render();return}
@@ -2509,6 +2536,57 @@ $('bsq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();i
 document.addEventListener('click',ev=>{const r=ev.target.closest('[data-bsi]');if(r){const x=BR[+r.dataset.bsi];$('bssheet').hidden=true;if(x)x.go();return}
  const c=ev.target.closest('[data-bsq]');if(c){$('bsq').value=c.dataset.bsq;drawBusca();return}
  if(ev.target.id==='bsc')$('bssheet').hidden=true});
+
+/* ===================== jirau · calendário completo com arrastar ===================== */
+let CALM=null;
+function abrirCal(){CALM=M;drawCal();$('calsheet').hidden=false;vib(8)}
+function drawCal(){const m=CALM,[y,mo]=m.split('-').map(Number),n=new Date(y,mo,0).getDate(),ini=new Date(y,mo-1,1).getDay(),its=monthItems(m),hj=ymd(new Date());
+ window.__calIts=its;
+ $('calmes').textContent=mLabel(m);
+ const tot=its.reduce((a,x)=>a+(+x.valor||0),0),ab=its.filter(x=>!x.pago).reduce((a,x)=>a+(+x.valor||0),0);
+ $('calsum').innerHTML=`<span>${its.length} contas</span><span>Falta <b class="num">${brl(ab)}</b> de ${brl(tot)}</span>`;
+ let h=['D','S','T','Q','Q','S','S'].map(d=>`<span class="cwd">${d}</span>`).join('');
+ for(let i=0;i<ini;i++)h+='<span class="cdy vazio"></span>';
+ for(let d=1;d<=n;d++){const ds=`${m}-${String(d).padStart(2,'0')}`,xs=its.filter(x=>x.due.getDate()===d&&ym(x.due)===m);
+  h+=`<div class="cdy${ds===hj?' hoje':''}${xs.length?'':' livre'}" data-cd="${d}"><b>${d}</b>${xs.slice(0,3).map(x=>{const k=its.indexOf(x),[cl]=statusOf(x);return `<span class="cch ${x.pago?'pg':cl}" data-cch="${k}">${esc(x.nome)}</span>`}).join('')}${xs.length>3?`<span class="cmore">+${xs.length-3}</span>`:''}</div>`}
+ $('calgrid').innerHTML=h}
+document.addEventListener('click',ev=>{
+ if(ev.target.closest('[data-calopen]')){abrirCal();return}
+ if(ev.target.id==='calc0')$('calsheet').hidden=true;
+ if(ev.target.id==='calprev'||ev.target.id==='calnext'){CALM=addM(CALM,ev.target.id==='calprev'?-1:1);drawCal();return}
+ if(window.__dragEat)return;
+ const c=ev.target.closest('[data-cch]');if(c){const x=window.__calIts[+c.dataset.cch];if(x){$('calsheet').hidden=true;abrirItem(x)}return}
+ const d=ev.target.closest('[data-cd]');if(d&&ev.target.closest('#calgrid')){if(CALM!==M){M=CALM;render()}abrirDia(+d.dataset.cd)}
+});
+async function mudarVenc(x,dia,todo){const m=ym(x.due),v=`${m}-${String(dia).padStart(2,'0')}`;
+ if(x.kind==='unica'){const r=rowById(x.ref.id),antes=r?{...r.dados}:null;const {id,...d}=x.ref;await put(id,'unica',{...d,venc:v});return async()=>{if(antes)await put(id,'unica',antes)}}
+ if(todo){const tp=x.kind==='conta'?'conta':'cartao',r=rowById(x.ref.id),antes={...r.dados};await put(x.ref.id,tp,{...r.dados,dia});return async()=>{await put(x.ref.id,tp,antes)}}
+ const r=rowById(x.key),antes=r?{...r.dados}:null;await put(x.key,'pag',{...(antes||{}),venc:v});
+ return async()=>{if(antes)await put(x.key,'pag',antes);else await del(x.key)}}
+// arrastar: segure a conta, arraste até o dia e solte
+{let st=null;
+ const cel=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.closest('#calgrid [data-cd]')};
+ const ini=(el,x,y)=>{const k=+el.dataset.cch,it=window.__calIts[k];if(!it)return;
+  const r=el.getBoundingClientRect(),g=el.cloneNode(true);g.className='cch cghost '+el.className.replace('cch','');g.style.cssText=`width:${Math.max(r.width,90)}px;left:${x}px;top:${y}px`;document.body.appendChild(g);
+  el.classList.add('dragsrc');st={el,it,g,alvo:null,de:it.due.getDate()};vib(18);$('calgrid').classList.add('arrastando')};
+ const mov=(x,y)=>{if(!st)return;st.g.style.left=x+'px';st.g.style.top=y+'px';const c=cel(x,y);if(c!==st.alvo){if(st.alvo)st.alvo.classList.remove('alvo');st.alvo=c;if(c){c.classList.add('alvo');vib(4)}}
+  const p=$('calsheet').querySelector('.pan'),pr=p.getBoundingClientRect();if(y<pr.top+90)p.scrollTop-=8;else if(y>pr.bottom-60)p.scrollTop+=8};
+ const fim=async()=>{if(!st)return;const {el,it,g,alvo,de}=st;st=null;g.remove();el.classList.remove('dragsrc');$('calgrid').classList.remove('arrastando');if(alvo)alvo.classList.remove('alvo');
+  window.__dragEat=1;setTimeout(()=>window.__dragEat=0,350);
+  if(!alvo)return;const dia=+alvo.dataset.cd;if(dia===de)return;
+  if(it.pago){toast('Essa conta já está paga. Desmarque o pagamento para mudar a data.');return}
+  alvo.classList.add('caiu');alvo.insertAdjacentHTML('beforeend',`<span class="cch ${statusOf(it)[0]}">${esc(it.nome)}</span>`);el.remove();
+  const desfaz=await mudarVenc(it,dia,false);if(!desfaz)return;await load();render();drawCal();
+  const fixa=it.kind!=='unica';
+  toast(`${it.nome} agora vence dia ${dia}${fixa?' só neste mês':''}.`,{label:fixa?'Todo mês':'Desfazer',fn:async()=>{if(fixa){await desfaz();const f=monthItems(ym(it.due)).find(y=>y.key===it.key)||it;await mudarVenc(f,dia,true);await load();render();if(!$('calsheet').hidden)drawCal();toast(`Pronto: vence todo dia ${dia}.`,{label:'Desfazer',fn:async()=>{await put(it.ref.id,it.kind==='conta'?'conta':'cartao',{...it.ref,dia:de,id:undefined});await load();render();if(!$('calsheet').hidden)drawCal()}})}else{await desfaz();await load();render();if(!$('calsheet').hidden)drawCal()}}})};
+ let tm=null,x0=0,y0=0,alvoEl=null;
+ const g=$('calgrid');
+ g.addEventListener('touchstart',e=>{const c=e.target.closest('[data-cch]');if(!c)return;alvoEl=c;x0=e.touches[0].clientX;y0=e.touches[0].clientY;c.classList.add('lpdown');tm=setTimeout(()=>{tm=null;c.classList.remove('lpdown');ini(c,x0,y0)},280)},{passive:true});
+ g.addEventListener('touchmove',e=>{const t=e.touches[0];if(st){e.preventDefault();mov(t.clientX,t.clientY);return}if(tm&&Math.hypot(t.clientX-x0,t.clientY-y0)>8){clearTimeout(tm);tm=null;alvoEl&&alvoEl.classList.remove('lpdown')}},{passive:false});
+ g.addEventListener('touchend',()=>{clearTimeout(tm);tm=null;alvoEl&&alvoEl.classList.remove('lpdown');fim()});
+ g.addEventListener('touchcancel',()=>{clearTimeout(tm);tm=null;fim()});
+ g.addEventListener('mousedown',e=>{const c=e.target.closest('[data-cch]');if(!c||e.button)return;x0=e.clientX;y0=e.clientY;const mv=ev=>{if(!st&&Math.hypot(ev.clientX-x0,ev.clientY-y0)>5)ini(c,ev.clientX,ev.clientY);if(st)mov(ev.clientX,ev.clientY)},up=()=>{removeEventListener('mousemove',mv);removeEventListener('mouseup',up);fim()};addEventListener('mousemove',mv);addEventListener('mouseup',up)});
+}
 
 /* ---------- toque com resposta: ondinha no Android ---------- */
 if(OS==='android')document.addEventListener('pointerdown',e=>{const t=e.target.closest('.li,.row,.ctile,.kgr,.mvc,.cxb button,.soft,.soft2,.pri,.grow,.ptile,.bnav button');if(!t)return;const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;if(getComputedStyle(t).position==='static')t.style.position='relative';t.style.overflow='hidden';t.appendChild(s);setTimeout(()=>s.remove(),600)},{passive:true});
