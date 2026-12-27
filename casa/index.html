@@ -522,6 +522,10 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <p class="dvex" id="dvex"></p>
  <div class="bar2"><button id="dvc">Cancelar</button><button class="pri grow" id="dvs">Salvar</button></div>
 </div></div>
+<div class="sheet" id="aksheet" hidden><div class="pan akp" role="dialog" aria-modal="true" aria-labelledby="akt">
+ <div class="akico">🙌</div><h3 id="akt"></h3><p id="aks" class="aks"></p>
+ <button class="pri wide" id="akgo">Conta pra alguém</button><button class="grow akno" id="akno">Agora não</button>
+</div></div>
 <div class="sheet" id="indsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="indh">
  <h3 id="indh">Indicar o jirau</h3><p class="sm mut" style="margin:0">Escolha o jeito e mexa no texto se quiser. Vai junto o link do app, nada das contas de vocês.</p>
  <label class="fl">Pra quem? (opcional)<input id="indq" maxlength="30" placeholder="Ex.: Brenno" autocomplete="off"></label>
@@ -1243,6 +1247,7 @@ header .month.mout{margin-top:0}
 .indmsg{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:18px 18px 4px 18px;padding:12px 14px;font:inherit;font-size:15px;line-height:1.45;background:#E7FFDB;resize:vertical;color:#111}
 .indlk{font-size:12.5px;color:var(--mut);margin:6px 4px 12px}
 .indwa{display:flex;align-items:center;justify-content:center;gap:8px;background:#25D366!important;color:#06311A!important;margin-bottom:4px}
+.akp{text-align:center;padding-bottom:22px}.akico{font-size:46px;margin:4px 0 2px;animation:pop .5s ease-out both}.akp h3{font-size:24px}.aks{color:var(--mut);font-size:15px;line-height:1.45;margin:6px 6px 18px}.akno{width:100%;margin-top:8px;border:0;background:none;color:var(--mut);font-weight:700;min-height:44px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>(()=>{try{const q=new URLSearchParams(location.search),p=q.get('pago');if(p&&/^[a-z0-9]{4,20}$/.test(p)){sessionStorage.setItem('cc-pago',location.search);history.replaceState(null,'',location.pathname+'#'+p)}}catch{}})()</script>
@@ -1558,7 +1563,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.27-1625';
+const APP_VERSION='2026.12.27-1626';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -2380,7 +2385,7 @@ $('wcreate').onclick=async()=>{const a=$('n1').value.trim(),b=$('n2').value.trim
  if(!window.supabase){$('codemsg').textContent='Não carregou. Confira a internet.';return}
  const code=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
  const c=window.supabase.createClient(SB_URL,SB_KEY,{global:{headers:{'x-viagem':code}},auth:{persistSession:false}});
- $('wcreate').disabled=true;const r=await c.from('casa').insert({viagem:code,id:'cfg',tipo:'cfg',dados:{pessoas:[{id:'P',nome:a},{id:'Q',nome:b}],plano:'teste',teste_ate:ymd(new Date(Date.now()+14*864e5)),criado_em:new Date().toISOString()},atualizado_em:new Date().toISOString()});$('wcreate').disabled=false;
+ $('wcreate').disabled=true;const r=await c.from('casa').insert({viagem:code,id:'cfg',tipo:'cfg',dados:{pessoas:[{id:'P',nome:a},{id:'Q',nome:b}],...(()=>{try{const r=localStorage.getItem('jr-ref');return r&&r!=='indicacao'&&r!=='demo'?{indicado_por:r}:{}}catch{return{}}})(),plano:'teste',teste_ate:ymd(new Date(Date.now()+14*864e5)),criado_em:new Date().toISOString()},atualizado_em:new Date().toISOString()});$('wcreate').disabled=false;
  if(r.error){$('codemsg').textContent='Não deu para criar: '+r.error.message;return}
  if(USER){try{await au.from('casa_membros').insert({user_id:USER.id,viagem:code,nome:a})}catch{}}
  ls.set('cc-eu','P');ls.set('cc-tab','mes');ls.set('cc-code',code);location.hash=code;location.reload()};
@@ -2680,7 +2685,8 @@ document.addEventListener('click',e=>{if(e.target.id!=='smcriar')return;const a=
 document.addEventListener('click',e=>{if(e.target.closest('[data-ptile="simm"]')){SMMOD=null;$('simmh').textContent='🎯 Quanto guardar por mês?';setTimeout(()=>window.__simmInit(),30)}});
 
 /* ---------- indicar o app ---------- */
-const IURL='https://nosdoisagencia.github.io/Contas-viagem/casa/conheca/?ref=indicacao';
+const IBASE='https://nosdoisagencia.github.io/Contas-viagem/casa/conheca/?ref=';let IURL=IBASE+'indicacao';
+async function refDaCasa(){if(DEMO&&DEMO())return 'demo';const c=(rowById('cfg')||{}).dados||{};if(c.ref)return c.ref;const r=Array.from(crypto.getRandomValues(new Uint8Array(7)),x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');try{await sb.from('casa').upsert({viagem:CODE,id:'cfg',tipo:'cfg',dados:{...c,ref:r},atualizado_em:new Date().toISOString()});const row=rowById('cfg');if(row)row.dados={...row.dados,ref:r}}catch{}return r}
 let ITPL=0;
 function msgsInd(quem){const eu=(nm(EU)||'').split(' ')[0],par=(P.find(p=>p.id!==EU)||{}).nome,n=sequencia(),oi=quem?`Ôôô, ${quem}! `:'Ei! ';
  return [
@@ -2690,7 +2696,8 @@ function msgsInd(quem){const eu=(nm(EU)||'').split(' ')[0],par=(P.find(p=>p.id!=
 function drawInd(){const q=$('indq').value.trim().split(' ')[0],ms=msgsInd(q);
  $('indtpl').innerHTML=ms.map((m,i)=>`<button class="${i===ITPL?'on':''}" data-itpl="${i}">${m[0]}</button>`).join('');
  if(!$('indmsg').dataset.edit)$('indmsg').value=ms[ITPL][1]}
-$('indicar').onclick=()=>{ITPL=0;$('indq').value='';$('indmsg').dataset.edit='';drawInd();$('indsheet').hidden=false;vib(8)};
+$('indicar').onclick=()=>abrirInd(0);
+async function abrirInd(tpl){IURL=IBASE+await refDaCasa();ITPL=tpl||0;$('indq').value='';$('indmsg').dataset.edit='';drawInd();$('indsheet').hidden=false;vib(8)}
 $('indq').addEventListener('input',()=>{$('indmsg').dataset.edit='';drawInd()});
 $('indmsg').addEventListener('input',()=>{$('indmsg').dataset.edit='1'});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-itpl]');if(b){ITPL=+b.dataset.itpl;$('indmsg').dataset.edit='';drawInd();vib(5);return}
@@ -2698,6 +2705,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-itpl
  if(e.target.closest('#indwa')){$('indsheet').hidden=true;open('https://wa.me/?text='+encodeURIComponent(txt()),'_blank');return}
  if(e.target.closest('#indout')){if(navigator.share){try{await navigator.share({text:txt()});$('indsheet').hidden=true}catch{}}else{try{await navigator.clipboard.writeText(txt());toast('Mensagem copiada. É só colar.')}catch{}}return}
  if(e.target.id==='indc')$('indsheet').hidden=true});
+
+/* ---------- pedir indicação depois de uma vitória ---------- */
+function pedirInd(motivo){if(CODE==='demo'||!loaded)return;try{const t=+localStorage.getItem('jr-ask')||0;if(Date.now()-t<20*864e5)return;localStorage.setItem('jr-ask',String(Date.now()))}catch{}
+ const meta=/meta batida/.test(motivo);$('akt').textContent=meta?'Meta batida! 🎉':'Mês quitado! 🏁';
+ $('aks').textContent=meta?'Vocês provaram que dá. Conhece alguém que vive dizendo que não consegue juntar dinheiro?':'Tudo pago, sem correria. Conhece alguém que ainda vive no "tu pagou a luz?"';
+ $('aksheet').hidden=false;vib([10,30,10])}
+{const _cel=celebrar;celebrar=function(t){_cel(t);if(/quitado|meta batida/.test(t))setTimeout(()=>pedirInd(t),3000)}}
+document.addEventListener('click',e=>{if(e.target.id==='akgo'){$('aksheet').hidden=true;abrirInd(0)}else if(e.target.id==='akno')$('aksheet').hidden=true});
 /* ---------- toque com resposta: ondinha no Android ---------- */
 if(OS==='android')document.addEventListener('pointerdown',e=>{const t=e.target.closest('.li,.row,.ctile,.kgr,.mvc,.cxb button,.soft,.soft2,.pri,.grow,.ptile,.bnav button');if(!t)return;const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;if(getComputedStyle(t).position==='static')t.style.position='relative';t.style.overflow='hidden';t.appendChild(s);setTimeout(()=>s.remove(),600)},{passive:true});
 
