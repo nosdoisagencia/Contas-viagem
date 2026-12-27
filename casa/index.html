@@ -1280,7 +1280,7 @@ header .month.mout{margin-top:0}
 
 .plp s{display:block;font-size:13px;color:var(--mut);text-decoration-thickness:1.5px}
 .plpromo{margin:8px 0 2px;background:#FFF6DD;border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.45;color:#5A3D00}
-.alert.promo{background:linear-gradient(150deg,#FFF6DD,#FFE9B0)!important;cursor:pointer}.alert.promo .lnk{color:#7A5200}
+.pmx{border:0;background:none;color:#7A5200;font-size:16px;min-height:32px;padding:0 4px;opacity:.6}.alert.promo{background:linear-gradient(150deg,#FFF6DD,#FFE9B0)!important;cursor:pointer}.alert.promo .lnk{color:#7A5200}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>(()=>{try{const q=new URLSearchParams(location.search),p=q.get('pago');if(p&&/^[a-z0-9]{4,20}$/.test(p)){sessionStorage.setItem('cc-pago',location.search);history.replaceState(null,'',location.pathname+'#'+p)}}catch{}})()</script>
@@ -1597,7 +1597,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.27-1646';
+const APP_VERSION='2026.12.27-1649';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -2009,7 +2009,7 @@ const PLANOS=[
  {id:'familia',nome:'Família',preco:29.90,sub:'Para quem cuida de mais de uma casa',itens:['Tudo do Premium','Até 3 casas na mesma conta','Convidados sem limite','Suporte prioritário no WhatsApp']}];
 const GRATIS=['Contas do mês e avisos no app','1 meta e fechamento do mês','Cartões, parcelas e contas fixas','Avatares e mensagem do dia'];
 const dia=v=>brl(v/30).replace('R$ ','R$ ');
-const PROMO_V=4.90;
+const PROMO_V=1.90;
 let PROMO_SRV=false;fetch(SB_URL+'/functions/v1/pagamento',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+SB_KEY,apikey:SB_KEY},body:JSON.stringify({modo:'oferta'})}).then(r=>r.json()).then(d=>{if(d&&d.promo){PROMO_SRV=true;if(loaded)render()}}).catch(()=>{});
 const temPromo=()=>{if(DEMO())return true;if(!PROMO_SRV)return false;const c=(rowById('cfg')||{}).dados||{};return !c.assinado_em&&!['vitalicio'].includes(c.plano)};
 function openPlanos(sel){const pi=planoInfo(),ok=svg('check',16,3),x='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -2021,7 +2021,7 @@ function openPlanos(sel){const pi=planoInfo(),ok=svg('check',16,3),x='<svg viewB
   <button class="${p.top?'pri':'soft2'} wide" data-plq="${p.id}">${p.top?(temPromo()?`Começar por ${brl(PROMO_V)}`:'Quero o Premium'):'Escolher '+p.nome}</button></div>`).join('')
   +`<div class="plg"><b>Grátis para sempre</b><small>${GRATIS.join(' · ')}</small></div>
   <div class="plv"><b>Vale a pena?</b><p>Uma multa de 2% em uma conta de R$ 800 já custa R$ 16. Evitar um único atraso por mês já paga o Premium.</p></div>`;
- $('pltrial').innerHTML=pi.p==='teste'&&pi.ok?`Você está no teste grátis do Premium: faltam ${pi.dias} dia${pi.dias===1?'':'s'}.${temPromo()?` Assinando, o 1º mês sai por ${brl(PROMO_V)}.`:''}`:pi.p==='gratis'||(pi.p==='teste'&&!pi.ok)?'Seu teste acabou. Escolha um plano para continuar com os recursos.':'Experimente o Premium grátis por 14 dias, sem cartão.';
+ $('pltrial').innerHTML=pi.p==='teste'&&pi.ok?`Você está no teste grátis do Premium: faltam ${pi.dias} dia${pi.dias===1?'':'s'}.${temPromo()?` Assinando, o 1º mês sai por ${brl(PROMO_V)}.`:''}`:pi.p==='gratis'||(pi.p==='teste'&&!pi.ok)?'Seu teste acabou. Escolha um plano para continuar com os recursos.':(temPromo()?`Assine o Premium e pague só ${brl(PROMO_V)} no primeiro mês.`:'Escolha o plano da casa.');
  $('plsheet').hidden=false;if(sel)setTimeout(()=>{const b=document.querySelector(`[data-plq="${sel}"]`);if(b)b.scrollIntoView({block:'center'})},60)}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-plq]');if(b){$('plsheet').hidden=true;PWPLANO=b.dataset.plq;openInteresse();return}if(ev.target.closest('[data-planos]'))openPlanos()});
 $('plc').onclick=()=>{$('plsheet').hidden=true};
@@ -2171,7 +2171,7 @@ const FAQ=[
  ['Para que serve a renda?','Para o app mostrar quanto sobra no mês, quanto cada um compromete da renda e quanto dá para parcelar sem apertar.'],
  ['Como instalo o app no celular?','No Perfil, toque em “Instalar o app no celular”. No iPhone: Safari → Compartilhar → Adicionar à Tela de Início.'],
  ['Esqueci a senha. E agora?','Na tela de entrar, escreva seu e-mail e toque em “Esqueci a senha”. Chega um link para criar uma nova.'],
- ['Quanto custa?','Tem um plano grátis para sempre e três planos pagos: Essencial (R$ 9,90), Premium (R$ 15,90) e Família (R$ 29,90) por mês, para a casa toda. Toda casa nova começa com 14 dias grátis do Premium, sem cartão.'],
+ ['Quanto custa?','Tem um plano grátis para sempre e três planos pagos: Essencial (R$ 9,90), Premium (R$ 15,90) e Família (R$ 29,90) por mês, para a casa toda. O plano grátis vale para sempre. No Premium, o primeiro mês da casa sai por R$ 1,90.'],
  ['Meus dados estão seguros?','O app está em fase de teste. Os dados ficam guardados na nuvem e só abre quem tem o link da casa ou uma conta ligada a ela. Não compartilhe o link da casa com quem não mora com vocês; para gente de fora, use o compartilhamento de cartão.']];
 function openFaq(){$('fqlist').innerHTML=FAQ.map(([q,a])=>`<details class="fq"><summary>${esc(q)}${svg('right',16,2)}</summary><p>${esc(a)}</p></details>`).join('');$('fqsheet').hidden=false}
 $('fqc').onclick=()=>{$('fqsheet').hidden=true};$('fqtour').onclick=()=>{$('fqsheet').hidden=true;openTour()};
@@ -2423,7 +2423,7 @@ $('wcreate').onclick=async()=>{const a=$('n1').value.trim(),b=$('n2').value.trim
  if(!window.supabase){$('codemsg').textContent='Não carregou. Confira a internet.';return}
  const code=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
  const c=window.supabase.createClient(SB_URL,SB_KEY,{global:{headers:{'x-viagem':code}},auth:{persistSession:false}});
- $('wcreate').disabled=true;const r=await c.from('casa').insert({viagem:code,id:'cfg',tipo:'cfg',dados:{pessoas:[{id:'P',nome:a},{id:'Q',nome:b}],...(()=>{try{const r=localStorage.getItem('jr-ref');return r&&r!=='indicacao'&&r!=='demo'?{indicado_por:r}:{}}catch{return{}}})(),plano:'teste',teste_ate:ymd(new Date(Date.now()+14*864e5)),criado_em:new Date().toISOString()},atualizado_em:new Date().toISOString()});$('wcreate').disabled=false;
+ $('wcreate').disabled=true;const r=await c.from('casa').insert({viagem:code,id:'cfg',tipo:'cfg',dados:{pessoas:[{id:'P',nome:a},{id:'Q',nome:b}],...(()=>{try{const r=localStorage.getItem('jr-ref');return r&&r!=='indicacao'&&r!=='demo'?{indicado_por:r}:{}}catch{return{}}})(),plano:'gratis',criado_em:new Date().toISOString()},atualizado_em:new Date().toISOString()});$('wcreate').disabled=false;
  if(r.error){$('codemsg').textContent='Não deu para criar: '+r.error.message;return}
  if(USER){try{await au.from('casa_membros').insert({user_id:USER.id,viagem:code,nome:a})}catch{}}
  ls.set('cc-eu','P');ls.set('cc-tab','mes');ls.set('cc-code',code);location.hash=code;location.reload()};
@@ -2728,9 +2728,9 @@ async function refDaCasa(){if(DEMO&&DEMO())return 'demo';const c=(rowById('cfg')
 let ITPL=0;
 function msgsInd(quem){const eu=(nm(EU)||'').split(' ')[0],par=(P.find(p=>p.id!==EU)||{}).nome,n=sequencia(),oi=quem?`Ôôô, ${quem}! `:'Ei! ';
  return [
-  ['😎 Pra um amigo',`${oi}Bora largar a planilha? 😂 Tô usando o jirau pra organizar as contas de casa: mostra o que vence, quem paga o quê e quanto sobra no fim do mês.${n>=2?` Já tô há ${n} meses com tudo em dia 🔥`:''} Testa aí, são 14 dias de graça 👇`],
-  ['💑 Pra um casal',`${oi}Sabe aquela conversa de "tu pagou a luz?" 🙃 Aqui em casa acabou! Eu${par?` e ${par.split(' ')[0]}`:''} usamos o jirau: cada um vê o que vence, quem paga o quê e quanto sobra. Vocês vão curtir, testa aí (14 dias grátis) 👇`],
-  ['⚡ Curtinha',`${oi}Achei o app que faltava pra conta de casa não virar treta 😅 Se chama jirau, testa aí 👇`]]}
+  ['😎 Pra um amigo',`${oi}Bora largar a planilha? 😂 Tô usando o jirau pra organizar as contas de casa: mostra o que vence, quem paga o quê e quanto sobra no fim do mês.${n>=2?` Já tô há ${n} meses com tudo em dia 🔥`:''} Tem plano grátis e o Premium sai R$ 1,90 no 1º mês 👇`],
+  ['💑 Pra um casal',`${oi}Sabe aquela conversa de "tu pagou a luz?" 🙃 Aqui em casa acabou! Eu${par?` e ${par.split(' ')[0]}`:''} usamos o jirau: cada um vê o que vence, quem paga o quê e quanto sobra. Vocês vão curtir, testa aí: o 1º mês do Premium sai R$ 1,90 👇`],
+  ['⚡ Curtinha',`${oi}Achei o app que faltava pra conta de casa não virar treta 😅 Se chama jirau, 1º mês por R$ 1,90 👇`]]}
 function drawInd(){const q=$('indq').value.trim().split(' ')[0],ms=msgsInd(q);
  $('indtpl').innerHTML=ms.map((m,i)=>`<button class="${i===ITPL?'on':''}" data-itpl="${i}">${m[0]}</button>`).join('');
  if(!$('indmsg').dataset.edit)$('indmsg').value=ms[ITPL][1]}
@@ -2795,9 +2795,9 @@ $('pfrenda').onclick=()=>{window.__deMetas=0;show('orc');showPseg('mes');setTime
 $('chwho').onclick=()=>{renderPerfil();show('prf')};$('chwho').setAttribute('aria-label','Abrir meu perfil');
 
 /* ---------- oferta de boas-vindas ---------- */
-function promoCard(){const al=$('alerts');if(!al||DEMO()||!temPromo())return;const pi=planoInfo();if(!(pi.p==='teste'&&pi.dias<=5)&&!(pi.p==='gratis'||(pi.p==='teste'&&!pi.ok)))return;
- const fim=pi.p==='teste'&&pi.ok;al.insertAdjacentHTML('afterbegin',`<div class="alert promo" data-promo="1" role="button" tabindex="0"><span class="ai">🎁</span><span class="at"><b>${fim?`Seu teste acaba em ${pi.dias} dia${pi.dias===1?'':'s'}`:'Volte para o Premium'}</b><span>Assine agora e pague só ${brl(PROMO_V)} no primeiro mês. Sem cobrança automática.</span></span><button class="lnk" data-promo="1">Quero</button></div>`)}
-document.addEventListener('click',e=>{if(e.target.closest('[data-promo]')){PWPLANO='premium';openInteresse()}});
+function promoCard(){const al=$('alerts');if(!al||DEMO()||!temPromo())return;const pi=planoInfo();if(!(pi.p==='teste'&&pi.dias<=5)&&!(pi.p==='gratis'||(pi.p==='teste'&&!pi.ok)))return;try{if(Date.now()-(+localStorage.getItem('jr-promo-x')||0)<7*864e5)return}catch{}
+ const fim=pi.p==='teste'&&pi.ok;al.insertAdjacentHTML('afterbegin',`<div class="alert promo" data-promo="1" role="button" tabindex="0"><span class="ai">🎁</span><span class="at"><b>${fim?`Seu teste acaba em ${pi.dias} dia${pi.dias===1?'':'s'}`:`Premium por ${brl(PROMO_V)} no 1º mês`}</b><span>Calculadora, simulador de metas, próximos meses e mais. Sem cobrança automática.</span></span><button class="lnk" data-promo="1">Quero</button><button class="pmx" data-promox="1" aria-label="Dispensar">✕</button></div>`)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-promox]')){e.stopPropagation();try{localStorage.setItem('jr-promo-x',String(Date.now()))}catch{}render();return}if(e.target.closest('[data-promo]')){PWPLANO='premium';openInteresse()}},true);
 // cancelar a renovação (o plano segue até o fim do período pago)
 function renovLi(){const c=(rowById('cfg')||{}).dados||{};if(DEMO()||!['premium','essencial','familia'].includes(c.plano)||!c.plano_ate)return'';const ate=new Date(c.plano_ate+'T12:00').toLocaleDateString('pt-BR');
  return c.renovar===false?`<button class="li" data-renov="on"><span class="ico" style="background:#DDF5EE;color:#0B6E5D">↻</span><span class="tx"><b>Renovação desligada</b><small>Seu plano vai até ${ate}. Toque para voltar a receber o lembrete de renovar.</small></span></button>`
