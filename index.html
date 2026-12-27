@@ -86,6 +86,16 @@ header{background:linear-gradient(160deg,#E2583A 0%,#B53A22 100%)!important;bord
 .ocr{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;background:var(--pril);color:var(--pri);font-weight:800;cursor:pointer;margin-top:8px}
 .ex .r .fxo{display:block;font-size:12px;color:var(--mut)}
 .mv .cobrar{background:#25D366;border-color:#25D366;color:#06311A}
+
+.bnav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:10;max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:6px;border-radius:26px;background:rgb(255 255 255/.86);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);box-shadow:0 12px 32px rgb(27 29 42/.16)}
+.bnav button{background:none;border:0;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:#857E86;padding:0}
+.bnav button[aria-selected=true]{color:var(--pri);font-weight:800}
+.bnav .plus{width:58px;height:58px;min-height:58px;border-radius:20px;background:linear-gradient(160deg,#E2583A,#B53A22);color:#fff;justify-self:center;margin-top:-34px;box-shadow:0 10px 22px rgb(181 58 34/.4)}
+.bnav .plus:active{transform:scale(.94)}
+header .tabs{display:none!important}
+main{padding-bottom:130px!important}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.mgrid button{display:grid;justify-items:start;gap:3px;text-align:left;border:0;background:var(--bg);border-radius:18px;padding:14px;min-height:96px}.mgrid .mi{font-size:22px}.mgrid b{font-size:15px}.mgrid small{font-size:12.5px;color:var(--mut);font-weight:500;line-height:1.3}
+.ghost{background:none;border:0;color:var(--mut)}
 </style>
 <div id="splash"><div class="spl-glow" aria-hidden="true"></div><svg xmlns="http://www.w3.org/2000/svg" class="spl-wm" role="img" aria-label="jirau" viewBox="-110 -1660 4263 2110"><g transform="scale(1,-1)"><g class="spl-l"><path transform="translate(0 0)" d="M97 1056H442V-64Q442 -237 345.0 -327.5Q248 -418 56 -418H-79V-151H-9Q47 -151 72.0 -122.5Q97 -94 97 -29Z" fill="#FFFFFF"/></g><g class="spl-l"><path transform="translate(498 0)" d="M96 0V1056H440V0Z" fill="#FFFFFF"/></g><g class="spl-l"><path transform="translate(994 0)" d="M96 0V1056H429V870H432Q461 971 522.5 1015.5Q584 1060 690 1060Q718 1060 740.5 1059.5Q763 1059 784 1058V774Q765 775 725.0 776.0Q685 777 648 777Q555 777 497.5 715.0Q440 653 440 541V0Z" fill="#FFFFFF"/></g><g class="spl-l"><path transform="translate(1760 0)" d="M419 -18Q260 -18 158.5 59.5Q57 137 57 295Q57 414 112.5 483.0Q168 552 261.0 585.0Q354 618 467 627Q609 639 667.0 656.0Q725 673 725 721V726Q725 773 685.5 802.5Q646 832 578 832Q506 832 463.5 800.0Q421 768 416 714H96Q107 886 233.5 982.5Q360 1079 590 1079Q820 1079 943.0 982.5Q1066 886 1066 711V0H730V148H726Q679 63 605.0 22.5Q531 -18 419 -18ZM524 207Q610 207 669.0 254.5Q728 302 728 380V476Q701 463 653.0 453.0Q605 443 541 432Q472 421 427.5 392.0Q383 363 383 311Q383 262 422.0 234.5Q461 207 524 207Z" fill="#FFFFFF"/></g><g class="spl-l"><path transform="translate(2882 0)" d="M459 -23Q287 -23 191.5 87.0Q96 197 96 392V1056H440V464Q440 370 485.0 320.5Q530 271 612 271Q693 271 742.0 322.5Q791 374 791 482V1056H1135V0H795V171Q742 81 660.0 29.0Q578 -23 459 -23Z" fill="#FFFFFF"/></g><rect class="spl-plank" x="40" y="1225" width="954" height="200" rx="64" fill="#FF7A55"/></g></svg><span class="spl-tag">viagem</span><p class="spl-sig">contas da viagem, sem confusão</p></div>
 
@@ -307,7 +317,27 @@ th{font-size:13px;color:var(--mut);font-weight:700;border-top:0}
  <div class="gal" id="gal"></div><p class="empty" id="galempty">Nenhum recibo ainda.</p>
 </section>
 </main>
-<button class="fab" id="add" aria-label="Nova despesa"><b>+</b>Despesa</button>
+<button class="fab" id="add" aria-label="Nova despesa" hidden><b>+</b>Despesa</button>
+<nav class="bnav" role="tablist" aria-label="Seções">
+ <button role="tab" id="b-desp" data-bt="desp" aria-selected="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Despesas</span></button>
+ <button role="tab" id="b-sald" data-bt="sald" aria-selected="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><span>Acerto</span></button>
+ <button class="plus" id="bplus" aria-label="Nova despesa"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+ <button role="tab" id="b-resu" data-bt="resu" aria-selected="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Resumo</span></button>
+ <button id="b-mais" aria-label="Viagens e mais"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-8-8 12-2-5z"/><path d="M12 15l-3 5"/></svg><span>Viagens</span></button>
+</nav>
+<div class="sheet" id="msheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="mshh">
+ <h3 id="mshh">Viagens e mais</h3>
+ <div class="mgrid">
+  <button data-mgo="nova"><span class="mi">➕</span><b>Nova viagem</b><small>Crie e mande o link no grupo</small></button>
+  <button data-mgo="viagens"><span class="mi">🧳</span><b>Minhas viagens</b><small>Trocar de viagem e renomear</small></button>
+  <button data-mgo="parc"><span class="mi">🗓️</span><b>Parcelas</b><small>Compras parceladas da viagem</small></button>
+  <button data-mgo="foto"><span class="mi">🧾</span><b>Recibos</b><small>Fotos das notas</small></button>
+  <button data-mgo="link"><span class="mi">🔗</span><b>Link do grupo</b><small>Copiar e mandar no WhatsApp</small></button>
+  <button data-mgo="planos"><span class="mi">✈️</span><b>Planos</b><small>Passe da viagem e anual</small></button>
+ </div>
+ <button class="ghost" data-mgo="quem" style="width:100%;margin-top:12px">Trocar quem sou eu</button>
+ <div class="bar2"><button class="grow" id="mclose">Fechar</button></div>
+</div></div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -666,7 +696,7 @@ function renderEntenda(r){
  if(rows.length)h+=`<details class="mini"><summary>Como as despesas são divididas</summary>${rows.join('')}</details>`;
  $('ent').innerHTML=h;
 }
-function setTab(t){['desp','sald','parc','resu','foto'].forEach(k=>{$('v-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t)});ls.set('cv-tab',t);scrollTo({top:0})}
+function setTab(t){['desp','sald','parc','resu','foto'].forEach(k=>{$('v-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t)});document.querySelectorAll('[data-bt]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.bt===t)));ls.set('cv-tab',t);scrollTo({top:0})}
 
 /* ---------- detalhe ---------- */
 function showDetail(e){
@@ -1015,6 +1045,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cobrar]');
  const txt=`Oi, ${nm(de)}! 👋 Fechando as contas da ${CFG.nome||'viagem'} no jirau viagem: ficou ${brl(+v)} pra você mandar pra ${nm(para)}.${k?` Pix: ${k}`:''} Valeu! ✈️`;
  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')});
 
+
+/* ---------- menu de baixo ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bt]');if(b){setTab(b.dataset.bt);return}
+ if(e.target.closest('#bplus')){open(null);return}
+ if(e.target.closest('#b-mais')){$('msheet').hidden=false;return}
+ if(e.target.id==='mclose'){$('msheet').hidden=true;return}
+ const m=e.target.closest('[data-mgo]');if(!m)return;$('msheet').hidden=true;const k=m.dataset.mgo;
+ if(k==='nova')openNew();else if(k==='viagens')openTripMenu();else if(k==='parc'||k==='foto')setTab(k);else if(k==='planos')abrirPlanosV();
+ else if(k==='quem')$('chwho').click();
+ else if(k==='link'){const l=groupLink();(navigator.share?navigator.share({title:CFG.nome||'Viagem',text:`Contas da ${CFG.nome||'viagem'} no jirau viagem: entra aqui e marca o que você pagou 👇`,url:l}).catch(()=>{}):navigator.clipboard.writeText(l).then(()=>toast('Link copiado.')))}});
 checarViajante();
 const first=decodeURIComponent(location.hash.slice(1))||ls.get('cv-code')||'';
 if(first)start(first);else showGate();
