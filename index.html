@@ -827,8 +827,16 @@ async function load(){
  applyPeople(a.data);
  items=b.data.map(e=>({...e,valor:e.valor==null?null:+e.valor,quem:e.quem||[],recibos:e.recibos||[]}));
  pays=c.data.map(x=>({...x,valor:+x.valor}));
- loaded=true;render();return{ok:true,has:a.data.length>0};
+ loaded=true;render();lancarPlano();return{ok:true,has:a.data.length>0};
 }
+// quem pagou o plano Grupo: vira despesa dividida entre todos, entra no acerto
+let lancandoPlano=false;
+async function lancarPlano(){if(lancandoPlano||!ls.get('vj-taxa:'+CODE)||!passe()||!EU||!P.some(p=>p.id===EU))return;
+ if((CFG.tipo||'')!=='viagem_grupo'||P.length<2||items.some(e=>e.id==='plano_jirau')){ls.set('vj-taxa:'+CODE,'');return}
+ lancandoPlano=true;const row={viagem:CODE,id:'plano_jirau',descricao:'Plano jirau viagem (Grupo)',quando:new Date().toLocaleDateString('pt-BR'),valor:PRECO.viagem_grupo,pagou:EU,modo:'pessoa',quem:P.map(p=>p.id),recibos:[],ordem:0,atualizado_por:EU,atualizado_em:new Date().toISOString()};
+ if(HAS_PARC){row.categoria='';row.parcelas=1;row.vencimento=null}
+ try{const r=await sb.from('despesas').upsert(row);if(!r.error){ls.set('vj-taxa:'+CODE,'');log('lançou o plano da viagem para dividir');await load();toast(`R$ 14,90 do plano lançado para dividir: ${brl(PRECO.viagem_grupo/P.length)} por pessoa.`)}}catch{}lancandoPlano=false}
+
 async function log(acao){try{await sb.from('historico').insert({viagem:CODE,quem:EU,acao})}catch{}}
 async function run(fn,ok){
  if(busy)return;busy=true;
@@ -931,7 +939,7 @@ function switchTrip(code){if(code===CODE){$('tsheet').hidden=true;return}locatio
 let NP=[];
 function openNew(){NP=[{n:'',par:''},{n:'',par:''}];$('nname').value='';$('nmoeda').value='';$('nmsg').textContent='';drawNew();$('tsheet').hidden=true;$('nsheet').hidden=false;setTimeout(()=>$('nname').focus(),50)}
 const parOpts=i=>`<option value="">Sem par</option>${NP.map((q,j)=>j!==i&&q.n.trim()?`<option value="${j}" ${String(NP[i].par)===String(j)?'selected':''}>Casal com ${esc(q.n.trim())}</option>`:'').join('')}`;
-function precoNovo(){const n=NP.filter(p=>p.n.trim()).length,pl=planoPara(Math.max(1,n)),v=PRECO[pl].toFixed(2).replace('.',',');if(!$('npreco'))return;if(vitalicio()||viajante()){$('npreco').innerHTML='<b>✓ Liberada pelo seu código</b><span>Você cria e usa sem pagar.</span>';$('ncreate').textContent='Criar viagem';return}$('npreco').innerHTML=`<b>${pl==='viagem_grupo'?'Grupo':'Individual'} · R$ ${v}</b><span>${pl==='viagem_grupo'?'Pago uma vez e liberado para todo mundo. Dá para dividir no grupo.':'Para 1 viajante. Pago uma vez, sem mensalidade.'}</span>`;$('ncreate').textContent=`Criar e pagar R$ ${v}`}
+function precoNovo(){const n=NP.filter(p=>p.n.trim()).length,pl=planoPara(Math.max(1,n)),v=PRECO[pl].toFixed(2).replace('.',',');if(!$('npreco'))return;if(vitalicio()||viajante()){$('npreco').innerHTML='<b>✓ Liberada pelo seu código</b><span>Você cria e usa sem pagar.</span>';$('ncreate').textContent='Criar viagem';return}$('npreco').innerHTML=`<b>${pl==='viagem_grupo'?'Grupo':'Individual'} · R$ ${v}</b><span>${pl==='viagem_grupo'?'Liberado para todo mundo. O valor entra no acerto, dividido entre o grupo.':'Para 1 viajante. Pago uma vez, sem mensalidade.'}</span>`;$('ncreate').textContent=`Criar e pagar R$ ${v}`}
 function drawNew(){setTimeout(precoNovo,0);
  $('nppl').innerHTML=NP.map((p,i)=>`<div class="nprow"><input data-ni="${i}" value="${esc(p.n)}" placeholder="Nome ${i+1}" aria-label="Nome da pessoa ${i+1}"><select data-np="${i}" aria-label="Casal com">${parOpts(i)}</select><button type="button" data-nr="${i}" aria-label="Remover pessoa">×</button></div>`).join('');
 }
@@ -950,7 +958,7 @@ async function createTrip(){
  $('ncreate').disabled=false;
  if(r.error){$('nmsg').textContent='Não deu para criar: '+r.error.message;return}
  saveTrip(code,nome);ls.set('cv-code',code);ls.set('cv-eu','');
- if(!viajante()){$('nmsg').textContent='Viagem criada. Abrindo o pagamento…';try{const d=await FN({modo:'criar',viagem:code,plano:planoPara(ppl.length),volta:code});if(d.url){ls.set('vj-ord',d.order_nsu||'');location.href=d.url;return}$('nmsg').textContent=d.erro||'Não deu para abrir o pagamento. A viagem ficou criada: libere depois pelo menu.'}catch{$('nmsg').textContent='Sem conexão. A viagem ficou criada: libere depois pelo menu.'}}
+ if(!viajante()){$('nmsg').textContent='Viagem criada. Abrindo o pagamento…';try{const d=await FN({modo:'criar',viagem:code,plano:planoPara(ppl.length),volta:code});if(d.url){ls.set('vj-ord',d.order_nsu||'');ls.set('vj-taxa:'+code,'1');location.href=d.url;return}$('nmsg').textContent=d.erro||'Não deu para abrir o pagamento. A viagem ficou criada: libere depois pelo menu.'}catch{$('nmsg').textContent='Sem conexão. A viagem ficou criada: libere depois pelo menu.'}}
  $('nsheet').hidden=true;$('slink').textContent=groupLink(code);$('ssheet').hidden=false;$('ssheet').dataset.code=code;
 }
 
@@ -1030,7 +1038,7 @@ function askWho(){$('app').hidden=true;$('gwho').hidden=false;
  $('wholist').innerHTML=P.map(p=>`<button data-eu="${esc(p.id)}">${av(p.id)}${esc(p.nome)}</button>`).join('');
  const r=calc();$('wstats').innerHTML=`<div>Total da viagem<b class="num">${brl(r.tot)}</b></div><div>Despesas lançadas<b>${items.filter(e=>e.valor>0).length}</b></div>`}
 const T0=Date.now();function hideSplash(){const sp=$('splash');if(!sp||sp.classList.contains('out'))return;setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),400)},Math.max(0,3200-(Date.now()-T0)))}
-$('wholist').onclick=ev=>{const b=ev.target.closest('[data-eu]');if(!b)return;ev.stopPropagation();EU=b.dataset.eu;ls.set('cv-eu:'+CODE,EU);ls.set('cv-eu',EU);$('gwho').hidden=true;$('app').hidden=false;render();toast('Olá, '+nm(EU)+'!')};
+$('wholist').onclick=ev=>{const b=ev.target.closest('[data-eu]');if(!b)return;ev.stopPropagation();EU=b.dataset.eu;ls.set('cv-eu:'+CODE,EU);ls.set('cv-eu',EU);$('gwho').hidden=true;$('app').hidden=false;render();toast('Olá, '+nm(EU)+'!');lancarPlano()};
 function showGate(msg){hideSplash();renderMyTrips();$('gcode').hidden=false;$('codemsg').textContent=msg||''}
 async function start(code){
  CODE=code.trim().toLowerCase().replace(/^#/,'');
@@ -1075,7 +1083,7 @@ const VJP=[
   sim:['1 viajante','Gastos, parcelas e recibos','Moeda estrangeira com conversão para real','Ler o valor pela foto do recibo','Pago uma vez, sem mensalidade'],
   nao:['Dividir com outras pessoas','Acerto de quem paga quem']},
  {id:'viagem_grupo',nome:'Grupo',sub:'Para 2 ou mais pessoas: libera a viagem para todo mundo',preco:'R$ 14,90',per:'por viagem',top:1,
-  sim:['2 ou mais pessoas, sem limite','Liberado para todos do grupo','Acerto com o menor número de Pix e cobrança no WhatsApp','Moeda estrangeira com conversão para real','Ler o valor pela foto do recibo','Pago uma vez, dá para dividir no grupo'],nao:[]}];
+  sim:['2 ou mais pessoas, sem limite','Liberado para todos do grupo','Acerto com o menor número de Pix e cobrança no WhatsApp','Moeda estrangeira com conversão para real','Ler o valor pela foto do recibo','Os R$ 14,90 entram no acerto: cada um paga a sua parte'],nao:[]}];
 function abrirPlanosV(motivo){const ok='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>',x='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
  const precisa=planoPara(P.length),pago=passe()&&!travada();
  $('vjm').textContent=motivo||(vitalicio()?'Seu código libera todas as viagens.':pago?'Esta viagem já está liberada.':!CFG.v2?'Esta viagem foi criada antes dos planos: todo mundo vê, mas para lançar e editar é preciso liberar.':'Libere esta viagem para começar a lançar.');
@@ -1085,7 +1093,7 @@ function abrirPlanosV(motivo){const ok='<svg viewBox="0 0 24 24" width="16" heig
  $('vjsheet').hidden=false}
 async function comprarV(plano){const b=document.querySelector(`[data-vjbuy="${plano}"]`);if(b){b.disabled=true;b.textContent='Abrindo o pagamento…'}
  let alvo=CODE;
- try{const d=await FN({modo:'criar',viagem:alvo,plano,volta:CODE});if(d.url){ls.set('vj-ord',d.order_nsu||'');location.href=d.url;return}toast(d.erro||'Não deu para abrir o pagamento agora.')}catch{toast('Sem conexão. Tente de novo.')}
+ try{const d=await FN({modo:'criar',viagem:alvo,plano,volta:CODE});if(d.url){ls.set('vj-ord',d.order_nsu||'');ls.set('vj-taxa:'+alvo,'1');location.href=d.url;return}toast(d.erro||'Não deu para abrir o pagamento agora.')}catch{toast('Sem conexão. Tente de novo.')}
  if(b){b.disabled=false;b.textContent='Tentar de novo'}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vjbuy]');if(b){comprarV(b.dataset.vjbuy);return}
  if(e.target.closest('[data-vjplanos]')){$('tsheet').hidden=true;abrirPlanosV()}
@@ -1096,7 +1104,7 @@ async function voltaPagamentoV(){let q;try{q=new URLSearchParams(sessionStorage.
  if(q.get('order_nsu')&&q.get('transaction_nsu'))FN({modo:'confirmar',order_nsu:q.get('order_nsu'),transaction_nsu:q.get('transaction_nsu'),slug:q.get('slug'),recibo:q.get('receipt_url'),metodo:q.get('capture_method')}).catch(()=>{});
  for(let i=0;i<20;i++){await new Promise(r=>setTimeout(r,2500));
   if(anual){await checarViajante();if(viajante()){$('vjpgt').innerHTML=`<b>Viajante anual liberado ✈️</b><br>Todas as viagens que você abrir até ${new Date(VJ_ATE+'T12:00').toLocaleDateString('pt-BR')} ficam liberadas para o grupo.`;$('vjpgok').hidden=false;return}}
-  else{try{await load()}catch{}if(passe()&&!travada()){$('vjpgt').innerHTML='<b>Viagem liberada ✈️</b><br>Já dá para lançar as despesas. Mande o link no grupo: todo mundo entra liberado.';$('vjpgok').hidden=false;return}}}
+  else{try{await load()}catch{}if(passe()&&!travada()){$('vjpgt').innerHTML=`<b>Viagem liberada ✈️</b><br>Já dá para lançar as despesas. ${CFG.tipo==='viagem_grupo'?'Os R$ 14,90 entram no acerto, divididos entre o grupo. ':''}Mande o link no grupo: todo mundo entra liberado.`;$('vjpgok').hidden=false;return}}}
  $('vjpgt').textContent='O pagamento ainda está sendo confirmado. Se você pagou, a viagem é liberada sozinha em alguns minutos.';$('vjpgok').hidden=false}
 $('vjpgok').onclick=()=>{$('vjpg').hidden=true};
 // faixa de viagem travada (mais de 4 pessoas sem passe)
@@ -1195,7 +1203,7 @@ function renderPerfil(){if(!$('v-perf'))return;const eu=P.find(p=>p.id===EU)||{}
  $('pf-pix').innerHTML=`<span class="ico">💠</span><span class="tx"><b>Minha chave Pix e foto</b><small>${eu.pix?esc(eu.pix):'Cadastre para receberem de você mais rápido'}</small></span>`;
  $('pf-plan').innerHTML=!vitalicio()&&!viajante()?`<span class="ico">✈️</span><span class="tx"><b>Planos</b><small>Individual R$ 7,90 · Grupo R$ 14,90, por viagem</small></span>`:vitalicio()?`<span class="ico">💎</span><span class="tx"><b>Acesso vitalício</b><small>Tudo liberado para você, em todas as viagens</small></span>`:viajante()?`<span class="ico">✈️</span><span class="tx"><b>Viajante anual ativo</b><small>Todas as viagens liberadas até ${new Date(VJ_ATE+'T12:00').toLocaleDateString('pt-BR')}</small></span>`:`<span class="ico">✈️</span><span class="tx"><b>Viajante anual</b><small>Todas as viagens do ano liberadas por R$ 39,90</small></span>`;
  const a=$('pf-conta');a.innerHTML=USER?`<span class="ico">👤</span><span class="tx"><b>${esc(nomeU())}</b><small>${esc(USER.email||'')} · viagens salvas na conta</small></span><span class="lk2">Sair</span>`:`<span class="ico">👤</span><span class="tx"><b>Entrar na conta</b><small>Salve suas viagens e o plano em qualquer celular</small></span>`}
-const AJUDA=[['Como divido as contas?','Cada um lança o que pagou e marca quem participou. O app calcula quanto cada um consumiu e mostra, na aba Acerto, quem manda Pix para quem, com o menor número de transferências.'],['E se for por casal?','Na criação da viagem, escolha o par de cada pessoa. A divisão passa a ser por casal, e o acerto mostra quanto cada casal manda.'],['Paguei em outra moeda. Como lanço?','Na despesa, toque na moeda (US$, €, peso…). O app busca o câmbio do dia e converte para real. Se o câmbio do cartão foi outro, é só trocar o número.'],['Alguém já me pagou. E agora?','Na aba Acerto, toque em "Marcar como pago" na transferência. O saldo atualiza para todo mundo.'],['Precisa de conta para usar?','Não. Quem recebe o link só escolhe o próprio nome. A conta serve para guardar suas viagens em qualquer celular.'],['Quanto custa?','Cada viagem é paga uma vez, sem mensalidade: Individual (1 pessoa) R$ 7,90 e Grupo (2 ou mais) R$ 14,90, liberado para todo mundo do grupo. Dá para dividir o valor no acerto.']];
+const AJUDA=[['Como divido as contas?','Cada um lança o que pagou e marca quem participou. O app calcula quanto cada um consumiu e mostra, na aba Acerto, quem manda Pix para quem, com o menor número de transferências.'],['E se for por casal?','Na criação da viagem, escolha o par de cada pessoa. A divisão passa a ser por casal, e o acerto mostra quanto cada casal manda.'],['Paguei em outra moeda. Como lanço?','Na despesa, toque na moeda (US$, €, peso…). O app busca o câmbio do dia e converte para real. Se o câmbio do cartão foi outro, é só trocar o número.'],['Alguém já me pagou. E agora?','Na aba Acerto, toque em "Marcar como pago" na transferência. O saldo atualiza para todo mundo.'],['Precisa de conta para usar?','Não. Quem recebe o link só escolhe o próprio nome. A conta serve para guardar suas viagens em qualquer celular.'],['Quanto custa?','Cada viagem é paga uma vez, sem mensalidade: Individual (1 pessoa) R$ 7,90 e Grupo (2 ou mais) R$ 14,90, liberado para todo mundo do grupo. No Grupo, o valor entra sozinho no acerto, dividido entre todos.']];
 document.addEventListener('click',async e=>{const v=e.target.closest('[data-vv]');
  if(v){const k=v.dataset.vv;
   if(k==='link'){const l=groupLink();navigator.share?navigator.share({title:CFG.nome||'Viagem',text:`Contas da ${CFG.nome||'viagem'} no jirau viagem: entra aqui, escolhe seu nome e marca o que você pagou 👇`,url:l}).catch(()=>{}):copy(l,'Link copiado.')}
