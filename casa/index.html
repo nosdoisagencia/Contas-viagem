@@ -522,6 +522,15 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <p class="dvex" id="dvex"></p>
  <div class="bar2"><button id="dvc">Cancelar</button><button class="pri grow" id="dvs">Salvar</button></div>
 </div></div>
+<div class="sheet" id="indsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="indh">
+ <h3 id="indh">Indicar o jirau</h3><p class="sm mut" style="margin:0">Escolha o jeito e mexa no texto se quiser. Vai junto o link do app, nada das contas de vocês.</p>
+ <label class="fl">Pra quem? (opcional)<input id="indq" maxlength="30" placeholder="Ex.: Brenno" autocomplete="off"></label>
+ <div class="indtpl" id="indtpl"></div>
+ <textarea id="indmsg" rows="6" class="indmsg" aria-label="Mensagem"></textarea>
+ <p class="indlk">🔗 + link do jirau com a prévia do app</p>
+ <button class="pri wide indwa" id="indwa"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>Mandar no WhatsApp</button>
+ <div class="bar2"><button class="grow" id="indc">Cancelar</button><button class="soft" id="indout">Outros apps</button></div>
+</div></div>
 <div class="sheet" id="calsheet" hidden><div class="pan calp" role="dialog" aria-modal="true" aria-labelledby="calmes">
  <div class="calh"><button id="calprev" aria-label="Mês anterior">‹</button><h3 id="calmes"></h3><button id="calnext" aria-label="Próximo mês">›</button></div>
  <div class="calsum" id="calsum"></div>
@@ -1228,6 +1237,12 @@ header .month.mout{margin-top:0}
 
 .indica{width:100%;display:flex;align-items:center;gap:14px;text-align:left;border:0;border-radius:22px;padding:16px;margin:6px 0 4px;background:linear-gradient(150deg,#0F3B33,#0B2621);color:#fff;box-shadow:0 10px 26px rgb(11 38 33/.22);transition:transform .15s}
 .indica:active{transform:scale(.98)}.indica .ico{width:46px;height:46px;border-radius:15px;background:#5EE6C3;color:#06231C}.indica .tx{flex:1}.indica b{display:block;font-size:16px}.indica small{display:block;font-size:13px;color:#9FD9C9;line-height:1.35;margin-top:2px}
+
+.indtpl{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 10px;padding:0 16px;scrollbar-width:none}.indtpl::-webkit-scrollbar{display:none}
+.indtpl button{flex:none;border:0;background:#F1F3F6;border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;color:var(--ink);white-space:nowrap}.indtpl button.on{background:var(--ink);color:#fff}
+.indmsg{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:18px 18px 4px 18px;padding:12px 14px;font:inherit;font-size:15px;line-height:1.45;background:#E7FFDB;resize:vertical;color:#111}
+.indlk{font-size:12.5px;color:var(--mut);margin:6px 4px 12px}
+.indwa{display:flex;align-items:center;justify-content:center;gap:8px;background:#25D366!important;color:#06311A!important;margin-bottom:4px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>(()=>{try{const q=new URLSearchParams(location.search),p=q.get('pago');if(p&&/^[a-z0-9]{4,20}$/.test(p)){sessionStorage.setItem('cc-pago',location.search);history.replaceState(null,'',location.pathname+'#'+p)}}catch{}})()</script>
@@ -1543,7 +1558,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.27-1624';
+const APP_VERSION='2026.12.27-1625';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -2665,10 +2680,24 @@ document.addEventListener('click',e=>{if(e.target.id!=='smcriar')return;const a=
 document.addEventListener('click',e=>{if(e.target.closest('[data-ptile="simm"]')){SMMOD=null;$('simmh').textContent='🎯 Quanto guardar por mês?';setTimeout(()=>window.__simmInit(),30)}});
 
 /* ---------- indicar o app ---------- */
-$('indicar').onclick=async()=>{const url='https://nosdoisagencia.github.io/Contas-viagem/casa/conheca/?ref=indicacao';
- const txt='Tô usando o jirau para organizar as contas da casa: o que vence, quem paga o quê e quanto sobra no mês. Testa aí, são 14 dias grátis:';
- vib(10);if(navigator.share){try{await navigator.share({title:'jirau · contas da casa',text:txt,url});return}catch(e){if(e&&e.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(txt+' '+url);toast('Link copiado. É só colar na conversa.',{label:'WhatsApp',fn:()=>open('https://wa.me/?text='+encodeURIComponent(txt+' '+url),'_blank')})}catch{open('https://wa.me/?text='+encodeURIComponent(txt+' '+url),'_blank')}};
+const IURL='https://nosdoisagencia.github.io/Contas-viagem/casa/conheca/?ref=indicacao';
+let ITPL=0;
+function msgsInd(quem){const eu=(nm(EU)||'').split(' ')[0],par=(P.find(p=>p.id!==EU)||{}).nome,n=sequencia(),oi=quem?`Ôôô, ${quem}! `:'Ei! ';
+ return [
+  ['😎 Pra um amigo',`${oi}Bora largar a planilha? 😂 Tô usando o jirau pra organizar as contas de casa: mostra o que vence, quem paga o quê e quanto sobra no fim do mês.${n>=2?` Já tô há ${n} meses com tudo em dia 🔥`:''} Testa aí, são 14 dias de graça 👇`],
+  ['💑 Pra um casal',`${oi}Sabe aquela conversa de "tu pagou a luz?" 🙃 Aqui em casa acabou! Eu${par?` e ${par.split(' ')[0]}`:''} usamos o jirau: cada um vê o que vence, quem paga o quê e quanto sobra. Vocês vão curtir, testa aí (14 dias grátis) 👇`],
+  ['⚡ Curtinha',`${oi}Achei o app que faltava pra conta de casa não virar treta 😅 Se chama jirau, testa aí 👇`]]}
+function drawInd(){const q=$('indq').value.trim().split(' ')[0],ms=msgsInd(q);
+ $('indtpl').innerHTML=ms.map((m,i)=>`<button class="${i===ITPL?'on':''}" data-itpl="${i}">${m[0]}</button>`).join('');
+ if(!$('indmsg').dataset.edit)$('indmsg').value=ms[ITPL][1]}
+$('indicar').onclick=()=>{ITPL=0;$('indq').value='';$('indmsg').dataset.edit='';drawInd();$('indsheet').hidden=false;vib(8)};
+$('indq').addEventListener('input',()=>{$('indmsg').dataset.edit='';drawInd()});
+$('indmsg').addEventListener('input',()=>{$('indmsg').dataset.edit='1'});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-itpl]');if(b){ITPL=+b.dataset.itpl;$('indmsg').dataset.edit='';drawInd();vib(5);return}
+ const txt=()=>$('indmsg').value.trim()+'\n\n'+IURL;
+ if(e.target.closest('#indwa')){$('indsheet').hidden=true;open('https://wa.me/?text='+encodeURIComponent(txt()),'_blank');return}
+ if(e.target.closest('#indout')){if(navigator.share){try{await navigator.share({text:txt()});$('indsheet').hidden=true}catch{}}else{try{await navigator.clipboard.writeText(txt());toast('Mensagem copiada. É só colar.')}catch{}}return}
+ if(e.target.id==='indc')$('indsheet').hidden=true});
 /* ---------- toque com resposta: ondinha no Android ---------- */
 if(OS==='android')document.addEventListener('pointerdown',e=>{const t=e.target.closest('.li,.row,.ctile,.kgr,.mvc,.cxb button,.soft,.soft2,.pri,.grow,.ptile,.bnav button');if(!t)return;const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;if(getComputedStyle(t).position==='static')t.style.position='relative';t.style.overflow='hidden';t.appendChild(s);setTimeout(()=>s.remove(),600)},{passive:true});
 
