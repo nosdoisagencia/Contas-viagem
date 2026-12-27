@@ -249,14 +249,14 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
    <button class="ptool sim" data-ptile="simm"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span><b>Simulador de metas</b><small>Quer juntar para algo? Veja quanto guardar por mês.</small><span class="pq">Quanto guardar?</span></button>
   </div>
   <div class="ptiles2"><button class="ptile" data-ptile="mes"><span class="ico" style="background:#DDF5EE;color:#0B6E5D"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.7 5 3.2 5 1.4 5 3.3-2.2 3.2-5 3.2-5-1.2-5-3.2"/></svg></span><span><b>Renda e sobra</b><small>Quanto cada um ganha</small></span></button><button class="ptile" data-ptile="futuro"><span class="ico" style="background:#E9E3FF;color:#4B3A99"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><span><b>Próximos meses</b><small>O que já está comprometido</small></span></button></div>
-  <h2 class="sl mth2">Metas: juntar dinheiro</h2><p class="mthp">Para algo que vocês querem lá na frente. O simulador mostra quanto guardar por mês.</p>
+  <h2 class="sl mth2">Suas metas</h2>
   <div id="mtres" class="card mtrc"></div>
   <div id="mtlist"></div>
-  <button class="soft2 wide" id="mtnew" style="margin-top:12px">+ Simular uma nova meta</button>
+  <button class="soft2 wide" id="mtnew" style="margin-top:12px">+ Nova meta</button>
  </div>
 <div id="ps-simm" hidden>
   <div class="card simc">
-   <b class="simt">🎯 Quanto guardar por mês?</b><p class="simh">Simule uma meta antes de criar. Mude o valor, quando começa e o prazo: o resultado muda na hora. Nada é salvo até você criar a meta.</p>
+   <b class="simt" id="simmh">🎯 Quanto guardar por mês?</b><p class="simh">Simule uma meta antes de criar. Mude o valor, quando começa e o prazo: o resultado muda na hora. Nada é salvo até você criar a meta.</p>
    <label for="smv">Quanto querem juntar</label><input id="smv" inputmode="decimal" placeholder="R$ 0,00" class="simbig">
    <div class="g2"><div><label for="smi">Começar em</label><input id="smi" type="month"></div><div><label for="smg">Já têm guardado</label><input id="smg" inputmode="decimal" placeholder="R$ 0,00"></div></div>
    <label for="smn">Prazo</label><div class="msl"><input type="range" id="smn" min="1" max="60" value="12"><span id="sml">12 meses</span></div>
@@ -1539,7 +1539,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.27-1617';
+const APP_VERSION='2026.12.27-1621';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -1607,7 +1607,7 @@ $('ivencs').onclick=async()=>{const v=$('ivenc').value;if(!v){toast('Escolha a d
 $('ipay').onclick=async()=>{const it=curIt;$('isheet').hidden=true;const v=parse($('ival').value);if(v!=null&&v!==it.valor)it.valor=v;await togglePay(it)};
 $('ivals').onclick=async()=>{const v=parse($('ival').value);if(v==null){toast('Valor inválido.');return}const it=curIt;$('isheet').hidden=true;const base=(rowById(it.key)||{}).dados||{};await put(it.key,'pag',{...base,valor:v},'Valor salvo.')};
 document.addEventListener('click',ev=>{const t=ev.target.closest('[data-p]');if(t&&ed){ed[t.closest('#gquem')?'quem':'dono']=t.dataset.p;t.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t))}
- const n=ev.target.closest('[data-new]');if(n){$('fsheet').hidden=true;({sim:()=>{show('orc');showPseg('comprar');setTimeout(()=>$('simv').focus(),80)},simm:()=>{window.__deMetas=1;show('orc');showPseg('simm');setTimeout(()=>$('smv').focus(),120)},ler:()=>gate(openScan),gasto:()=>openGasto(null),compra:()=>openBuy(null),conta:()=>openConta(null),unica:()=>openUnica(null)})[n.dataset.new]()}
+ const n=ev.target.closest('[data-new]');if(n){$('fsheet').hidden=true;({sim:()=>{show('orc');showPseg('comprar');setTimeout(()=>$('simv').focus(),80)},simm:()=>abrirSimm(),ler:()=>gate(openScan),gasto:()=>openGasto(null),compra:()=>openBuy(null),conta:()=>openConta(null),unica:()=>openUnica(null)})[n.dataset.new]()}
  const g=ev.target.closest('[data-gasto]');if(g)openGasto(of('gasto').find(x=>x.id===g.dataset.gasto));
  const ec=ev.target.closest('[data-ec]');if(ec){$('isheet').hidden=true;}if(ec)openConta(of('conta').find(x=>x.id===ec.dataset.ec));
  const ek=ev.target.closest('[data-ek]');if(ek){$('isheet').hidden=true;}if(ek)openCard(of('cartao').find(x=>x.id===ek.dataset.ek));
@@ -1846,7 +1846,7 @@ const MODELOS=[['🛟','Reserva de emergência',()=>Math.round(monthItems(ym(new
 function renderMetas(){if(!$('mtlist'))return;const ms=metas(),sob=sobraDe(M),pede=r2(ms.reduce((a,m)=>a+(porMes(m)||0),0));
  $('mtres').innerHTML=!ms.length?'':`<div class="mtr"><div><small>Sobra prevista em ${mLabel(M).split(' ')[0].toLowerCase()}</small><b class="num">${sob==null?'—':brl(sob)}</b></div><div><small>As metas pedem</small><b class="num">${brl(pede)}<span>/mês</span></b></div></div>
   <p class="mtrl ${sob==null?'':sob>=pede?'ok':'bad'}">${sob==null?'Cadastre a renda em Planejar → Mês para o app dizer se as metas cabem.':sob>=pede?`Cabe. Ainda sobram ${brl(sob-pede)} para imprevistos.`:`Faltam ${brl(pede-sob)} por mês. Vale esticar um prazo ou rever um gasto.`}</p>`;
- $('mtlist').innerHTML=ms.length?ms.map(metaCard).join(''):`<div class="card mte"><span class="mti big">🎯</span><b>Para que vocês estão juntando?</b><p>Uma meta transforma a sobra do mês em algo que vocês querem. Escolha um modelo ou crie a de vocês.</p><div class="mtm">${MODELOS.map((x,i)=>`<button data-mmod="${i}">${x[0]} ${x[1]}</button>`).join('')}</div></div>`;
+ $('mtlist').innerHTML=ms.length?ms.map(metaCard).join(''):`<div class="card mte"><b>Nenhuma meta ainda</b><p>Toque numa ideia para simular, ou use o Simulador de metas lá em cima.</p><div class="mtm">${MODELOS.map((x,i)=>`<button data-mmod="${i}">${x[0]} ${x[1]}</button>`).join('')}</div></div>`;
  $('mtnew').hidden=!ms.length}
 let MTED=null,MTICO='💰';
 function openMeta(id,mod){const mt=id?metas().find(x=>x.id===id):null;
@@ -1883,7 +1883,7 @@ $('gds').onclick=async()=>{let v=num($('gdv').value);if(!v)return;if(GDR)v=-Math
   if(!GDR&&antes<GDM.alvo&&depois>=GDM.alvo){celebrar(`${GDM.ico||'🎉'} ${GDM.nome}: meta batida!`);avisar({modo:'evento',de:EU,titulo:'Meta batida! 🎉',texto:`Vocês completaram ${GDM.nome} (${brl(GDM.alvo)}).`})}
   else if(!GDR)avisar({modo:'evento',de:EU,titulo:'Guardaram mais um pouco',texto:`${nm(EU).split(' ')[0]} guardou ${brl(v)} em ${GDM.nome}.`})}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mgd],[data-medit],[data-mmod],#mtnew,[data-fech]');if(!b)return;
- if(b.dataset.mgd)openGuardar(b.dataset.mgd,b.dataset.ret);else if(b.dataset.medit)openMeta(b.dataset.medit);else if(b.dataset.mmod)openMeta(null,MODELOS[+b.dataset.mmod]);else if(b.id==='mtnew')openMeta();else if(b.dataset.fech)openFech(b.dataset.fech)});
+ if(b.dataset.mgd)openGuardar(b.dataset.mgd,b.dataset.ret);else if(b.dataset.medit)openMeta(b.dataset.medit);else if(b.dataset.mmod)abrirSimm(MODELOS[+b.dataset.mmod]);else if(b.id==='mtnew')abrirSimm();else if(b.dataset.fech)openFech(b.dataset.fech)});
 function celebrar(t){const c=$('celeb');c.querySelector('b').textContent=t;c.hidden=false;c.classList.remove('go');void c.offsetWidth;c.classList.add('go');vib([20,40,20]);setTimeout(()=>{c.hidden=true},2600)}
 
 /* ---------- fechamento do mês ---------- */
@@ -2635,6 +2635,12 @@ async function mudarVenc(x,dia,todo){const m=ym(x.due),v=`${m}-${String(dia).pad
 document.addEventListener('input',e=>{const t=e.target;if(!t||!t.matches||!t.matches('input[inputmode=decimal]'))return;const d=t.value.replace(/\D/g,'').replace(/^0+/,'').slice(0,11);t.value=d?'R$ '+fmtBR(parseInt(d,10)/100):'';requestAnimationFrame(()=>{try{const n=t.value.length;t.setSelectionRange(n,n)}catch{}})},true);
 document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.matches&&t.matches('input[inputmode=decimal]')){if(!t.placeholder||/^0,00$/.test(t.placeholder))t.placeholder='R$ 0,00';const v=parse(t.value);if(t.value&&!/^R\$ /.test(t.value)&&v)t.value=fin(v)}});
 
+
+let SMMOD=null;
+function abrirSimm(mod){if(metas().length>=1&&!isPrem()){gate(()=>{});return}SMMOD=mod||null;window.__deMetas=1;show('orc');showPseg('simm');scrollTo({top:0});
+ const hm=ym(new Date());$('smi').value=hm;$('smi').min=hm;$('smg').value='';
+ if(mod){$('smv').value=fin(mod[2]());$('smn').value=mod[3]}else{$('smv').value='';$('smn').value=12}
+ $('simmh').textContent=mod?`${mod[0]} ${mod[1]}: quanto guardar por mês?`:'🎯 Quanto guardar por mês?';drawSimm();if(!mod)setTimeout(()=>$('smv').focus(),120)}
 /* ---------- simulador de metas (ferramenta) ---------- */
 function drawSimm(){const a=num($('smv').value),g=num($('smg').value),hm=ym(new Date()),ini=$('smi').value&&$('smi').value>hm?$('smi').value:hm,n=+$('smn').value,fim=addM(ini,n-1);
  $('sml').textContent=(n===1?'1 mês':n+' meses')+' · até '+prazoTxt(fim);
@@ -2650,9 +2656,9 @@ function drawSimm(){const a=num($('smv').value),g=num($('smg').value),hm=ym(new 
  <button class="pri wide" id="smcriar" style="margin-top:12px">Criar esta meta</button>`}
 ['smv','smg','smi','smn'].forEach(i=>$(i).addEventListener('input',()=>{if(i==='smn')vib(3);drawSimm()}));
 document.addEventListener('click',e=>{if(e.target.id!=='smcriar')return;const a=num($('smv').value),hm=ym(new Date()),ini=$('smi').value&&$('smi').value>hm?$('smi').value:hm,n=+$('smn').value;
- openMeta(null);if($('mtsheet').hidden)return;$('mtalvo').value=fin(a);$('mtinicio').value=ini;$('mtprazo').value=addM(ini,n-1);$('mtini').value=fin(num($('smg').value));prevMeta();setTimeout(()=>$('mtnome').focus(),80)});
+ openMeta(null,SMMOD||undefined);if($('mtsheet').hidden)return;$('mtalvo').value=fin(a);$('mtinicio').value=ini;$('mtprazo').value=addM(ini,n-1);$('mtini').value=fin(num($('smg').value));prevMeta();setTimeout(()=>$('mtnome').focus(),80)});
 {const o=showPseg;window.__simmInit=()=>{if(!$('smi').value){$('smi').value=ym(new Date());$('smi').min=ym(new Date())}drawSimm()}}
-document.addEventListener('click',e=>{if(e.target.closest('[data-ptile="simm"],[data-new="simm"]'))setTimeout(()=>window.__simmInit(),30)});
+document.addEventListener('click',e=>{if(e.target.closest('[data-ptile="simm"]')){SMMOD=null;$('simmh').textContent='🎯 Quanto guardar por mês?';setTimeout(()=>window.__simmInit(),30)}});
 /* ---------- toque com resposta: ondinha no Android ---------- */
 if(OS==='android')document.addEventListener('pointerdown',e=>{const t=e.target.closest('.li,.row,.ctile,.kgr,.mvc,.cxb button,.soft,.soft2,.pri,.grow,.ptile,.bnav button');if(!t)return;const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;if(getComputedStyle(t).position==='static')t.style.position='relative';t.style.overflow='hidden';t.appendChild(s);setTimeout(()=>s.remove(),600)},{passive:true});
 
