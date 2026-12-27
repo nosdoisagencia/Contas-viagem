@@ -27,8 +27,10 @@ const PLANOS: Record<string, { nome: string; centavos: number }> = {
 // jirau viagem: passe libera uma viagem para o grupo todo; viajante anual libera todas as viagens de quem assinou
 const VIAGEM_APP = "https://nosdoisagencia.github.io/Contas-viagem/";
 const PLANOS_VIAGEM: Record<string, { nome: string; centavos: number }> = {
-  viagem_passe: { nome: "Passe da viagem", centavos: 990 },
-  viagem_anual: { nome: "Viajante anual", centavos: 3990 },
+  viagem_solo: { nome: "Viagem individual", centavos: 790 },   // 1 pessoa
+  viagem_grupo: { nome: "Viagem em grupo", centavos: 1490 },   // 2 ou mais pessoas
+  viagem_passe: { nome: "Passe da viagem", centavos: 990 },    // antigo, mantido para pedidos já abertos
+  viagem_anual: { nome: "Viajante anual", centavos: 3990 },    // antigo
 };
 const base = (id: string) => id.replace(/_anual$/, "");
 const diasDe = (id: string) => (id.endsWith("_anual") ? 365 : 30);
@@ -52,14 +54,20 @@ async function push(viagem: string, msg: { title: string; body: string }) {
 }
 
 async function criarViagem(alvo: string, plano: string, volta: string) {
-  const p = PLANOS_VIAGEM[plano];
+  if (!PLANOS_VIAGEM[plano]) return json({ erro: "Plano inválido." }, 400);
   if (!HANDLE) return json({ erro: "Pagamento ainda não configurado." }, 503);
-  if (plano === "viagem_passe") {
+  if (plano !== "viagem_anual") {
     if (!/^[a-z0-9]{4,20}$/.test(alvo)) return json({ erro: "Viagem inválida." }, 400);
     const { data: meta } = await sb.from("pessoas").select("id").eq("viagem", alvo).eq("id", "_viagem").maybeSingle();
     if (!meta) return json({ erro: "Viagem não encontrada." }, 404);
+    // o preço segue o tamanho do grupo: 2 ou mais pessoas é sempre Grupo
+    if (plano === "viagem_solo" || plano === "viagem_grupo") {
+      const { count } = await sb.from("pessoas").select("id", { count: "exact", head: true }).eq("viagem", alvo).neq("id", "_viagem");
+      plano = (count || 0) >= 2 ? "viagem_grupo" : "viagem_solo";
+    }
   } else if (!/^vj[a-z0-9]{8,24}$/.test(alvo)) return json({ erro: "Assinatura inválida." }, 400);
-  const trip = /^[a-z0-9]{4,20}$/.test(volta) ? volta : (plano === "viagem_passe" ? alvo : "");
+  const p = PLANOS_VIAGEM[plano];
+  const trip = /^[a-z0-9]{4,20}$/.test(volta) ? volta : (plano !== "viagem_anual" ? alvo : "");
   const order_nsu = `${alvo}-${plano}-${Date.now().toString(36)}`;
   await sb.from("casa_pagamentos").insert({ order_nsu, viagem: alvo, plano, valor: p.centavos, status: "criado" });
   const r = await fetch(API + "/links", {
@@ -79,10 +87,10 @@ async function liberarViagem(pg: any, b: any, c: any, transaction_nsu: string, s
   const { data: marcou } = await sb.from("casa_pagamentos").update({ status: "pago", transaction_nsu, slug, recibo: b.recibo || b.receipt_url || null, metodo: c.capture_method || b.metodo || null, pago_em: new Date().toISOString(), ate })
     .eq("order_nsu", pg.order_nsu).neq("status", "pago").select("order_nsu");
   if (!marcou || !marcou.length) return json({ ok: true, ja: true });
-  if (pg.plano === "viagem_passe") {
+  if (pg.plano !== "viagem_anual") {
     const { data: meta } = await sb.from("pessoas").select("pix").eq("viagem", pg.viagem).eq("id", "_viagem").maybeSingle();
     let cfg: any = {}; try { cfg = JSON.parse(meta?.pix || "{}"); } catch { cfg = {}; }
-    await sb.from("pessoas").update({ pix: JSON.stringify({ ...cfg, plano: "passe", plano_em: new Date().toISOString() }) }).eq("viagem", pg.viagem).eq("id", "_viagem");
+    await sb.from("pessoas").update({ pix: JSON.stringify({ ...cfg, plano: "passe", tipo: pg.plano, plano_em: new Date().toISOString() }) }).eq("viagem", pg.viagem).eq("id", "_viagem");
   }
   if (ADMIN) await push(ADMIN, { title: "Nova venda no jirau viagem ✈️", body: `${PLANOS_VIAGEM[pg.plano].nome} · ${brl(pg.valor)}${c.capture_method ? " no " + (c.capture_method === "pix" ? "Pix" : "cartão") : ""}` });
   return json({ ok: true, ate, plano: pg.plano });
