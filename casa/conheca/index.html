@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contas da casa · As contas do casal, em dia e sem briga</title>
+<meta name="description" content="O app para casais organizarem as contas da casa: o que vence, quem paga o quê, quanto sobra e para que vocês estão juntando. Teste 14 dias grátis.">
+<meta property="og:title" content="Contas da casa · As contas do casal, em dia e sem briga">
+<meta property="og:description" content="Veja o que vence, quem paga o quê e quanto sobra no mês. Tudo num lugar só, para os dois. 14 dias grátis.">
+<meta property="og:image" content="https://nosdoisagencia.github.io/Contas-viagem/casa/conheca/img/inicio.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#101216">
+<link rel="icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F4F1;--ink:#0F1115;--mut:#5F6470;--line:#E3E4E0;--pri:#0E7C68;--mint:#5EE6C3;--card:#fff;--ease:cubic-bezier(.2,.9,.25,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+img{max-width:100%;display:block}a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.08;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:16px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s var(--ease),box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--mint);color:#06231C;box-shadow:0 10px 30px rgb(94 230 195/.25)}.btn.pri:hover{box-shadow:0 14px 36px rgb(94 230 195/.4)}
+.btn.gh{background:rgb(255 255 255/.08);color:#fff;border:1px solid rgb(255 255 255/.16)}
+.btn.dk{background:var(--ink);color:#fff}
+/* topo */
+.nav{position:absolute;top:0;left:0;right:0;z-index:5}.nav .w{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;text-decoration:none;font-size:17px}.logo img{width:34px;height:34px;border-radius:10px}
+.nav a.in{color:#fff;opacity:.8;font-weight:600;text-decoration:none;font-size:15px}
+/* hero */
+.hero{background:radial-gradient(90% 80% at 85% 0%,#1F5C50 0%,#15211F 45%,#0D0F12 100%);color:#fff;padding:120px 0 0;overflow:hidden;position:relative}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:end}
+.tag{display:inline-flex;gap:8px;align-items:center;background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.12);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;color:rgb(255 255 255/.85)}
+.tag i{width:8px;height:8px;border-radius:4px;background:var(--mint);font-style:normal}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:800;margin:20px 0 18px}
+.hero h1 em{font-style:normal;color:var(--mint)}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:rgb(255 255 255/.72);max-width:520px;margin:0 0 30px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.note{font-size:13.5px;color:rgb(255 255 255/.55);margin:14px 0 0}
+.hero .txt{padding-bottom:90px}
+.phones{position:relative;height:560px}
+.ph{position:absolute;width:270px;border-radius:40px;padding:9px;background:#05070A;box-shadow:0 40px 80px rgb(0 0 0/.45),inset 0 0 0 1.5px rgb(255 255 255/.12)}
+.ph img{border-radius:32px;width:100%}
+.ph.a{left:50%;transform:translateX(-30%);top:0;z-index:2}
+.ph.b{left:50%;transform:translateX(-95%) rotate(-6deg) scale(.88);top:70px;opacity:.9}
+/* seções */
+section{padding:96px 0}
+.kick{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--pri);margin:0 0 12px}
+.h2{font-size:clamp(30px,4vw,46px);font-weight:800;max-width:720px}
+.sub{font-size:18px;color:var(--mut);max-width:620px;margin:16px 0 0}
+/* dores */
+.dores{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.dor{background:var(--card);border-radius:24px;padding:26px;box-shadow:0 1px 2px rgb(15 17 21/.04),0 10px 30px rgb(15 17 21/.05)}
+.dor b{display:block;font-size:20px;letter-spacing:-.02em;margin:14px 0 6px}.dor p{margin:0;color:var(--mut)}
+.dor span{font-size:28px}
+/* recursos */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:70px}
+.feat.rev .shot{order:2}
+.feat h3{font-size:clamp(26px,3vw,36px);font-weight:800;margin:0 0 14px}
+.feat p{font-size:17px;color:var(--mut);margin:0 0 16px}
+.feat ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.feat li{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.feat li::before{content:"";flex:none;width:22px;height:22px;border-radius:11px;margin-top:1px;background:#E3F3EE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A5F50' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
+.shot{display:flex;justify-content:center;position:relative}
+.shot::before{content:"";position:absolute;inset:8% 10%;border-radius:50%;background:radial-gradient(circle,rgb(94 230 195/.35),transparent 70%);filter:blur(30px)}
+.shot .ph{position:relative;width:290px}
+/* vídeo */
+.vid{background:var(--ink);color:#fff;border-radius:32px;padding:56px;text-align:center}
+.vid video{width:100%;max-width:380px;border-radius:28px;margin:30px auto 0;box-shadow:0 30px 70px rgb(0 0 0/.5)}
+.vid .sub{color:rgb(255 255 255/.65);margin:14px auto 0}
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;counter-reset:s}
+.step{background:var(--card);border-radius:24px;padding:26px;counter-increment:s}
+.step::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800}
+.step b{display:block;font-size:19px;margin:16px 0 6px;letter-spacing:-.02em}.step p{margin:0;color:var(--mut)}
+/* história */
+.story{background:linear-gradient(135deg,#FFF6DD,#FFFBEF);border-radius:32px;padding:56px;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.story .em{font-size:64px}
+.story p{font-size:19px;margin:12px 0 0;color:#4A3A10}
+/* preços */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;align-items:stretch}
+.plan{background:var(--card);border-radius:28px;padding:30px;display:flex;flex-direction:column;border:1.5px solid transparent}
+.plan.top{background:var(--ink);color:#fff;transform:translateY(-10px);box-shadow:0 30px 60px rgb(15 17 21/.25)}
+.plan .badge{align-self:flex-start;background:var(--mint);color:#06231C;font-size:12px;font-weight:800;border-radius:999px;padding:5px 12px;margin-bottom:12px;letter-spacing:.02em}
+.plan h3{font-size:22px}.plan .ps{color:var(--mut);margin:4px 0 18px}.plan.top .ps{color:rgb(255 255 255/.6)}
+.plan .pr{font-size:42px;font-weight:800;letter-spacing:-.03em}.plan .pr small{font-size:15px;font-weight:600;color:var(--mut)}.plan.top .pr small{color:rgb(255 255 255/.6)}
+.plan ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px;flex:1}
+.plan li{display:flex;gap:10px;font-size:15px}.plan li::before{content:"✓";color:var(--pri);font-weight:800}.plan.top li::before{color:var(--mint)}
+.plan .btn{width:100%}
+.free{margin-top:20px;text-align:center;color:var(--mut)}
+/* faq */
+.faq{max-width:760px;margin:40px auto 0}
+details{background:var(--card);border-radius:20px;padding:20px 24px;margin-bottom:10px}
+summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:22px;line-height:1;color:var(--mut);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:12px 0 0;color:var(--mut)}
+/* final */
+.final{background:radial-gradient(90% 120% at 100% 0%,#1F5C50 0%,#15211F 45%,#0D0F12 100%);color:#fff;border-radius:32px;padding:70px 40px;text-align:center}
+.final .h2{margin:0 auto}.final p{color:rgb(255 255 255/.7);font-size:18px;margin:16px 0 30px}
+footer{padding:40px 0 60px;color:var(--mut);font-size:14px;text-align:center}
+/* animação de entrada */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:860px){
+ .hero{padding-top:100px}.hero .w{grid-template-columns:1fr}.hero .txt{padding-bottom:20px}
+ .phones{height:460px}.ph{width:230px}.ph.a{transform:translateX(-40%)}.ph.b{transform:translateX(-100%) rotate(-6deg) scale(.86)}
+ .dores,.steps,.plans{grid-template-columns:1fr}.plan.top{transform:none}
+ .feat{grid-template-columns:1fr;gap:30px;margin-top:60px}.feat.rev .shot{order:0}
+ .story{grid-template-columns:1fr;padding:36px;gap:10px}.vid{padding:36px 22px}
+ section{padding:72px 0}.nav a.in{display:none}
+}
+</style>
+</head>
+<body>
+<header class="nav"><div class="w"><a class="logo" href="#"><img src="../icon-192.png" alt="">Contas da casa</a><a class="in" href="../">Já tenho conta</a></div></header>
+
+<div class="hero"><div class="w">
+ <div class="txt">
+  <span class="tag"><i></i>Feito para casais</span>
+  <h1>As contas da casa,<br><em>em dia e sem briga.</em></h1>
+  <p class="lead">Veja o que vence, quem paga o quê e quanto sobra no mês. Cartões, parcelas, contas fixas e metas, tudo num lugar só, para os dois.</p>
+  <div class="ctas"><a class="btn pri" href="../">Testar 14 dias grátis</a><a class="btn gh" href="../#demo">Ver demonstração</a></div>
+  <p class="note">Sem cartão de crédito para testar. Funciona no iPhone e no Android.</p>
+ </div>
+ <div class="phones" aria-hidden="true">
+  <div class="ph b"><img src="img/cartoes.webp" alt="" width="585" height="1266"></div>
+  <div class="ph a"><img src="img/inicio.webp" alt="Tela inicial do app mostrando quanto falta pagar no mês" width="585" height="1266"></div>
+ </div>
+</div></div>
+
+<section><div class="w">
+ <p class="kick rv">Soa familiar?</p>
+ <h2 class="h2 rv">Dinheiro a dois é fácil. Até chegar o fim do mês.</h2>
+ <div class="dores">
+  <div class="dor rv"><span>💬</span><b>“Você pagou a luz?”</b><p>Ninguém lembra quem pagou o quê, e a conta atrasa porque cada um achou que o outro tinha pago.</p></div>
+  <div class="dor rv"><span>💳</span><b>“Quanto vem o cartão?”</b><p>Parcela de geladeira, curso, assinatura… a fatura chega e ninguém sabe de onde saiu aquele valor.</p></div>
+  <div class="dor rv"><span>🤔</span><b>“Dá pra comprar?”</b><p>Uma compra parcelada hoje aperta três meses depois, e só dá para perceber quando já é tarde.</p></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+ <p class="kick rv">Como o app ajuda</p>
+ <h2 class="h2 rv">Tudo que a casa precisa para fechar o mês no azul.</h2>
+
+ <div class="feat rv">
+  <div class="shot"><div class="ph"><img src="img/inicio.webp" alt="Início com o valor que falta pagar, os dias de vencimento e as contas da semana" width="585" height="1266"></div></div>
+  <div><h3>Abriu, entendeu o mês.</h3><p>Quanto falta pagar, o que vence esta semana e o que já foi pago. Os dias de vencimento ficam numa faixa, como um calendário.</p>
+   <ul><li>Marque como paga deslizando a conta</li><li>Avisos no celular antes de vencer</li><li>O outro recebe na hora quando você paga</li></ul></div>
+ </div>
+
+ <div class="feat rev rv">
+  <div class="shot"><div class="ph"><img src="img/cartoes.webp" alt="Cartões empilhados como numa carteira, com a fatura do mês" width="585" height="1266"></div></div>
+  <div><h3>Cartões e parcelas sem susto.</h3><p>Lance a compra uma vez e o app distribui as parcelas nos meses certos. Você sabe a fatura antes dela chegar.</p>
+   <ul><li>Parcelas que se lançam sozinhas, mês a mês</li><li>Informe só o total da fatura e o app calcula o resto</li><li>Divida um cartão com um amigo, que acompanha pelo link dele</li></ul></div>
+ </div>
+
+ <div class="feat rv">
+  <div class="shot"><div class="ph"><img src="img/divisao.webp" alt="Tela para escolher como dividir as contas do casal" width="585" height="1266"></div></div>
+  <div><h3>Dividir de um jeito justo para os dois.</h3><p>Meio a meio, proporcional ao que cada um ganha, ou na porcentagem que vocês combinarem. O app mostra quanto cada um paga.</p>
+   <ul><li>Contas de um, contas do outro e contas dos dois</li><li>Divisão pela renda, sem planilha</li><li>Sem discussão sobre quem está pagando mais</li></ul></div>
+ </div>
+
+ <div class="feat rev rv">
+  <div class="shot"><div class="ph"><img src="img/calc.webp" alt="Calculadora de compras mostrando se uma compra parcelada cabe no orçamento" width="585" height="1266"></div></div>
+  <div><h3>Pergunte antes de comprar.</h3><p>Na Calculadora de compras você coloca o valor e as parcelas. O app mostra mês a mês se cabe no orçamento, antes de passar o cartão.</p>
+   <ul><li>Veja o mês mais apertado dos próximos meses</li><li>Sugestões para aliviar o orçamento</li><li>Nada é salvo até vocês decidirem</li></ul></div>
+ </div>
+
+ <div class="feat rv">
+  <div class="shot"><div class="ph"><img src="img/metas.webp" alt="Metas com quanto guardar por mês para cada objetivo" width="585" height="1266"></div></div>
+  <div><h3>Um motivo para sobrar dinheiro.</h3><p>Digam para que estão juntando, e o app mostra quanto guardar por mês. No fim do mês, o fechamento leva 30 segundos e manda a sobra para as metas.</p>
+   <ul><li>Viagem, reserva de emergência, casa própria</li><li>Fechamento do mês com comparação ao anterior</li><li>Sequência de meses em dia e conquistas da casa</li></ul></div>
+ </div>
+</div></section>
+
+<section id="video" hidden style="padding-top:0"><div class="w"><div class="vid rv">
+ <p class="kick" style="color:var(--mint)">Em 1 minuto</p><h2 class="h2" style="margin:0 auto">Veja o app funcionando.</h2>
+ <video controls playsinline preload="metadata" poster="img/inicio.webp"><source src="video/introducao.mp4" type="video/mp4"></video>
+</div></div></section>
+
+<section style="padding-top:0"><div class="w">
+ <p class="kick rv">Começar é rápido</p>
+ <h2 class="h2 rv">Em 5 minutos a casa está organizada.</h2>
+ <div class="steps">
+  <div class="step rv"><b>Crie a casa</b><p>Entre com Google ou e-mail. Os 14 dias de Premium começam na hora, sem cartão.</p></div>
+  <div class="step rv"><b>Cadastre as contas</b><p>Contas fixas, cartões e parcelas. Dá até para tirar foto do boleto e o app ler o valor.</p></div>
+  <div class="step rv"><b>Chame quem divide</b><p>Mande o convite para seu par. Cada um vê tudo e marca o que pagou, do próprio celular.</p></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w"><div class="story rv">
+ <div class="em">🏡</div>
+ <div><p class="kick" style="color:#7A5200;margin:0">Por que existe</p><h2 class="h2" style="font-size:clamp(26px,3vw,36px)">Nasceu dentro de casa.</h2>
+ <p>O Contas da casa começou como o jeito de um casal de Manaus parar de perguntar “você pagou?” um para o outro. Funcionou tão bem que virou app, para outras casas também.</p></div>
+</div></div></section>
+
+<section id="planos" style="padding-top:0"><div class="w">
+ <p class="kick rv" style="text-align:center">Planos</p>
+ <h2 class="h2 rv" style="margin:0 auto;text-align:center">Menos que uma pizza por mês, para a casa toda.</h2>
+ <p class="sub rv" style="margin:16px auto 0;text-align:center">Um plano vale para a casa inteira. Comece com 14 dias de Premium grátis.</p>
+ <div class="plans">
+  <div class="plan rv"><h3>Essencial</h3><p class="ps">Para começar a se organizar</p><div class="pr">R$ 9,90<small>/mês</small></div>
+   <ul><li>Contas, cartões e parcelas</li><li>Ler boleto e recibo pela foto</li><li>Notificações no celular</li><li>Renda e sobra do mês</li></ul><a class="btn dk" href="../">Começar grátis</a></div>
+  <div class="plan top rv"><span class="badge">MAIS ESCOLHIDO</span><h3>Premium</h3><p class="ps">Tudo para decidir juntos</p><div class="pr">R$ 15,90<small>/mês</small></div>
+   <ul><li>Tudo do Essencial</li><li>Calculadora de compras</li><li>Próximos 6 meses e sugestões</li><li>Divisão pela renda</li><li>Metas sem limite</li><li>Dividir cartão com até 3 pessoas</li></ul><a class="btn pri" href="../">Testar 14 dias grátis</a></div>
+  <div class="plan rv"><h3>Família</h3><p class="ps">Para quem cuida de mais de uma casa</p><div class="pr">R$ 29,90<small>/mês</small></div>
+   <ul><li>Tudo do Premium</li><li>Até 3 casas na mesma conta</li><li>Convidados sem limite</li><li>Suporte prioritário</li></ul><a class="btn dk" href="../">Começar grátis</a></div>
+ </div>
+ <p class="free rv">Pagamento por Pix ou cartão. Sem fidelidade: renova só se quiser. Depois do teste, dá para continuar no plano grátis.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+ <h2 class="h2 rv" style="margin:0 auto;text-align:center">Perguntas frequentes</h2>
+ <div class="faq">
+  <details class="rv"><summary>Preciso conectar minha conta do banco?</summary><p>Não. O app não pede senha de banco nem acesso à sua conta. Vocês cadastram as contas e marcam o que pagaram. Simples e sob o controle de vocês.</p></details>
+  <details class="rv"><summary>Precisa baixar na loja de apps?</summary><p>Não. Abra o link no celular e adicione à tela de início: ele vira um ícone, abre como app e manda notificações. No iPhone, use o Safari e toque em Compartilhar → Adicionar à Tela de Início.</p></details>
+  <details class="rv"><summary>Meu par vê tudo também?</summary><p>Sim. Cada um entra com a própria conta na mesma casa. Quando um marca uma conta como paga, o outro recebe a notificação.</p></details>
+  <details class="rv"><summary>Como funciona o teste grátis?</summary><p>Toda casa nova ganha 14 dias com todos os recursos do Premium, sem cadastrar cartão. No fim, vocês escolhem um plano ou continuam no grátis.</p></details>
+  <details class="rv"><summary>Como pago e como cancelo?</summary><p>No próprio app, por Pix ou cartão. O plano vale 30 dias, e o app avisa antes de vencer. Para cancelar, é só não renovar: os dados continuam salvos.</p></details>
+  <details class="rv"><summary>Meus dados ficam seguros?</summary><p>Os dados ficam guardados em servidor protegido, e só quem faz parte da casa tem acesso. Não vendemos nem compartilhamos informações de vocês.</p></details>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w"><div class="final rv">
+ <h2 class="h2">Comece o próximo mês organizado.</h2>
+ <p>14 dias de Premium grátis. Sem cartão para testar.</p>
+ <div class="ctas" style="justify-content:center"><a class="btn pri" href="../">Criar nossa casa</a><a class="btn gh" href="../#demo">Ver demonstração</a></div>
+</div></div></section>
+
+<footer><div class="w">Contas da casa · Feito em Manaus</div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// mostra a seção do vídeo só quando o arquivo existir
+fetch('video/introducao.mp4',{method:'HEAD'}).then(r=>{if(r.ok)document.getElementById('video').hidden=false}).catch(()=>{});
+</script>
+</body>
+</html>
