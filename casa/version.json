@@ -1,6 +1,13 @@
 {
-  "v": "2026.12.27-0304",
-  "avisar": false,
+  "v": "2026.12.27-0317",
+  "avisar": true,
   "titulo": "Nova versão do app disponível",
-  "notas": []
+  "notas": [
+    "Visual novo: deslize o cartão principal para ver a sobra e os próximos meses",
+    "Faixa com os dias do mês e as contas organizadas por semana",
+    "Metas: digam para que estão juntando e o app mostra quanto guardar por mês",
+    "Fechamento do mês: em 30 segundos, veja como foi e guarde a sobra",
+    "Código do boleto ou Pix salvo na conta, com um toque para copiar",
+    "Sequência em dia, conquistas e o olho para esconder os valores"
+  ]
 }
