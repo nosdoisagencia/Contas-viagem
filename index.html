@@ -1181,7 +1181,7 @@ async function metaSalvar(patch,nome){const {data}=await sb.from('pessoas').sele
 $('tnames').onclick=()=>{const n=$('tname').value.trim();if(!n)return;$('tsheet').hidden=true;run(async()=>{const r=await metaSalvar({},n);if(!r.error){saveTrip(CODE,n);log('renomeou a viagem para '+n)}return r},'Nome salvo.')};
 function abrirPix(id){pixFor=id;pFoto=null;$('psh').textContent=nm(pixFor);$('pixin').value=(P.find(p=>p.id===pixFor)||{}).pix||'';$('pava').innerHTML=av(pixFor,'l');$('pfst').textContent=HAS_FOTO?'':'Foto disponível depois da atualização do banco.';$('pfotol').hidden=!HAS_FOTO;$('pixsheet').hidden=false}
 const MNOME=c=>(MOEDAS.find(m=>m[0]===c)||[c,c,c])[2];
-function renderViagens(){if(!$('v-viag'))return;const r=calc(),tr=trips(),st=CFG.v2?(passe()||viajante()?'<span class="vst ok">✓ Liberada</span>':P.length>LIMITE?'<span class="vst bad">Passou de 4 pessoas</span>':'<span class="vst">Grátis · até 4 pessoas</span>'):'<span class="vst ok">✓ Liberada</span>';
+function renderViagens(){if(!$('v-viag'))return;const r=calc(),tr=trips(), st=passe()||viajante()?'<span class="vst ok">✓ Liberada</span>':somenteVer()?'<span class="vst bad">Só visualização</span>':P.length>LIMITE?'<span class="vst bad">Passou de 4 pessoas</span>':'<span class="vst">Grátis · até 4 pessoas</span>';
  $('vv-cur').innerHTML=`<div class="vvh"><div><small>Viagem aberta</small><b>${esc(CFG.nome||'Viagem')}</b></div>${st}</div>
   <div class="vvppl">${P.map(p=>av(p.id,'s')).join('')}<span>${P.length} pessoas · ${brl(r.tot)} no total</span></div>
   <div class="vvact"><button data-vv="link">🔗 Convidar o grupo</button><button data-vv="resumo">📤 Mandar resumo</button></div>`;
