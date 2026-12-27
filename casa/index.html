@@ -459,13 +459,14 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <ul class="pwl" id="pwlist"></ul>
  <div class="pwp" id="pwp"><b class="num">R$ 15,90</b><span>por mês no Premium, para a casa toda</span><button class="lnk" data-planos="1" style="margin-left:auto">Ver todos os planos</button></div>
  <div id="pwform" hidden>
-  <p class="sm mut" style="margin:10px 0 0">As assinaturas abrem em breve. Deixe seu contato e como prefere pagar: avisamos assim que abrir.</p>
+  <p class="sm mut" style="margin:10px 0 0">Deixe seu contato que a gente fala com você.</p>
   <label for="pwn">Seu nome</label><input id="pwn" autocomplete="name">
   <label for="pwct">WhatsApp ou e-mail</label><input id="pwct" autocomplete="email" placeholder="(92) 9… ou voce@email.com">
   <label>Como prefere pagar</label><div class="chips" id="pwpg"><button type="button" data-pg="pix" class="on">Pix</button><button type="button" data-pg="cartao">Cartão de crédito</button><button type="button" data-pg="boleto">Boleto</button></div>
   <p class="amsg" id="pwmsg" role="status"></p>
  </div>
- <div class="bar2"><button class="grow" id="pwc">Agora não</button><button class="pri" id="pwgo">Quero assinar</button></div>
+ <button class="lnk" id="pwfalar" style="margin-top:10px">Prefiro falar com vocês antes</button>
+ <div class="bar2"><button class="grow" id="pwc">Agora não</button><button class="pri" id="pwgo">Assinar agora</button></div>
 </div></div>
 <div class="sheet" id="fbsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="fbh">
  <h3 id="fbh">O que você está achando?</h3><p class="sm mut" style="margin:0">Sua opinião ajuda a deixar o app melhor para todo mundo.</p>
@@ -542,6 +543,11 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <p class="sm" id="cqseq" style="margin:14px 0 0"></p>
  <div class="cqg" id="cqgrid"></div>
  <div class="bar2"><button class="grow" id="cqc">Fechar</button></div>
+</div></div>
+<div class="sheet" id="pgsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="pgh">
+ <h3 id="pgh">Assinatura</h3>
+ <p id="pgst" style="margin:8px 0 0;font-size:15px">Confirmando seu pagamento…</p>
+ <div class="bar2"><button class="pri grow" id="pgok" hidden>Pronto</button></div>
 </div></div>
 <!-- perfil -->
 <div class="sheet" id="psheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="ph">
@@ -982,6 +988,7 @@ button{transition:transform .12s var(--ease)}button:active{transform:scale(.97)}
 .dd.none{opacity:.3;pointer-events:none}.dd.today.none{opacity:1}.dsth .lg{flex-wrap:nowrap}.dd.has b{font-weight:800}.dd.today small{color:var(--pri);font-weight:800}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>(()=>{try{const q=new URLSearchParams(location.search),p=q.get('pago');if(p&&/^[a-z0-9]{4,20}$/.test(p)){sessionStorage.setItem('cc-pago',location.search);history.replaceState(null,'',location.pathname+'#'+p)}}catch{}})()</script>
 <script>
 {
 const SB_URL='https://xawhcmrtevihcedfwjrk.supabase.co';
@@ -1083,7 +1090,7 @@ function render(){
  if(!late.length&&!soon.length&&its.length&&M===ym(new Date()))a+=`<div class="alert ok"><span class="ai">${svg('check',20,2.4)}</span><span class="at"><b>Tudo em dia</b><span>Nada atrasado e nada vencendo nos próximos 3 dias.</span></span></div>`;
  const nb=avisos().filter(v=>v.t!=='rec').length;$('belln').hidden=!nb;$('belln').textContent=nb;$('bell').setAttribute('aria-label',nb?`${nb} aviso${nb>1?'s':''}`:'Sem avisos');
  const pd=of('compra').filter(c=>c.pendente);a=pd.map(c=>{const k=of('cartao').find(x=>x.id===c.cartao)||{nome:'cartão'};return `<div class="alert pend"><span class="ai">${svg('invite',20,2)}</span><span class="at"><b>${esc(c.criado_por||'Convidado')} lançou ${esc(c.desc)}</b><span>${c.n>1?`${c.n}× de ${brl(c.valor/c.n)} (total ${brl(c.valor)})`:brl(c.valor)} no ${esc(k.nome)}, a partir de ${mLabel(c.m1).toLowerCase()}</span><span class="pb"><button class="pri" data-acc="${esc(c.id)}">Aceitar</button><button data-rej="${esc(c.id)}">Recusar</button></span></span></div>`}).join('')+a;
- a+=fechCard();$('alerts').innerHTML=a;
+ a=renovCard()+a+fechCard();$('alerts').innerHTML=a;
  // por pessoa
  $('who2').innerHTML=P.map(p=>{const t=its.reduce((a,x)=>a+amtOf(x,p.id),0),pg=its.filter(x=>x.pago).reduce((a,x)=>a+amtOf(x,p.id),0);
   return `<div data-fd="${p.id}" class="${FM.dono===p.id?'sel':''}" role="button" tabindex="0" aria-pressed="${FM.dono===p.id}"><span class="hd">${av(p.id,'s')}${esc(p.nome)}</span><b class="num">${brl(t-pg)} <small>a pagar</small></b><small>${brl(pg)} de ${brl(t)} pago</small>${rendaDe(p.id,M)?`<small class="rp">${Math.round(t/rendaDe(p.id,M)*100)}% da renda comprometido</small>`:''}<div class="track"><i style="width:${t?pg/t*100:0}%"></i></div></div>`}).join('');
@@ -1114,7 +1121,7 @@ function render(){
  const gs=of('gasto').filter(g=>g.data.slice(0,7)===M&&!g.cartao&&(!FM.cat||g.cat===FM.cat)&&(!FM.dono||g.quem===FM.dono||g.quem==='A')).sort((a,b)=>b.data.localeCompare(a.data));
  $('gbox').hidden=!gs.length&&!!act;
  $('glist').innerHTML=gs.length?gs.map(g=>`<div class="row" data-gasto="${esc(g.id)}" style="cursor:pointer">${ic(g.cat)}<span class="t"><b>${esc(g.desc)}</b><span>${fdia(new Date(g.data+'T12:00'))} · ${esc(g.cat)} · ${g.cartao?'cartão '+esc((of('cartao').find(k=>k.id===g.cartao)||{}).nome||''):'à vista / Pix'}</span></span><b class="num">${brl(g.valor)}</b></div>`).join(''):'<p class="empty">Nenhum gasto avulso. Toque no + para lançar.</p>';
- renderCards();renderOrc();renderRenda();renderSug();drawPlano();renderSim();renderAvulsas();renderMetas();drawStreak();drawSlides();stackUp();walletUp();setTimeout(checarConq,300);{const ok=conqOk().length;$('cqtxt').textContent=`${ok} de ${CONQ.length} conquistas`+(sequencia()?` · 🔥 ${sequencia()} em dia`:'')}if(window.__animM!==M){window.__animM=M;$('mlist').classList.remove('anim');void $('mlist').offsetWidth;$('mlist').classList.add('anim')}{const fm=mesParaFechar()||ym(new Date()),f=fechDe(fm);$('fchb').dataset.fech=fm;$('fchb').innerHTML=`<span>📒</span><span class="tx"><b>${f?'Ver o fechamento de ':'Fechar '}${mLabel(fm).split(' ')[0].toLowerCase()}</b><small>${f?'Resumo do mês e quanto vocês guardaram':'Como foi o mês e guardar a sobra nas metas'}</small></span>${svg('right',18,2)}`}showPseg(PSEG);renderContas();renderFixas();{const d=divInfo(),t=rendaTot(M),[a,b]=P,pa=d.m==='renda'&&t?Math.round(rendaDe(a.id,M)/t*100):d.m==='custom'?d.pct:50;$('divtxt').textContent=(d.m==='meio'?'Meio a meio':d.m==='renda'?'Pela renda':'Do nosso jeito')+`: ${a.nome.split(' ')[0]} ${pa}%, ${b.nome.split(' ')[0]} ${100-pa}%`}showSeg(SEG);drawAcct();updInstall();if(!window.__push){window.__push=1;drawPush()}if(!window.__dia){window.__dia=1;drawDia();setTimeout(mostrarNovidades,1500);if(!ls.get('cc-tour'))setTimeout(openTour,500);else if(!ls.get('cc-fb-ask')&&+(ls.get('cc-visits')||0)>=6)setTimeout(()=>{if(document.querySelectorAll('.sheet:not([hidden])').length===0)openFb()},4000)}$('diapref').value=ls.get('cc-dia')||'tudo';
+ renderCards();renderOrc();renderRenda();renderSug();drawPlano();renderSim();renderAvulsas();renderMetas();if(!window.__vp&&loaded&&!DEMO()){window.__vp=1;setTimeout(voltaPagamento,400)}drawStreak();drawSlides();stackUp();walletUp();setTimeout(checarConq,300);{const ok=conqOk().length;$('cqtxt').textContent=`${ok} de ${CONQ.length} conquistas`+(sequencia()?` · 🔥 ${sequencia()} em dia`:'')}if(window.__animM!==M){window.__animM=M;$('mlist').classList.remove('anim');void $('mlist').offsetWidth;$('mlist').classList.add('anim')}{const fm=mesParaFechar()||ym(new Date()),f=fechDe(fm);$('fchb').dataset.fech=fm;$('fchb').innerHTML=`<span>📒</span><span class="tx"><b>${f?'Ver o fechamento de ':'Fechar '}${mLabel(fm).split(' ')[0].toLowerCase()}</b><small>${f?'Resumo do mês e quanto vocês guardaram':'Como foi o mês e guardar a sobra nas metas'}</small></span>${svg('right',18,2)}`}showPseg(PSEG);renderContas();renderFixas();{const d=divInfo(),t=rendaTot(M),[a,b]=P,pa=d.m==='renda'&&t?Math.round(rendaDe(a.id,M)/t*100):d.m==='custom'?d.pct:50;$('divtxt').textContent=(d.m==='meio'?'Meio a meio':d.m==='renda'?'Pela renda':'Do nosso jeito')+`: ${a.nome.split(' ')[0]} ${pa}%, ${b.nome.split(' ')[0]} ${100-pa}%`}showSeg(SEG);drawAcct();updInstall();if(!window.__push){window.__push=1;drawPush()}if(!window.__dia){window.__dia=1;drawDia();setTimeout(mostrarNovidades,1500);if(!ls.get('cc-tour'))setTimeout(openTour,500);else if(!ls.get('cc-fb-ask')&&+(ls.get('cc-visits')||0)>=6)setTimeout(()=>{if(document.querySelectorAll('.sheet:not([hidden])').length===0)openFb()},4000)}$('diapref').value=ls.get('cc-dia')||'tudo';
 }
 const CCOL=[['#820ad1','#4b0a82'],['#ec7000','#a84b00'],['#1f4fa8','#0b2558'],['#0f766e','#134e4a'],['#334155','#0f172a'],['#be123c','#7f1d1d'],['#a16207','#713f12']];
 const cDefault=k=>/nubank|nu\b/i.test(k.nome)?0:/azul/i.test(k.nome)?2:/ita[uú]/i.test(k.nome)?1:/brenno/i.test(k.nome)?4:3;
@@ -1293,7 +1300,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.27-1351';
+const APP_VERSION='2026.12.27-1405';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -1370,7 +1377,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('[data-p]');if(
 });
 $('fab').onclick=()=>{$('fsheet').hidden=false};$('fc').onclick=()=>{$('fsheet').hidden=true};
 $('addconta').onclick=()=>openConta(null);$('addcard').onclick=()=>openCard(null);$('addbuy').onclick=()=>openBuy(null);
-for(const s of ['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet','vsheet','asheet','instsheet','nsheet','avsheet','hsheet','rsheet','esheet','fqsheet','pwsheet','fbsheet','plsheet','nvsheet','scsheet','dvsheet','ctsheet','mtsheet','gdsheet','fcsheet','cqsheet'])$(s).addEventListener('click',ev=>{if(ev.target.id===s)$(s).hidden=true});
+for(const s of ['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet','vsheet','asheet','instsheet','nsheet','avsheet','hsheet','rsheet','esheet','fqsheet','pwsheet','fbsheet','plsheet','nvsheet','scsheet','dvsheet','ctsheet','mtsheet','gdsheet','fcsheet','cqsheet','pgsheet'])$(s).addEventListener('click',ev=>{if(ev.target.id===s)$(s).hidden=true});
 addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('[data-orc],[data-fd]')){ev.preventDefault();ev.target.click();return}if(ev.key==='Escape')['isheet','csheet','ksheet','bsheet','gsheet','osheet','fsheet','psheet','usheet','vsheet','asheet','instsheet','nsheet'].forEach(s=>$(s).hidden=true)});
 $('cc').onclick=()=>{$('csheet').hidden=true};$('uc').onclick=()=>{$('usheet').hidden=true};
 $('us').onclick=async()=>{const nome=$('un').value.trim(),v=$('ud').value;if(!nome||!v){toast('Preencha o nome e o vencimento.');return}const id=ed.id||newId('u');$('usheet').hidden=true;const anexo=await upAnexo(id);await put(id,'unica',{nome,valor:parse($('uv').value),venc:v,dono:ed.dono,cat:$('ucat').value,anexo},ed.id?'Conta atualizada.':'Conta única criada.');M=v.slice(0,7);render()};
@@ -1458,6 +1465,24 @@ $('dvr').addEventListener('input',()=>{DVP=+$('dvr').value;drawDiv()});
 $('dvc').onclick=()=>{$('dvsheet').hidden=true};
 $('dvs').onclick=async()=>{const cfg=(rowById('cfg')||{}).dados||{};$('dvsheet').hidden=true;await put('cfg','cfg',{...cfg,divisao:DVM,div_pct:DVP},'Divisão salva.')};
 $('divbtn').onclick=openDiv;
+/* ---------- assinatura (InfinitePay) ---------- */
+async function pagar(plano){if(DEMO()){toast('Na demonstração não há cobrança. Crie sua casa para assinar.');return}
+ const b=$('pwgo');b.disabled=true;const t0=b.textContent;b.textContent='Abrindo o pagamento…';
+ try{const r=await fetch(SB_URL+'/functions/v1/pagamento',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+SB_KEY,apikey:SB_KEY},body:JSON.stringify({modo:'criar',viagem:CODE,plano})});const d=await r.json().catch(()=>({}));
+  if(d.url){ls.set('cc-pag-ord',d.order_nsu||'');location.href=d.url;return}toast(d.erro||'Não deu para abrir o pagamento agora. Tente de novo em instantes.')}
+ catch{toast('Sem conexão. Tente de novo.')}b.disabled=false;b.textContent=t0}
+async function voltaPagamento(){let q;try{q=new URLSearchParams(sessionStorage.getItem('cc-pago')||'')}catch{return}if(!q||!q.get('pago'))return;try{sessionStorage.removeItem('cc-pago')}catch{}
+ $('pgsheet').hidden=false;$('pgst').textContent='Confirmando seu pagamento…';$('pgok').hidden=true;
+ const antes=JSON.stringify(((rowById('cfg')||{}).dados||{}).plano_ate||'');
+ if(q.get('order_nsu')&&q.get('transaction_nsu'))fetch(SB_URL+'/functions/v1/pagamento',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+SB_KEY,apikey:SB_KEY},body:JSON.stringify({modo:'confirmar',order_nsu:q.get('order_nsu'),transaction_nsu:q.get('transaction_nsu'),slug:q.get('slug'),recibo:q.get('receipt_url'),metodo:q.get('capture_method')})}).catch(()=>{});
+ for(let i=0;i<20;i++){await new Promise(r=>setTimeout(r,2500));try{await load()}catch{}const c=(rowById('cfg')||{}).dados||{};if(JSON.stringify(c.plano_ate||'')!==antes&&c.plano_ate){render();const nome=(PLANOS.find(x=>x.id===c.plano)||{nome:'Premium'}).nome;$('pgst').innerHTML=`<b>${esc(nome)} liberado ✨</b><br>Tudo desbloqueado até ${new Date(c.plano_ate+'T12:00').toLocaleDateString('pt-BR')}.`;$('pgok').hidden=false;celebrar(`✨ ${nome} liberado!`);return}}
+ $('pgst').innerHTML='O pagamento ainda está sendo confirmado. Se você pagou, o plano é liberado sozinho em alguns minutos e você recebe uma notificação.';$('pgok').hidden=false}
+$('pgok').onclick=()=>{$('pgsheet').hidden=true};
+function renovCard(){if(DEMO())return'';const c=(rowById('cfg')||{}).dados||{};if(!['premium','essencial','familia'].includes(c.plano)||!c.plano_ate)return'';
+ const d=Math.ceil((new Date(c.plano_ate+'T23:59')-Date.now())/864e5);if(d>3||d<-15)return'';const nome=(PLANOS.find(x=>x.id===c.plano)||{nome:'Premium'}).nome;
+ return `<div class="alert ${d<0?'late':'soon'}"><span class="ai">✨</span><span class="at"><b>${d<0?`Seu ${nome} venceu`:d===0?`Seu ${nome} vence hoje`:`Seu ${nome} vence em ${d} dia${d>1?'s':''}`}</b><span>${d<0?'Renove para voltar a usar tudo.':'Renove em um toque, no Pix ou no cartão.'}</span></span><button class="lnk" data-renovar="${esc(c.plano)}">Renovar</button></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-renovar]');if(b){PWPLANO=b.dataset.renovar;openInteresse()}});
+
 /* ---------- v3: faixa de dias ---------- */
 function drawStrip(its){const el=$('dstrip');if(!el)return;const [y,mo]=M.split('-').map(Number),n=new Date(y,mo,0).getDate(),hj=new Date(),cm=M===ym(hj),WD=['dom','seg','ter','qua','qui','sex','sáb'];
  let h='';for(let d=1;d<=n;d++){const xs=its.filter(x=>x.due.getDate()===d&&ym(x.due)===M),dt=new Date(y,mo-1,d);
@@ -1698,7 +1723,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-plq]');i
 $('plc').onclick=()=>{$('plsheet').hidden=true};
 let PWPLANO='premium';
 const PWP0=$('pwp').innerHTML;
-function openInteresse(){const p=PLANOS.find(x=>x.id===PWPLANO)||PLANOS[1];$('pwh').textContent=`Plano ${p.nome}`;$('pwsub').hidden=true;$('pwp').innerHTML=`<b class="num">${brl(p.preco)}</b><span>por mês, para a casa toda</span><button class="lnk" data-planos="1" style="margin-left:auto">Trocar plano</button>`;$('pwlist').innerHTML='';$('pwsheet').hidden=false;$('pwform').hidden=true;$('pwgo').click()}
+function openInteresse(){const p=PLANOS.find(x=>x.id===PWPLANO)||PLANOS[1];$('pwh').textContent=`Plano ${p.nome}`;$('pwsub').hidden=true;$('pwp').innerHTML=`<b class="num">${brl(p.preco)}</b><span>por mês, para a casa toda</span><button class="lnk" data-planos="1" style="margin-left:auto">Trocar plano</button>`;$('pwlist').innerHTML='<li>Pague no Pix ou no cartão, pela InfinitePay</li><li>Liberado na hora, por 30 dias</li><li>Sem fidelidade: renova só se quiser</li>';$('pwsheet').hidden=false;$('pwform').hidden=true;$('pwfalar').hidden=false;$('pwgo').textContent='Assinar agora'}
 
 /* ---------- Planejar: abas e simulador ---------- */
 let PSEG=ls.get('cc-pseg')||'comprar';
@@ -1793,15 +1818,17 @@ const PREM_LIST=[['Ler boleto ou recibo pela foto','receipt'],['Compartilhar car
 const planoInfo=()=>{const c=(rowById('cfg')||{}).dados||{};if(DEMO())return{p:'demo',ok:true};const p=c.plano||'antigo';
  if(['premium','familia','essencial'].includes(p)&&c.plano_ate&&new Date(c.plano_ate+'T23:59')<Date.now())return{p:'gratis',ok:false};if(p==='essencial')return{p,ok:false,ess:true};if(p==='vitalicio'||p==='premium'||p==='familia'||p==='antigo')return{p,ok:true};if(p==='teste'){const ate=c.teste_ate?new Date(c.teste_ate+'T23:59'):null,dias=ate?Math.ceil((ate-Date.now())/864e5):0;return{p,ok:dias>=0,dias}}return{p:'gratis',ok:false}};
 const isPrem=()=>planoInfo().ok;
-function gate(fn){if(isPrem())return fn();$('pwlist').innerHTML=PREM_LIST.map(([t,i])=>`<li><span class="ico" style="background:#DDF5EE;color:#0B6E5D;width:34px;height:34px;border-radius:11px">${svg(i,18)}</span>${t}</li>`).join('');$('pwsheet').hidden=false}
+function gate(fn){if(isPrem())return fn();PWPLANO='premium';$('pwh').textContent='Esse recurso é Premium';$('pwsub').hidden=false;$('pwp').innerHTML=`<b class="num">R$ 15,90</b><span>por mês no Premium, para a casa toda</span><button class="lnk" data-planos="1" style="margin-left:auto">Ver todos os planos</button>`;$('pwform').hidden=true;$('pwfalar').hidden=false;$('pwgo').textContent='Assinar agora';$('pwlist').innerHTML=PREM_LIST.map(([t,i])=>`<li><span class="ico" style="background:#DDF5EE;color:#0B6E5D;width:34px;height:34px;border-radius:11px">${svg(i,18)}</span>${t}</li>`).join('');$('pwsheet').hidden=false}
+const ateTxt=()=>{const a=((rowById('cfg')||{}).dados||{}).plano_ate;return a?`Todos os recursos liberados até ${new Date(a+'T12:00').toLocaleDateString('pt-BR')}.`:'Todos os recursos liberados.'};
 function drawPlano(){const e=$('plano');if(!e)return;const pi=planoInfo();
- const t={demo:['Demonstração','Todos os recursos liberados para testar.'],vitalicio:['Acesso total','Todos os recursos, para sempre.'],premium:['Premium','Todos os recursos liberados.'],familia:['Família','Todos os recursos liberados.'],essencial:['Essencial','Boleto, notificações e renda. Faça upgrade para o Premium.'],antigo:['Acesso total','Todos os recursos liberados durante os testes.'],teste:[pi.ok?`Teste grátis · ${pi.dias} dia${pi.dias===1?'':'s'}`:'Teste encerrado',pi.ok?'Todos os recursos liberados até o fim do teste.':'Os recursos Premium ficaram bloqueados.'],gratis:['Plano grátis','Contas, cartões e lembretes. Recursos Premium bloqueados.']}[pi.p];
+ const t={demo:['Demonstração','Todos os recursos liberados para testar.'],vitalicio:['Acesso total','Todos os recursos, para sempre.'],premium:['Premium',ateTxt()],familia:['Família',ateTxt()],essencial:['Essencial','Boleto, notificações e renda. Faça upgrade para o Premium.'],antigo:['Acesso total','Todos os recursos liberados durante os testes.'],teste:[pi.ok?`Teste grátis · ${pi.dias} dia${pi.dias===1?'':'s'}`:'Teste encerrado',pi.ok?'Todos os recursos liberados até o fim do teste.':'Os recursos Premium ficaram bloqueados.'],gratis:['Plano grátis','Contas, cartões e lembretes. Recursos Premium bloqueados.']}[pi.p];
  e.innerHTML=`<div class="li" style="cursor:default"><span class="ico" style="background:${pi.ok?'#0E8A74':'#EEF0F4'};color:${pi.ok?'#fff':'#5C6177'}">${svg('check',20,2.2)}</span><span class="tx"><b>${t[0]}</b><small>${t[1]}</small></span><button class="${pi.ok?'soft':'pri'}" data-planos="1" style="min-height:38px;padding:0 14px;font-size:13px">Planos</button></div>`}
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-pw]'))gate(()=>{})});
 
 $('pwc').onclick=()=>{$('pwsheet').hidden=true;$('pwform').hidden=true;$('pwgo').textContent='Quero assinar';$('pwh').textContent='Esse recurso é Premium';$('pwsub').hidden=false;$('pwp').innerHTML=PWP0;PWPLANO='premium'};
 let PWPG='pix';$('pwpg').addEventListener('click',ev=>{const b=ev.target.closest('[data-pg]');if(!b)return;PWPG=b.dataset.pg;$('pwpg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
-$('pwgo').onclick=async()=>{if($('pwform').hidden){$('pwform').hidden=false;$('pwgo').textContent='Enviar';if(!$('pwn').value)$('pwn').value=nm(EU)||'';$('pwct').value=$('pwct').value||(USER&&USER.email)||'';$('pwct').focus();return}
+$('pwfalar').onclick=()=>{$('pwform').hidden=false;$('pwfalar').hidden=true;$('pwgo').textContent='Enviar';if(!$('pwn').value)$('pwn').value=nm(EU)||'';$('pwct').value=$('pwct').value||(USER&&USER.email)||'';$('pwct').focus()};
+$('pwgo').onclick=async()=>{if($('pwform').hidden){pagar(PWPLANO||'premium');return}if(false){if(!$('pwn').value)$('pwn').value=nm(EU)||'';$('pwct').value=$('pwct').value||(USER&&USER.email)||'';$('pwct').focus();return}
  const nome=$('pwn').value.trim(),ct=$('pwct').value.trim();if(!nome||ct.length<6){$('pwmsg').className='amsg err';$('pwmsg').textContent='Preencha seu nome e um WhatsApp ou e-mail.';return}
  $('pwgo').disabled=true;let ok=true;if(CODE!=='demo'){const c=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});const r=await c.from('casa_interesse').insert({viagem:CODE,nome,contato:ct,pagamento:PWPG,plano:(PLANOS.find(x=>x.id===PWPLANO)||PLANOS[1]).nome+' '+brl((PLANOS.find(x=>x.id===PWPLANO)||PLANOS[1]).preco),origem:'app'});ok=!r.error}
  else{const c=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});const r=await c.from('casa_interesse').insert({viagem:'demo',nome,contato:ct,pagamento:PWPG,plano:(PLANOS.find(x=>x.id===PWPLANO)||PLANOS[1]).nome+' '+brl((PLANOS.find(x=>x.id===PWPLANO)||PLANOS[1]).preco),origem:'demo'});ok=!r.error}
