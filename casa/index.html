@@ -243,15 +243,25 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
  <div class="card"><h2>Últimos 6 meses</h2><div id="hist" class="hist"></div><p class="sub">Total das contas de cada mês. A parte verde é o que já foi pago.</p></div>
  </div>
  <div id="ps-metas" hidden>
-  <div class="ptiles" id="ptiles">
-   <button class="ptile big" data-ptile="comprar"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg></span><span class="pt2"><span class="pex">Cabe?</span><b>Calculadora de compras</b><small>Para uma compra agora: veja se cabe no orçamento dos próximos meses</small></span></button>
-   <button class="ptile" data-ptile="mes"><span class="ico" style="background:#DDF5EE;color:#0B6E5D"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.7 5 3.2 5 1.4 5 3.3-2.2 3.2-5 3.2-5-1.2-5-3.2"/></svg></span><span><b>Renda e sobra</b><small>Quanto cada um ganha</small></span></button>
-   <button class="ptile" data-ptile="futuro"><span class="ico" style="background:#E9E3FF;color:#4B3A99"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><span><b>Próximos meses</b><small>O que já está comprometido</small></span></button>
+  <p class="ptl">Ferramentas</p>
+  <div class="ptools">
+   <button class="ptool calc" data-ptile="comprar"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg></span><b>Calculadora de compras</b><small>Vai comprar algo agora? Veja se cabe nos próximos meses.</small><span class="pq">Posso comprar?</span></button>
+   <button class="ptool sim" data-ptile="simm"><span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span><b>Simulador de metas</b><small>Quer juntar para algo? Veja quanto guardar por mês.</small><span class="pq">Quanto guardar?</span></button>
   </div>
+  <div class="ptiles2"><button class="ptile" data-ptile="mes"><span class="ico" style="background:#DDF5EE;color:#0B6E5D"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.7 5 3.2 5 1.4 5 3.3-2.2 3.2-5 3.2-5-1.2-5-3.2"/></svg></span><span><b>Renda e sobra</b><small>Quanto cada um ganha</small></span></button><button class="ptile" data-ptile="futuro"><span class="ico" style="background:#E9E3FF;color:#4B3A99"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><span><b>Próximos meses</b><small>O que já está comprometido</small></span></button></div>
   <h2 class="sl mth2">Metas: juntar dinheiro</h2><p class="mthp">Para algo que vocês querem lá na frente. O simulador mostra quanto guardar por mês.</p>
   <div id="mtres" class="card mtrc"></div>
   <div id="mtlist"></div>
   <button class="soft2 wide" id="mtnew" style="margin-top:12px">+ Simular uma nova meta</button>
+ </div>
+<div id="ps-simm" hidden>
+  <div class="card simc">
+   <b class="simt">🎯 Quanto guardar por mês?</b><p class="simh">Simule uma meta antes de criar. Mude o valor, quando começa e o prazo: o resultado muda na hora. Nada é salvo até você criar a meta.</p>
+   <label for="smv">Quanto querem juntar</label><input id="smv" inputmode="decimal" placeholder="R$ 0,00" class="simbig">
+   <div class="g2"><div><label for="smi">Começar em</label><input id="smi" type="month"></div><div><label for="smg">Já têm guardado</label><input id="smg" inputmode="decimal" placeholder="R$ 0,00"></div></div>
+   <label for="smn">Prazo</label><div class="msl"><input type="range" id="smn" min="1" max="60" value="12"><span id="sml">12 meses</span></div>
+   <div id="smres"></div>
+  </div>
  </div>
  <div id="ps-futuro" hidden>
   <div class="lockc" data-pw="1"><span class="dl" style="background:#FFF1CF;color:#7A5200">Premium</span><b>Próximos meses e sugestões</b><small>Toque para conhecer o Premium</small></div>
@@ -560,6 +570,7 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <div class="mtic" id="mticos" role="group" aria-label="Ícone"></div>
  <label class="fl">Para que é<input id="mtnome" maxlength="32" placeholder="Ex.: Viagem para Bogotá"></label>
  <div class="row2"><label class="fl">Quanto querem juntar<input id="mtalvo" inputmode="decimal" placeholder="R$ 0,00"></label><label class="fl">Até quando<input id="mtprazo" type="month"></label></div>
+ <label class="fl">Começar a juntar em<input id="mtinicio" type="month"></label>
  <label class="fl" id="mtiniw">Já têm guardado (opcional)<input id="mtini" inputmode="decimal" placeholder="R$ 0,00"></label>
  <div class="msim"><div class="msh"><span class="msi">🧮</span><span><b>Simulador da meta</b><small>Arraste para ver quanto guardar por mês em cada prazo</small></span></div>
  <div class="msl"><input type="range" id="mtmeses" min="1" max="60" value="12" aria-label="Prazo em meses"><span id="mtmesl">12 meses</span></div>
@@ -601,7 +612,7 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 <!-- o que lançar -->
 <div class="sheet" id="fsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="fh">
  <h3 id="fh">O que você quer lançar?</h3>
- <div class="kind"><button data-new="sim" class="ksim"><span class="ico" style="background:#1B1D2A;color:#fff"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5M8.5 18h3.5"/></svg></span><span class="tx"><b>Calculadora de compras</b><span>Veja se uma compra cabe no orçamento</span></span></button><button data-new="ler" class="kler"><span class="ico" style="background:#0E8A74;color:#fff"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M16 8v8"/></svg></span><span class="tx"><b>Ler boleto ou recibo</b><span>Tire uma foto e o app preenche para você</span></span></button><button data-new="gasto"><span class="ico" style="background:#DDF5EE;color:#0B6E5D"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="tx"><b>Gasto avulso</b><span>Feira, farmácia, um jantar: algo que já foi pago</span></span></button><button data-new="compra"><span class="ico" style="background:#E3ECFA;color:#1F4FA8"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="15" height="11" rx="2.5"/><path d="M7 4h12a2 2 0 0 1 2 2v9"/></svg></span><span class="tx"><b>Compra parcelada</b><span>Algo no cartão dividido em várias vezes</span></span></button><button data-new="conta"><span class="ico" style="background:#FFF1CF;color:#7A5200"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></span><span class="tx"><b>Conta fixa</b><span>Algo que vence todo mês: luz, internet, aluguel</span></span></button><button data-new="unica"><span class="ico" style="background:#FFE3DA;color:#B23A14"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="tx"><b>Conta única</b><span>Vence uma vez só: IPVA, IPTU, um boleto</span></span></button></div>
+ <div class="kind"><button data-new="sim" class="ksim"><span class="ico" style="background:#1B1D2A;color:#fff"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5M8.5 18h3.5"/></svg></span><span class="tx"><b>Calculadora de compras</b><span>Veja se uma compra cabe no orçamento</span></span></button><button data-new="simm" class="ksim"><span class="ico" style="background:#DDF5EE;color:#0B6E5D"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5M8.5 18h3.5"/></svg></span><span class="tx"><b>Simulador de metas</b><span>Veja quanto guardar por mês para chegar lá</span></span></button><button data-new="ler" class="kler"><span class="ico" style="background:#0E8A74;color:#fff"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M16 8v8"/></svg></span><span class="tx"><b>Ler boleto ou recibo</b><span>Tire uma foto e o app preenche para você</span></span></button><button data-new="gasto"><span class="ico" style="background:#DDF5EE;color:#0B6E5D"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="tx"><b>Gasto avulso</b><span>Feira, farmácia, um jantar: algo que já foi pago</span></span></button><button data-new="compra"><span class="ico" style="background:#E3ECFA;color:#1F4FA8"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="15" height="11" rx="2.5"/><path d="M7 4h12a2 2 0 0 1 2 2v9"/></svg></span><span class="tx"><b>Compra parcelada</b><span>Algo no cartão dividido em várias vezes</span></span></button><button data-new="conta"><span class="ico" style="background:#FFF1CF;color:#7A5200"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></span><span class="tx"><b>Conta fixa</b><span>Algo que vence todo mês: luz, internet, aluguel</span></span></button><button data-new="unica"><span class="ico" style="background:#FFE3DA;color:#B23A14"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="tx"><b>Conta única</b><span>Vence uma vez só: IPVA, IPTU, um boleto</span></span></button></div>
  <div class="bar2"><button class="grow" id="fc">Cancelar</button></div>
 </div></div>
 
@@ -1195,6 +1206,24 @@ header .month.mout{margin-top:0}
 .mbar{display:block;height:8px;border-radius:4px;background:#E2EAE7;overflow:hidden;margin:8px 0 4px}.mbar u{display:block;height:100%;border-radius:4px;transition:width .3s}
 .msim small{font-size:12.5px;color:var(--mut)}.msim small.bad{color:#B23A14;font-weight:600}
 .mth2{margin-top:4px}.mthp{margin:-4px 2px 10px;font-size:13px;color:var(--mut);line-height:1.4}
+
+.ptl{margin:0 2px 8px;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.ptools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.ptool{display:grid;align-content:start;gap:6px;text-align:left;border:0;border-radius:22px;padding:16px 14px;min-height:178px;transition:transform .15s;position:relative}
+.ptool:active{transform:scale(.97)}
+.ptool .ico{width:42px;height:42px;margin-bottom:6px}.ptool b{font-size:16px;line-height:1.2}.ptool small{font-size:12.5px;line-height:1.35}
+.ptool .pq{margin-top:auto;align-self:end;justify-self:start;font-size:12.5px;font-weight:800;border-radius:999px;padding:6px 10px}
+.ptool.calc{background:linear-gradient(160deg,#0F3B33,#0B2621);color:#fff}.ptool.calc small{color:#9FD9C9}.ptool.calc .ico{background:#5EE6C3;color:#06231C}.ptool.calc .pq{background:rgb(94 230 195/.16);color:#5EE6C3}
+.ptool.sim{background:linear-gradient(160deg,#DDF5EE,#C4EEDF);color:#0B2621}.ptool.sim small{color:#2F6B5C}.ptool.sim .ico{background:#0E7C68;color:#fff}.ptool.sim .pq{background:rgb(14 124 104/.12);color:#0B6E5D}
+.ptiles2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}.ptiles2 .ptile{min-height:96px}
+.smv0{color:var(--mut);font-size:14px;margin:12px 2px 0}
+.smr{margin-top:14px;border-radius:18px;padding:14px 16px;background:#F2FBF8;display:grid;gap:2px}.smr small{font-size:13px;color:var(--mut);font-weight:600}.smr b{font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--prid)}.smr span{font-size:13.5px;color:var(--mut)}
+.smr.bad{background:#FFF1EC}.smr.bad b{color:#B23A14}
+.smv1{font-size:14px;margin:10px 2px 6px;line-height:1.45}
+.smch{display:flex;gap:6px;align-items:flex-end;height:120px;margin-top:10px}.smc{flex:1;position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.smc .smb{position:absolute;bottom:18px;left:10%;right:10%;background:#C9EDE2;border-radius:6px 6px 2px 2px}.smc .smg{position:absolute;bottom:18px;left:28%;right:28%;background:#0E8A74;border-radius:4px 4px 2px 2px}.smc.over .smg{background:#FF7A59}
+.smc small{font-size:11px;color:var(--mut)}
+.smlg{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:6px}.smlg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>(()=>{try{const q=new URLSearchParams(location.search),p=q.get('pago');if(p&&/^[a-z0-9]{4,20}$/.test(p)){sessionStorage.setItem('cc-pago',location.search);history.replaceState(null,'',location.pathname+'#'+p)}}catch{}})()</script>
@@ -1510,7 +1539,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.27-1610';
+const APP_VERSION='2026.12.27-1617';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -1578,7 +1607,7 @@ $('ivencs').onclick=async()=>{const v=$('ivenc').value;if(!v){toast('Escolha a d
 $('ipay').onclick=async()=>{const it=curIt;$('isheet').hidden=true;const v=parse($('ival').value);if(v!=null&&v!==it.valor)it.valor=v;await togglePay(it)};
 $('ivals').onclick=async()=>{const v=parse($('ival').value);if(v==null){toast('Valor inválido.');return}const it=curIt;$('isheet').hidden=true;const base=(rowById(it.key)||{}).dados||{};await put(it.key,'pag',{...base,valor:v},'Valor salvo.')};
 document.addEventListener('click',ev=>{const t=ev.target.closest('[data-p]');if(t&&ed){ed[t.closest('#gquem')?'quem':'dono']=t.dataset.p;t.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t))}
- const n=ev.target.closest('[data-new]');if(n){$('fsheet').hidden=true;({sim:()=>{show('orc');showPseg('comprar');setTimeout(()=>$('simv').focus(),80)},ler:()=>gate(openScan),gasto:()=>openGasto(null),compra:()=>openBuy(null),conta:()=>openConta(null),unica:()=>openUnica(null)})[n.dataset.new]()}
+ const n=ev.target.closest('[data-new]');if(n){$('fsheet').hidden=true;({sim:()=>{show('orc');showPseg('comprar');setTimeout(()=>$('simv').focus(),80)},simm:()=>{window.__deMetas=1;show('orc');showPseg('simm');setTimeout(()=>$('smv').focus(),120)},ler:()=>gate(openScan),gasto:()=>openGasto(null),compra:()=>openBuy(null),conta:()=>openConta(null),unica:()=>openUnica(null)})[n.dataset.new]()}
  const g=ev.target.closest('[data-gasto]');if(g)openGasto(of('gasto').find(x=>x.id===g.dataset.gasto));
  const ec=ev.target.closest('[data-ec]');if(ec){$('isheet').hidden=true;}if(ec)openConta(of('conta').find(x=>x.id===ec.dataset.ec));
  const ek=ev.target.closest('[data-ek]');if(ek){$('isheet').hidden=true;}if(ek)openCard(of('cartao').find(x=>x.id===ek.dataset.ek));
@@ -1741,7 +1770,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('#cards .cc');if(
 function walletUp(){const cs=[...document.querySelectorAll('#cards .ccard')];$('cards').classList.toggle('wallet',cs.length>1);if(cs.length>1&&!document.querySelector('#cards .ccard.open')&&window.__wopen==null)$('cards').insertAdjacentHTML('beforeend','<p class="wtip">Toque num cartão para ver a fatura</p>');if(window.__wopen!=null&&cs[window.__wopen])cs[window.__wopen].classList.add('open')}
 
 /* ---------- v3: navegação ---------- */
-const ORCT={metas:'Metas',comprar:'Calculadora de compras',mes:'Renda e sobra',futuro:'Próximos meses'};
+const ORCT={simm:'Simulador de metas',metas:'Metas',comprar:'Calculadora de compras',mes:'Renda e sobra',futuro:'Próximos meses'};
 $('t-orc').onclick=()=>{show('orc');showPseg('metas')};
 $('orcback').onclick=()=>show('mes');
 {const _dd=drawDia;drawDia=(...a)=>{_dd(...a);stackUp()}}
@@ -1802,12 +1831,12 @@ const num=s=>parse(s)||0,rid=()=>Date.now().toString(36)+Math.random().toString(
 /* ---------- metas ---------- */
 const MICO=['✈️','🛟','🚗','🏠','💍','🎓','👶','🎁','💻','🐶','🏖️','💰'];
 const metas=()=>of('meta').map(m=>({...m,guardado:r2((m.aportes||[]).reduce((a,x)=>a+(+x.v||0),0))})).sort((a,b)=>(a.prazo||'9').localeCompare(b.prazo||'9'));
-const mesesAte=p=>{if(!p)return null;const [y,m]=p.split('-').map(Number),h=new Date();return Math.max(1,(y-h.getFullYear())*12+(m-1-h.getMonth())+1)};
-function porMes(mt){const f=r2(mt.alvo-mt.guardado);if(f<=0)return 0;const n=mesesAte(mt.prazo);return n?Math.ceil(f/n*100)/100:null}
+const mesesAte=(p,ini)=>{if(!p)return null;const h=ym(new Date()),de=ini&&ini>h?ini:h;return Math.max(1,diffM(de,p)+1)};
+function porMes(mt){const f=r2(mt.alvo-mt.guardado);if(f<=0)return 0;const n=mesesAte(mt.prazo,mt.inicio);return n?Math.ceil(f/n*100)/100:null}
 const sobraDe=m=>{const e=rendaTot(m);if(!e)return null;return r2(e-monthItems(m).reduce((a,x)=>a+(+x.valor||0),0))};
 const prazoTxt=p=>{if(!p)return'';const [y,m]=p.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('pt-BR',{month:'short',year:'2-digit'}).replace('. de ','/').replace(' de ','/').replace('.','')};
 function metaCard(mt){const pct=mt.alvo>0?Math.min(100,mt.guardado/mt.alvo*100):0,pm=porMes(mt),ok=mt.guardado>=mt.alvo;
- const n=mesesAte(mt.prazo),lin=ok?'Meta batida. Parabéns para vocês!':pm==null?`Faltam ${brl(mt.alvo-mt.guardado)}`:`Guardar <b>${brl(pm)}</b> por mês${n?` · ${n} ${n>1?'meses':'mês'}`:''}`;
+ const n=mesesAte(mt.prazo,mt.inicio),fut=mt.inicio&&mt.inicio>ym(new Date()),lin=ok?'Meta batida. Parabéns para vocês!':pm==null?`Faltam ${brl(mt.alvo-mt.guardado)}`:`${fut?`A partir de ${prazoTxt(mt.inicio)}, guardar`:'Guardar'} <b>${brl(pm)}</b> por mês${n?` · ${n} ${n>1?'meses':'mês'}`:''}`;
  return `<div class="mt${ok?' done':''}"><div class="mth"><span class="mti">${esc(mt.ico||'💰')}</span><span class="tx"><b>${esc(mt.nome)}</b><small>${mt.prazo?'até '+prazoTxt(mt.prazo):'sem prazo'}</small></span><button class="ib" data-medit="${esc(mt.id)}" aria-label="Editar meta ${esc(mt.nome)}">${svg('dots',18,2)}</button></div>
  <div class="mtv"><b class="num">${brl(mt.guardado)}</b><small>de ${brl(mt.alvo)}</small><span class="mtp">${Math.floor(pct)}%</span></div>
  <div class="mtbar"><i style="width:${pct.toFixed(1)}%"></i></div>
@@ -1825,19 +1854,20 @@ function openMeta(id,mod){const mt=id?metas().find(x=>x.id===id):null;
  MTED=mt;MTICO=mt?mt.ico||'💰':mod?mod[0]:'💰';$('mth').textContent=mt?'Editar meta':'Nova meta';
  $('mtnome').value=mt?mt.nome:mod?mod[1]:'';$('mtalvo').value=fin(mt?mt.alvo:mod?mod[2]():0);
  $('mtprazo').value=mt?mt.prazo||'':mod?addM(ym(new Date()),mod[3]):addM(ym(new Date()),6);$('mtprazo').min=ym(new Date());
- $('mtini').value='';$('mtiniw').hidden=!!mt;$('mtdel').hidden=!mt;$('mtdel').dataset.conf='';$('mtdel').textContent='Excluir';drawMtIco();prevMeta();$('mtsheet').hidden=false}
+ $('mtinicio').value=mt&&mt.inicio||ym(new Date());$('mtinicio').min=ym(new Date());$('mtini').value='';$('mtiniw').hidden=!!mt;$('mtdel').hidden=!mt;$('mtdel').dataset.conf='';$('mtdel').textContent='Excluir';drawMtIco();prevMeta();$('mtsheet').hidden=false}
 function drawMtIco(){$('mticos').innerHTML=MICO.map(e=>`<button type="button" class="${e===MTICO?'sel':''}" data-mico="${e}" aria-label="Ícone ${e}">${e}</button>`).join('')}
-function prevMeta(){const a=num($('mtalvo').value),g=(MTED?MTED.guardado:0)+(num($('mtini').value)||0),p=$('mtprazo').value;{const k=p?Math.max(1,diffM(ym(new Date()),p)):0;if(k){$('mtmeses').value=Math.min(60,k);$('mtmesl').textContent=k===1?'1 mês':k+' meses'}else $('mtmesl').textContent='sem prazo'}
- if(!a){$('mtprev').textContent='';return}const pm=porMes({alvo:a,guardado:g,prazo:p}),sob=sobraDe(ym(new Date()));
- $('mtprev').innerHTML=pm==null?'Sem prazo: vocês guardam quanto puderem. Escolha um prazo para ver quanto por mês.':pm===0?'Já está batida.':`<span class="mpm">Guardem <b class="num">${brl(pm)}</b> por mês</span>`+(sob!=null&&sob>0?`<i class="mbar"><u style="width:${Math.min(100,pm/sob*100).toFixed(0)}%;background:${pm>sob?'#FF7A59':pm>sob*.6?'#E0A230':'#0E8A74'}"></u></i><small class="${pm>sob?'bad':''}">${pm>sob?`Passa da sobra deste mês (${brl(sob)}). Estique o prazo.`:`Usa ${Math.round(pm/sob*100)}% da sobra deste mês (${brl(sob)}).`}</small>`:'<small>Cadastre a renda para saber se cabe na sobra.</small>')}
-$('mtmeses').addEventListener('input',()=>{const n=+$('mtmeses').value;$('mtprazo').value=addM(ym(new Date()),n);vib(3);prevMeta()});
+function prevMeta(){const a=num($('mtalvo').value),g=(MTED?MTED.guardado:0)+(num($('mtini').value)||0),p=$('mtprazo').value,ini=$('mtinicio').value||ym(new Date());{const k=p?mesesAte(p,ini):0;if(k){$('mtmeses').value=Math.min(60,k);$('mtmesl').textContent=k===1?'1 mês':k+' meses'}else $('mtmesl').textContent='sem prazo'}
+ if(!a){$('mtprev').textContent='';return}const pm=porMes({alvo:a,guardado:g,prazo:p,inicio:ini}),sob=sobraDe(ini>ym(new Date())?ini:ym(new Date()));
+ $('mtprev').innerHTML=pm==null?'Sem prazo: vocês guardam quanto puderem. Escolha um prazo para ver quanto por mês.':pm===0?'Já está batida.':`<span class="mpm">Guardem <b class="num">${brl(pm)}</b> por mês</span>`+(sob!=null&&sob>0?`<i class="mbar"><u style="width:${Math.min(100,pm/sob*100).toFixed(0)}%;background:${pm>sob?'#FF7A59':pm>sob*.6?'#E0A230':'#0E8A74'}"></u></i><small class="${pm>sob?'bad':''}">${pm>sob?`Passa da sobra prevista (${brl(sob)}). Estique o prazo.`:`Usa ${Math.round(pm/sob*100)}% da sobra prevista (${brl(sob)}).`}</small>`:'<small>Cadastre a renda para saber se cabe na sobra.</small>')}
+$('mtinicio').addEventListener('input',()=>{const i=$('mtinicio').value,p=$('mtprazo').value;if(i&&p&&p<i)$('mtprazo').value=addM(i,(+$('mtmeses').value||6)-1);prevMeta()});
+$('mtmeses').addEventListener('input',()=>{const n=+$('mtmeses').value,i=$('mtinicio').value||ym(new Date());$('mtprazo').value=addM(i>ym(new Date())?i:ym(new Date()),n-1);vib(3);prevMeta()});
 $('mticos').addEventListener('click',e=>{const b=e.target.closest('[data-mico]');if(b){MTICO=b.dataset.mico;drawMtIco()}});
 ['mtalvo','mtprazo','mtini'].forEach(i=>$(i).addEventListener('input',prevMeta));
 $('mtc').onclick=()=>{$('mtsheet').hidden=true};
 $('mts').onclick=async()=>{const nome=$('mtnome').value.trim(),alvo=num($('mtalvo').value);if(!nome||!alvo){toast('Dê um nome e um valor para a meta.');return}
  const id=MTED?MTED.id:'meta:'+rid(),base=MTED?(rowById(id)||{}).dados||{}:{criado_em:new Date().toISOString(),aportes:[]};const ini=num($('mtini').value);
  const aportes=[...(base.aportes||[])];if(!MTED&&ini>0)aportes.push({m:ym(new Date()),v:ini,em:new Date().toISOString(),por:EU,ini:1});
- $('mtsheet').hidden=true;if(await put(id,'meta',{...base,nome,alvo,prazo:$('mtprazo').value||null,ico:MTICO,aportes},MTED?'Meta salva.':'Meta criada. Bora!'))render()};
+ $('mtsheet').hidden=true;if(await put(id,'meta',{...base,nome,alvo,prazo:$('mtprazo').value||null,inicio:($('mtinicio').value&&$('mtinicio').value>ym(new Date()))?$('mtinicio').value:(base.inicio&&base.inicio>ym(new Date())?null:base.inicio||null),ico:MTICO,aportes},MTED?'Meta salva.':'Meta criada. Bora!'))render()};
 $('mtdel').onclick=async()=>{if($('mtdel').dataset.conf!=='1'){$('mtdel').dataset.conf='1';$('mtdel').textContent='Toque de novo para excluir';return}
  $('mtsheet').hidden=true;const r=await sb.from('casa').delete().eq('viagem',CODE).eq('id',MTED.id);if(r.error){toast('Não deu: '+r.error.message);return}toast('Meta excluída.');await load();render()};
 let GDM=null,GDR=false;
@@ -1939,7 +1969,7 @@ function openInteresse(){const p=PLANOS.find(x=>x.id===PWPLANO)||PLANOS[1];$('pw
 
 /* ---------- Planejar: abas e simulador ---------- */
 let PSEG=ls.get('cc-pseg')||'comprar';
-function showPseg(k){PSEG=k;ls.set('cc-pseg',k);if($('orch1')){$('orch1').textContent=ORCT[k]||'Planejar';{const mp=document.querySelector('#v-orc .mp');if(mp)mp.hidden=k==='comprar'}$('orcback').hidden=k==='metas';document.querySelector('.seg4').hidden=true;$('t-orc').setAttribute('aria-selected',String(k==='metas'&&!$('v-orc').hidden))}['comprar','mes','metas','futuro'].forEach(j=>$('ps-'+j).hidden=j!==k);document.querySelectorAll('[data-pseg]').forEach(b=>b.setAttribute('aria-selected',b.dataset.pseg===k))}
+function showPseg(k){PSEG=k;ls.set('cc-pseg',k);if($('orch1')){$('orch1').textContent=ORCT[k]||'Planejar';{const mp=document.querySelector('#v-orc .mp');if(mp)mp.hidden=k==='comprar'||k==='simm'}$('orcback').hidden=k==='metas';document.querySelector('.seg4').hidden=true;$('t-orc').setAttribute('aria-selected',String(k==='metas'&&!$('v-orc').hidden))}['comprar','mes','metas','futuro','simm'].forEach(j=>$('ps-'+j).hidden=j!==k);document.querySelectorAll('[data-pseg]').forEach(b=>b.setAttribute('aria-selected',b.dataset.pseg===k))}
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-fcopen]')){window.__fcopen=!window.__fcopen;$('fcat').classList.toggle('open',window.__fcopen||!!FM.cat);return}});
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-pseg]');if(b)showPseg(b.dataset.pseg)});
 function simMonths(){const e=$('simm'),cur=e.value,base=ym(new Date());e.innerHTML=[0,1,2,3].map(k=>{const m=addM(base,k);return `<option value="${m}">${mLabel(m).replace(' de ','/').replace(/(\d{2})(\d{2})$/,'$2')}</option>`}).join('');e.value=cur&&[...e.options].some(o=>o.value===cur)?cur:base}
@@ -2604,6 +2634,25 @@ async function mudarVenc(x,dia,todo){const m=ym(x.due),v=`${m}-${String(dia).pad
 /* valores em reais: digita só números, o app põe pontos e vírgula */
 document.addEventListener('input',e=>{const t=e.target;if(!t||!t.matches||!t.matches('input[inputmode=decimal]'))return;const d=t.value.replace(/\D/g,'').replace(/^0+/,'').slice(0,11);t.value=d?'R$ '+fmtBR(parseInt(d,10)/100):'';requestAnimationFrame(()=>{try{const n=t.value.length;t.setSelectionRange(n,n)}catch{}})},true);
 document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.matches&&t.matches('input[inputmode=decimal]')){if(!t.placeholder||/^0,00$/.test(t.placeholder))t.placeholder='R$ 0,00';const v=parse(t.value);if(t.value&&!/^R\$ /.test(t.value)&&v)t.value=fin(v)}});
+
+/* ---------- simulador de metas (ferramenta) ---------- */
+function drawSimm(){const a=num($('smv').value),g=num($('smg').value),hm=ym(new Date()),ini=$('smi').value&&$('smi').value>hm?$('smi').value:hm,n=+$('smn').value,fim=addM(ini,n-1);
+ $('sml').textContent=(n===1?'1 mês':n+' meses')+' · até '+prazoTxt(fim);
+ if(!a){$('smres').innerHTML='<p class="smv0">Coloque quanto querem juntar para ver o resultado.</p>';return}
+ const falta=Math.max(0,r2(a-g)),pm=falta?Math.ceil(falta/n*100)/100:0;
+ const ms=Array.from({length:Math.min(n,12)},(_,k)=>addM(ini,k)),sobs=ms.map(m=>sobraDe(m)),temR=sobs.some(v=>v!=null),pior=temR?Math.min(...sobs.filter(v=>v!=null)):null;
+ const outras=r2(metas().reduce((t,m)=>t+(porMes(m)||0),0));
+ const ok=pior==null?null:pm+outras<=pior;
+ $('smres').innerHTML=`<div class="smr ${ok==null?'':ok?'ok':'bad'}"><small>Guardem por mês</small><b class="num">${brl(pm)}</b><span>${falta?`de ${prazoTxt(ini)} a ${prazoTxt(fim)}, para chegar a ${brl(a)}`:'Vocês já têm o valor todo.'}</span></div>
+ ${temR?`<p class="smv1">${ok?`Cabe. No mês mais apertado sobram ${brl(pior-pm-outras)} depois desta meta${outras?' e das outras':''}.`:`Aperta: no mês mais apertado a sobra é ${brl(pior)}${outras?` e as metas atuais já pedem ${brl(outras)}`:''}. Estique o prazo ou comece depois.`}</p>
+ <div class="smch">${ms.map((m,k)=>{const sb=sobs[k],mx=Math.max(1,...sobs.map(v=>v||0),pm+outras);return `<div class="smc${sb!=null&&pm+outras>sb?' over':''}"><i class="smb" style="height:calc((100% - 20px)*${(sb!=null?Math.max(4,sb/mx*100):4)/100})"></i><i class="smg" style="height:calc((100% - 20px)*${Math.max(4,(pm+outras)/mx*100)/100})"></i><small>${mLabel(m).slice(0,3).toLowerCase()}</small></div>`}).join('')}</div>
+ <div class="smlg"><span><i style="background:#C9EDE2"></i>sobra do mês</span><span><i style="background:#0E8A74"></i>metas${outras?' (esta + as atuais)':''}</span></div>`:'<p class="smv1">Cadastre a renda em Renda e sobra para saber se cabe.</p>'}
+ <button class="pri wide" id="smcriar" style="margin-top:12px">Criar esta meta</button>`}
+['smv','smg','smi','smn'].forEach(i=>$(i).addEventListener('input',()=>{if(i==='smn')vib(3);drawSimm()}));
+document.addEventListener('click',e=>{if(e.target.id!=='smcriar')return;const a=num($('smv').value),hm=ym(new Date()),ini=$('smi').value&&$('smi').value>hm?$('smi').value:hm,n=+$('smn').value;
+ openMeta(null);if($('mtsheet').hidden)return;$('mtalvo').value=fin(a);$('mtinicio').value=ini;$('mtprazo').value=addM(ini,n-1);$('mtini').value=fin(num($('smg').value));prevMeta();setTimeout(()=>$('mtnome').focus(),80)});
+{const o=showPseg;window.__simmInit=()=>{if(!$('smi').value){$('smi').value=ym(new Date());$('smi').min=ym(new Date())}drawSimm()}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-ptile="simm"],[data-new="simm"]'))setTimeout(()=>window.__simmInit(),30)});
 /* ---------- toque com resposta: ondinha no Android ---------- */
 if(OS==='android')document.addEventListener('pointerdown',e=>{const t=e.target.closest('.li,.row,.ctile,.kgr,.mvc,.cxb button,.soft,.soft2,.pri,.grow,.ptile,.bnav button');if(!t)return;const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;if(getComputedStyle(t).position==='static')t.style.position='relative';t.style.overflow='hidden';t.appendChild(s);setTimeout(()=>s.remove(),600)},{passive:true});
 
