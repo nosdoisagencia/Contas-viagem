@@ -19,10 +19,16 @@ const PLANOS: Record<string, { nome: string; centavos: number }> = {
   essencial: { nome: "Essencial", centavos: 990 },
   premium: { nome: "Premium", centavos: 1590 },
   familia: { nome: "Família", centavos: 2990 },
+  // anual: 12 meses pelo preço de 10
+  essencial_anual: { nome: "Essencial anual", centavos: 9900 },
+  premium_anual: { nome: "Premium anual", centavos: 15900 },
+  familia_anual: { nome: "Família anual", centavos: 29900 },
 };
+const base = (id: string) => id.replace(/_anual$/, "");
+const diasDe = (id: string) => (id.endsWith("_anual") ? 365 : 30);
 const DIAS = 30;
 // Oferta de boas-vindas: o 1º mês do Premium sai por metade do preço na primeira assinatura (Premium R$ 7,95, Essencial R$ 4,95) da casa. Depois, preço normal.
-const PROMO: Record<string, number> = { premium: 795, essencial: 495 }; // metade do preço no 1º mês
+const PROMO: Record<string, number> = { premium: 795, essencial: 495, premium_anual: 12900, essencial_anual: 7900, familia_anual: 24900 }; // 1ª assinatura: metade no 1º mês ou desconto extra no anual
 try { webpush.setVapidDetails("mailto:contato@contasdacasa.app", Deno.env.get("VAPID_PUBLIC")!, Deno.env.get("VAPID_PRIVATE")!); } catch { /* sem push */ }
 
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-cron" };
@@ -58,7 +64,7 @@ async function criar(viagem: string, plano: string) {
     method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       handle: HANDLE, order_nsu,
-      items: [{ quantity: 1, price: centavos, description: promo ? `jirau · ${p.nome} · 1º mês (oferta de boas-vindas)` : `jirau · ${p.nome} (${DIAS} dias)` }],
+      items: [{ quantity: 1, price: centavos, description: promo ? (plano.endsWith("_anual") ? `jirau · ${p.nome} · 1ª assinatura com desconto` : `jirau · ${p.nome} · 1º mês pela metade`) : `jirau · ${p.nome} (${diasDe(plano)} dias)` }],
       redirect_url: APP + "?pago=" + viagem,
       webhook_url: RPC_AVISO,
     }),
@@ -80,16 +86,17 @@ async function confirmar(b: any) {
   const c: any = await r.json().catch(() => ({}));
   const pago = Number(c.paid_amount ?? c.amount ?? 0);
   if (!c.success || !c.paid || pago < pg.valor) { console.log("payment_check", JSON.stringify(c).slice(0, 300)); return json({ ok: false, pendente: true }); }
-  // libera o plano: soma 30 dias a partir de hoje ou do fim do período atual, o que vier depois
+  // libera o plano: soma 30 dias (365 no anual) a partir de hoje ou do fim do período atual, o que vier depois
   const { data: row } = await sb.from("casa").select("dados").eq("viagem", pg.viagem).eq("id", "cfg").maybeSingle();
   const cfg = (row?.dados || {}) as Record<string, any>;
   const hoje = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
-  const base = cfg.plano === pg.plano && cfg.plano_ate && cfg.plano_ate > hoje ? cfg.plano_ate : hoje;
-  const ate = new Date(Date.parse(base + "T12:00:00Z") + DIAS * 864e5).toISOString().slice(0, 10);
+  const plano0 = base(pg.plano);
+  const base0 = cfg.plano === plano0 && cfg.plano_ate && cfg.plano_ate > hoje ? cfg.plano_ate : hoje;
+  const ate = new Date(Date.parse(base0 + "T12:00:00Z") + diasDe(pg.plano) * 864e5).toISOString().slice(0, 10);
   const { data: marcou } = await sb.from("casa_pagamentos").update({ status: "pago", transaction_nsu, slug, recibo: b.recibo || b.receipt_url || null, metodo: c.capture_method || b.metodo || null, pago_em: new Date().toISOString(), ate })
     .eq("order_nsu", order_nsu).neq("status", "pago").select("order_nsu");
   if (!marcou || !marcou.length) return json({ ok: true, ja: true });
-  await sb.from("casa").update({ dados: { ...cfg, plano: pg.plano, plano_ate: ate, assinado_em: cfg.assinado_em || new Date().toISOString(), renovar: true, promo_ate: pg.valor < (PLANOS[pg.plano]?.centavos || 0) ? ate : (cfg.promo_ate && cfg.promo_ate >= hoje ? cfg.promo_ate : null) }, atualizado_em: new Date().toISOString() }).eq("viagem", pg.viagem).eq("id", "cfg");
+  await sb.from("casa").update({ dados: { ...cfg, plano: plano0, ciclo: pg.plano.endsWith("_anual") ? "anual" : "mensal", plano_ate: ate, assinado_em: cfg.assinado_em || new Date().toISOString(), renovar: true, promo_ate: pg.valor < (PLANOS[pg.plano]?.centavos || 0) ? ate : (cfg.promo_ate && cfg.promo_ate >= hoje ? cfg.promo_ate : null) }, atualizado_em: new Date().toISOString() }).eq("viagem", pg.viagem).eq("id", "cfg");
   const nome = PLANOS[pg.plano]?.nome || pg.plano;
   await push(pg.viagem, { title: `${nome} liberado ✨`, body: `Pagamento confirmado. Aproveitem tudo até ${dataBR(ate)}.` });
   if (ADMIN && ADMIN !== pg.viagem) await push(ADMIN, { title: "Nova assinatura 💰", body: `${nome} · ${brl(pg.valor)}${c.capture_method ? " no " + (c.capture_method === "pix" ? "Pix" : "cartão") : ""}` });
