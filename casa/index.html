@@ -522,6 +522,10 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <p class="dvex" id="dvex"></p>
  <div class="bar2"><button id="dvc">Cancelar</button><button class="pri grow" id="dvs">Salvar</button></div>
 </div></div>
+<div class="sheet" id="pmsheet" hidden><div class="pan pmp" role="dialog" aria-modal="true" aria-labelledby="pmt">
+ <div class="pmico"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div><h3 id="pmt"></h3><div id="pms" class="pms"></div>
+ <button class="pri wide" id="pmgo">Ativar avisos</button><button class="grow akno" id="pmno">Lembrar depois</button><button class="pmoff" id="pmoff">Não quero avisos</button>
+</div></div>
 <div class="sheet" id="aksheet" hidden><div class="pan akp" role="dialog" aria-modal="true" aria-labelledby="akt">
  <div class="akico">🙌</div><h3 id="akt"></h3><p id="aks" class="aks"></p>
  <button class="pri wide" id="akgo">Conta pra alguém</button><button class="grow akno" id="akno">Agora não</button>
@@ -1248,6 +1252,11 @@ header .month.mout{margin-top:0}
 .indlk{font-size:12.5px;color:var(--mut);margin:6px 4px 12px}
 .indwa{display:flex;align-items:center;justify-content:center;gap:8px;background:#25D366!important;color:#06311A!important;margin-bottom:4px}
 .akp{text-align:center;padding-bottom:22px}.akico{font-size:46px;margin:4px 0 2px;animation:pop .5s ease-out both}.akp h3{font-size:24px}.aks{color:var(--mut);font-size:15px;line-height:1.45;margin:6px 6px 18px}.akno{width:100%;margin-top:8px;border:0;background:none;color:var(--mut);font-weight:700;min-height:44px}
+.alert.pushal{background:linear-gradient(150deg,#0F3B33,#0B2621)!important;color:#fff;cursor:pointer}.alert.pushal .at span{color:#9FD9C9}.alert.pushal .ai{background:#5EE6C3!important;color:#06231C!important;animation:ring 2.4s ease-in-out infinite}.alert.pushal .lnk{color:#5EE6C3}
+@keyframes ring{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(14deg)}88%{transform:rotate(-12deg)}92%{transform:rotate(8deg)}96%{transform:rotate(-4deg)}}
+.pmp{text-align:center;padding-bottom:22px}.pmoff{border:0;background:none;color:#9AA0B0;font-size:13px;font-weight:600;min-height:36px;margin-top:2px;text-decoration:underline;text-underline-offset:3px}.pmico{width:72px;height:72px;border-radius:24px;background:#DDF5EE;color:#0B6E5D;display:flex;align-items:center;justify-content:center;margin:6px auto 10px;animation:ring 2.4s ease-in-out infinite}
+.pms{text-align:left;font-size:15px;line-height:1.5;margin:8px 4px 18px;color:var(--ink)}.pmul,.pmol{margin:8px 0 10px;padding-left:4px;list-style:none;display:grid;gap:8px}.pmol{padding-left:22px;list-style:decimal}.pmul li{background:#F6F7FA;border-radius:14px;padding:10px 12px}
+@media (prefers-reduced-motion:reduce){.alert.pushal .ai,.pmico{animation:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>(()=>{try{const q=new URLSearchParams(location.search),p=q.get('pago');if(p&&/^[a-z0-9]{4,20}$/.test(p)){sessionStorage.setItem('cc-pago',location.search);history.replaceState(null,'',location.pathname+'#'+p)}}catch{}})()</script>
@@ -1384,7 +1393,7 @@ function render(){
  const gs=of('gasto').filter(g=>g.data.slice(0,7)===M&&!g.cartao&&(!FM.cat||g.cat===FM.cat)&&(!FM.dono||g.quem===FM.dono||g.quem==='A')).sort((a,b)=>b.data.localeCompare(a.data));
  $('gbox').hidden=!gs.length&&!!act;
  $('glist').innerHTML=gs.length?gs.map(g=>`<div class="row" data-gasto="${esc(g.id)}" style="cursor:pointer">${ic(g.cat)}<span class="t"><b>${esc(g.desc)}</b><span>${fdia(new Date(g.data+'T12:00'))} · ${esc(g.cat)} · ${g.cartao?'cartão '+esc((of('cartao').find(k=>k.id===g.cartao)||{}).nome||''):'à vista / Pix'}</span></span><b class="num">${brl(g.valor)}</b></div>`).join(''):'<p class="empty">Nenhum gasto avulso. Toque no + para lançar.</p>';
- renderCards();renderOrc();renderRenda();renderSug();drawPlano();renderSim();renderAvulsas();renderMetas();renderCatGrid();renderGanha();if(!window.__vp&&loaded&&!DEMO()){window.__vp=1;setTimeout(voltaPagamento,400)}drawStreak();drawSlides();stackUp();walletUp();setTimeout(checarConq,300);{const ok=conqOk().length;$('cqtxt').textContent=`${ok} de ${CONQ.length} conquistas`+(sequencia()?` · 🔥 ${sequencia()} em dia`:'')}if(window.__animM!==M){window.__animM=M;$('mlist').classList.remove('anim');void $('mlist').offsetWidth;$('mlist').classList.add('anim')}{const fm=mesParaFechar()||ym(new Date()),f=fechDe(fm);$('fchb').dataset.fech=fm;$('fchb').innerHTML=`<span>📒</span><span class="tx"><b>${f?'Ver o balanço de ':'Fazer o balanço de '}${mLabel(fm).split(' ')[0].toLowerCase()}</b><small>${f?'Resumo do mês e quanto vocês guardaram':'Como foi o mês e guardar a sobra nas metas'}</small></span>${svg('right',18,2)}`}showPseg(PSEG);renderContas();renderFixas();{const d=divInfo(),t=rendaTot(M),[a,b]=P,pa=d.m==='renda'&&t?Math.round(rendaDe(a.id,M)/t*100):d.m==='custom'?d.pct:50;$('divtxt').textContent=(d.m==='meio'?'Meio a meio':d.m==='renda'?'Pela renda':'Do nosso jeito')+`: ${a.nome.split(' ')[0]} ${pa}%, ${b.nome.split(' ')[0]} ${100-pa}%`}showSeg(SEG);drawAcct();updInstall();if(!window.__push){window.__push=1;drawPush()}if(!window.__dia){window.__dia=1;drawDia();setTimeout(mostrarNovidades,1500);if(!ls.get('cc-tour'))setTimeout(openTour,500);else if(!ls.get('cc-fb-ask')&&+(ls.get('cc-visits')||0)>=6)setTimeout(()=>{if(document.querySelectorAll('.sheet:not([hidden])').length===0)openFb()},4000)}$('diapref').value=ls.get('cc-dia')||'tudo';
+ renderCards();renderOrc();renderRenda();renderSug();drawPlano();renderSim();renderAvulsas();renderMetas();renderCatGrid();renderGanha();pushBanner();if(!window.__vp&&loaded&&!DEMO()){window.__vp=1;setTimeout(voltaPagamento,400)}drawStreak();drawSlides();stackUp();walletUp();setTimeout(checarConq,300);{const ok=conqOk().length;$('cqtxt').textContent=`${ok} de ${CONQ.length} conquistas`+(sequencia()?` · 🔥 ${sequencia()} em dia`:'')}if(window.__animM!==M){window.__animM=M;$('mlist').classList.remove('anim');void $('mlist').offsetWidth;$('mlist').classList.add('anim')}{const fm=mesParaFechar()||ym(new Date()),f=fechDe(fm);$('fchb').dataset.fech=fm;$('fchb').innerHTML=`<span>📒</span><span class="tx"><b>${f?'Ver o balanço de ':'Fazer o balanço de '}${mLabel(fm).split(' ')[0].toLowerCase()}</b><small>${f?'Resumo do mês e quanto vocês guardaram':'Como foi o mês e guardar a sobra nas metas'}</small></span>${svg('right',18,2)}`}showPseg(PSEG);renderContas();renderFixas();{const d=divInfo(),t=rendaTot(M),[a,b]=P,pa=d.m==='renda'&&t?Math.round(rendaDe(a.id,M)/t*100):d.m==='custom'?d.pct:50;$('divtxt').textContent=(d.m==='meio'?'Meio a meio':d.m==='renda'?'Pela renda':'Do nosso jeito')+`: ${a.nome.split(' ')[0]} ${pa}%, ${b.nome.split(' ')[0]} ${100-pa}%`}showSeg(SEG);drawAcct();updInstall();if(!window.__push){window.__push=1;drawPush()}if(!window.__dia){window.__dia=1;drawDia();setTimeout(mostrarNovidades,1500);if(!ls.get('cc-tour'))setTimeout(openTour,500);else if(!ls.get('cc-fb-ask')&&+(ls.get('cc-visits')||0)>=6)setTimeout(()=>{if(document.querySelectorAll('.sheet:not([hidden])').length===0)openFb()},4000)}$('diapref').value=ls.get('cc-dia')||'tudo';
 }
 const CCOL=[['#820ad1','#4b0a82'],['#ec7000','#a84b00'],['#1f4fa8','#0b2558'],['#0f766e','#134e4a'],['#334155','#0f172a'],['#be123c','#7f1d1d'],['#a16207','#713f12']];
 const cDefault=k=>/nubank|nu\b/i.test(k.nome)?0:/azul/i.test(k.nome)?2:/ita[uú]/i.test(k.nome)?1:/brenno/i.test(k.nome)?4:3;
@@ -1563,7 +1572,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.27-1626';
+const APP_VERSION='2026.12.27-1629';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -2045,7 +2054,7 @@ async function drawPush(){const e=$('pushc');if(!e)return;const sub=pushOk()?awa
  e.innerHTML=`<div class="li" style="cursor:default;flex-wrap:wrap"><span class="ico" style="background:${sub?'#0E8A74':'#FFE3DA'};color:${sub?'#fff':'#B23A14'}">${svg('bell',20)}</span><span class="tx"><b>${t}</b><small>${s}</small></span><span style="display:flex;gap:4px">${btn}</span></div>`;
  if($('pushon'))$('pushon').onclick=pushOn;if($('pushoff'))$('pushoff').onclick=pushOff;if($('pushinst'))$('pushinst').onclick=()=>{$('instsheet').hidden=false};
  if($('pushtest'))$('pushtest').onclick=async()=>{const r=await sb.rpc('casa_avisar',{corpo:{modo:'teste',viagem:CODE}});toast(r.error?'Não deu para enviar: o servidor de avisos ainda não foi configurado.':'Enviado! A notificação deve chegar em alguns segundos.')}}
-async function pushOn(){try{const p=await Notification.requestPermission();if(p!=='granted'){toast('Sem permissão, as notificações não chegam.');drawPush();return}
+async function pushOn(){try{localStorage.removeItem('jr-pm-off')}catch{}try{const p=await Notification.requestPermission();if(p!=='granted'){toast('Sem permissão, as notificações não chegam.');drawPush();return}
  const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});
  const r=await sb.from('casa_push').upsert({endpoint:sub.endpoint,viagem:CODE,pessoa:EU,sub:sub.toJSON(),criado_em:new Date().toISOString()});
  toast(r.error?'Ativou no celular, mas não salvou no servidor: '+r.error.message:'Notificações ligadas!');}catch(e){toast('Não deu para ativar: '+e.message)}drawPush()}
@@ -2713,6 +2722,31 @@ function pedirInd(motivo){if(CODE==='demo'||!loaded)return;try{const t=+localSto
  $('aksheet').hidden=false;vib([10,30,10])}
 {const _cel=celebrar;celebrar=function(t){_cel(t);if(/quitado|meta batida/.test(t))setTimeout(()=>pedirInd(t),3000)}}
 document.addEventListener('click',e=>{if(e.target.id==='akgo'){$('aksheet').hidden=true;abrirInd(0)}else if(e.target.id==='akno')$('aksheet').hidden=true});
+
+/* ---------- lembrete de ativar as notificações (até ativar) ---------- */
+let PUSHST='?';// 'on' | 'off' | 'ios' (iPhone sem instalar) | 'blocked' | 'na'
+async function checarPush(){if(CODE==='demo'||!CODE){PUSHST='na';return PUSHST}
+ if(!pushOk())PUSHST=isIOS&&!standalone()?'ios':'na';else if(Notification.permission==='denied')PUSHST='blocked';else PUSHST=(await pushSub())?'on':'off';return PUSHST}
+const semAvisos=()=>{try{return localStorage.getItem('jr-pm-off')==='1'}catch{return false}};
+function pushBanner(){const al=$('alerts');if(!al||!['off','ios','blocked'].includes(PUSHST)||semAvisos())return;
+ const t={off:['Ative os avisos no celular','Sem isso, ninguém te lembra quando uma conta estiver para vencer.','Ativar'],ios:['Receba os avisos no iPhone','Instale o app na tela de início e ative as notificações.','Como fazer'],blocked:['Os avisos estão bloqueados','Libere as notificações nos ajustes do celular para não perder vencimentos.','Ver como']}[PUSHST];
+ al.insertAdjacentHTML('afterbegin',`<div class="alert pushal" data-pushask="1" role="button" tabindex="0"><span class="ai">${BELLI}</span><span class="at"><b>${t[0]}</b><span>${t[1]}</span></span><button class="lnk" data-pushask="1">${t[2]}</button></div>`)}
+const BELLI=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>`;
+function abrirPushAsk(){const par=(P.find(p=>p.id!==EU)||{}).nome;
+ if(PUSHST==='ios'){$('pmt').textContent='Avisos no iPhone';$('pms').innerHTML='No iPhone, as notificações só chegam com o jirau instalado na tela de início. São 3 toques:<ol class="pmol"><li>Toque em <b>Compartilhar</b> no Safari</li><li>Escolha <b>Adicionar à Tela de Início</b></li><li>Abra o jirau pelo ícone e ative aqui</li></ol>';$('pmgo').textContent='Entendi';$('pmgo').dataset.k='ios'}
+ else if(PUSHST==='blocked'){$('pmt').textContent='Os avisos estão bloqueados';$('pms').innerHTML=isIOS?'Abra <b>Ajustes → Notificações → jirau</b> e ligue <b>Permitir Notificações</b>. Depois volte aqui.':'Toque no cadeado ou nos três pontinhos ao lado do endereço, entre em <b>Permissões → Notificações</b> e escolha <b>Permitir</b>. No app instalado: segure o ícone do jirau → <b>Informações do app → Notificações</b>.';$('pmgo').textContent='Já liberei';$('pmgo').dataset.k='blocked'}
+ else{$('pmt').textContent='Quer que a gente te lembre?';$('pms').innerHTML=`<ul class="pmul"><li>⏰ Antes de cada conta vencer</li><li>🔴 Quando alguma conta atrasar</li><li>✅ Quando ${esc(par?par.split(' ')[0]:'a outra pessoa')} marcar algo como pago</li></ul><small class="mut">Na próxima tela o celular pede a permissão. Toque em <b>Permitir</b>.</small>`;$('pmgo').textContent='Ativar avisos';$('pmgo').dataset.k='off'}
+ $('pmsheet').hidden=false;vib(8)}
+document.addEventListener('click',async e=>{if(e.target.closest('[data-pushask]')){e.stopPropagation();abrirPushAsk();return}
+ if(e.target.id==='pmgo'){const k=e.target.dataset.k;$('pmsheet').hidden=true;if(k==='off'){await pushOn();await checarPush();render();if(PUSHST==='on')celebrar('🔔 Avisos ligados!')}else if(k==='blocked'){await checarPush();render();toast(PUSHST==='blocked'?'Ainda está bloqueado. Confira nos ajustes.':'Pronto! Agora é só ativar.')}return}
+ if(e.target.id==='pmoff'){$('pmsheet').hidden=true;try{localStorage.setItem('jr-pm-off','1')}catch{}render();toast('Tudo bem, não vamos mais perguntar. Dá para ativar quando quiser em Casa → Notificações.');return}
+ if(e.target.id==='pmno'){$('pmsheet').hidden=true;try{localStorage.setItem('jr-pm-x',String(Date.now()))}catch{}}});
+// pergunta também na hora certa: depois de marcar uma conta como paga ou cadastrar a primeira
+function talvezPedirPush(){if(PUSHST!=='off'||semAvisos())return;try{if(Date.now()-(+localStorage.getItem('jr-pm-x')||0)<2*864e5)return;localStorage.setItem('jr-pm-x',String(Date.now()))}catch{}setTimeout(abrirPushAsk,1400)}
+{const _tp=togglePay;togglePay=async function(it){const r=await _tp(it);talvezPedirPush();return r}}
+// ao abrir: confere e, se ainda não ativou, pergunta (no máximo a cada 2 dias)
+setTimeout(async()=>{await checarPush();if(loaded)render();if(PUSHST==='off')setTimeout(talvezPedirPush,2500)},2500);
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&loaded){const a=PUSHST;await checarPush();if(a!==PUSHST)render()}});
 /* ---------- toque com resposta: ondinha no Android ---------- */
 if(OS==='android')document.addEventListener('pointerdown',e=>{const t=e.target.closest('.li,.row,.ctile,.kgr,.mvc,.cxb button,.soft,.soft2,.pri,.grow,.ptile,.bnav button');if(!t)return;const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;if(getComputedStyle(t).position==='static')t.style.position='relative';t.style.overflow='hidden';t.appendChild(s);setTimeout(()=>s.remove(),600)},{passive:true});
 
