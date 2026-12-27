@@ -179,6 +179,7 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
 <header><div class="hin">
  <div class="hrow"><button class="hello" id="chwho" aria-label="Trocar quem sou eu"><span class="duo" id="duo"></span><span><small id="greet">Olá,</small><b id="mename"></b></span></button><span class="hbtns"><button class="bell" id="privb" aria-label="Esconder valores"></button><button class="bell" id="sugb" aria-label="Sugestões"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><i id="sugn" hidden></i></button><button class="bell" id="bell" aria-label="Avisos"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i id="belln" hidden></i></button></span></div>
  <button class="hsearch" id="busb" aria-label="Pesquisar uma conta"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Pesquise uma conta, cartão ou meta</span></button>
+ <div class="visao" id="visao" role="tablist" aria-label="De quem são as contas"></div>
  <div class="month mout"><button id="mprev" aria-label="Mês anterior"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><b id="mlabel"></b><button id="mnext" aria-label="Próximo mês"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
  <div class="sum">
   <div class="htabs" id="htabs" role="tablist" aria-label="Resumo"><button role="tab" aria-selected="true" data-hp="0">Falta pagar</button><button role="tab" aria-selected="false" data-hp="1">Sobra</button><button role="tab" aria-selected="false" data-hp="2">Próximos meses</button></div>
@@ -1257,6 +1258,12 @@ header .month.mout{margin-top:0}
 .pmp{text-align:center;padding-bottom:22px}.pmoff{border:0;background:none;color:#9AA0B0;font-size:13px;font-weight:600;min-height:36px;margin-top:2px;text-decoration:underline;text-underline-offset:3px}.pmico{width:72px;height:72px;border-radius:24px;background:#DDF5EE;color:#0B6E5D;display:flex;align-items:center;justify-content:center;margin:6px auto 10px;animation:ring 2.4s ease-in-out infinite}
 .pms{text-align:left;font-size:15px;line-height:1.5;margin:8px 4px 18px;color:var(--ink)}.pmul,.pmol{margin:8px 0 10px;padding-left:4px;list-style:none;display:grid;gap:8px}.pmol{padding-left:22px;list-style:decimal}.pmul li{background:#F6F7FA;border-radius:14px;padding:10px 12px}
 @media (prefers-reduced-motion:reduce){.alert.pushal .ai,.pmico{animation:none}}
+
+.visao{display:flex;gap:4px;background:rgb(27 29 42/.055);border-radius:16px;padding:4px;margin-bottom:12px}
+.visao button{flex:1;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:none;border-radius:12px;min-height:38px;font-size:14px;font-weight:700;color:var(--mut);transition:background .2s,color .2s}
+.visao button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgb(27 29 42/.12)}
+.visao .av.xs{width:22px;height:22px}.visao .vall{display:inline-flex}.visao .vall .av+.av{margin-left:-8px}
+[data-os=android] .visao{border-radius:28px}[data-os=android] .visao button{border-radius:24px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>(()=>{try{const q=new URLSearchParams(location.search),p=q.get('pago');if(p&&/^[a-z0-9]{4,20}$/.test(p)){sessionStorage.setItem('cc-pago',location.search);history.replaceState(null,'',location.pathname+'#'+p)}}catch{}})()</script>
@@ -1352,8 +1359,9 @@ function render(){
  document.querySelectorAll('.mpl').forEach(e=>e.textContent=mLabel(M));$('mlabel').textContent=mLabel(M);
  $('pduo').innerHTML=P.map(p=>av(p.id)).join('');$('pnames').textContent=P.map(p=>p.nome).join(' e ');$('pcode').textContent=CODE;
 
- const its=monthItems(M),tot=its.reduce((a,x)=>a+(+x.valor||0),0),paid=its.filter(x=>x.pago).reduce((a,x)=>a+(+x.valor||0),0);
- $('ktot').textContent=brl(tot);$('kpaid').textContent=brl(paid);countTo($('kopen'),tot-paid);const pc=tot?paid/tot:0;$('ringv').setAttribute('stroke-dashoffset',String(302*(1-pc)));$('ringv').style.opacity=pc>0.005?1:0;$('ringt').textContent=Math.round(pc*100)+'%';{const e=rendaTot(M),so=r2(e-tot);$('ksob').hidden=!e;$('ksob').innerHTML=e?`Sobra do mês: <b class="num">${brl(so)}</b>`:''}
+ if(FM.dono&&!P.some(p=>p.id===FM.dono))FM.dono='';try{localStorage.setItem('jr-visao',FM.dono)}catch{}
+ const its=monthItems(M),vv=x=>FM.dono?r2(amtOf(x,FM.dono)):(+x.valor||0),tot=r2(its.reduce((a,x)=>a+vv(x),0)),paid=r2(its.filter(x=>x.pago).reduce((a,x)=>a+vv(x),0));drawVisao();
+ $('ktot').textContent=brl(tot);$('kpaid').textContent=brl(paid);countTo($('kopen'),tot-paid);const pc=tot?paid/tot:0;$('ringv').setAttribute('stroke-dashoffset',String(302*(1-pc)));$('ringv').style.opacity=pc>0.005?1:0;$('ringt').textContent=Math.round(pc*100)+'%';{const e=FM.dono?rendaDe(FM.dono,M):rendaTot(M),so=r2(e-tot);$('ksob').hidden=!e;$('ksob').innerHTML=e?`${FM.dono?(FM.dono===EU?'Sua sobra':'Sobra de '+esc(nm(FM.dono).split(' ')[0])):'Sobra do mês'}: <b class="num">${brl(so)}</b>`:''}
  // alertas (sempre olhando para hoje, não para o mês aberto)
  const pm=addM(ym(new Date()),-1),cur=monthItems(ym(new Date())).concat(monthItems(pm).map(x=>({...x,nome:x.nome+' ('+mLabel(pm).split(' ')[0].slice(0,3).toLowerCase()+')'})));
  const late=cur.filter(x=>statusOf(x)[0]==='late'),soon=cur.filter(x=>statusOf(x)[0]==='soon');
@@ -1572,7 +1580,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.27-1629';
+const APP_VERSION='2026.12.27-1632';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -1757,7 +1765,7 @@ function renovCard(){if(DEMO())return'';const c=(rowById('cfg')||{}).dados||{};i
 document.addEventListener('click',e=>{const b=e.target.closest('[data-renovar]');if(b){PWPLANO=b.dataset.renovar;openInteresse()}});
 
 /* ---------- v3: faixa de dias ---------- */
-function drawStrip(its){const el=$('dstrip');if(!el)return;const [y,mo]=M.split('-').map(Number),n=new Date(y,mo,0).getDate(),hj=new Date(),cm=M===ym(hj),WD=['dom','seg','ter','qua','qui','sex','sáb'];
+function drawStrip(its){const el=$('dstrip');if(!el)return;if(FM.dono)its=its.filter(x=>amtOf(x,FM.dono)>0);const [y,mo]=M.split('-').map(Number),n=new Date(y,mo,0).getDate(),hj=new Date(),cm=M===ym(hj),WD=['dom','seg','ter','qua','qui','sex','sáb'];
  let h='';for(let d=1;d<=n;d++){const xs=its.filter(x=>x.due.getDate()===d&&ym(x.due)===M),dt=new Date(y,mo-1,d);
   const st=!xs.length?'':xs.some(x=>!x.pago&&statusOf(x)[0]==='late')?'late':xs.every(x=>x.pago)?'ok':'due';
   const td=cm&&d===hj.getDate();h+=`<button class="dd${td?' today':''}${DSEL===d?' sel':''}${xs.length?' has':' none'}" data-day="${d}" aria-label="Dia ${d}${xs.length?`, ${xs.length} conta${xs.length>1?'s':''}`:''}"><small>${td?'hoje':WD[dt.getDay()]}</small><b>${d}</b><i class="${st}">${xs.length>1?`<u></u><u></u>`:''}</i></button>`}
@@ -2615,7 +2623,7 @@ document.addEventListener('click',ev=>{const r=ev.target.closest('[data-bsi]');i
 /* ===================== jirau · calendário completo com arrastar ===================== */
 let CALM=null;
 function abrirCal(){CALM=M;drawCal();$('calsheet').hidden=false;vib(8)}
-function drawCal(){const m=CALM,[y,mo]=m.split('-').map(Number),n=new Date(y,mo,0).getDate(),ini=new Date(y,mo-1,1).getDay(),its=monthItems(m),hj=ymd(new Date());
+function drawCal(){const m=CALM,[y,mo]=m.split('-').map(Number),n=new Date(y,mo,0).getDate(),ini=new Date(y,mo-1,1).getDay(),its=monthItems(m).filter(x=>!FM.dono||amtOf(x,FM.dono)>0),hj=ymd(new Date());
  window.__calIts=its;
  $('calmes').textContent=mLabel(m);
  const tot=its.reduce((a,x)=>a+(+x.valor||0),0),ab=its.filter(x=>!x.pago).reduce((a,x)=>a+(+x.valor||0),0);
@@ -2747,6 +2755,13 @@ function talvezPedirPush(){if(PUSHST!=='off'||semAvisos())return;try{if(Date.now
 // ao abrir: confere e, se ainda não ativou, pergunta (no máximo a cada 2 dias)
 setTimeout(async()=>{await checarPush();if(loaded)render();if(PUSHST==='off')setTimeout(talvezPedirPush,2500)},2500);
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&loaded){const a=PUSHST;await checarPush();if(a!==PUSHST)render()}});
+
+/* ---------- ver só as minhas contas ---------- */
+try{const v=localStorage.getItem('jr-visao');if(v)FM.dono=v}catch{}
+function drawVisao(){const e=$('visao');if(!e)return;const ou=P.find(p=>p.id!==EU),ops=[['','Casa',null],[EU,'Minhas',EU],...(ou?[[ou.id,ou.nome.split(' ')[0],ou.id]]:[])];
+ e.innerHTML=ops.map(([id,t,a])=>`<button role="tab" aria-selected="${FM.dono===id}" data-visao="${id}">${a?av(a,'xs'):'<span class="vall">'+P.map(p=>av(p.id,'xs')).join('')+'</span>'}${esc(t)}</button>`).join('');
+ const hl=document.querySelector('.kv .hl');if(hl&&hl.firstChild)hl.firstChild.textContent=FM.dono?(FM.dono===EU?'Sua parte a pagar':'Parte de '+nm(FM.dono).split(' ')[0]):'Falta pagar'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-visao]');if(!b)return;FM.dono=b.dataset.visao;vib(6);render();toast(FM.dono?(FM.dono===EU?'Mostrando só as suas contas e a sua parte das de “os dois”.':'Mostrando só as contas de '+nm(FM.dono).split(' ')[0]+'.'):'Mostrando a casa toda.')});
 /* ---------- toque com resposta: ondinha no Android ---------- */
 if(OS==='android')document.addEventListener('pointerdown',e=>{const t=e.target.closest('.li,.row,.ctile,.kgr,.mvc,.cxb button,.soft,.soft2,.pri,.grow,.ptile,.bnav button');if(!t)return;const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;if(getComputedStyle(t).position==='static')t.style.position='relative';t.style.overflow='hidden';t.appendChild(s);setTimeout(()=>s.remove(),600)},{passive:true});
 
