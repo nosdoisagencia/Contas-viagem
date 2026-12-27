@@ -143,7 +143,10 @@ header{background:var(--pri);color:#fff;padding:16px 16px 0}
 .hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .tripbtn{background:none;border:0;color:#fff;padding:0;min-height:auto;text-align:left;font-weight:800}
 .tripbtn h1{margin:0;font-size:26px;line-height:1.15;display:inline}
-.tripbtn span.car{font-size:16px;opacity:.8;margin-left:6px}
+.tedit{display:inline-flex;align-items:center;gap:6px;margin:8px 0 2px;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid rgb(255 255 255/.35);background:rgb(255 255 255/.16);color:#fff;font-weight:700;font-size:14px}
+.tedit:active{background:rgb(255 255 255/.28)}
+.tops{display:grid;gap:8px;margin-top:16px}.tops button{display:flex;align-items:center;gap:12px;text-align:left;min-height:62px;padding:10px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-weight:400}
+.tops .ti{width:38px;height:38px;flex:none;border-radius:12px;background:var(--pril);display:grid;place-items:center;font-size:18px}.tops b{display:block;font-size:15.5px}.tops small{display:block;color:var(--mut);font-size:13px;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62vw}.tops i{margin-left:auto;font-style:normal;font-size:22px;color:var(--mut)}
 .names{opacity:.85;font-size:14px;margin-top:4px}
 .mebtn{min-height:40px;padding:0 6px 0 12px;font-size:14px;background:rgb(255 255 255/.18);color:#fff;border:0;flex:none;display:flex;align-items:center;gap:8px;border-radius:999px}
 .mebtn .av{width:30px;height:30px;font-size:13px}
@@ -165,7 +168,7 @@ main{max-width:680px;margin:0 auto;padding:14px 12px 120px}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <header><div class="hin">
- <div class="hrow"><div><button class="tripbtn" id="tripbtn" aria-label="Viagens e opções"><h1 id="tripname">Viagem</h1><span class="car">▾</span></button><div class="names" id="hnames"></div></div><button class="mebtn" id="chwho" aria-label="Trocar quem sou eu"><span id="mename"></span><span id="meav"></span></button></div>
+ <div class="hrow"><div><button class="tripbtn" id="tripbtn" aria-label="Editar viagem"><h1 id="tripname">Viagem</h1></button><div class="names" id="hnames"></div><button class="tedit" id="tedit" aria-label="Editar viagem"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Editar</button></div><button class="mebtn" id="chwho" aria-label="Trocar quem sou eu"><span id="mename"></span><span id="meav"></span></button></div>
  <div class="kpis"><div class="kpi"><span>Minha parte</span><b class="num" id="kme">R$ 0,00</b></div><div class="kpi"><span>Total do grupo</span><b class="num" id="ktot">R$ 0,00</b></div></div>
  <div class="tabs" role="tablist"><button role="tab" id="t-desp" aria-selected="true">Despesas</button><button role="tab" id="t-sald" aria-selected="false">Saldos</button><button role="tab" id="t-parc" aria-selected="false">Parcelas</button><button role="tab" id="t-resu" aria-selected="false">Resumo</button><button role="tab" id="t-foto" aria-selected="false">Recibos</button></div>
 </div></header>
@@ -477,11 +480,16 @@ label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
 </div></div>
 
 <div class="sheet" id="tsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="tsh">
- <h3 id="tsh">Viagens</h3>
- <div class="menu" id="tmenu"></div>
- <label for="tname">Nome desta viagem</label><div style="display:flex;gap:8px"><input id="tname" style="flex:1"><button id="tnames">Salvar</button></div>
+ <h3 id="tsh">Editar viagem</h3>
+ <label for="tname">Nome da viagem</label><div style="display:flex;gap:8px"><input id="tname" style="flex:1"><button id="tnames">Salvar</button></div>
+ <div class="tops">
+  <button data-vv="pessoa"><span class="ti">👥</span><span><b>Adicionar pessoa</b><small id="tppl">Quem mais vai na viagem</small></span><i>›</i></button>
+  <button data-vv="link"><span class="ti">🔗</span><span><b>Chamar o grupo</b><small>Mandar o link no WhatsApp</small></span><i>›</i></button>
+  <button data-vv="resumo"><span class="ti">📋</span><span><b>Mandar resumo</b><small>Quem paga quem, pronto para colar</small></span><i>›</i></button>
+  <button data-vv="planos"><span class="ti">✈️</span><span><b>Plano da viagem</b><small id="tplano">Liberação e preços</small></span><i>›</i></button>
+ </div>
  <label>Link para o grupo</label><div style="display:flex;gap:8px;align-items:center"><span class="sm mut" id="tlink" style="flex:1;overflow-wrap:anywhere"></span><button id="cplink">Copiar</button></div>
- <button class="vjplan" data-vjplanos="1" style="width:100%;margin-top:16px">✈️ Planos e liberação da viagem</button>
+ <label>Trocar de viagem</label><div class="menu" id="tmenu"></div>
  <div class="bar2"><button class="grow" id="tclose">Fechar</button><button class="pri" id="newtrip2">+ Nova viagem</button></div>
 </div></div>
 
@@ -933,7 +941,7 @@ function saveTrip(code,nome){const t=trips().filter(x=>x.code!==code);t.unshift(
 function renderMyTrips(){const t=trips();$('mytrips').innerHTML=t.length?'<b style="font-size:15px">Suas viagens</b>'+t.map(x=>`<button data-trip="${esc(x.code)}"><span><b>${esc(x.nome||'Viagem')}</b></span><span class="mut">abrir ›</span></button>`).join(''):''}
 function openTripMenu(){
  const t=trips();$('tmenu').innerHTML=t.map(x=>`<button data-trip="${esc(x.code)}" class="${x.code===CODE?'cur':''}">${esc(x.nome||'Viagem')}${x.code===CODE?' · aberta agora':''}</button>`).join('');
- $('tname').value=CFG.nome||'';$('tlink').textContent=groupLink();$('tsheet').hidden=false;
+ $('tname').value=CFG.nome||'';$('tlink').textContent=groupLink();$('tppl').textContent=P.length?P.map(p=>p.nome).join(', '):'Quem mais vai na viagem';$('tplano').textContent=vitalicio()||viajante()?'Liberada pelo seu código':travada()?'Virou grupo: falta liberar':passe()?(CFG.tipo==='viagem_solo'?'Individual · liberada':'Grupo · liberada'):'Não liberada: ver preços';$('tsheet').hidden=false;
 }
 function switchTrip(code){if(code===CODE){$('tsheet').hidden=true;return}location.hash=code;location.reload()}
 let NP=[];
@@ -1019,7 +1027,7 @@ $('pixs').onclick=()=>{const k=$('pixin').value.trim(),id=pixFor,p=P.find(x=>x.i
  run(async()=>{const r=await sb.from('pessoas').upsert(row);if(!r.error){if(nf&&old)rmFiles([old]);log('atualizou os dados de '+nm(id))}return r},'Salvo.')};
 $('copy').onclick=()=>copy(summary(),'Resumo copiado. É só colar no grupo.');
 $('chwho').onclick=()=>askWho();
-$('tripbtn').onclick=openTripMenu;$('tclose').onclick=()=>{$('tsheet').hidden=true};
+$('tripbtn').onclick=openTripMenu;$('tedit').onclick=openTripMenu;document.addEventListener('click',e=>{if(e.target.closest('#tsheet [data-vv]'))$('tsheet').hidden=true},true);$('tclose').onclick=()=>{$('tsheet').hidden=true};
 $('cplink').onclick=()=>copy(groupLink(),'Link copiado.');
 $('tnames').onclick=()=>{const n=$('tname').value.trim();if(!n)return;$('tsheet').hidden=true;
  run(async()=>{const r=await sb.from('pessoas').upsert({viagem:CODE,id:META,nome:n,pix:JSON.stringify({ordem:CFG.ordem,casais:CFG.casais})});if(!r.error){saveTrip(CODE,n);log('renomeou a viagem para '+n)}return r},'Nome salvo.')};
