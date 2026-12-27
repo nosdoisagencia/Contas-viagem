@@ -149,6 +149,7 @@ footer a{color:var(--mut)}
 .dor,.step,.plan{transition:transform .25s cubic-bezier(.2,.9,.25,1),box-shadow .25s}.dor:hover,.step:hover,.plan:not(.top):hover{transform:translateY(-4px);box-shadow:0 18px 40px rgb(15 17 21/.1)}
 @media (max-width:860px){.calc{grid-template-columns:1fr;padding:28px 20px;gap:24px}@keyframes flo{0%,100%{transform:translateX(-40%) translateY(0)}50%{transform:translateX(-40%) translateY(-8px)}}@keyframes flo2{0%,100%{transform:translateX(-100%) rotate(-6deg) scale(.86)}50%{transform:translateX(-100%) rotate(-6deg) scale(.86) translateY(8px)}}}
 @media (prefers-reduced-motion:reduce){.ph.a,.ph.b,.btn.pri::after{animation:none}}
+.pr s.was{display:block;font-size:15px;font-weight:600;color:#8A8FA3;text-decoration-thickness:1.5px;margin-bottom:-2px}.pafter{font-size:13px;color:#5C6177;margin:4px 0 10px}
 </style>
 <script>try{const r=new URLSearchParams(location.search).get('ref');if(r&&/^[a-z0-9]{4,12}$/.test(r))localStorage.setItem('jr-ref',r)}catch{}</script>
 </head>
@@ -161,7 +162,7 @@ footer a{color:var(--mut)}
   <h1>As contas da casa,<br><em>em dia e sem briga.</em></h1>
   <p class="lead">Veja o que vence, quem paga o quê e quanto sobra no mês. Cartões, parcelas, contas fixas e metas, tudo num lugar só, para os dois.</p>
   <div class="ctas"><a class="btn pri" href="../">Testar 14 dias grátis</a><a class="btn gh" href="../#demo">Ver demonstração</a></div>
-  <p class="note">Sem cartão de crédito para testar. Funciona no iPhone e no Android.</p>
+  <p class="note">🎁 14 dias grátis, sem cartão. Depois, o 1º mês do Premium sai por R$ 4,90.</p>
  </div>
  <div class="phones" aria-hidden="true">
   <div class="ph b"><img src="img/cartoes.webp" alt="" width="585" height="1266"></div>
@@ -269,11 +270,11 @@ footer a{color:var(--mut)}
 <section id="planos" style="padding-top:0"><div class="w">
  <p class="kick rv" style="text-align:center">Planos</p>
  <h2 class="h2 rv" style="margin:0 auto;text-align:center">Menos que uma pizza por mês, para a casa toda.</h2>
- <p class="sub rv" style="margin:16px auto 0;text-align:center">Um plano vale para a casa inteira. Comece com 14 dias de Premium grátis.</p>
+ <p class="sub rv" style="margin:16px auto 0;text-align:center">Um plano vale para a casa inteira. Comece com 14 dias de Premium grátis e, ao assinar, pague só R$ 4,90 no primeiro mês.</p>
  <div class="plans">
   <div class="plan rv"><h3>Essencial</h3><p class="ps">Para começar a se organizar</p><div class="pr">R$ 9,90<small>/mês</small></div>
    <ul><li>Contas, cartões e parcelas</li><li>Ler boleto e recibo pela foto</li><li>Notificações no celular</li><li>Renda e sobra do mês</li></ul><a class="btn dk" href="../">Começar grátis</a></div>
-  <div class="plan top rv"><span class="badge">MAIS ESCOLHIDO</span><h3>Premium</h3><p class="ps">Tudo para decidir juntos</p><div class="pr">R$ 15,90<small>/mês</small></div>
+  <div class="plan top rv"><span class="badge">🎁 1º MÊS POR R$ 4,90</span><h3>Premium</h3><p class="ps">Tudo para decidir juntos</p><div class="pr"><s class="was">R$ 15,90</s>R$ 4,90<small>no 1º mês</small></div><p class="pafter">Depois, R$ 15,90 por mês. Sem cobrança automática.</p>
    <ul><li>Tudo do Essencial</li><li>Calculadora de compras</li><li>Próximos 6 meses e sugestões</li><li>Divisão pela renda</li><li>Metas sem limite</li><li>Dividir cartão com até 3 pessoas</li></ul><a class="btn pri" href="../">Testar 14 dias grátis</a></div>
   <div class="plan rv"><h3>Família</h3><p class="ps">Para quem cuida de mais de uma casa</p><div class="pr">R$ 29,90<small>/mês</small></div>
    <ul><li>Tudo do Premium</li><li>Até 3 casas na mesma conta</li><li>Convidados sem limite</li><li>Suporte prioritário</li></ul><a class="btn dk" href="../">Começar grátis</a></div>
@@ -288,6 +289,7 @@ footer a{color:var(--mut)}
   <details class="rv"><summary>Precisa baixar na loja de apps?</summary><p>Não. Abra o link no celular e adicione à tela de início: ele vira um ícone, abre como app e manda notificações. No iPhone, use o Safari e toque em Compartilhar → Adicionar à Tela de Início.</p></details>
   <details class="rv"><summary>Meu par vê tudo também?</summary><p>Sim. Cada um entra com a própria conta na mesma casa. Quando um marca uma conta como paga, o outro recebe a notificação.</p></details>
   <details class="rv"><summary>Como funciona o teste grátis?</summary><p>Toda casa nova ganha 14 dias com todos os recursos do Premium, sem cadastrar cartão. No fim, vocês escolhem um plano ou continuam no grátis.</p></details>
+   <details class="rv"><summary>Como funciona a oferta de R$ 4,90?</summary><p>Na primeira assinatura da casa, o primeiro mês do Premium sai por R$ 4,90. A partir do segundo mês, o valor é R$ 15,90. Nada é cobrado sozinho: alguns dias antes de vencer o app avisa, e vocês renovam só se quiserem. Dá para cancelar a qualquer momento no app, e o Premium continua liberado até o fim do mês já pago.</p></details>
   <details class="rv"><summary>Como pago e como cancelo?</summary><p>No próprio app, por Pix ou cartão. O plano vale 30 dias, e o app avisa antes de vencer. Para cancelar, é só não renovar: os dados continuam salvos.</p></details>
   <details class="rv"><summary>Meus dados ficam seguros?</summary><p>Os dados ficam guardados em servidor protegido, e só quem faz parte da casa tem acesso. Não vendemos nem compartilhamos informações de vocês.</p></details>
  </div>
@@ -295,7 +297,7 @@ footer a{color:var(--mut)}
 
 <section style="padding-top:0"><div class="w"><div class="final rv">
  <h2 class="h2">Comece o próximo mês organizado.</h2>
- <p>14 dias de Premium grátis. Sem cartão para testar.</p>
+ <p>14 dias de Premium grátis, sem cartão. Depois, 1º mês por R$ 4,90.</p>
  <div class="ctas" style="justify-content:center"><a class="btn pri" href="../">Criar nossa casa</a><a class="btn gh" href="../#demo">Ver demonstração</a></div>
 </div></div></section>
 

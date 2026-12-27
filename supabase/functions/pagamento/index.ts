@@ -21,6 +21,8 @@ const PLANOS: Record<string, { nome: string; centavos: number }> = {
   familia: { nome: "Família", centavos: 2990 },
 };
 const DIAS = 30;
+// Oferta de boas-vindas: o 1º mês do Premium sai por R$ 4,90 na primeira assinatura da casa. Depois, preço normal.
+const PROMO = { plano: "premium", centavos: 490 };
 try { webpush.setVapidDetails("mailto:contato@contasdacasa.app", Deno.env.get("VAPID_PUBLIC")!, Deno.env.get("VAPID_PRIVATE")!); } catch { /* sem push */ }
 
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-cron" };
@@ -42,15 +44,21 @@ async function criar(viagem: string, plano: string) {
   if (!p) return json({ erro: "Plano inválido." }, 400);
   if (!HANDLE) return json({ erro: "Pagamento ainda não configurado." }, 503);
   if (!/^[a-z0-9]{4,20}$/.test(viagem)) return json({ erro: "Casa inválida." }, 400);
-  const { data: cfg } = await sb.from("casa").select("id").eq("viagem", viagem).eq("id", "cfg").maybeSingle();
+  const { data: cfg } = await sb.from("casa").select("id,dados").eq("viagem", viagem).eq("id", "cfg").maybeSingle();
   if (!cfg) return json({ erro: "Casa não encontrada." }, 404);
+  // a oferta vale só para quem nunca pagou: sem assinatura registrada na casa e sem pagamento confirmado
+  let centavos = p.centavos, promo = false;
+  if (plano === PROMO.plano && !(cfg.dados as any)?.assinado_em) {
+    const { count } = await sb.from("casa_pagamentos").select("order_nsu", { count: "exact", head: true }).eq("viagem", viagem).eq("status", "pago");
+    if (!count) { centavos = PROMO.centavos; promo = true; }
+  }
   const order_nsu = `${viagem}-${plano}-${Date.now().toString(36)}`;
-  await sb.from("casa_pagamentos").insert({ order_nsu, viagem, plano, valor: p.centavos, status: "criado" });
+  await sb.from("casa_pagamentos").insert({ order_nsu, viagem, plano, valor: centavos, status: "criado" });
   const r = await fetch(API + "/links", {
     method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       handle: HANDLE, order_nsu,
-      items: [{ quantity: 1, price: p.centavos, description: `jirau · ${p.nome} (${DIAS} dias)` }],
+      items: [{ quantity: 1, price: centavos, description: promo ? `jirau · ${p.nome} · 1º mês (oferta de boas-vindas)` : `jirau · ${p.nome} (${DIAS} dias)` }],
       redirect_url: APP + "?pago=" + viagem,
       webhook_url: RPC_AVISO,
     }),
@@ -59,7 +67,7 @@ async function criar(viagem: string, plano: string) {
   const url = d.url || d.link || d.checkout_url || d.payment_url || (t.match(/https:\/\/[^"\s]+/) || [])[0];
   if (!r.ok || !url) { console.log("InfinitePay links", r.status, t.slice(0, 300)); return json({ erro: "Não foi possível abrir o pagamento agora." }, 502); }
   await sb.from("casa_pagamentos").update({ link: url }).eq("order_nsu", order_nsu);
-  return json({ url, order_nsu });
+  return json({ url, order_nsu, valor: centavos, promo });
 }
 
 async function confirmar(b: any) {
@@ -81,7 +89,7 @@ async function confirmar(b: any) {
   const { data: marcou } = await sb.from("casa_pagamentos").update({ status: "pago", transaction_nsu, slug, recibo: b.recibo || b.receipt_url || null, metodo: c.capture_method || b.metodo || null, pago_em: new Date().toISOString(), ate })
     .eq("order_nsu", order_nsu).neq("status", "pago").select("order_nsu");
   if (!marcou || !marcou.length) return json({ ok: true, ja: true });
-  await sb.from("casa").update({ dados: { ...cfg, plano: pg.plano, plano_ate: ate, assinado_em: cfg.assinado_em || new Date().toISOString() }, atualizado_em: new Date().toISOString() }).eq("viagem", pg.viagem).eq("id", "cfg");
+  await sb.from("casa").update({ dados: { ...cfg, plano: pg.plano, plano_ate: ate, assinado_em: cfg.assinado_em || new Date().toISOString(), renovar: true, promo_ate: pg.valor < (PLANOS[pg.plano]?.centavos || 0) ? ate : (cfg.promo_ate && cfg.promo_ate >= hoje ? cfg.promo_ate : null) }, atualizado_em: new Date().toISOString() }).eq("viagem", pg.viagem).eq("id", "cfg");
   const nome = PLANOS[pg.plano]?.nome || pg.plano;
   await push(pg.viagem, { title: `${nome} liberado ✨`, body: `Pagamento confirmado. Aproveitem tudo até ${dataBR(ate)}.` });
   if (ADMIN && ADMIN !== pg.viagem) await push(ADMIN, { title: "Nova assinatura 💰", body: `${nome} · ${brl(pg.valor)}${c.capture_method ? " no " + (c.capture_method === "pix" ? "Pix" : "cartão") : ""}` });
@@ -98,8 +106,9 @@ async function lembretes() {
   for (const r of data || []) {
     const c = (r.dados || {}) as Record<string, any>;
     if (!PLANOS[c.plano] || !c.plano_ate) continue;
-    const d = dif(c.plano_ate), nome = PLANOS[c.plano].nome;
-    const msg = d === 3 ? { title: `Seu ${nome} vence em 3 dias`, body: "Renove em um toque, no Pix ou no cartão." }
+    const d = dif(c.plano_ate), nome = PLANOS[c.plano].nome, promo = c.promo_ate && c.promo_ate === c.plano_ate;
+    if (c.renovar === false) { if (d === 0) { await push(r.viagem, { title: `Seu ${nome} termina hoje`, body: "Como combinado, não renovamos. Se mudar de ideia, é só assinar de novo no app." }); n++; } continue; }
+    const msg = d === 3 ? (promo ? { title: "Seu 1º mês com desconto acaba em 3 dias", body: `Para continuar com tudo, o ${nome} fica ${brl(PLANOS[c.plano].centavos)} por mês. Sem fidelidade.` } : { title: `Seu ${nome} vence em 3 dias`, body: "Renove em um toque, no Pix ou no cartão." })
       : d === 0 ? { title: `Seu ${nome} vence hoje`, body: "Renove em um toque para continuar com tudo liberado." }
       : d === -1 ? { title: `Seu ${nome} venceu`, body: `Vocês têm até ${fim(c.plano_ate)} para renovar sem perder nada.` }
       : d === -CARENCIA ? { title: "Último dia para renovar", body: `Amanhã os recursos ${nome} são pausados. Os dados de vocês continuam salvos.` }
@@ -115,6 +124,7 @@ Deno.serve(async (req) => {
   try {
     if (b.modo === "criar") return await criar(String(b.viagem || ""), String(b.plano || "premium"));
     if (b.modo === "confirmar") return await confirmar(b);
+    if (b.modo === "oferta") return json({ promo: true, plano: PROMO.plano, valor: PROMO.centavos });
     if (b.modo === "lembretes") { if (!Deno.env.get("CRON_SECRET") || req.headers.get("x-cron") !== Deno.env.get("CRON_SECRET")) return json({ erro: "Não autorizado." }, 401); return await lembretes(); }
     return json({ erro: "Modo desconhecido." }, 400);
   } catch (e) { console.log("erro", String(e)); return json({ erro: "Falha no pagamento." }, 500); }
