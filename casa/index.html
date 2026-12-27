@@ -177,7 +177,8 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
 </style>
 <div id="ptr" class="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
 <header><div class="hin">
- <div class="hrow"><button class="hello" id="chwho" aria-label="Trocar quem sou eu"><span class="duo" id="duo"></span><span><small id="greet">Olá,</small><b id="mename"></b></span></button><span class="hbtns"><button class="bell" id="busb" aria-label="Buscar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button class="bell" id="privb" aria-label="Esconder valores"></button><button class="bell" id="sugb" aria-label="Sugestões"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><i id="sugn" hidden></i></button><button class="bell" id="bell" aria-label="Avisos"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i id="belln" hidden></i></button></span></div>
+ <div class="hrow"><button class="hello" id="chwho" aria-label="Trocar quem sou eu"><span class="duo" id="duo"></span><span><small id="greet">Olá,</small><b id="mename"></b></span></button><span class="hbtns"><button class="bell" id="privb" aria-label="Esconder valores"></button><button class="bell" id="sugb" aria-label="Sugestões"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><i id="sugn" hidden></i></button><button class="bell" id="bell" aria-label="Avisos"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i id="belln" hidden></i></button></span></div>
+ <button class="hsearch" id="busb" aria-label="Pesquisar uma conta"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Pesquise uma conta, cartão ou meta</span></button>
  <div class="month mout"><button id="mprev" aria-label="Mês anterior"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><b id="mlabel"></b><button id="mnext" aria-label="Próximo mês"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
  <div class="sum">
   <div class="htabs" id="htabs" role="tablist" aria-label="Resumo"><button role="tab" aria-selected="true" data-hp="0">Falta pagar</button><button role="tab" aria-selected="false" data-hp="1">Sobra</button><button role="tab" aria-selected="false" data-hp="2">Próximos meses</button></div>
@@ -516,7 +517,7 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <div class="bar2"><button class="grow" id="lsc">Fechar</button></div>
 </div></div>
 <div class="sheet" id="bssheet" hidden><div class="pan bsp" role="dialog" aria-modal="true" aria-label="Buscar">
- <div class="bsbar"><span class="bsi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="bsq" type="search" enterkeyhint="search" placeholder="Buscar contas, cartões, metas…" autocomplete="off" aria-label="Buscar"></span><button class="bsx" id="bsc">Cancelar</button></div>
+ <div class="bsbar"><span class="bsi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="bsq" type="search" enterkeyhint="search" placeholder="Pesquise uma conta, cartão ou meta" autocomplete="off" aria-label="Buscar"></span><button class="bsx" id="bsc">Cancelar</button></div>
  <div id="bsres" class="kgl"></div>
 </div></div>
 <div class="sheet" id="kgsheet" hidden><div class="pan kgp" role="dialog" aria-modal="true" aria-labelledby="kgname">
@@ -1128,6 +1129,19 @@ button{transition:transform .12s var(--ease)}button:active{transform:scale(.97)}
 .bsch{display:flex;flex-wrap:wrap;gap:8px}.bsch button{display:inline-flex;align-items:center;gap:8px;border:0;background:#F6F7FA;border-radius:999px;padding:5px 14px 5px 5px;font-weight:700;font-size:14px;color:var(--ink)}.bsch .ico{width:30px;height:30px;border-radius:15px}.bsch .ico svg{width:16px;height:16px}
 .kgr mark{background:#C9F2E6;color:inherit;border-radius:4px;padding:0 1px}
 [data-os=android] .bsi{border-radius:28px}
+
+/* topo do Início: respiro e ordem */
+header .hrow{margin-bottom:16px}
+header .hbtns{gap:2px;background:var(--card);border-radius:26px;padding:4px;box-shadow:0 1px 2px rgb(27 29 42/.05),0 6px 18px rgb(27 29 42/.06)}
+header .hbtns .bell{width:40px;height:40px;min-height:40px;border-radius:20px;background:none;box-shadow:none}
+header .hbtns .bell:active{background:rgb(27 29 42/.06)}
+header .hbtns .bell i{top:1px;right:1px;min-width:17px;height:17px;padding:0 4px;font-size:10.5px;line-height:13px;border:2px solid var(--card);box-sizing:border-box}
+header .month.mout{background:none!important;box-shadow:none!important;min-height:40px;padding:0;margin-bottom:6px}header .month.mout b{font-size:17px}header .month.mout button{width:40px;height:40px;min-height:40px;border-radius:20px;background:var(--card)!important;box-shadow:0 1px 2px rgb(27 29 42/.06)}
+.hsearch{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border:0;border-radius:16px;background:rgb(27 29 42/.055);color:var(--mut);padding:0 16px;font-size:15.5px;font-weight:500;text-align:left;margin-bottom:12px;transition:transform .15s,background .15s}
+.hsearch:active{transform:scale(.985);background:rgb(27 29 42/.08)}
+.hsearch svg{flex:none;width:19px;height:19px}
+[data-os=android] .hsearch{border-radius:28px}
+header .month.mout{margin-top:0}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>(()=>{try{const q=new URLSearchParams(location.search),p=q.get('pago');if(p&&/^[a-z0-9]{4,20}$/.test(p)){sessionStorage.setItem('cc-pago',location.search);history.replaceState(null,'',location.pathname+'#'+p)}}catch{}})()</script>
@@ -1443,7 +1457,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.27-1552';
+const APP_VERSION='2026.12.27-1557';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
