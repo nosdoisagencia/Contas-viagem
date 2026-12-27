@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Contas da casa</title>
+<title>jirau · contas da casa</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230E8A74'/%3E%3Cpath d='M16 31L32 18l16 13v15H16z' fill='none' stroke='white' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M25 36l5 5 9-10' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#F5F6FA">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Contas da casa"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="jirau"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f2f5f4;--card:#fff;--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--pri:#0f766e;--pril:#e6f4f2;--g:#15803d;--gl:#dcfce7;--r:#dc2626;--rl:#fee2e2;--a:#b45309;--al:#fef3c7}
@@ -44,7 +44,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .gbox{background:#fff;border-radius:20px;padding:20px;display:grid;gap:10px}
 .gbox input{min-height:52px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:18px}
 </style>
-<div id="splash"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="18" fill="#fff"/><path d="M16 31L32 18l16 13v15H16z" fill="none" stroke="#0f766e" stroke-width="5" stroke-linejoin="round"/><path class="ck" d="M25 36l5 5 9-10" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Contas da casa</b><p>O que vence, o que foi pago e quanto sobra no mês</p></div>
+<div id="splash"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="18" fill="#fff"/><path d="M16 31L32 18l16 13v15H16z" fill="none" stroke="#0f766e" stroke-width="5" stroke-linejoin="round"/><path class="ck" d="M25 36l5 5 9-10" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>jirau</b><p>O que vence, o que foi pago e quanto sobra no mês</p></div>
 <div class="gw wel" id="gcode" hidden>
  <div class="wel-art"><svg viewBox="0 0 320 330" role="img" aria-label="Ilustração de uma casinha com um check, moedas e um calendário">
    <circle cx="160" cy="170" r="128" fill="#C3EDE1"/>
@@ -1173,7 +1173,7 @@ function calUrl(c){const d=dueOf(ym(new Date())>=(c.desde||'')?ym(new Date()):c.
 function calOnce(it){const d=it.due,e=new Date(d);e.setDate(e.getDate()+1);const f=x=>`${x.getFullYear()}${pad(x.getMonth()+1)}${pad(x.getDate())}`;
  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Vence: '+it.nome)}&dates=${f(d)}/${f(e)}&details=${encodeURIComponent(`${it.valor!=null?brl(it.valor):''} · paga: ${nm(it.dono)}`)}`}
 function waText(it){const p=it.dono==='A'?nm(other().id):nm(it.dono).split(' ')[0],[,st]=statusOf(it);
- return it.dono===EU?`Lembrete: ${it.nome} (${it.valor!=null?brl(it.valor):'valor a confirmar'}) ${st}. Já anotei aqui no Contas da casa.`:`Oi ${p}! 😊 A conta ${it.nome} (${it.valor!=null?brl(it.valor):'valor a confirmar'}) ${st}. Quando pagar, marca lá no Contas da casa: ${location.origin+location.pathname}#${CODE}`}
+ return it.dono===EU?`Lembrete: ${it.nome} (${it.valor!=null?brl(it.valor):'valor a confirmar'}) ${st}. Já anotei aqui no jirau.`:`Oi ${p}! 😊 A conta ${it.nome} (${it.valor!=null?brl(it.valor):'valor a confirmar'}) ${st}. Quando pagar, marca lá no jirau: ${location.origin+location.pathname}#${CODE}`}
 
 /* ---------- dados ---------- */
 async function load(){
@@ -1300,7 +1300,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.27-1441';
+const APP_VERSION='2026.12.27-1522';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -1351,7 +1351,7 @@ document.addEventListener('click',async ev=>{const a=ev.target.closest('[data-ac
 $('vs').onclick=async()=>{const nome=$('vn').value.trim();if(!nome){toast('Escreva o nome de quem vai acompanhar.');$('vn').focus();return}
  const t=Array.from(crypto.getRandomValues(new Uint8Array(20)),x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join(''),id='conv:'+t,v={cartao:shareK,nome,criado_em:new Date().toISOString()};
  const ok=await put(id,'convite',v,'Link criado.');if(!ok)return;drawShare();sendConv({id,...v})};
-$('pinv').onclick=async()=>{const l=location.origin+location.pathname+'#'+CODE,t='Vem organizar as contas da casa comigo: '+l;if(navigator.share){try{await navigator.share({title:'Contas da casa',text:t});return}catch(e){if(e.name==='AbortError')return}}navigator.clipboard?.writeText(l).then(()=>toast('Link do convite copiado.'),()=>toast(l))};
+$('pinv').onclick=async()=>{const l=location.origin+location.pathname+'#'+CODE,t='Vem organizar as contas da casa comigo no jirau: '+l;if(navigator.share){try{await navigator.share({title:'jirau',text:t});return}catch(e){if(e.name==='AbortError')return}}navigator.clipboard?.writeText(l).then(()=>toast('Link do convite copiado.'),()=>toast(l))};
 document.addEventListener('click',ev=>{const a=ev.target.closest('[data-fs]');if(a){if(a.dataset.gocur)M=ym(new Date());FM.st=a.dataset.fs;render();return}const c=ev.target.closest('[data-fc]');if(c){FM.cat=c.dataset.fc;render();return}const d=ev.target.closest('[data-fd]');if(d){FM.dono=FM.dono===d.dataset.fd?'':d.dataset.fd;if(FM.dono)show('mes');render();return}if(ev.target.closest('[data-fclr]')){FM={st:'',cat:'',dono:''};render()}});
 document.addEventListener('click',ev=>{const g=ev.target.closest('[data-gom]');if(g){M=g.dataset.gom;render()}});
 $('mprev').onclick=()=>{M=addM(M,-1);render()};$('mnext').onclick=()=>{M=addM(M,1);render()};

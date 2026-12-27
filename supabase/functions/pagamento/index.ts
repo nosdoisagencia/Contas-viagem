@@ -50,7 +50,7 @@ async function criar(viagem: string, plano: string) {
     method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       handle: HANDLE, order_nsu,
-      items: [{ quantity: 1, price: p.centavos, description: `Contas da casa · ${p.nome} (${DIAS} dias)` }],
+      items: [{ quantity: 1, price: p.centavos, description: `jirau · ${p.nome} (${DIAS} dias)` }],
       redirect_url: APP + "?pago=" + viagem,
       webhook_url: RPC_AVISO,
     }),

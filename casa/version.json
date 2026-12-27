@@ -1,6 +1,9 @@
 {
-  "v": "2026.12.27-1441",
-  "avisar": false,
+  "v": "2026.12.27-1522",
+  "avisar": true,
   "titulo": "Nova versão do app disponível",
-  "notas": []
+  "notas": [
+    "Agora o app se chama jirau: como a prateleira das casas do rio, onde tudo fica guardado em ordem",
+    "Ícone novo na tela inicial"
+  ]
 }
