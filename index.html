@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Contas da viagem</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231a56db'/%3E%3Cpath d='M18 33.5l9.5 9.5L46 22' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231a56db'/%3E%3Cpath d='M18 33.5l9.5 9.5L46 22' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<meta name="description" content="Contas da viagem em grupo: despesas, saldos, parcelas e quem paga quem.">
-<meta name="theme-color" content="#1a56db">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<title>jirau viagem · contas da viagem</title>
+<link rel="icon" href="viagem-192.png"><link rel="apple-touch-icon" href="viagem-180.png"><link rel="manifest" href="viagem.webmanifest">
+<meta name="apple-mobile-web-app-title" content="jirau viagem"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="jirau viagem: dividam as contas da viagem sem confusão. Quem pagou, quem deve e quanto cada um manda no Pix.">
+<meta name="theme-color" content="#141012">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f3f5f9;--card:#fff;--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--pri:#1a56db;--pril:#e8efff;--g:#15803d;--gl:#dcfce7;--r:#dc2626;--rl:#fee2e2}
+:root{color-scheme:light;--bg:#F7F3F0;--card:#fff;--ink:#1B1D2A;--mut:#6A6470;--line:#EFE8E3;--pri:#D24A2E;--pril:#FFE7DE;--coral:#FF7A55;--g:#15803d;--gl:#dcfce7;--r:#dc2626;--rl:#fee2e2}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:700}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
@@ -48,10 +49,47 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .gbox .or{text-align:center;color:var(--mut);font-size:14px}
 .tlist{display:grid;gap:8px}
 .tlist button{display:flex;justify-content:space-between;align-items:center;text-align:left;min-height:56px}
-</style>
-<div id="splash"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="18" fill="#fff"/><path class="lk" d="M18 33.5l9.5 9.5L46 22" fill="none" stroke="#1a56db" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><b id="spt">Contas da viagem</b><p>Quem pagou, quem deve e o que falta acertar</p></div>
 
-<div class="gw" id="gcode" hidden><div class="top"><div class="tn"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="18" fill="#fff"/><path d="M18 33.5l9.5 9.5L46 22" fill="none" stroke="#1a56db" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>Contas da viagem</div><h1>Dividam as contas da viagem sem confusão</h1><p>Cada um lança o que pagou. O app mostra quanto cada um deve e para quem.</p></div>
+#splash{background:radial-gradient(120% 80% at 75% 0%,#7A2F1E 0%,#2A1A17 46%,#141012 100%)!important;gap:14px!important}
+#splash .spl-glow{position:absolute;width:560px;height:560px;left:50%;top:50%;margin:-300px 0 0 -280px;border-radius:50%;background:radial-gradient(circle,rgb(255 122 85/.18),transparent 62%);animation:splglow 2.4s ease-out both}
+#splash .spl-wm{width:min(56vw,220px);height:auto;overflow:visible;position:relative}
+#splash .spl-wm path{fill:#fff}#splash .spl-l{opacity:0;animation:splup .7s cubic-bezier(.2,.8,.2,1) both}
+#splash .spl-l:nth-of-type(1){animation-delay:.15s}#splash .spl-l:nth-of-type(2){animation-delay:.25s}#splash .spl-l:nth-of-type(3){animation-delay:.35s}#splash .spl-l:nth-of-type(4){animation-delay:.45s}#splash .spl-l:nth-of-type(5){animation-delay:.55s}
+#splash .spl-plank{transform-box:fill-box;transform-origin:center;animation:splplank 1s cubic-bezier(.2,.9,.25,1.25) .95s both}
+#splash .spl-tag{position:relative;font-weight:800;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#141012;background:#FF7A55;border-radius:999px;padding:5px 14px;opacity:0;animation:splsig .6s ease-out 1.5s both}
+#splash p.spl-sig{position:relative;margin:0;color:#D9C9C2!important;opacity:0;font-size:16px;font-weight:600;animation:splsig .8s ease-out 1.8s both}
+@keyframes splup{from{opacity:0;transform:translateY(-140px)}to{opacity:1;transform:none}}
+@keyframes splplank{from{opacity:0;transform:translateY(-420px)}55%{opacity:1}to{opacity:1;transform:none}}
+@keyframes splsig{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes splglow{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+/* portas de entrada */
+.gw{background:radial-gradient(120% 60% at 80% 0%,#7A2F1E 0%,#2A1A17 50%,#141012 100%)!important}
+.gw .top .tn{opacity:1!important}.gw .top .tn img{height:30px;width:auto}.gw .top .tn .vtag{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#141012;background:#FF7A55;border-radius:999px;padding:3px 10px}
+.gw .top h1{font-size:30px!important;letter-spacing:-.02em}.gw .top p{color:#D9C9C2;opacity:1!important}
+.gw .bot{border-radius:28px 28px 0 0!important}
+/* cabeçalho */
+header{background:linear-gradient(160deg,#E2583A 0%,#B53A22 100%)!important;border-radius:0 0 28px 28px;box-shadow:0 10px 30px rgb(181 58 34/.25)}
+.kpi{background:rgb(255 255 255/.16)!important;border-radius:18px!important}
+.card{border-radius:20px!important;box-shadow:0 1px 2px rgb(27 29 42/.04),0 6px 18px rgb(27 29 42/.04)}
+.pan{border-radius:26px 26px 0 0!important}
+.pan::before{content:'';display:block;width:38px;height:5px;border-radius:3px;background:#E3DCD7;margin:-8px auto 12px}
+/* planos */
+.vjlock{display:flex;gap:12px;align-items:center;background:linear-gradient(150deg,#2A1A17,#141012);color:#fff;border-radius:20px;padding:14px 16px;margin-bottom:12px;cursor:pointer}.vjlock b{display:block}.vjlock small{color:#D9C9C2}.vjlock span.i{font-size:24px}
+.vjc{position:relative;border:1.5px solid var(--line);border-radius:22px;padding:16px;margin-top:14px}.vjc.top{border-color:var(--pri);box-shadow:0 10px 26px rgb(210 74 46/.14)}
+.vjtag{position:absolute;top:-11px;left:16px;background:var(--pri);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px}
+.vjh{display:flex;justify-content:space-between;gap:10px}.vjh b{font-size:18px}.vjh small{display:block;color:var(--mut);font-size:13px}.vjp{text-align:right}.vjp b{font-size:22px;color:var(--pri)}
+.vjc ul{list-style:none;margin:12px 0;padding:0;display:grid;gap:7px;font-size:14.5px}.vjc li{display:flex;gap:8px;align-items:center}.vjc li svg{color:#1C8C6E;flex:none}.vjc li.no{color:#A9A2A8;text-decoration:line-through}.vjc li.no svg{color:#CFC7C2}
+.vjc .wide{width:100%}.vjnow{margin:0;font-weight:700;color:#1C8C6E;font-size:14px}
+/* moeda e recibo */
+#fcur{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}#fcur button{min-height:36px;padding:0 12px;border-radius:999px;font-size:14px}#fcur select{min-height:36px!important;width:auto!important;border-radius:999px!important;font-size:14px!important;padding:0 10px!important}
+#fxinfo{display:grid;gap:4px;margin-top:8px;font-size:14px}#fxinfo input{width:110px!important;min-height:34px!important;display:inline-block;border-radius:10px!important;padding:0 8px!important}#fxinfo b{font-size:18px;color:var(--pri)}#fxinfo small{color:var(--mut);font-size:12.5px}
+.ocr{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;background:var(--pril);color:var(--pri);font-weight:800;cursor:pointer;margin-top:8px}
+.ex .r .fxo{display:block;font-size:12px;color:var(--mut)}
+.mv .cobrar{background:#25D366;border-color:#25D366;color:#06311A}
+</style>
+<div id="splash"><div class="spl-glow" aria-hidden="true"></div><svg xmlns="http://www.w3.org/2000/svg" class="spl-wm" role="img" aria-label="jirau" viewBox="-110 -1660 4263 2110"><g transform="scale(1,-1)"><g class="spl-l"><path transform="translate(0 0)" d="M97 1056H442V-64Q442 -237 345.0 -327.5Q248 -418 56 -418H-79V-151H-9Q47 -151 72.0 -122.5Q97 -94 97 -29Z" fill="#FFFFFF"/></g><g class="spl-l"><path transform="translate(498 0)" d="M96 0V1056H440V0Z" fill="#FFFFFF"/></g><g class="spl-l"><path transform="translate(994 0)" d="M96 0V1056H429V870H432Q461 971 522.5 1015.5Q584 1060 690 1060Q718 1060 740.5 1059.5Q763 1059 784 1058V774Q765 775 725.0 776.0Q685 777 648 777Q555 777 497.5 715.0Q440 653 440 541V0Z" fill="#FFFFFF"/></g><g class="spl-l"><path transform="translate(1760 0)" d="M419 -18Q260 -18 158.5 59.5Q57 137 57 295Q57 414 112.5 483.0Q168 552 261.0 585.0Q354 618 467 627Q609 639 667.0 656.0Q725 673 725 721V726Q725 773 685.5 802.5Q646 832 578 832Q506 832 463.5 800.0Q421 768 416 714H96Q107 886 233.5 982.5Q360 1079 590 1079Q820 1079 943.0 982.5Q1066 886 1066 711V0H730V148H726Q679 63 605.0 22.5Q531 -18 419 -18ZM524 207Q610 207 669.0 254.5Q728 302 728 380V476Q701 463 653.0 453.0Q605 443 541 432Q472 421 427.5 392.0Q383 363 383 311Q383 262 422.0 234.5Q461 207 524 207Z" fill="#FFFFFF"/></g><g class="spl-l"><path transform="translate(2882 0)" d="M459 -23Q287 -23 191.5 87.0Q96 197 96 392V1056H440V464Q440 370 485.0 320.5Q530 271 612 271Q693 271 742.0 322.5Q791 374 791 482V1056H1135V0H795V171Q742 81 660.0 29.0Q578 -23 459 -23Z" fill="#FFFFFF"/></g><rect class="spl-plank" x="40" y="1225" width="954" height="200" rx="64" fill="#FF7A55"/></g></svg><span class="spl-tag">viagem</span><p class="spl-sig">contas da viagem, sem confusão</p></div>
+
+<div class="gw" id="gcode" hidden><div class="top"><div class="tn"><img src="viagem-wordmark.svg" alt="jirau"><span class="vtag">viagem</span></div><h1>Dividam as contas da viagem sem confusão</h1><p>Cada um lança o que pagou. O app mostra quanto cada um deve e para quem.</p></div>
  <div class="bot"><div class="in" style="display:grid;gap:14px">
   <div class="tlist" id="mytrips"></div>
   <div class="gbox"><b>Entrar numa viagem</b><input id="incode" autocomplete="off" autocapitalize="off" placeholder="Código que veio no link do grupo" aria-label="Código da viagem"><button class="pri" id="okcode">Entrar</button><p class="sm mut" id="codemsg" style="margin:0"></p></div>
@@ -94,6 +132,7 @@ main{max-width:680px;margin:0 auto;padding:14px 12px 120px}
  <div class="tabs" role="tablist"><button role="tab" id="t-desp" aria-selected="true">Despesas</button><button role="tab" id="t-sald" aria-selected="false">Saldos</button><button role="tab" id="t-parc" aria-selected="false">Parcelas</button><button role="tab" id="t-resu" aria-selected="false">Resumo</button><button role="tab" id="t-foto" aria-selected="false">Recibos</button></div>
 </div></header>
 <main>
+<div class="vjlock" id="vjlock" data-vjplanos="1" role="button" tabindex="0" hidden><span class="i">🔒</span><span><b>Esta viagem passou de 4 pessoas</b><small>Libere com o Passe da viagem: R$ 9,90, uma vez, para o grupo todo.</small></span></div>
 
 <style>
 .filt{background:var(--card);border-radius:16px;padding:12px;margin-bottom:12px;display:grid;gap:10px}
@@ -318,7 +357,8 @@ label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
 <div class="sheet" id="sheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="sh">
  <h3 id="sh">Nova despesa</h3>
  <label for="fd">O que foi</label><input id="fd" placeholder="Ex.: Gasolina">
- <label for="fv">Valor total (R$)</label><input id="fv" inputmode="decimal" placeholder="0,00">
+ <label for="fv" id="fvl">Valor total (R$)</label><div id="fcur" aria-label="Moeda"></div><input id="fv" inputmode="decimal" placeholder="0,00"><div id="fxinfo"></div>
+ <label class="ocr" for="focr">📷 Ler o valor pela foto do recibo</label><input type="file" id="focr" accept="image/*" hidden>
  <label for="fcat">Categoria</label><select id="fcat"></select>
  <label>Passado no cartão de quem</label><div class="chips" id="fpay"></div>
  <label for="fq">Quando (opcional)</label><input id="fq" placeholder="Ex.: Primeiro dia">
@@ -346,9 +386,19 @@ label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
  <div class="menu" id="tmenu"></div>
  <label for="tname">Nome desta viagem</label><div style="display:flex;gap:8px"><input id="tname" style="flex:1"><button id="tnames">Salvar</button></div>
  <label>Link para o grupo</label><div style="display:flex;gap:8px;align-items:center"><span class="sm mut" id="tlink" style="flex:1;overflow-wrap:anywhere"></span><button id="cplink">Copiar</button></div>
+ <button class="vjplan" data-vjplanos="1" style="width:100%;margin-top:16px">✈️ Planos e liberação da viagem</button>
  <div class="bar2"><button class="grow" id="tclose">Fechar</button><button class="pri" id="newtrip2">+ Nova viagem</button></div>
 </div></div>
 
+<div class="sheet" id="vjsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="vjh">
+ <h3 id="vjh">Planos do jirau viagem</h3><p class="sm mut" id="vjm" style="margin:0"></p>
+ <div id="vjlist"></div>
+ <p class="sm mut" style="text-align:center;margin:14px 0 0">Pix ou cartão. Sem cobrança automática.</p>
+ <div class="bar2"><button class="grow" id="vjc">Fechar</button></div>
+</div></div>
+<div class="sheet" id="vjpg" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="vjpgh" style="text-align:center">
+ <h3 id="vjpgh">Pagamento</h3><p id="vjpgt" style="font-size:16px;line-height:1.5"></p><button class="pri" id="vjpgok" style="width:100%">Fechar</button>
+</div></div>
 <div class="sheet" id="nsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="nsh">
  <h3 id="nsh">Nova viagem</h3>
  <p class="sm mut" style="margin:0">Cada viagem tem suas próprias despesas e o seu link. A viagem atual continua guardada.</p>
@@ -356,6 +406,8 @@ label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
  <label>Quem vai</label><p class="sm mut" style="margin:-2px 0 8px">Escreva os nomes. Para dividir por casal, escolha o par de cada um.</p>
  <div class="np" id="nppl"></div>
  <button type="button" id="nadd" style="margin-top:8px">+ Pessoa</button>
+ <label for="nmoeda">Moeda do destino</label><select id="nmoeda"><option value="">Só real (viagem no Brasil)</option><option value="USD">Dólar (USD)</option><option value="EUR">Euro (EUR)</option><option value="COP">Peso colombiano (COP)</option><option value="ARS">Peso argentino (ARS)</option><option value="CLP">Peso chileno (CLP)</option><option value="UYU">Peso uruguaio (UYU)</option><option value="PEN">Sol peruano (PEN)</option><option value="MXN">Peso mexicano (MXN)</option><option value="GBP">Libra (GBP)</option></select>
+ <p class="sm mut" style="margin:6px 0 0">Grátis até 4 pessoas. Com mais gente, a viagem é liberada com o Passe (R$ 9,90, uma vez).</p>
  <div class="hint" id="nmsg"></div>
  <div class="bar2"><button class="grow" id="ncancel">Cancelar</button><button class="pri" id="ncreate">Criar viagem</button></div>
 </div></div>
@@ -367,6 +419,7 @@ label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
  <div class="bar2"><button class="grow" id="sclose">Fechar</button><button class="pri" id="scopy">Copiar link</button></div>
 </div></div>
 
+<script>try{const q=new URLSearchParams(location.search);if(q.get('pago')){sessionStorage.setItem('vj-pago',q.toString());history.replaceState(null,'',location.pathname+location.hash)}}catch{}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 {
@@ -382,7 +435,7 @@ const brl=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const r2=v=>Math.round(v*100)/100;
 const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
 let CODE='',EU='',sb=null,CFG={nome:'Viagem',ordem:[],casais:[]},P=[],U=[],items=[],pays=[],draft=null,cur=null,pixFor=null,pFoto=null,busy=false,loaded=false,timer=null;
-let HAS_PARC=false,HAS_FOTO=false,mesSel=null,F={cat:'',pag:'',mine:false,parc:false,q:'',sort:'ordem',view:''};
+let HAS_PARC=false,HAS_FOTO=false,HAS_MOEDA=false,mesSel=null,F={cat:'',pag:'',mine:false,parc:false,q:'',sort:'ordem',view:''};
 const nm=id=>(P.find(p=>p.id===id)||{}).nome||'';
 const col=id=>PAL[Math.max(0,CFG.ordem.indexOf(id))%PAL.length];
 const hasCasais=()=>CFG.casais.length>0;
@@ -474,7 +527,7 @@ function filtered(){
 
 /* ---------- tela ---------- */
 function renderHeader(){
- $('tripname').textContent=CFG.nome||'Viagem';document.title=(CFG.nome||'Viagem')+' · contas da viagem';
+ $('tripname').textContent=CFG.nome||'Viagem';document.title=(CFG.nome||'Viagem')+' · jirau viagem';
  $('hnames').textContent=P.map(p=>p.nome).join(', ').replace(/, ([^,]*)$/,' e $1');
  $('mename').textContent=nm(EU);$('meav').innerHTML=av(EU);
  const v=$('fview'),opts=[['','Minha parte ('+nm(EU)+')'],...(hasCasais()?U.filter(u=>u.m.length>1).map(u=>[u.id,'Parte de '+u.n]):[])];
@@ -485,7 +538,7 @@ function renderHeader(){
 function render(){
  if(!loaded)return;
  const r=calc();
- renderHeader();
+ renderHeader();faixaV();
  $('kme').textContent=brl(r.cons[EU]);$('ktot').textContent=brl(r.tot);
  // despesas
  const sem=items.filter(e=>e.valor>0&&!e.pagou).length,semv=items.filter(e=>!(e.valor>0)).length;
@@ -498,7 +551,7 @@ function render(){
  $('fsum').innerHTML=`${FX.length} de ${items.length} despesas · <b class="num">${brl(FX.reduce((a,e)=>a+(e.valor||0),0))}</b> · ${F.view?'parte de '+esc(vn):'sua parte'} <b class="num">${brl(FX.reduce((a,e)=>a+partOf(e,mem),0))}</b>${act?' <button data-clr="1" class="lnk">limpar filtros</button>':''}`;
  $('list').innerHTML=FX.length?FX.map(e=>{
   const me=partOf(e,mem);
-  return `<button class="ex" data-id="${esc(e.id)}">${av(e.pagou)}<span class="t"><b>${esc(e.descricao)}</b><span>${e.pagou?'Cartão de '+esc(nm(e.pagou)):'<span class="tag w">cartão de quem?</span>'}${e.quando?' · '+esc(e.quando):''}<br><span class="tag">${esc(splitTag(e))}</span><span class="tag g">${esc(catE(e))}</span>${isParc(e)?`<span class="tag p">${+e.parcelas}×</span>`:''}${e.recibos?.length?`<span class="tag g">📎 ${e.recibos.length}</span>`:''}</span></span><span class="r">${e.valor>0?`<b class="num">${brl(e.valor)}</b><span class="num">${F.view?'Deles':'Sua parte'} ${brl(me)}</span>`:'<span class="tag w">falta valor</span>'}</span></button>`}).join(''):(items.length?'<p class="empty">Nenhuma despesa com esses filtros.</p>':'<p class="empty">Nenhuma despesa ainda. Toque em “+ Despesa” para lançar a primeira.</p>');
+  return `<button class="ex" data-id="${esc(e.id)}">${av(e.pagou)}<span class="t"><b>${esc(e.descricao)}</b><span>${e.pagou?'Cartão de '+esc(nm(e.pagou)):'<span class="tag w">cartão de quem?</span>'}${e.quando?' · '+esc(e.quando):''}<br><span class="tag">${esc(splitTag(e))}</span><span class="tag g">${esc(catE(e))}</span>${isParc(e)?`<span class="tag p">${+e.parcelas}×</span>`:''}${e.recibos?.length?`<span class="tag g">📎 ${e.recibos.length}</span>`:''}</span></span><span class="r">${e.valor>0?`<b class="num">${brl(e.valor)}</b>${e.moeda&&e.valor_orig?`<span class="fxo num">${fmtM(e.valor_orig,e.moeda)}</span>`:''}<span class="num">${F.view?'Deles':'Sua parte'} ${brl(me)}</span>`:'<span class="tag w">falta valor</span>'}</span></button>`}).join(''):(items.length?'<p class="empty">Nenhuma despesa com esses filtros.</p>':'<p class="empty">Nenhuma despesa ainda. Toque em “+ Despesa” para lançar a primeira.</p>');
  const vp=pays.filter(x=>!isParPay(x));$('plist').hidden=!vp.length;
  $('pl').innerHTML=vp.map(x=>`<div class="ex" style="cursor:default">${av(x.de)}<span class="t"><b>${esc(nm(x.de))} pagou ${esc(nm(x.para))}</b><span>Pix / reembolso</span></span><span class="r"><b class="num pos">${brl(x.valor)}</b></span></div>`).join('');
  // saldos
@@ -512,7 +565,7 @@ function render(){
   if(v>0.009)return `<div class="brow ispos"><div class="bside l"></div><div class="bside r"><div class="bar pos num" style="width:${pc}%">+${brl(v)}</div></div><span class="bname">${av(p.id,'s')}${esc(p.nome)}</span></div>`;
   return `<div class="brow zero"><div class="bside l"></div><div class="bside r">quite</div><span class="bname">${av(p.id,'s')}${esc(p.nome)}</span></div>`}).join('');
  $('mv').innerHTML=r.tr.length?r.tr.map(t=>{const k=(P.find(p=>p.id===t.para)||{}).pix;
-  return `<div class="mv">${av(t.de,'s')}<span class="t"><b>${esc(nm(t.de))}</b> paga para <b>${esc(nm(t.para))}</b></span><span class="v num">${brl(t.v)}</span><button class="pri" data-paid="${esc(t.de)}|${esc(t.para)}|${t.v}">Marcar como pago</button><span class="pix">${k?`Pix de ${esc(nm(t.para))}: <b>${esc(k)}</b> <button data-copy="${esc(k)}">Copiar</button>`:`${esc(nm(t.para))} ainda não cadastrou o Pix.`}</span></div>`}).join('')
+  return `<div class="mv">${av(t.de,'s')}<span class="t"><b>${esc(nm(t.de))}</b> paga para <b>${esc(nm(t.para))}</b></span><span class="v num">${brl(t.v)}</span><button class="pri" data-paid="${esc(t.de)}|${esc(t.para)}|${t.v}">Marcar como pago</button><button class="cobrar" data-cobrar="${esc(t.de)}|${esc(t.para)}|${t.v}">Cobrar no WhatsApp</button><span class="pix">${k?`Pix de ${esc(nm(t.para))}: <b>${esc(k)}</b> <button data-copy="${esc(k)}">Copiar</button>`:`${esc(nm(t.para))} ainda não cadastrou o Pix.`}</span></div>`}).join('')
   :`<p class="empty">${items.some(e=>e.valor>0&&e.pagou)?'Ninguém deve nada à vista. Tudo acertado!':'Marque em qual cartão as despesas foram passadas.'}</p>`;
  $('donebox').hidden=!vp.length;
  $('done').innerHTML=vp.map(x=>`<div class="mv done"><span class="t"><b>${esc(nm(x.de))}</b> pagou <b>${esc(nm(x.para))}</b></span><span class="v num pos">${brl(x.valor)}</span><button data-undo="${esc(x.id)}">Desfazer</button></div>`).join('');
@@ -639,7 +692,7 @@ function applyPeople(rows){
  let cfg=null;if(meta){try{cfg=JSON.parse(meta.pix||'{}')}catch{cfg={}};cfg.nome=meta.nome||cfg.nome}
  if(!cfg){const legacy=['D','N','B','L','M'].every(id=>ppl.some(p=>p.id===id));cfg=legacy?{nome:'Viagem',ordem:['D','N','B','L','M'],casais:[['D','N'],['B','L']]}:{nome:'Viagem',ordem:ppl.map(p=>p.id),casais:[]}}
  const ordem=[...(cfg.ordem||[]).filter(id=>ppl.some(p=>p.id===id)),...ppl.map(p=>p.id).filter(id=>!(cfg.ordem||[]).includes(id))];
- CFG={nome:cfg.nome||'Viagem',ordem,casais:(cfg.casais||[]).filter(c=>c.length===2&&c.every(id=>ordem.includes(id)))};
+ CFG={nome:cfg.nome||'Viagem',plano:cfg.plano||'',v2:!!cfg.v2,moeda:cfg.moeda||'',ordem,casais:(cfg.casais||[]).filter(c=>c.length===2&&c.every(id=>ordem.includes(id)))};
  P=ordem.map(id=>{const x=ppl.find(p=>p.id===id);return{id,nome:x.nome,pix:x.pix||'',foto:x.foto||''}});
  const inC=new Set(CFG.casais.flat());
  U=[...CFG.casais.map((c,i)=>({id:'c'+(i+1),n:nm(c[0])+' e '+nm(c[1]),m:c})),...P.filter(p=>!inC.has(p.id)).map(p=>({id:p.id,n:p.nome,m:[p.id]}))];
@@ -649,7 +702,7 @@ async function load(){
  const [a,b,c]=await Promise.all([sb.from('pessoas').select('*'),sb.from('despesas').select('*').order('ordem'),sb.from('pagamentos').select('*').order('criado_em')]);
  const err=a.error||b.error||c.error;
  if(err){status('Não deu para atualizar: '+err.message);return{ok:false,msg:err.message}}
- HAS_FOTO=a.data.some(x=>'foto' in x);HAS_PARC=b.data.length?b.data.some(x=>'parcelas' in x):HAS_PARC;
+ HAS_FOTO=a.data.some(x=>'foto' in x);HAS_MOEDA=b.data.length?b.data.some(x=>'moeda' in x):HAS_MOEDA;if(!b.data.length&&!HAS_MOEDA){const t=await sb.from('despesas').select('moeda').limit(1);HAS_MOEDA=!t.error}HAS_PARC=b.data.length?b.data.some(x=>'parcelas' in x):HAS_PARC;
  if(!b.data.length&&!HAS_PARC){const t=await sb.from('despesas').select('parcelas').limit(1);HAS_PARC=!t.error}
  applyPeople(a.data);
  items=b.data.map(e=>({...e,valor:e.valor==null?null:+e.valor,quem:e.quem||[],recibos:e.recibos||[]}));
@@ -669,7 +722,7 @@ function open(e){
  $('dsheet').hidden=true;
  draft=e?{...e,quem:[...e.quem]}:{id:'',descricao:'',valor:null,pagou:EU,modo:hasCasais()?'casal':'pessoa',quem:hasCasais()?U.map(u=>u.id):P.map(p=>p.id),quando:'',categoria:'',parcelas:1,vencimento:''};
  $('sh').textContent=e?'Editar despesa':'Nova despesa';
- $('fd').value=draft.descricao;$('fq').value=draft.quando||'';$('fv').value=draft.valor>0?String(draft.valor).replace('.',','):'';
+ draft.moeda=e&&e.moeda||'';draft.cambio=e&&e.cambio?+e.cambio:null;$('fd').value=draft.descricao;$('fq').value=draft.quando||'';const vShow=draft.moeda&&e&&e.valor_orig?+e.valor_orig:draft.valor;$('fv').value=vShow>0?String(vShow).replace('.',','):'';
  $('fnp').innerHTML=Array.from({length:23},(_,i)=>`<option value="${i+2}">${i+2}×</option>`).join('');$('fdv').value=draft.vencimento||'';
  $('fx').hidden=!e;disarm();
  draft.recibos=[...(e?.recibos||[])];draft.novos=[];draft.removidos=[];$('upst').textContent='';
@@ -719,7 +772,8 @@ async function save(){
  const desc=$('fd').value.trim();if(!desc){$('fd').focus();toast('Escreva o que foi a despesa.');return}
  if(!draft.quem.length){toast('Marque pelo menos uma pessoa.');return}
  const isNew=!draft.id,id=draft.id||newId('e');
- const row={viagem:CODE,id,descricao:desc,quando:$('fq').value.trim(),valor:parse($('fv').value),pagou:draft.pagou||'',modo:draft.modo,quem:draft.quem,recibos:draft.recibos,ordem:draft.ordem??(Math.max(0,...items.map(x=>x.ordem||0))+1),atualizado_por:EU,atualizado_em:new Date().toISOString()};
+ const vIn=parse($('fv').value),row={viagem:CODE,id,descricao:desc,quando:$('fq').value.trim(),valor:draft.moeda&&draft.cambio&&vIn?r2(vIn*draft.cambio):vIn,pagou:draft.pagou||'',modo:draft.modo,quem:draft.quem,recibos:draft.recibos,ordem:draft.ordem??(Math.max(0,...items.map(x=>x.ordem||0))+1),atualizado_por:EU,atualizado_em:new Date().toISOString()};
+ if(HAS_MOEDA){row.moeda=draft.moeda||null;row.valor_orig=draft.moeda?vIn:null;row.cambio=draft.moeda?draft.cambio:null}
  if(HAS_PARC){const np=+draft.parcelas||1;if(np>1&&!$('fdv').value){$('fdv').focus();toast('Escolha a data do 1º vencimento.');return}
   row.categoria=$('fcat').value===catOf(desc)&&!draft.categoria?'':$('fcat').value;row.parcelas=np;row.vencimento=np>1?$('fdv').value:null;}
  const rm=draft.removidos;draft.novos=[];close();
@@ -755,7 +809,7 @@ function openTripMenu(){
 }
 function switchTrip(code){if(code===CODE){$('tsheet').hidden=true;return}location.hash=code;location.reload()}
 let NP=[];
-function openNew(){NP=[{n:'',par:''},{n:'',par:''}];$('nname').value='';$('nmsg').textContent='';drawNew();$('tsheet').hidden=true;$('nsheet').hidden=false;setTimeout(()=>$('nname').focus(),50)}
+function openNew(){NP=[{n:'',par:''},{n:'',par:''}];$('nname').value='';$('nmoeda').value='';$('nmsg').textContent='';drawNew();$('tsheet').hidden=true;$('nsheet').hidden=false;setTimeout(()=>$('nname').focus(),50)}
 const parOpts=i=>`<option value="">Sem par</option>${NP.map((q,j)=>j!==i&&q.n.trim()?`<option value="${j}" ${String(NP[i].par)===String(j)?'selected':''}>Casal com ${esc(q.n.trim())}</option>`:'').join('')}`;
 function drawNew(){
  $('nppl').innerHTML=NP.map((p,i)=>`<div class="nprow"><input data-ni="${i}" value="${esc(p.n)}" placeholder="Nome ${i+1}" aria-label="Nome da pessoa ${i+1}"><select data-np="${i}" aria-label="Casal com">${parOpts(i)}</select><button type="button" data-nr="${i}" aria-label="Remover pessoa">×</button></div>`).join('');
@@ -770,7 +824,7 @@ async function createTrip(){
  const code=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
  const cli=window.supabase.createClient(SB_URL,SB_KEY,{global:{headers:{'x-viagem':code}},auth:{persistSession:false}});
  $('ncreate').disabled=true;$('nmsg').textContent='Criando…';
- const rows=[{viagem:code,id:META,nome,pix:JSON.stringify({ordem:ppl.map(p=>ids[p.i]),casais:cas})},...ppl.map(p=>({viagem:code,id:ids[p.i],nome:p.n,pix:''}))];
+ const rows=[{viagem:code,id:META,nome,pix:JSON.stringify({ordem:ppl.map(p=>ids[p.i]),casais:cas,v2:true,moeda:$('nmoeda').value||'',...(viajante()?{plano:'anual',plano_ate:VJ_ATE}:{})})},...ppl.map(p=>({viagem:code,id:ids[p.i],nome:p.n,pix:''}))];
  const r=await cli.from('pessoas').insert(rows);
  $('ncreate').disabled=false;
  if(r.error){$('nmsg').textContent='Não deu para criar: '+r.error.message;return}
@@ -853,7 +907,7 @@ function askWho(){$('app').hidden=true;$('gwho').hidden=false;
  $('whotrip').innerHTML=`<svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="18" fill="#fff"/><path d="M18 33.5l9.5 9.5L46 22" fill="none" stroke="#1a56db" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(CFG.nome||'Viagem')}`;
  $('wholist').innerHTML=P.map(p=>`<button data-eu="${esc(p.id)}">${av(p.id)}${esc(p.nome)}</button>`).join('');
  const r=calc();$('wstats').innerHTML=`<div>Total da viagem<b class="num">${brl(r.tot)}</b></div><div>Despesas lançadas<b>${items.filter(e=>e.valor>0).length}</b></div>`}
-const T0=Date.now();function hideSplash(){const sp=$('splash');if(!sp||sp.classList.contains('out'))return;setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),400)},Math.max(0,1200-(Date.now()-T0)))}
+const T0=Date.now();function hideSplash(){const sp=$('splash');if(!sp||sp.classList.contains('out'))return;setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),400)},Math.max(0,2700-(Date.now()-T0)))}
 $('wholist').onclick=ev=>{const b=ev.target.closest('[data-eu]');if(!b)return;ev.stopPropagation();EU=b.dataset.eu;ls.set('cv-eu:'+CODE,EU);ls.set('cv-eu',EU);$('gwho').hidden=true;$('app').hidden=false;render();toast('Olá, '+nm(EU)+'!')};
 function showGate(msg){hideSplash();renderMyTrips();$('gcode').hidden=false;$('codemsg').textContent=msg||''}
 async function start(code){
@@ -869,12 +923,99 @@ async function start(code){
  EU=ls.get('cv-eu:'+CODE)||(CODE===ls.get('cv-code')&&P.some(p=>p.id===ls.get('cv-eu'))?ls.get('cv-eu'):'');
  const tab=ls.get('cv-tab');if(tab&&$('t-'+tab))setTab(tab);
  if(!P.some(p=>p.id===EU))askWho();else{$('app').hidden=false;render()}
+ marcarAnual().then(()=>{if(loaded)render()});voltaPagamentoV();
  timer=setInterval(()=>{if(document.visibilityState==='visible'&&!busy&&!draft)load()},8000);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!draft)load()});
 }
 $('okcode').onclick=()=>{const c=$('incode').value;if(c.trim()){location.hash=c.trim();location.reload()}};
 $('incode').onkeydown=ev=>{if(ev.key==='Enter')$('okcode').click()};
 addEventListener('hashchange',()=>{if(location.hash.slice(1)&&location.hash.slice(1)!==CODE)location.reload()});
+/* ===================== jirau viagem: planos, moeda, recibo e cobrança ===================== */
+const FN=b=>fetch(SB_URL+'/functions/v1/pagamento',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+SB_KEY,apikey:SB_KEY},body:JSON.stringify(b)}).then(r=>r.json());
+const hojeISO=()=>new Date().toISOString().slice(0,10);
+let VJ_ATE=ls.get('vj-ate')||'';
+const viajante=()=>!!VJ_ATE&&VJ_ATE>=hojeISO();
+const passe=()=>CFG.plano==='passe'||CFG.plano==='anual';
+const LIB=()=>!CFG.v2||passe()||viajante();
+const LIMITE=4;
+const travada=()=>CFG.v2&&P.length>LIMITE&&!passe()&&!viajante();
+async function checarViajante(){const t=ls.get('vj-token');if(!t)return;try{const d=await FN({modo:'viajante',token:t});VJ_ATE=d.ate||'';ls.set('vj-ate',VJ_ATE);if(loaded){await marcarAnual();render()}}catch{}}
+// quem tem o Viajante anual libera a viagem para o grupo todo
+async function marcarAnual(){if(!viajante()||!CFG.v2||passe()||!sb)return;try{const {data}=await sb.from('pessoas').select('pix').eq('id',META).maybeSingle();let c={};try{c=JSON.parse(data&&data.pix||'{}')}catch{}await sb.from('pessoas').update({pix:JSON.stringify({...c,plano:'anual',plano_ate:VJ_ATE})}).eq('id',META);CFG.plano='anual'}catch{}}
+const VJP=[
+ {id:'gratis',nome:'Grátis',sub:'Para viagens pequenas',preco:'R$ 0',per:'para sempre',
+  sim:['Até 4 pessoas por viagem','Despesas, saldos e parcelas','Acerto com o menor número de Pix','Fotos de recibo guardadas'],
+  nao:['Mais de 4 pessoas','Moeda estrangeira com conversão','Ler o valor pela foto do recibo']},
+ {id:'viagem_passe',nome:'Passe da viagem',sub:'Paga uma vez, libera esta viagem para o grupo todo',preco:'R$ 9,90',per:'por viagem',top:1,
+  sim:['Esta viagem liberada para todo mundo','Pessoas sem limite','Moeda estrangeira com conversão para real','Ler o valor pela foto do recibo','Tudo do Grátis'],
+  nao:['Outras viagens']},
+ {id:'viagem_anual',nome:'Viajante anual',sub:'Para quem viaja mais de uma vez por ano',preco:'R$ 39,90',per:'por ano',
+  sim:['Todas as viagens que você abrir por 12 meses','Cada viagem liberada para o grupo todo','Tudo do Passe da viagem','Sai mais barato a partir da 5ª viagem'],nao:[]}];
+function abrirPlanosV(motivo){const ok='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>',x='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+ $('vjm').textContent=motivo||'Escolha como liberar a viagem.';
+ const atual=passe()?'viagem_passe':viajante()?'viagem_anual':'gratis';
+ $('vjlist').innerHTML=VJP.map(p=>`<div class="vjc${p.top?' top':''}">${p.top?'<span class="vjtag">Mais escolhido</span>':''}<div class="vjh"><div><b>${p.nome}</b><small>${p.sub}</small></div><div class="vjp"><b class="num">${p.preco}</b><small>${p.per}</small></div></div>
+  <ul>${p.sim.map(t=>`<li>${ok}${t}</li>`).join('')}${p.nao.map(t=>`<li class="no">${x}${t}</li>`).join('')}</ul>
+  ${p.id==='gratis'?(atual==='gratis'?'<p class="vjnow">Plano atual desta viagem</p>':''):atual===p.id||(p.id==='viagem_passe'&&passe())?'<p class="vjnow">✓ Já liberado</p>':`<button class="${p.top?'pri':''} wide" data-vjbuy="${p.id}">${p.id==='viagem_passe'?'Liberar esta viagem por R$ 9,90':'Assinar por R$ 39,90 no ano'}</button>`}</div>`).join('');
+ $('vjsheet').hidden=false}
+async function comprarV(plano){const b=document.querySelector(`[data-vjbuy="${plano}"]`);if(b){b.disabled=true;b.textContent='Abrindo o pagamento…'}
+ let alvo=CODE;if(plano==='viagem_anual'){alvo=ls.get('vj-token');if(!alvo){alvo='vj'+Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>'abcdefghijkmnpqrstuvwxyz23456789'[v%32]).join('');ls.set('vj-token',alvo)}}
+ try{const d=await FN({modo:'criar',viagem:alvo,plano,volta:CODE});if(d.url){ls.set('vj-ord',d.order_nsu||'');location.href=d.url;return}toast(d.erro||'Não deu para abrir o pagamento agora.')}catch{toast('Sem conexão. Tente de novo.')}
+ if(b){b.disabled=false;b.textContent='Tentar de novo'}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vjbuy]');if(b){comprarV(b.dataset.vjbuy);return}
+ if(e.target.closest('[data-vjplanos]')){$('tsheet').hidden=true;abrirPlanosV()}
+ if(e.target.id==='vjc')$('vjsheet').hidden=true});
+// volta do checkout
+async function voltaPagamentoV(){let q;try{q=new URLSearchParams(sessionStorage.getItem('vj-pago')||'')}catch{return}if(!q||!q.get('pago'))return;try{sessionStorage.removeItem('vj-pago')}catch{}
+ const anual=q.get('pago').startsWith('vj');$('vjpg').hidden=false;$('vjpgt').textContent='Confirmando seu pagamento…';$('vjpgok').hidden=true;
+ if(q.get('order_nsu')&&q.get('transaction_nsu'))FN({modo:'confirmar',order_nsu:q.get('order_nsu'),transaction_nsu:q.get('transaction_nsu'),slug:q.get('slug'),recibo:q.get('receipt_url'),metodo:q.get('capture_method')}).catch(()=>{});
+ for(let i=0;i<20;i++){await new Promise(r=>setTimeout(r,2500));
+  if(anual){await checarViajante();if(viajante()){$('vjpgt').innerHTML=`<b>Viajante anual liberado ✈️</b><br>Todas as viagens que você abrir até ${new Date(VJ_ATE+'T12:00').toLocaleDateString('pt-BR')} ficam liberadas para o grupo.`;$('vjpgok').hidden=false;return}}
+  else{try{await load()}catch{}if(passe()){$('vjpgt').innerHTML='<b>Viagem liberada ✈️</b><br>Pessoas sem limite, moeda estrangeira e leitura de recibo para o grupo todo.';$('vjpgok').hidden=false;return}}}
+ $('vjpgt').textContent='O pagamento ainda está sendo confirmado. Se você pagou, a viagem é liberada sozinha em alguns minutos.';$('vjpgok').hidden=false}
+$('vjpgok').onclick=()=>{$('vjpg').hidden=true};
+// faixa de viagem travada (mais de 4 pessoas sem passe)
+function faixaV(){const e=$('vjlock');if(!e)return;e.hidden=!travada();}
+{const _open=open;open=function(e){if(!e&&travada()){abrirPlanosV(`Esta viagem tem ${P.length} pessoas. No plano grátis cabem até ${LIMITE}. Libere para continuar lançando.`);return}_open(e);setTimeout(drawMoeda,0)}}
+
+/* ---------- moeda estrangeira ---------- */
+const MOEDAS=[['BRL','R$','Real'],['USD','US$','Dólar'],['EUR','€','Euro'],['COP','COP','Peso colombiano'],['ARS','ARS','Peso argentino'],['CLP','CLP','Peso chileno'],['UYU','UYU','Peso uruguaio'],['PEN','S/','Sol peruano'],['MXN','MX$','Peso mexicano'],['GBP','£','Libra']];
+const simb=c=>(MOEDAS.find(m=>m[0]===c)||[c,c])[1];
+const fmtM=(v,c)=>c&&c!=='BRL'?simb(c)+' '+(+v).toLocaleString('pt-BR',{maximumFractionDigits:2}):brl(v);
+async function cambio(cur){if(!cur||cur==='BRL')return 1;const k='vj-fx-'+hojeISO();let t=null;try{t=JSON.parse(ls.get(k)||'null')}catch{}
+ if(!t){try{const d=await fetch('https://open.er-api.com/v6/latest/BRL').then(r=>r.json());if(d&&d.rates){t=d.rates;ls.set(k,JSON.stringify(t))}}catch{}}
+ return t&&t[cur]?1/t[cur]:null}
+function drawMoeda(){if(!draft||!$('fcur'))return;const cur=draft.moeda||'BRL',opts=['BRL',...new Set([CFG.moeda,'USD','EUR'].filter(c=>c&&c!=='BRL'))];
+ $('fcur').innerHTML=opts.map(c=>`<button type="button" data-cur="${c}" class="${cur===c?'on':''}">${simb(c)}</button>`).join('')+`<select id="fcurx" aria-label="Outra moeda"><option value="">Outra…</option>${MOEDAS.filter(m=>!opts.includes(m[0])).map(m=>`<option value="${m[0]}" ${cur===m[0]?'selected':''}>${m[2]} (${m[0]})</option>`).join('')}</select>`;
+ $('fvl').textContent=cur==='BRL'?'Valor total (R$)':`Valor total (${cur})`;
+ if(cur==='BRL'){$('fxinfo').innerHTML='';return}
+ const v=parse($('fv').value),c=draft.cambio;
+ $('fxinfo').innerHTML=c?`<span>1 ${cur} = <input id="fxr" inputmode="decimal" value="${String(+c.toFixed(6)).replace('.',',')}" aria-label="Câmbio"> reais</span>${v?`<b>≈ ${brl(v*c)}</b>`:''}<small>Câmbio de hoje. Dá para trocar pelo que vocês pagaram de verdade.</small>`:'<small>Buscando o câmbio de hoje…</small>'}
+async function escolherMoeda(cur){if(cur!=='BRL'&&!LIB()){abrirPlanosV('Lançar em moeda estrangeira faz parte do Passe da viagem.');drawMoeda();return}
+ if(!HAS_MOEDA&&cur!=='BRL'){toast('Falta um ajuste no banco para guardar a moeda. Avise quem cuida do app.');return}
+ draft.moeda=cur==='BRL'?'':cur;draft.cambio=null;drawMoeda();if(cur!=='BRL'){draft.cambio=await cambio(cur);if(!draft.cambio)toast('Não achei o câmbio agora. Digite o valor de 1 '+cur+' em reais.');drawMoeda()}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cur]');if(b){escolherMoeda(b.dataset.cur)}});
+document.addEventListener('change',e=>{if(e.target.id==='fcurx'&&e.target.value)escolherMoeda(e.target.value)});
+document.addEventListener('input',e=>{if(e.target.id==='fv'&&draft&&draft.moeda)drawMoeda();if(e.target.id==='fxr'&&draft){const v=parse(e.target.value);if(v){draft.cambio=v;const b=$('fxinfo').querySelector('b'),x=parse($('fv').value);if(b&&x)b.textContent='≈ '+brl(x*v)}}});
+
+/* ---------- ler o valor pela foto do recibo ---------- */
+const loadTess=()=>window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+function valorDoTexto(t){const linhas=t.split(/\n/),num=s=>{const m=[...s.matchAll(/(\d{1,3}(?:[.\s]\d{3})*(?:,\d{2})|\d+(?:[.,]\d{2}))/g)].map(x=>x[1]);return m.map(v=>{let z=v.replace(/\s/g,'');if(/,\d{2}$/.test(z))z=z.replace(/\./g,'').replace(',','.');else if(/\.\d{2}$/.test(z)&&(z.match(/\./g)||[]).length===1){}else z=z.replace(/[.,]/g,'');return parseFloat(z)}).filter(v=>v>0&&v<1e8)};
+ for(const l of linhas){if(/total|valor a pagar|importe|monto|amount/i.test(l)&&!/sub\s*total|troco|desconto/i.test(l)){const v=num(l);if(v.length)return Math.max(...v)}}
+ const all=num(t);return all.length?Math.max(...all):null}
+document.addEventListener('change',async e=>{if(e.target.id!=='focr')return;const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ if(!LIB()){abrirPlanosV('Ler o valor pela foto do recibo faz parte do Passe da viagem.');return}
+ $('upst').textContent='Lendo o recibo… (na primeira vez demora um pouco)';
+ try{await loadTess();const r=await Tesseract.recognize(f,'por+spa+eng',{logger:m=>{if(m.status==='recognizing text')$('upst').textContent=`Lendo o recibo… ${Math.round(m.progress*100)}%`}});
+  const v=valorDoTexto(r.data.text||'');if(v){$('fv').value=String(v.toFixed(2)).replace('.',',');$('fv').dispatchEvent(new Event('input',{bubbles:true}));$('upst').textContent=`Achei ${fmtM(v,draft&&draft.moeda)}. Confira e ajuste se precisar.`}else $('upst').textContent='Não achei o total. Digite o valor.';
+  upload([f])}catch{$('upst').textContent='Não consegui ler esta foto. Tente mais de perto, com boa luz.'}});
+
+/* ---------- cobrar no WhatsApp ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cobrar]');if(!b)return;const [de,para,v]=b.dataset.cobrar.split('|'),k=(P.find(p=>p.id===para)||{}).pix;
+ const txt=`Oi, ${nm(de)}! 👋 Fechando as contas da ${CFG.nome||'viagem'} no jirau viagem: ficou ${brl(+v)} pra você mandar pra ${nm(para)}.${k?` Pix: ${k}`:''} Valeu! ✈️`;
+ window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')});
+
+checarViajante();
 const first=decodeURIComponent(location.hash.slice(1))||ls.get('cv-code')||'';
 if(first)start(first);else showGate();
 }

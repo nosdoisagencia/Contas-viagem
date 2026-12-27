@@ -1,4 +1,4 @@
-// Contas da casa: assinatura pelo Checkout Integrado da InfinitePay.
+// jirau (casa e viagem): assinatura pelo Checkout Integrado da InfinitePay.
 // Modos:
 //   "criar"     -> o app pede um link de pagamento para a casa (plano escolhido)
 //   "lembretes" -> chamado 1x por dia pelo agendamento (cabeçalho x-cron): avisa no celular antes e depois do vencimento
@@ -24,6 +24,12 @@ const PLANOS: Record<string, { nome: string; centavos: number }> = {
   premium_anual: { nome: "Premium anual", centavos: 15900 },
   familia_anual: { nome: "Família anual", centavos: 29900 },
 };
+// jirau viagem: passe libera uma viagem para o grupo todo; viajante anual libera todas as viagens de quem assinou
+const VIAGEM_APP = "https://nosdoisagencia.github.io/Contas-viagem/";
+const PLANOS_VIAGEM: Record<string, { nome: string; centavos: number }> = {
+  viagem_passe: { nome: "Passe da viagem", centavos: 990 },
+  viagem_anual: { nome: "Viajante anual", centavos: 3990 },
+};
 const base = (id: string) => id.replace(/_anual$/, "");
 const diasDe = (id: string) => (id.endsWith("_anual") ? 365 : 30);
 const DIAS = 30;
@@ -43,6 +49,51 @@ async function push(viagem: string, msg: { title: string; body: string }) {
     try { await webpush.sendNotification(s.sub, JSON.stringify({ ...msg, url: APP + "#" + viagem, tag: "plano" })); }
     catch (e) { const c = (e as { statusCode?: number }).statusCode; if (c === 404 || c === 410) await sb.from("casa_push").delete().eq("endpoint", s.endpoint); }
   }
+}
+
+async function criarViagem(alvo: string, plano: string, volta: string) {
+  const p = PLANOS_VIAGEM[plano];
+  if (!HANDLE) return json({ erro: "Pagamento ainda não configurado." }, 503);
+  if (plano === "viagem_passe") {
+    if (!/^[a-z0-9]{4,20}$/.test(alvo)) return json({ erro: "Viagem inválida." }, 400);
+    const { data: meta } = await sb.from("pessoas").select("id").eq("viagem", alvo).eq("id", "_viagem").maybeSingle();
+    if (!meta) return json({ erro: "Viagem não encontrada." }, 404);
+  } else if (!/^vj[a-z0-9]{8,24}$/.test(alvo)) return json({ erro: "Assinatura inválida." }, 400);
+  const trip = /^[a-z0-9]{4,20}$/.test(volta) ? volta : (plano === "viagem_passe" ? alvo : "");
+  const order_nsu = `${alvo}-${plano}-${Date.now().toString(36)}`;
+  await sb.from("casa_pagamentos").insert({ order_nsu, viagem: alvo, plano, valor: p.centavos, status: "criado" });
+  const r = await fetch(API + "/links", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ handle: HANDLE, order_nsu, items: [{ quantity: 1, price: p.centavos, description: `jirau viagem · ${p.nome}` }],
+      redirect_url: VIAGEM_APP + "?pago=" + alvo + (trip ? "#" + trip : ""), webhook_url: RPC_AVISO }),
+  });
+  const t = await r.text(); let d: any = {}; try { d = JSON.parse(t); } catch { /* texto */ }
+  const url = d.url || d.link || d.checkout_url || d.payment_url || (t.match(/https:\/\/[^"\s]+/) || [])[0];
+  if (!r.ok || !url) { console.log("InfinitePay links", r.status, t.slice(0, 300)); return json({ erro: "Não foi possível abrir o pagamento agora." }, 502); }
+  await sb.from("casa_pagamentos").update({ link: url }).eq("order_nsu", order_nsu);
+  return json({ url, order_nsu, valor: p.centavos });
+}
+
+async function liberarViagem(pg: any, b: any, c: any, transaction_nsu: string, slug: string) {
+  const ate = pg.plano === "viagem_anual" ? new Date(Date.now() + 365 * 864e5).toISOString().slice(0, 10) : null;
+  const { data: marcou } = await sb.from("casa_pagamentos").update({ status: "pago", transaction_nsu, slug, recibo: b.recibo || b.receipt_url || null, metodo: c.capture_method || b.metodo || null, pago_em: new Date().toISOString(), ate })
+    .eq("order_nsu", pg.order_nsu).neq("status", "pago").select("order_nsu");
+  if (!marcou || !marcou.length) return json({ ok: true, ja: true });
+  if (pg.plano === "viagem_passe") {
+    const { data: meta } = await sb.from("pessoas").select("pix").eq("viagem", pg.viagem).eq("id", "_viagem").maybeSingle();
+    let cfg: any = {}; try { cfg = JSON.parse(meta?.pix || "{}"); } catch { cfg = {}; }
+    await sb.from("pessoas").update({ pix: JSON.stringify({ ...cfg, plano: "passe", plano_em: new Date().toISOString() }) }).eq("viagem", pg.viagem).eq("id", "_viagem");
+  }
+  if (ADMIN) await push(ADMIN, { title: "Nova venda no jirau viagem ✈️", body: `${PLANOS_VIAGEM[pg.plano].nome} · ${brl(pg.valor)}${c.capture_method ? " no " + (c.capture_method === "pix" ? "Pix" : "cartão") : ""}` });
+  return json({ ok: true, ate, plano: pg.plano });
+}
+
+async function viajante(token: string) {
+  if (!/^vj[a-z0-9]{8,24}$/.test(token)) return json({ ate: null });
+  const hoje = new Date().toISOString().slice(0, 10);
+  const { data } = await sb.from("casa_pagamentos").select("ate").eq("viagem", token).eq("plano", "viagem_anual").eq("status", "pago").order("ate", { ascending: false }).limit(1);
+  const ate = data && data[0] && data[0].ate >= hoje ? data[0].ate : null;
+  return json({ ate });
 }
 
 async function criar(viagem: string, plano: string) {
@@ -86,6 +137,7 @@ async function confirmar(b: any) {
   const c: any = await r.json().catch(() => ({}));
   const pago = Number(c.paid_amount ?? c.amount ?? 0);
   if (!c.success || !c.paid || pago < pg.valor) { console.log("payment_check", JSON.stringify(c).slice(0, 300)); return json({ ok: false, pendente: true }); }
+  if (String(pg.plano).startsWith("viagem_")) return await liberarViagem(pg, b, c, transaction_nsu, slug);
   // libera o plano: soma 30 dias (365 no anual) a partir de hoje ou do fim do período atual, o que vier depois
   const { data: row } = await sb.from("casa").select("dados").eq("viagem", pg.viagem).eq("id", "cfg").maybeSingle();
   const cfg = (row?.dados || {}) as Record<string, any>;
@@ -129,9 +181,11 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   let b: any = {}; try { b = await req.json(); } catch { /* vazio */ }
   try {
+    if (b.modo === "criar" && String(b.plano || "").startsWith("viagem_")) return await criarViagem(String(b.viagem || ""), String(b.plano), String(b.volta || ""));
     if (b.modo === "criar") return await criar(String(b.viagem || ""), String(b.plano || "premium"));
+    if (b.modo === "viajante") return await viajante(String(b.token || ""));
     if (b.modo === "confirmar") return await confirmar(b);
-    if (b.modo === "oferta") return json({ promo: true, plano: "premium", valor: PROMO.premium, planos: PROMO });
+    if (b.modo === "oferta") return json({ promo: true, plano: "premium", valor: PROMO.premium, planos: PROMO, viagem: PLANOS_VIAGEM });
     if (b.modo === "lembretes") { if (!Deno.env.get("CRON_SECRET") || req.headers.get("x-cron") !== Deno.env.get("CRON_SECRET")) return json({ erro: "Não autorizado." }, 401); return await lembretes(); }
     return json({ erro: "Modo desconhecido." }, 400);
   } catch (e) { console.log("erro", String(e)); return json({ erro: "Falha no pagamento." }, 500); }

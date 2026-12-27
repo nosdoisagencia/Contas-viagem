@@ -1,0 +1,21 @@
+{
+ "name": "jirau viagem",
+ "short_name": "jirau viagem",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#141012",
+ "theme_color": "#D24A2E",
+ "icons": [
+  {
+   "src": "viagem-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "viagem-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
