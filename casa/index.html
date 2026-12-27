@@ -177,7 +177,7 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
 </style>
 <div id="ptr" class="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
 <header><div class="hin">
- <div class="hrow"><button class="hello" id="chwho" aria-label="Trocar quem sou eu"><span class="duo" id="duo"></span><span><small id="greet">Olá,</small><b id="mename"></b></span></button><span class="hbtns"><button class="bell" id="privb" aria-label="Esconder valores"></button><button class="bell" id="sugb" aria-label="Sugestões"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><i id="sugn" hidden></i></button><button class="bell" id="bell" aria-label="Avisos"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i id="belln" hidden></i></button></span></div>
+ <div class="hrow"><button class="hello" id="chwho" aria-label="Trocar quem sou eu"><span class="duo" id="duo"></span><span><small id="greet">Olá,</small><b id="mename"></b></span></button><span class="hbtns"><button class="bell" id="busb" aria-label="Buscar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button class="bell" id="privb" aria-label="Esconder valores"></button><button class="bell" id="sugb" aria-label="Sugestões"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><i id="sugn" hidden></i></button><button class="bell" id="bell" aria-label="Avisos"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i id="belln" hidden></i></button></span></div>
  <div class="month mout"><button id="mprev" aria-label="Mês anterior"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><b id="mlabel"></b><button id="mnext" aria-label="Próximo mês"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
  <div class="sum">
   <div class="htabs" id="htabs" role="tablist" aria-label="Resumo"><button role="tab" aria-selected="true" data-hp="0">Falta pagar</button><button role="tab" aria-selected="false" data-hp="1">Sobra</button><button role="tab" aria-selected="false" data-hp="2">Próximos meses</button></div>
@@ -508,6 +508,16 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <div id="dvcus" hidden><input type="range" id="dvr" min="0" max="100" step="5" aria-label="Porcentagem"><div class="dvl"><b id="dvla"></b><b id="dvlb"></b></div></div>
  <p class="dvex" id="dvex"></p>
  <div class="bar2"><button id="dvc">Cancelar</button><button class="pri grow" id="dvs">Salvar</button></div>
+</div></div>
+<div class="sheet" id="lssheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="lsh">
+ <h3 id="lsh"></h3><p class="sm mut" id="lss" style="margin:0 0 6px"></p>
+ <div id="lslist" class="kgl"></div>
+ <div class="g2b lsact" id="lsact" hidden></div>
+ <div class="bar2"><button class="grow" id="lsc">Fechar</button></div>
+</div></div>
+<div class="sheet" id="bssheet" hidden><div class="pan bsp" role="dialog" aria-modal="true" aria-label="Buscar">
+ <div class="bsbar"><span class="bsi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="bsq" type="search" enterkeyhint="search" placeholder="Buscar contas, cartões, metas…" autocomplete="off" aria-label="Buscar"></span><button class="bsx" id="bsc">Cancelar</button></div>
+ <div id="bsres" class="kgl"></div>
 </div></div>
 <div class="sheet" id="kgsheet" hidden><div class="pan kgp" role="dialog" aria-modal="true" aria-labelledby="kgname">
  <div class="kgh" id="kghead"><span id="kgico"></span><div class="kgn"><div class="kgnr"><h3 id="kgname"></h3><button class="kgren" id="kgren" aria-label="Renomear categoria"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button></div>
@@ -1101,6 +1111,23 @@ button{transition:transform .12s var(--ease)}button:active{transform:scale(.97)}
 .rip{position:absolute;border-radius:50%;background:currentColor;opacity:.12;transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none}
 @keyframes rip{to{transform:scale(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.ctile,.lpgo,.rip{animation:none}}
+.lst{margin:4px 2px 10px;font-size:14px;color:var(--mut)}.lst b{color:var(--ink);font-size:16px}
+.lsr .rck{flex:none}.lsr.pg .t b{text-decoration:line-through;text-decoration-color:rgb(27 29 42/.3)}
+.lsact{margin-top:6px}
+#alerts .alert.late,#alerts .alert.soon,#alerts .alert.ok{cursor:pointer;position:relative}
+#alerts .alert.soon::after,#alerts .alert.ok::after{content:'›';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:26px;color:#B4B8C6;font-weight:400}
+#alerts .alert.soon .at,#alerts .alert.ok .at{padding-right:22px}
+#alerts .alert:active{transform:scale(.985)}
+#dstrip .dd.none{opacity:.55;cursor:pointer}#dstrip .dd.none:active,#dstrip .dd:active{transform:scale(.92)}
+.bsp{min-height:86vh}
+.bsbar{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.bsi{flex:1;display:flex;align-items:center;gap:8px;background:#F1F3F6;border-radius:14px;padding:0 12px;color:var(--mut)}
+.bsi input{border:0!important;background:none!important;min-height:44px!important;padding:0!important;font-size:16px;color:var(--ink);outline:none}
+.bsx{border:0;background:none;color:var(--prid);font-weight:700;font-size:15px;min-height:44px}
+.bsh{margin:6px 2px 12px;color:var(--mut);font-size:14px;line-height:1.45}
+.bsch{display:flex;flex-wrap:wrap;gap:8px}.bsch button{display:inline-flex;align-items:center;gap:8px;border:0;background:#F6F7FA;border-radius:999px;padding:5px 14px 5px 5px;font-weight:700;font-size:14px;color:var(--ink)}.bsch .ico{width:30px;height:30px;border-radius:15px}.bsch .ico svg{width:16px;height:16px}
+.kgr mark{background:#C9F2E6;color:inherit;border-radius:4px;padding:0 1px}
+[data-os=android] .bsi{border-radius:28px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>(()=>{try{const q=new URLSearchParams(location.search),p=q.get('pago');if(p&&/^[a-z0-9]{4,20}$/.test(p)){sessionStorage.setItem('cc-pago',location.search);history.replaceState(null,'',location.pathname+'#'+p)}}catch{}})()</script>
@@ -1416,7 +1443,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.27-1542';
+const APP_VERSION='2026.12.27-1552';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -1604,14 +1631,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-renovar]')
 function drawStrip(its){const el=$('dstrip');if(!el)return;const [y,mo]=M.split('-').map(Number),n=new Date(y,mo,0).getDate(),hj=new Date(),cm=M===ym(hj),WD=['dom','seg','ter','qua','qui','sex','sáb'];
  let h='';for(let d=1;d<=n;d++){const xs=its.filter(x=>x.due.getDate()===d&&ym(x.due)===M),dt=new Date(y,mo-1,d);
   const st=!xs.length?'':xs.some(x=>!x.pago&&statusOf(x)[0]==='late')?'late':xs.every(x=>x.pago)?'ok':'due';
-  const td=cm&&d===hj.getDate();h+=`<button class="dd${td?' today':''}${DSEL===d?' sel':''}${xs.length?' has':' none'}" ${xs.length?`data-day="${d}"`:'tabindex="-1" aria-hidden="true"'} aria-label="Dia ${d}${xs.length?`, ${xs.length} conta${xs.length>1?'s':''}`:''}"><small>${td?'hoje':WD[dt.getDay()]}</small><b>${d}</b><i class="${st}">${xs.length>1?`<u></u><u></u>`:''}</i></button>`}
+  const td=cm&&d===hj.getDate();h+=`<button class="dd${td?' today':''}${DSEL===d?' sel':''}${xs.length?' has':' none'}" data-day="${d}" aria-label="Dia ${d}${xs.length?`, ${xs.length} conta${xs.length>1?'s':''}`:''}"><small>${td?'hoje':WD[dt.getDay()]}</small><b>${d}</b><i class="${st}">${xs.length>1?`<u></u><u></u>`:''}</i></button>`}
  el.innerHTML=h;centerStrip();const nc=its.filter(x=>ym(x.due)===M).length;$('dsth').innerHTML=`<b>Vencimentos</b><span class="lg"><i class="due"></i>a pagar<i class="ok"></i>paga${its.some(x=>!x.pago&&statusOf(x)[0]==='late')?'<i class="late"></i>atrasada':''}</span>`;$('dsth').hidden=!nc}
 function centerStrip(){const el=$('dstrip');if(!el||window.__stripM===M||!el.clientWidth)return;const t=el.querySelector('.today')||el.querySelector('.dd');if(!t)return;el.scrollLeft=Math.max(0,t.offsetLeft-el.offsetLeft-el.clientWidth/2+t.offsetWidth/2);window.__stripM=M}
 try{new ResizeObserver(()=>centerStrip()).observe($('dstrip'))}catch{}
 document.addEventListener('click',e=>{const d=e.target.closest('[data-day]');if(d){const v=+d.dataset.day;DSEL=DSEL===v?0:v;vib(6);render();return}
  if(e.target.closest('[data-dclr]')){DSEL=0;render();return}
  if(e.target.closest('[data-pgt]')){window.__pgopen=!window.__pgopen;render();return}});
-document.addEventListener('click',e=>{const f=e.target.closest('#alerts [data-fs]');if(f){e.stopImmediatePropagation();DSEL=0;FM.st='';render();setTimeout(()=>{const g=$('g-late');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})},50)}},true);
+document.addEventListener('click',e=>{const f=e.target.closest('#alerts-x [data-fs]');if(f){e.stopImmediatePropagation();DSEL=0;FM.st='';render();setTimeout(()=>{const g=$('g-late');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})},50)}},true);
 
 /* ---------- v3: pilha de avisos (um por vez) ---------- */
 let STK=0;
@@ -2392,6 +2419,67 @@ $('orcback').onclick=()=>{if(window.__deMetas){window.__deMetas=0;showPseg('meta
   document.addEventListener('touchmove',e=>{if(x0===null)return;const t=e.touches[0];dx=t.clientX-x0;if(Math.abs(t.clientY-y0)>Math.abs(dx)){x0=null;return}const ab=abertos();if(ab.length){const p=ab[ab.length-1].querySelector('.pan');if(p){p.style.transition='none';p.style.transform=`translateX(${Math.max(0,dx)}px)`}}},{passive:true});
   document.addEventListener('touchend',()=>{if(x0===null)return;const ab=abertos(),p=ab.length&&ab[ab.length-1].querySelector('.pan');if(p){p.style.transition='transform .22s ease';p.style.transform=''}if(dx>70&&quer()>0){vib(6);history.back()}x0=null},{passive:true})}
 }
+
+/* ===================== jirau · avisos que abrem, calendário, busca ===================== */
+const DIAS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+function abrirItem(x){const m=ym(x.due);if(m!==M){M=m;render()}const i=(window.__its||[]).findIndex(y=>y.key===x.key);if(i>=0)openItem(i)}
+function linhaIt(x,k){const [cl,st]=statusOf(x);return `<div class="kgr lsr${x.pago?' pg':''}" data-lsi="${k}" role="button" tabindex="0">${av(x.dono,'s')}<span class="t"><b>${esc(x.nome)}</b><span><span class="chip ${cl}" style="padding:1px 8px">${st}</span> ${esc(nm(x.dono))}</span></span><b class="num">${x.valor!=null?brl(x.valor):'—'}</b><button class="rck${x.pago?' on3':''}" data-lsp="${k}" aria-label="${x.pago?'Desmarcar':'Marcar'} ${esc(x.nome)} como paga">${x.pago?CKS:''}</button></div>`}
+let LS={its:[]};
+function abrirLista(tit,sub,its,vazio,acoes){LS={its};$('lsh').textContent=tit;$('lss').textContent=sub||'';$('lss').hidden=!sub;
+ const tot=its.filter(x=>!x.pago).reduce((a,x)=>a+(+x.valor||0),0);
+ $('lslist').innerHTML=(its.length?`<p class="lst">${its.filter(x=>!x.pago).length?`Falta pagar <b class="num">${brl(tot)}</b>`:'Tudo pago aqui'}</p>`+its.map(linhaIt).join(''):`<div class="kge"><span class="ico big" style="background:#DDF5EE;color:#0B6E5D">${svg('check',26,2.2)}</span><b>${vazio[0]}</b><span>${vazio[1]}</span></div>`);
+ $('lsact').innerHTML=(acoes||[]).map(a=>`<button class="${a.c||'soft'}" data-lsa="${a.k}">${a.t}</button>`).join('');$('lsact').hidden=!(acoes||[]).length;
+ window.__lsacts=Object.fromEntries((acoes||[]).map(a=>[a.k,a.fn]));$('lssheet').hidden=false;vib(6)}
+document.addEventListener('click',async ev=>{
+ const p=ev.target.closest('[data-lsp]');if(p){ev.stopPropagation();const x=LS.its[+p.dataset.lsp];if(!x)return;const m=ym(x.due);if(m!==M){M=m;render()}const it=(window.__its||[]).find(y=>y.key===x.key)||x;vib(10);p.classList.toggle('on3');await togglePay(it);
+  const fresh=monthItems(m);LS.its=LS.its.map(y=>fresh.find(z=>z.key===y.key)||y);$('lslist').querySelectorAll('[data-lsi]').forEach((r,k)=>{r.outerHTML=linhaIt(LS.its[k],k)});return}
+ const r=ev.target.closest('[data-lsi]');if(r&&!window.__lpEat){const x=LS.its[+r.dataset.lsi];$('lssheet').hidden=true;if(x)abrirItem(x);return}
+ const a=ev.target.closest('[data-lsa]');if(a){$('lssheet').hidden=true;const f=(window.__lsacts||{})[a.dataset.lsa];if(f)f();return}
+ if(ev.target.id==='lsc')$('lssheet').hidden=true;
+});
+// os avisos do Início: tocar abre o que o aviso diz
+function itensHoje(){const h=ym(new Date());return [addM(h,-1),h,addM(h,1)].flatMap(m=>monthItems(m))}
+function abrirAviso(tipo){const all=itensHoje();
+ if(tipo==='late'){const xs=all.filter(x=>!x.pago&&statusOf(x)[0]==='late').sort((a,b)=>a.due-b.due);abrirLista(xs.length>1?`${xs.length} contas atrasadas`:'Conta atrasada','Toque no círculo para marcar como paga, ou na conta para ver os detalhes.',xs,['Nada atrasado','Vocês estão em dia.'])}
+ else if(tipo==='soon'){const xs=all.filter(x=>!x.pago&&statusOf(x)[0]==='soon').sort((a,b)=>a.due-b.due);abrirLista('Vencendo logo','Hoje e nos próximos 3 dias.',xs,['Nada vencendo','Nada vence nos próximos 3 dias.'])}
+ else if(tipo==='ok'){const t=new Date(ymd(new Date())+'T00:00'),xs=all.filter(x=>!x.pago&&x.due>=t).sort((a,b)=>a.due-b.due).slice(0,6);abrirLista('Tudo em dia','As próximas contas a vencer.',xs,['Nada pendente','Todas as contas do mês estão pagas.'])}}
+document.addEventListener('click',ev=>{if(ev.target.closest('#streak.risk')){ev.stopImmediatePropagation();abrirAviso('late');return}},true);
+document.addEventListener('click',ev=>{const al=ev.target.closest('#alerts .alert');if(!al)return;const t=al.classList.contains('late')?'late':al.classList.contains('soon')?'soon':al.classList.contains('ok')?'ok':'';if(!t)return;
+ if(ev.target.closest('button')&&!ev.target.closest('[data-fs]'))return;ev.stopImmediatePropagation();ev.preventDefault();abrirAviso(t)},true);
+
+// calendário: todo dia abre
+function abrirDia(d){const [y,mo]=M.split('-').map(Number),dt=new Date(y,mo-1,d),its=monthItems(M).filter(x=>x.due.getDate()===d&&ym(x.due)===M),dia=ymd(dt);
+ const hj=ymd(new Date())===dia;const tit=(hj?'Hoje, ':'')+DIAS[dt.getDay()].replace(/^./,c=>c.toUpperCase())+', '+d+' de '+mesN(M);
+ const gastos=of('gasto').filter(g=>g.data===dia);
+ abrirLista(tit,gastos.length?`${gastos.length} gasto${gastos.length>1?'s':''} lançado${gastos.length>1?'s':''} neste dia: ${brl(gastos.reduce((a,g)=>a+(+g.valor||0),0))}`:'',its,['Nada vence neste dia',hj?'Um dia tranquilo. Lançou algum gasto hoje?':'Quer lançar algo para esta data?'],
+  [{k:'g',t:'Gasto neste dia',c:'soft',fn:()=>{openGasto(null);$('gd').value=dia;ed.data=dia}},{k:'u',t:'Conta que vence aqui',c:'soft2',fn:()=>{openUnica(null);$('ud').value=dia;ed.venc=dia}}])}
+document.addEventListener('click',ev=>{const d=ev.target.closest('#dstrip .dd');if(!d)return;ev.stopImmediatePropagation();const n=+d.querySelector('b').textContent;if(n)abrirDia(n)},true);
+
+/* ---------- busca ---------- */
+const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function buscar(q){const n=norm(q).trim();if(!n)return[];const hit=(...ts)=>ts.some(t=>norm(t).includes(n));const out=[],hm=ym(new Date());
+ of('conta').filter(c=>hit(c.nome,c.cat)).forEach(c=>out.push({g:'Contas fixas',ico:c.cat,nome:c.nome,sub:`${c.cat||'Outros'} · todo dia ${c.dia}${c.ativa===false||c.ate&&c.ate<hm?' · encerrada':''}`,val:c.valor,go:()=>openConta(of('conta').find(x=>x.id===c.id))}));
+ of('compra').filter(c=>hit(c.desc,c.cat)).forEach(c=>{const k=diffM(c.m1,hm)+1;out.push({g:'Parceladas',ico:c.cat,nome:c.desc,sub:`${c.cat||'Outros'} · ${k<1?'começa '+mLabel(c.m1).toLowerCase():k>c.n?'quitada':`parcela ${k} de ${c.n}`}`,val:c.valor,go:()=>openBuy(of('compra').find(x=>x.id===c.id))})});
+ of('unica').filter(c=>hit(c.nome,c.cat)).forEach(c=>out.push({g:'Contas únicas',ico:c.cat,nome:c.nome,sub:`${c.cat||'Outros'} · vence ${(c.venc||'').split('-').reverse().join('/')}`,val:c.valor,go:()=>openUnica(of('unica').find(x=>x.id===c.id))}));
+ of('gasto').filter(c=>hit(c.desc,c.cat)).sort((a,b)=>(b.data||'').localeCompare(a.data||'')).slice(0,30).forEach(c=>out.push({g:'Gastos avulsos',ico:c.cat,nome:c.desc,sub:`${c.cat||'Outros'} · ${(c.data||'').split('-').reverse().join('/')}`,val:c.valor,go:()=>openGasto(of('gasto').find(x=>x.id===c.id))}));
+ of('cartao').filter(c=>hit(c.nome,'cartão')).forEach(c=>out.push({g:'Cartões',cardBg:c,nome:c.nome,sub:`Fecha a fatura no dia ${c.dia}`,go:()=>{show('car');showSeg('car');openCard(of('cartao').find(x=>x.id===c.id))}}));
+ metas().filter(m=>hit(m.nome,'meta')).forEach(m=>out.push({g:'Metas',emoji:m.ico||'🎯',nome:m.nome,sub:'Meta',val:m.alvo,go:()=>{show('orc');showPseg('metas')}}));
+ of('renda').filter(r=>hit(r.nome,'renda',nm(r.dono))).forEach(r=>out.push({g:'Renda',av:r.dono,nome:r.nome,sub:nm(r.dono),val:r.valor,go:()=>openRenda(of('renda').find(x=>x.id===r.id))}));
+ catList().filter(c=>hit(c)).forEach(c=>out.push({g:'Categorias',ico:c,nome:c,sub:'Ver tudo nesta categoria',go:()=>openKG(c)}));
+ return out}
+let BR=[];
+function drawBusca(){const q=$('bsq').value,rs=buscar(q);BR=rs;
+ if(!q.trim()){const rec=[...new Set(monthItems(M).map(x=>x.cat||'Outros'))].slice(0,6);$('bsres').innerHTML=`<p class="bsh">Procure por nome, categoria, cartão, meta ou renda. Vale para todos os meses.</p><div class="bsch">${rec.map(c=>`<button data-bsq="${esc(c)}">${ic(c)}${esc(c)}</button>`).join('')}</div>`;return}
+ if(!rs.length){$('bsres').innerHTML=`<div class="kge"><span class="ico big" style="background:#F1F3F6;color:#5C6177">${svg('list',26,2)}</span><b>Nada com “${esc(q)}”</b><span>Confira a grafia ou procure pela categoria.</span></div>`;return}
+ let g='';$('bsres').innerHTML=rs.map((r,i)=>{const h=r.g!==g?`<h4 class="kgt">${r.g}</h4>`:'';g=r.g;const lead=r.av?av(r.av,'s'):r.emoji?`<span class="ico" style="background:#F1F3F6;font-size:20px">${r.emoji}</span>`:r.cardBg?`<span class="ico" style="${ccBg(r.cardBg)}"></span>`:ic(r.ico);
+  return h+`<div class="kgr" data-bsi="${i}" role="button" tabindex="0">${lead}<span class="t"><b>${marca(r.nome,q)}</b><span>${esc(r.sub)}</span></span>${r.val!=null?`<b class="num">${brl(r.val)}</b>`:''}</div>`}).join('')}
+function marca(t,q){const n=norm(q).trim(),s=String(t||''),i=norm(s).indexOf(n);if(i<0||!n)return esc(s);return esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+n.length))+'</mark>'+esc(s.slice(i+n.length))}
+$('busb').onclick=()=>{$('bsq').value='';drawBusca();$('bssheet').hidden=false;setTimeout(()=>$('bsq').focus(),60)};
+$('bsq').addEventListener('input',drawBusca);
+$('bsq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(BR[0]){$('bssheet').hidden=true;BR[0].go()}}});
+document.addEventListener('click',ev=>{const r=ev.target.closest('[data-bsi]');if(r){const x=BR[+r.dataset.bsi];$('bssheet').hidden=true;if(x)x.go();return}
+ const c=ev.target.closest('[data-bsq]');if(c){$('bsq').value=c.dataset.bsq;drawBusca();return}
+ if(ev.target.id==='bsc')$('bssheet').hidden=true});
 
 /* ---------- toque com resposta: ondinha no Android ---------- */
 if(OS==='android')document.addEventListener('pointerdown',e=>{const t=e.target.closest('.li,.row,.ctile,.kgr,.mvc,.cxb button,.soft,.soft2,.pri,.grow,.ptile,.bnav button');if(!t)return;const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;if(getComputedStyle(t).position==='static')t.style.position='relative';t.style.overflow='hidden';t.appendChild(s);setTimeout(()=>s.remove(),600)},{passive:true});
