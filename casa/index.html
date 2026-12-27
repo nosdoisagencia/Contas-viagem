@@ -1300,7 +1300,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.27-1439';
+const APP_VERSION='2026.12.27-1441';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -1527,7 +1527,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-psego]');i
 
 /* ---------- v3: carteira de cartões ---------- */
 document.addEventListener('click',e=>{const c=e.target.closest('#cards .cc');if(!c||e.target.closest('button,a'))return;const card=c.closest('.ccard'),open=card.classList.contains('open');
- document.querySelectorAll('#cards .ccard.open').forEach(x=>x.classList.remove('open'));if(!open){card.classList.add('open');vib(8);setTimeout(()=>scrollTo({top:card.getBoundingClientRect().top+scrollY-12,behavior:'smooth'}),80)}window.__wopen=open?null:[...$('cards').children].indexOf(card)});
+ document.querySelectorAll('#cards .ccard.open').forEach(x=>x.classList.remove('open'));if(!open){card.classList.add('open');vib(8);[0,120,450,900].forEach(ms=>setTimeout(()=>document.querySelectorAll('#cards .cc').forEach(x=>{x.scrollTop=0}),ms));setTimeout(()=>scrollTo({top:card.getBoundingClientRect().top+scrollY-12,behavior:'smooth'}),80)}window.__wopen=open?null:[...$('cards').children].indexOf(card)});
 function walletUp(){const cs=[...document.querySelectorAll('#cards .ccard')];$('cards').classList.toggle('wallet',cs.length>1);if(cs.length>1&&!document.querySelector('#cards .ccard.open')&&window.__wopen==null)$('cards').insertAdjacentHTML('beforeend','<p class="wtip">Toque num cartão para ver a fatura</p>');if(window.__wopen!=null&&cs[window.__wopen])cs[window.__wopen].classList.add('open')}
 
 /* ---------- v3: navegação ---------- */
