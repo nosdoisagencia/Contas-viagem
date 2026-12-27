@@ -96,11 +96,23 @@ header .tabs{display:none!important}
 main{padding-bottom:130px!important}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.mgrid button{display:grid;justify-items:start;gap:3px;text-align:left;border:0;background:var(--bg);border-radius:18px;padding:14px;min-height:96px}.mgrid .mi{font-size:22px}.mgrid b{font-size:15px}.mgrid small{font-size:12.5px;color:var(--mut);font-weight:500;line-height:1.3}
 .ghost{background:none;border:0;color:var(--mut)}
+
+#splash .spl-trail{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+#splash .spl-trail path{opacity:0;animation:trailin .2s .2s forwards,trailout .8s 2.4s forwards}
+@keyframes trailin{to{opacity:1}}@keyframes trailout{to{opacity:0}}
+#splash .spl-plane{position:absolute;left:0;top:0;offset-rotate:auto 90deg;animation:fly 2.1s cubic-bezier(.45,.05,.35,1) .1s both;filter:drop-shadow(0 6px 10px rgb(0 0 0/.35))}
+@keyframes fly{from{offset-distance:0%;opacity:0}10%{opacity:1}90%{opacity:1}to{offset-distance:100%;opacity:0}}
+
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1px solid var(--line);font-weight:700}
+#gacct{gap:8px}#gacct button{width:100%}
+.acc{display:flex;align-items:center;gap:12px}.acc .acav{width:42px;height:42px;border-radius:21px;background:linear-gradient(160deg,#E2583A,#B53A22);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}.acc span:nth-child(2){flex:1}.acc b{display:block}.acc small{color:var(--mut);font-size:12.5px}.acc .lk{border:0;background:none;color:var(--pri);min-height:36px;padding:0 6px}
+#lgsheet input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px}
 </style>
-<div id="splash"><div class="spl-glow" aria-hidden="true"></div><svg xmlns="http://www.w3.org/2000/svg" class="spl-wm" role="img" aria-label="jirau" viewBox="-110 -1660 4263 2110"><g transform="scale(1,-1)"><g class="spl-l"><path transform="translate(0 0)" d="M97 1056H442V-64Q442 -237 345.0 -327.5Q248 -418 56 -418H-79V-151H-9Q47 -151 72.0 -122.5Q97 -94 97 -29Z" fill="#FFFFFF"/></g><g class="spl-l"><path transform="translate(498 0)" d="M96 0V1056H440V0Z" fill="#FFFFFF"/></g><g class="spl-l"><path transform="translate(994 0)" d="M96 0V1056H429V870H432Q461 971 522.5 1015.5Q584 1060 690 1060Q718 1060 740.5 1059.5Q763 1059 784 1058V774Q765 775 725.0 776.0Q685 777 648 777Q555 777 497.5 715.0Q440 653 440 541V0Z" fill="#FFFFFF"/></g><g class="spl-l"><path transform="translate(1760 0)" d="M419 -18Q260 -18 158.5 59.5Q57 137 57 295Q57 414 112.5 483.0Q168 552 261.0 585.0Q354 618 467 627Q609 639 667.0 656.0Q725 673 725 721V726Q725 773 685.5 802.5Q646 832 578 832Q506 832 463.5 800.0Q421 768 416 714H96Q107 886 233.5 982.5Q360 1079 590 1079Q820 1079 943.0 982.5Q1066 886 1066 711V0H730V148H726Q679 63 605.0 22.5Q531 -18 419 -18ZM524 207Q610 207 669.0 254.5Q728 302 728 380V476Q701 463 653.0 453.0Q605 443 541 432Q472 421 427.5 392.0Q383 363 383 311Q383 262 422.0 234.5Q461 207 524 207Z" fill="#FFFFFF"/></g><g class="spl-l"><path transform="translate(2882 0)" d="M459 -23Q287 -23 191.5 87.0Q96 197 96 392V1056H440V464Q440 370 485.0 320.5Q530 271 612 271Q693 271 742.0 322.5Q791 374 791 482V1056H1135V0H795V171Q742 81 660.0 29.0Q578 -23 459 -23Z" fill="#FFFFFF"/></g><rect class="spl-plank" x="40" y="1225" width="954" height="200" rx="64" fill="#FF7A55"/></g></svg><span class="spl-tag">viagem</span><p class="spl-sig">contas da viagem, sem confusão</p></div>
+<div id="splash"><div class="spl-glow" aria-hidden="true"></div><svg class="spl-trail" aria-hidden="true"><path id="spltr" fill="none" stroke="#FF7A55" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 10"/></svg><span class="spl-plane" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="#fff"><path d="M21.5 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5v-5z"/></svg></span><svg xmlns="http://www.w3.org/2000/svg" class="spl-wm" role="img" aria-label="jirau" viewBox="-110 -1660 4263 2110"><g transform="scale(1,-1)"><g class="spl-l"><path transform="translate(0 0)" d="M97 1056H442V-64Q442 -237 345.0 -327.5Q248 -418 56 -418H-79V-151H-9Q47 -151 72.0 -122.5Q97 -94 97 -29Z" fill="#FFFFFF"/></g><g class="spl-l"><path transform="translate(498 0)" d="M96 0V1056H440V0Z" fill="#FFFFFF"/></g><g class="spl-l"><path transform="translate(994 0)" d="M96 0V1056H429V870H432Q461 971 522.5 1015.5Q584 1060 690 1060Q718 1060 740.5 1059.5Q763 1059 784 1058V774Q765 775 725.0 776.0Q685 777 648 777Q555 777 497.5 715.0Q440 653 440 541V0Z" fill="#FFFFFF"/></g><g class="spl-l"><path transform="translate(1760 0)" d="M419 -18Q260 -18 158.5 59.5Q57 137 57 295Q57 414 112.5 483.0Q168 552 261.0 585.0Q354 618 467 627Q609 639 667.0 656.0Q725 673 725 721V726Q725 773 685.5 802.5Q646 832 578 832Q506 832 463.5 800.0Q421 768 416 714H96Q107 886 233.5 982.5Q360 1079 590 1079Q820 1079 943.0 982.5Q1066 886 1066 711V0H730V148H726Q679 63 605.0 22.5Q531 -18 419 -18ZM524 207Q610 207 669.0 254.5Q728 302 728 380V476Q701 463 653.0 453.0Q605 443 541 432Q472 421 427.5 392.0Q383 363 383 311Q383 262 422.0 234.5Q461 207 524 207Z" fill="#FFFFFF"/></g><g class="spl-l"><path transform="translate(2882 0)" d="M459 -23Q287 -23 191.5 87.0Q96 197 96 392V1056H440V464Q440 370 485.0 320.5Q530 271 612 271Q693 271 742.0 322.5Q791 374 791 482V1056H1135V0H795V171Q742 81 660.0 29.0Q578 -23 459 -23Z" fill="#FFFFFF"/></g><rect class="spl-plank" x="40" y="1225" width="954" height="200" rx="64" fill="#FF7A55"/></g></svg><span class="spl-tag">viagem</span><script>(()=>{const W=innerWidth,H=innerHeight,d=`M -40 ${H*.82} C ${W*.55} ${H*.8}, ${W*.9} ${H*.5}, ${W+40} ${H*.16}`;const p=document.querySelector('#splash .spl-plane');if(p)p.style.offsetPath=`path('${d}')`;const t=document.getElementById('spltr');if(t){t.setAttribute('d',d);const L=t.getTotalLength();t.style.strokeDasharray='2 10';t.parentNode.setAttribute('viewBox',`0 0 ${W} ${H}`);const m=document.createElementNS('http://www.w3.org/2000/svg','mask');}})()</script><p class="spl-sig">contas da viagem, sem confusão</p></div>
 
 <div class="gw" id="gcode" hidden><div class="top"><div class="tn"><img src="viagem-wordmark.svg" alt="jirau"><span class="vtag">viagem</span></div><h1>Dividam as contas da viagem sem confusão</h1><p>Cada um lança o que pagou. O app mostra quanto cada um deve e para quem.</p></div>
  <div class="bot"><div class="in" style="display:grid;gap:14px">
+  <div class="gbox" id="gacct"></div>
   <div class="tlist" id="mytrips"></div>
   <div class="gbox"><b>Entrar numa viagem</b><input id="incode" autocomplete="off" autocapitalize="off" placeholder="Código que veio no link do grupo" aria-label="Código da viagem"><button class="pri" id="okcode">Entrar</button><p class="sm mut" id="codemsg" style="margin:0"></p></div>
   <div class="gbox"><b>Primeira vez aqui?</b><span class="sm mut">Crie a viagem, adicione quem vai e mande o link no grupo.</span><button id="newtrip1">+ Nova viagem</button></div>
@@ -328,6 +340,7 @@ th{font-size:13px;color:var(--mut);font-weight:700;border-top:0}
 <div class="sheet" id="msheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="mshh">
  <h3 id="mshh">Viagens e mais</h3>
  <div class="mgrid">
+  <button id="macct"></button>
   <button data-mgo="nova"><span class="mi">➕</span><b>Nova viagem</b><small>Crie e mande o link no grupo</small></button>
   <button data-mgo="viagens"><span class="mi">🧳</span><b>Minhas viagens</b><small>Trocar de viagem e renomear</small></button>
   <button data-mgo="parc"><span class="mi">🗓️</span><b>Parcelas</b><small>Compras parceladas da viagem</small></button>
@@ -420,6 +433,16 @@ label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
  <div class="bar2"><button class="grow" id="tclose">Fechar</button><button class="pri" id="newtrip2">+ Nova viagem</button></div>
 </div></div>
 
+<div class="sheet" id="lgsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="lgh">
+ <h3 id="lgh">Entrar</h3><p class="sm mut" style="margin:0">A mesma conta do jirau casa. Suas viagens ficam salvas e aparecem em qualquer celular.</p>
+ <button class="gbtn" id="lgg" style="width:100%;margin-top:14px"></button>
+ <p class="sm mut" style="text-align:center;margin:12px 0 0">ou com e-mail</p>
+ <label for="lgem">E-mail</label><input id="lgem" type="email" autocomplete="email">
+ <label for="lgpw">Senha</label><input id="lgpw" type="password" autocomplete="current-password">
+ <p class="hint" id="lgmsg" role="alert"></p>
+ <button class="pri" id="lgok" style="width:100%">Entrar</button><button class="ghost" id="lgsw" style="width:100%;margin-top:6px">Não tem conta? Criar agora</button>
+ <div class="bar2"><button class="grow" id="lgc">Fechar</button></div>
+</div></div>
 <div class="sheet" id="vjsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="vjh">
  <h3 id="vjh">Planos do jirau viagem</h3><p class="sm mut" id="vjm" style="margin:0"></p>
  <div id="vjlist"></div>
@@ -937,7 +960,7 @@ function askWho(){$('app').hidden=true;$('gwho').hidden=false;
  $('whotrip').innerHTML=`<svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="18" fill="#fff"/><path d="M18 33.5l9.5 9.5L46 22" fill="none" stroke="#1a56db" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(CFG.nome||'Viagem')}`;
  $('wholist').innerHTML=P.map(p=>`<button data-eu="${esc(p.id)}">${av(p.id)}${esc(p.nome)}</button>`).join('');
  const r=calc();$('wstats').innerHTML=`<div>Total da viagem<b class="num">${brl(r.tot)}</b></div><div>Despesas lançadas<b>${items.filter(e=>e.valor>0).length}</b></div>`}
-const T0=Date.now();function hideSplash(){const sp=$('splash');if(!sp||sp.classList.contains('out'))return;setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),400)},Math.max(0,2700-(Date.now()-T0)))}
+const T0=Date.now();function hideSplash(){const sp=$('splash');if(!sp||sp.classList.contains('out'))return;setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),400)},Math.max(0,3200-(Date.now()-T0)))}
 $('wholist').onclick=ev=>{const b=ev.target.closest('[data-eu]');if(!b)return;ev.stopPropagation();EU=b.dataset.eu;ls.set('cv-eu:'+CODE,EU);ls.set('cv-eu',EU);$('gwho').hidden=true;$('app').hidden=false;render();toast('Olá, '+nm(EU)+'!')};
 function showGate(msg){hideSplash();renderMyTrips();$('gcode').hidden=false;$('codemsg').textContent=msg||''}
 async function start(code){
@@ -1046,6 +1069,42 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cobrar]');
  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')});
 
 
+/* ---------- conta: entrar com Google ou e-mail (mesma conta do jirau casa) ---------- */
+const au=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:false,flowType:'pkce'}}):null;
+const REDIR=location.origin+location.pathname;
+let USER=null,LMODE='in';
+const nomeU=()=>USER?((USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name))||USER.email||''):'';
+async function syncConta(){if(!au||!USER)return;const md=USER.user_metadata||{},loc=trips(),rem=Array.isArray(md.jv_trips)?md.jv_trips:[];
+ const all=[...loc];rem.forEach(t=>{if(t&&t.code&&!all.some(x=>x.code===t.code))all.push(t)});ls.set('cv-trips',JSON.stringify(all.slice(0,30)));
+ const tk=ls.get('vj-token');if(!tk&&md.jv_token){ls.set('vj-token',md.jv_token);checarViajante()}
+ const mud=JSON.stringify(rem)!==JSON.stringify(all.slice(0,30))||(tk&&tk!==md.jv_token);
+ if(mud){try{const r=await au.auth.updateUser({data:{jv_trips:all.slice(0,30),jv_token:tk||md.jv_token||null}});if(r.data&&r.data.user)USER=r.data.user}catch{}}
+ if(!$('gcode').hidden)renderMyTrips();drawConta()}
+{const _st=saveTrip;saveTrip=function(c,n){_st(c,n);if(USER)syncConta()}}
+function drawConta(){const e=$('gacct');if(e)e.innerHTML=USER?`<div class="acc"><span class="acav">${esc((nomeU()[0]||'?').toUpperCase())}</span><span><b>${esc(nomeU().split(' ')[0])}</b><small>${esc(USER.email||'')} · viagens salvas na conta</small></span><button class="lk" data-sair="1">Sair</button></div>`
+ :`<b>Entre para não perder suas viagens</b><span class="sm mut">Com a conta, suas viagens e o plano aparecem em qualquer celular. É a mesma conta do jirau casa.</span><button class="gbtn" data-login="google">${GLOGO}Entrar com Google</button><button data-login="email">Entrar com e-mail</button>`;
+ const m=$('macct');if(m)m.innerHTML=USER?`<span class="mi">👤</span><b>${esc(nomeU().split(' ')[0]||'Conta')}</b><small>Conectado · toque para sair</small>`:`<span class="mi">👤</span><b>Entrar</b><small>Salve suas viagens na conta</small>`}
+const GLOGO='<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+const lerr=e=>{const m=(e&&e.message)||String(e);return /invalid login|invalid credentials/i.test(m)?'E-mail ou senha não conferem.':/not confirmed/i.test(m)?'Confirme seu e-mail pelo link que mandamos.':/already registered/i.test(m)?'Esse e-mail já tem conta. Toque em Entrar.':/at least 6|password should/i.test(m)?'A senha precisa de pelo menos 6 caracteres.':/rate|too many/i.test(m)?'Muitas tentativas. Espere alguns minutos.':'Não deu: '+m};
+async function loginGoogle(){if(!au)return;const {data,error}=await au.auth.signInWithOAuth({provider:'google',options:{redirectTo:REDIR+location.hash}});if(error)$('lgmsg').textContent=lerr(error)}
+function abrirLogin(){LMODE='in';drawLogin();$('lgsheet').hidden=false;setTimeout(()=>$('lgem').focus(),80)}
+function drawLogin(){$('lgh').textContent=LMODE==='in'?'Entrar':'Criar conta';$('lgok').textContent=LMODE==='in'?'Entrar':'Criar conta';$('lgsw').textContent=LMODE==='in'?'Não tem conta? Criar agora':'Já tem conta? Entrar';$('lgmsg').textContent=''}
+async function loginEmail(){const em=$('lgem').value.trim(),pw=$('lgpw').value;if(!em||!pw){$('lgmsg').textContent='Preencha e-mail e senha.';return}$('lgok').disabled=true;$('lgmsg').textContent=LMODE==='in'?'Entrando…':'Criando…';
+ try{const r=LMODE==='in'?await au.auth.signInWithPassword({email:em,password:pw}):await au.auth.signUp({email:em,password:pw,options:{emailRedirectTo:REDIR}});
+  if(r.error){$('lgmsg').textContent=lerr(r.error)}else if(LMODE==='up'&&!r.data.session){$('lgmsg').textContent='Pronto! Abra o e-mail que mandamos e toque no link para confirmar.'}else{USER=r.data.user;$('lgsheet').hidden=true;toast('Você entrou. Suas viagens ficam salvas na conta.');syncConta()}}
+ catch(e){$('lgmsg').textContent=lerr(e)}$('lgok').disabled=false}
+document.addEventListener('click',async e=>{const l=e.target.closest('[data-login]');if(l){if(l.dataset.login==='google')loginGoogle();else abrirLogin();return}
+ if(e.target.closest('[data-sair]')||(e.target.closest('#macct')&&USER)){if(!confirmSair())return;await au.auth.signOut();USER=null;drawConta();toast('Você saiu. As viagens continuam neste celular.');return}
+ if(e.target.closest('#macct')){$('msheet').hidden=true;abrirLogin();return}
+ if(e.target.id==='lgok')loginEmail();else if(e.target.id==='lgsw'){LMODE=LMODE==='in'?'up':'in';drawLogin()}else if(e.target.id==='lgc')$('lgsheet').hidden=true;else if(e.target.id==='lgg')loginGoogle()});
+let sairArm=0;function confirmSair(){if(Date.now()-sairArm<3000)return true;sairArm=Date.now();toast('Toque de novo para sair.');return false}
+async function iniciarConta(){if(!au)return;const q=new URLSearchParams(location.search);
+ if(q.get('code')){try{await au.auth.exchangeCodeForSession(q.get('code'))}catch{}history.replaceState(null,'',location.pathname+location.hash)}
+ const {data}=await au.auth.getSession();USER=data.session?data.session.user:null;drawConta();if(USER)syncConta();
+ au.auth.onAuthStateChange((ev,se)=>{USER=se?se.user:null;drawConta()})}
+
+$('lgg').innerHTML=GLOGO+'Continuar com Google';
+iniciarConta();
 /* ---------- menu de baixo ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bt]');if(b){setTab(b.dataset.bt);return}
  if(e.target.closest('#bplus')){open(null);return}
