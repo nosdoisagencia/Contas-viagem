@@ -87,7 +87,9 @@ $('lgo').onclick=async()=>{const r=await sb.auth.signInWithPassword({email:$('em
 $('lgg').onclick=async()=>{const r=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(r.error)$('lmsg').textContent=r.error.message};
 $('sair').onclick=async()=>{await sb.auth.signOut();location.reload()};$('rel').onclick=carregar;
 function entrar(u){$('vlogin').hidden=true;$('vapp').hidden=false;$('quem').textContent=u.email;carregar()}
-sb.auth.getSession().then(({data})=>{if(data.session)entrar(data.session.user);else $('vlogin').hidden=false});
+(async()=>{const qp=new URLSearchParams(location.search+'&'+location.hash.replace(/^#/,''));let {data,error}=await sb.auth.getSession();if(!data.session&&qp.get('code')){const x=await sb.auth.exchangeCodeForSession(qp.get('code'));data={session:x.data&&x.data.session};error=x.error}
+ if(location.search&&history.replaceState)history.replaceState(null,'',location.pathname);
+ if(data.session)entrar(data.session.user);else{$('vlogin').hidden=false;const e=qp.get('error_description')||(error&&error.message);if(e)$('lmsg').textContent='Não deu para entrar: '+e}})();
 }
 </script>
 </body></html>

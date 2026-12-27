@@ -389,7 +389,7 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 </div></div>
 <div class="sheet" id="asheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="ah">
  <h3 id="ah">Entrar</h3><p class="sm mut" id="asub" style="margin:0 0 12px">Com uma conta você abre a casa em qualquer celular e não perde nada.</p>
- <div id="aopts"><button class="gbtn bigb wide" id="agoogle"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continuar com Google</button><div class="or"><span>ou com e-mail</span></div></div>
+ <div id="aopts"><p class="sm mut" id="agnote" hidden style="margin:0 0 6px">No app instalado do iPhone, o login com Google abre fora do app. Entre com e-mail e senha aqui, ou use o Google pelo Safari.</p><button class="gbtn bigb wide" id="agoogle"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continuar com Google</button><div class="or"><span>ou com e-mail</span></div></div>
  <div id="aembox"><label for="aem">E-mail</label><input id="aem" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com"></div>
  <label for="apw" id="apwl">Senha</label><input id="apw" type="password" autocomplete="current-password" placeholder="Pelo menos 6 caracteres">
  <p class="amsg" id="amsg" role="alert"></p>
@@ -1014,7 +1014,7 @@ function aMode(m){amode=m;const t={in:['Entrar','Entrar','current-password',true
  $('ah').textContent=t[0];$('ago').textContent=t[1];$('apw').autocomplete=t[2];$('aopts').hidden=!t[3];$('aembox').hidden=!t[3];$('amode').hidden=!t[3];$('aforgot').hidden=m!=='in';
  $('amode').textContent=m==='up'?'Já tenho conta':'Criar conta';$('apwl').textContent=m==='reset'?'Nova senha':'Senha';amsg('')}
 function amsg(t,ok){$('amsg').textContent=t;$('amsg').className='amsg '+(ok?'ok':t?'err':'')}
-function openAuth(m='in'){if(!au){toast('Não carregou. Confira a internet.');return}aMode(m);$('asheet').hidden=false;setTimeout(()=>(m==='reset'?$('apw'):$('aem')).focus(),50)}
+function openAuth(m='in'){const pwaIOS=isIOS&&standalone();$('agoogle').hidden=pwaIOS;if($('agnote'))$('agnote').hidden=!pwaIOS;if(!au){toast('Não carregou. Confira a internet.');return}aMode(m);$('asheet').hidden=false;setTimeout(()=>(m==='reset'?$('apw'):$('aem')).focus(),50)}
 const aErr=e=>{const m=(e&&e.message)||'';return /Invalid login/i.test(m)?'E-mail ou senha incorretos.':/not confirmed/i.test(m)?'Confirme seu e-mail pelo link que enviamos e tente de novo.':/already registered|already been registered/i.test(m)?'Esse e-mail já tem conta. Toque em “Já tenho conta”.':/at least 6|Password should/i.test(m)?'A senha precisa ter pelo menos 6 caracteres.':/rate limit|too many/i.test(m)?'Muitas tentativas. Espere alguns minutos.':/valid email|invalid email/i.test(m)?'Confira o e-mail digitado.':'Não deu: '+m};
 async function google(){if(!au)return;const {data,error}=await au.auth.signInWithOAuth({provider:'google',options:{redirectTo:REDIR,skipBrowserRedirect:true}});if(error){amsg(aErr(error));toast(aErr(error));return}
  try{const r=await fetch(data.url,{redirect:'manual'});if(r.type==='opaqueredirect'||(r.status>=300&&r.status<400)){location.href=data.url;return}const j=await r.json().catch(()=>({}));const t=/not enabled|provider/i.test(JSON.stringify(j))?'O login com Google ainda não foi ativado. Use o e-mail por enquanto.':'Não deu para abrir o Google agora.';amsg(t);toast(t)}catch{location.href=data.url}}
@@ -1048,7 +1048,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.26-1';
+const APP_VERSION='2026.12.26-2109';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -1587,9 +1587,11 @@ $('wcreate').onclick=async()=>{const a=$('n1').value.trim(),b=$('n2').value.trim
  if(USER){try{await au.from('casa_membros').insert({user_id:USER.id,viagem:code,nome:a})}catch{}}
  ls.set('cc-eu','P');ls.set('cc-tab','mes');ls.set('cc-code',code);location.hash=code;location.reload()};
 const NOVO=location.search.includes('novo=1');const first=decodeURIComponent(location.hash.slice(1))||(NOVO?'':ls.get('cc-code'))||'';
-(async()=>{let ses=null;if(au){try{ses=(await au.auth.getSession()).data.session}catch{}
+(async()=>{let ses=null,aerr=null;const qp=new URLSearchParams(location.search+'&'+location.hash.replace(/^#/,''));if(qp.get('error_description')||qp.get('error'))aerr=qp.get('error_description')||qp.get('error');
+ if(au){try{const g=await au.auth.getSession();ses=g.data.session;if(g.error)aerr=g.error.message}catch(e){aerr=e.message}
+  if(!ses&&qp.get('code')){try{const x=await au.auth.exchangeCodeForSession(qp.get('code'));if(x.data&&x.data.session)ses=x.data.session;else if(x.error)aerr=x.error.message}catch(e){aerr=aerr||e.message}}
   au.auth.onAuthStateChange((ev,se)=>{if(ev==='PASSWORD_RECOVERY'){hideSplash();openAuth('reset')}if(se)USER=se.user})}
- USER=ses?ses.user:null;if(location.search.includes('code=')&&history.replaceState)history.replaceState(null,'',location.pathname+location.hash);
+ USER=ses?ses.user:null;if(aerr)setTimeout(()=>toast('Não deu para entrar: '+aerr),900);else if(USER&&qp.get('code'))setTimeout(()=>toast('Você entrou como '+(USER.email||'')),900);if((location.search.includes('code=')||location.search.includes('error'))&&history.replaceState)history.replaceState(null,'',location.pathname+location.hash);
  if(first)start(first);else if(USER&&!NOVO){hideSplash();await afterLogin()}else{hideSplash();$('gcode').hidden=false;wstep('wbtns')}})();
 }
 </script>
