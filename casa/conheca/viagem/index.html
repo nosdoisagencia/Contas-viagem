@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>jirau viagem · As contas da viagem, acertadas sem confusão</title>
+<meta name="description" content="Divida as contas da viagem em grupo: cada um lança o que pagou, o app converte moeda estrangeira e mostra quem manda Pix para quem. Pago uma vez por viagem, sem mensalidade.">
+<meta property="og:title" content="jirau viagem · As contas da viagem, acertadas sem confusão">
+<meta property="og:description" content="Cada um lança o que pagou. No fim, o app mostra quem manda Pix para quem. A partir de R$ 7,90 por viagem.">
+<meta property="og:image" content="https://nosdoisagencia.github.io/Contas-viagem/viagem-512.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1A0F0C">
+<link rel="icon" href="../../../viagem-192.png"><link rel="apple-touch-icon" href="../../../viagem-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F4F1;--ink:#0F1115;--mut:#5F6470;--line:#E3E4E0;--pri:#C2412A;--mint:#FF8A63;--card:#fff;--ease:cubic-bezier(.2,.9,.25,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+img{max-width:100%;display:block}a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.08;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:16px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s var(--ease),box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--mint);color:#2B0E06;box-shadow:0 10px 30px rgb(255 138 99/.25)}.btn.pri:hover{box-shadow:0 14px 36px rgb(255 138 99/.4)}
+.btn.gh{background:rgb(255 255 255/.08);color:#fff;border:1px solid rgb(255 255 255/.16)}
+.btn.dk{background:var(--ink);color:#fff}
+/* topo */
+.nav{position:absolute;top:0;left:0;right:0;z-index:5}.nav .w{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;text-decoration:none;font-size:17px}.logo img{width:34px;height:34px;border-radius:10px}.logo img.wm{width:92px;height:auto;border-radius:0}
+.nav a.in{color:#fff;opacity:.8;font-weight:600;text-decoration:none;font-size:15px}
+/* hero */
+.hero{background:radial-gradient(90% 80% at 85% 0%,#7A2E1C 0%,#2A1712 45%,#0D0F12 100%);color:#fff;padding:120px 0 0;overflow:hidden;position:relative}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:end}
+.tag{display:inline-flex;gap:8px;align-items:center;background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.12);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;color:rgb(255 255 255/.85)}
+.tag i{width:8px;height:8px;border-radius:4px;background:var(--mint);font-style:normal}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:800;margin:20px 0 18px}
+.hero h1 em{font-style:normal;color:var(--mint)}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:rgb(255 255 255/.72);max-width:520px;margin:0 0 30px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.note{font-size:13.5px;color:rgb(255 255 255/.55);margin:14px 0 0}
+.hero .txt{padding-bottom:90px}
+.phones{position:relative;height:560px}
+.ph{position:absolute;width:270px;border-radius:40px;padding:9px;background:#05070A;box-shadow:0 40px 80px rgb(0 0 0/.45),inset 0 0 0 1.5px rgb(255 255 255/.12)}
+.ph img{border-radius:32px;width:100%;height:auto;aspect-ratio:585/1266}
+.ph.a{left:50%;transform:translateX(-30%);top:0;z-index:2}
+.ph.b{left:50%;transform:translateX(-95%) rotate(-6deg) scale(.88);top:70px;opacity:.9}
+/* seções */
+section{padding:96px 0}
+.kick{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--pri);margin:0 0 12px}
+.h2{font-size:clamp(30px,4vw,46px);font-weight:800;max-width:720px}
+.sub{font-size:18px;color:var(--mut);max-width:620px;margin:16px 0 0}
+/* dores */
+.dores{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.dor{background:var(--card);border-radius:24px;padding:26px;box-shadow:0 1px 2px rgb(15 17 21/.04),0 10px 30px rgb(15 17 21/.05)}
+.dor b{display:block;font-size:20px;letter-spacing:-.02em;margin:14px 0 6px}.dor p{margin:0;color:var(--mut)}
+.dor span{font-size:28px}
+/* recursos */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:70px}
+.feat.rev .shot{order:2}
+.feat h3{font-size:clamp(26px,3vw,36px);font-weight:800;margin:0 0 14px}
+.feat p{font-size:17px;color:var(--mut);margin:0 0 16px}
+.feat ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.feat li{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.feat li::before{content:"";flex:none;width:22px;height:22px;border-radius:11px;margin-top:1px;background:#FFE7DE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B23A22' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
+.shot{display:flex;justify-content:center;position:relative}
+.shot::before{content:"";position:absolute;inset:8% 10%;border-radius:50%;background:radial-gradient(circle,rgb(255 138 99/.35),transparent 70%);filter:blur(30px)}
+.shot .ph{position:relative;width:290px}
+/* vídeo */
+.vid{background:var(--ink);color:#fff;border-radius:32px;padding:56px;text-align:center}
+.vid video{width:100%;max-width:380px;border-radius:28px;margin:30px auto 0;box-shadow:0 30px 70px rgb(0 0 0/.5)}
+.vid .sub{color:rgb(255 255 255/.65);margin:14px auto 0}
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;counter-reset:s}
+.step{background:var(--card);border-radius:24px;padding:26px;counter-increment:s}
+.step::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800}
+.step b{display:block;font-size:19px;margin:16px 0 6px;letter-spacing:-.02em}.step p{margin:0;color:var(--mut)}
+/* história */
+.story{background:linear-gradient(135deg,#FFF6DD,#FFFBEF);border-radius:32px;padding:56px;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.story .em{font-size:64px}
+.story p{font-size:19px;margin:12px 0 0;color:#4A3A10}
+/* preços */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;align-items:stretch}
+.plan{background:var(--card);border-radius:28px;padding:30px;display:flex;flex-direction:column;border:1.5px solid transparent}
+.plan.top{background:var(--ink);color:#fff;transform:translateY(-10px);box-shadow:0 30px 60px rgb(15 17 21/.25)}
+.plan .badge{align-self:flex-start;background:var(--mint);color:#2B0E06;font-size:12px;font-weight:800;border-radius:999px;padding:5px 12px;margin-bottom:12px;letter-spacing:.02em}
+.plan h3{font-size:22px}.plan .ps{color:var(--mut);margin:4px 0 18px}.plan.top .ps{color:rgb(255 255 255/.6)}
+.plan .pr{font-size:42px;font-weight:800;letter-spacing:-.03em}.plan .pr small{font-size:15px;font-weight:600;color:var(--mut)}.plan.top .pr small{color:rgb(255 255 255/.6)}
+.plan ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px;flex:1}
+.plan li{display:flex;gap:10px;font-size:15px}.plan li::before{content:"✓";color:var(--pri);font-weight:800}.plan.top li::before{color:var(--mint)}
+.plan .btn{width:100%}
+.free{margin-top:20px;text-align:center;color:var(--mut)}
+/* faq */
+.faq{max-width:760px;margin:40px auto 0}
+details{background:var(--card);border-radius:20px;padding:20px 24px;margin-bottom:10px}
+summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:22px;line-height:1;color:var(--mut);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:12px 0 0;color:var(--mut)}
+/* final */
+.final{background:radial-gradient(90% 120% at 100% 0%,#7A2E1C 0%,#2A1712 45%,#0D0F12 100%);color:#fff;border-radius:32px;padding:70px 40px;text-align:center}
+.final .h2{margin:0 auto}.final p{color:rgb(255 255 255/.7);font-size:18px;margin:16px 0 30px}
+footer{padding:40px 0 60px;color:var(--mut);font-size:14px;text-align:center}
+/* animação de entrada */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:860px){
+ .hero{padding-top:100px}.hero .w{grid-template-columns:1fr}.hero .txt{padding-bottom:20px}
+ .phones{height:460px}.ph{width:230px}.ph.a{transform:translateX(-40%)}.ph.b{transform:translateX(-100%) rotate(-6deg) scale(.86)}
+ .dores,.steps,.plans{grid-template-columns:1fr}.plan.top{transform:none}
+ .feat{grid-template-columns:1fr;gap:30px;margin-top:60px}.feat.rev .shot{order:0}
+ .story{grid-template-columns:1fr;padding:36px;gap:10px}.vid{padding:36px 22px}
+ section{padding:72px 0}.nav a.in{display:none}
+}
+
+.trust{background:#0D0F12;color:rgb(255 255 255/.75);font-size:14px;font-weight:600;border-top:1px solid rgb(255 255 255/.08)}
+.trust .w{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;padding:18px 22px}
+.sig{font-size:17px!important;font-style:italic;border-left:3px solid #E0B44A;padding-left:16px;margin-top:20px!important}.sig b{font-style:normal;font-size:15px}
+.avs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.av{background:var(--card);border-radius:24px;padding:24px;box-shadow:0 1px 2px rgb(15 17 21/.04),0 10px 30px rgb(15 17 21/.05)}
+.av .st{color:#E0A100;letter-spacing:2px;font-size:18px}.av p{margin:10px 0 14px;font-size:16px}.av b{font-size:14px}.av small{color:var(--mut);font-size:13px}
+.avn{text-align:center;color:var(--mut);font-size:13px;margin-top:18px}
+footer a{color:var(--mut)}
+@media (max-width:860px){.avs{grid-template-columns:1fr}}
+
+.trust span{display:inline-flex;align-items:center;gap:8px}.trust svg{color:var(--mint)}
+.di{display:inline-flex;width:48px;height:48px;border-radius:14px;align-items:center;justify-content:center;background:#FFE7DE;color:var(--prid,#B23A22)}
+.story .em{color:#B07A12}
+.calc{background:radial-gradient(90% 120% at 0% 0%,#7A2E1C 0%,#2A1712 45%,#0D0F12 100%);color:#fff;border-radius:32px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.cs{color:rgb(255 255 255/.65);margin:12px 0 22px}
+.calc label{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14.5px;font-weight:600;color:rgb(255 255 255/.8);margin-bottom:16px}
+.calc label b{color:#fff;font-variant-numeric:tabular-nums}.calc input{grid-column:1/-1;width:100%;accent-color:var(--mint);height:28px}
+.cout{background:rgb(255 255 255/.05);border:1px solid rgb(255 255 255/.1);border-radius:24px;padding:24px}
+.cver{display:flex;gap:14px;align-items:center;border-radius:18px;padding:14px 16px;background:rgb(255 138 99/.12);transition:background .3s}
+.cver.warn{background:rgb(255 191 71/.14)}.cver.bad{background:rgb(255 122 89/.16)}
+.cver span{font-size:28px;line-height:1}.cver b{display:block;font-size:19px}.cver small{color:rgb(255 255 255/.7);font-size:14px}
+.cbars{display:flex;align-items:flex-end;gap:10px;height:170px;margin:22px 0 10px}
+.cb{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+.cb i{width:100%;max-width:44px;border-radius:10px 10px 5px 5px;background:var(--mint);transition:height .45s cubic-bezier(.2,.9,.25,1),background .3s}
+.cb i.warn{background:#FFBF47}.cb i.bad{background:#FF7A59}.cb em{font-style:normal;font-size:11.5px;color:rgb(255 255 255/.7);font-variant-numeric:tabular-nums}.cb small{font-size:12px;color:rgb(255 255 255/.6)}
+.cnote{font-size:12.5px;color:rgb(255 255 255/.55);margin:8px 0 16px}.cout .btn{width:100%}
+/* movimento */
+@keyframes flo{0%,100%{transform:translateX(-30%) translateY(0)}50%{transform:translateX(-30%) translateY(-10px)}}
+@keyframes flo2{0%,100%{transform:translateX(-95%) rotate(-6deg) scale(.88) translateY(0)}50%{transform:translateX(-95%) rotate(-6deg) scale(.88) translateY(8px)}}
+.ph.a{animation:flo 6s ease-in-out infinite}.ph.b{animation:flo2 7s ease-in-out infinite}
+.shot .ph{transition:transform .8s cubic-bezier(.2,.9,.25,1)}.feat:not(.on) .shot .ph{transform:translateY(40px) rotate(-2deg)}
+.btn.pri{position:relative;overflow:hidden}.btn.pri::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgb(255 255 255/.45) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite 1.5s}
+@keyframes shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.dor,.step,.plan{transition:transform .25s cubic-bezier(.2,.9,.25,1),box-shadow .25s}.dor:hover,.step:hover,.plan:not(.top):hover{transform:translateY(-4px);box-shadow:0 18px 40px rgb(15 17 21/.1)}
+@media (max-width:860px){.calc{grid-template-columns:1fr;padding:28px 20px;gap:24px}@keyframes flo{0%,100%{transform:translateX(-40%) translateY(0)}50%{transform:translateX(-40%) translateY(-8px)}}@keyframes flo2{0%,100%{transform:translateX(-100%) rotate(-6deg) scale(.86)}50%{transform:translateX(-100%) rotate(-6deg) scale(.86) translateY(8px)}}}
+@media (prefers-reduced-motion:reduce){.ph.a,.ph.b,.btn.pri::after{animation:none}}
+.pr s.was{display:block;font-size:15px;font-weight:600;color:#8A8FA3;text-decoration-thickness:1.5px;margin-bottom:-2px}.pafter{font-size:13px;color:#5C6177;margin:4px 0 10px}
+
+.cmpt{width:100%;border-collapse:collapse;font-size:13px}
+.cmpt thead th{position:sticky;top:0;background:var(--card,#fff);font-size:11.5px;font-weight:800;padding:10px 2px;text-align:center;color:var(--mut,#5C6177);z-index:1}
+.cmpt thead th.hp{color:#B23A22}
+.cmpt th[scope=row]{text-align:left;padding:10px 6px 10px 0;font-weight:500;vertical-align:top}
+.cmpt th[scope=row] b{display:block;font-size:13.5px;color:var(--ink,#1B1D2A)}.cmpt th[scope=row] small{display:block;font-size:12px;color:var(--mut,#5C6177);line-height:1.35;margin-top:2px}
+.cmpt td{text-align:center;width:13%;vertical-align:middle;border-top:1px solid var(--line,#EEF0F4)}
+.cmpt th[scope=row]{border-top:1px solid var(--line,#EEF0F4)}
+.cmpt td.y{color:#C2412A;font-weight:900;font-size:16px}.cmpt td.n{color:#C7CCD4}.cmpt td.t{font-size:11px;font-weight:800;color:#B23A22;line-height:1.2}
+.cmpt td:nth-child(4){background:rgb(194 65 42/.06)}
+.cmpt tr.g td{background:none!important;border:0;text-align:left;padding:18px 0 4px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut,#5C6177)}
+.cmpbox{background:var(--card);border-radius:28px;padding:28px;margin-top:28px}.cmpt-h{font-size:24px;margin:0}.cmpt-s{color:var(--mut);margin:6px 0 8px}
+.cmpbox .cmpt{font-size:15px}.cmpbox .cmpt th[scope=row] b{font-size:15.5px}.cmpbox .cmpt th[scope=row] small{font-size:13.5px}.cmpbox .cmpt thead th{font-size:13px}.cmpbox .cmpt td.y{font-size:19px}
+@media (max-width:640px){.cmpbox{padding:18px 14px;border-radius:22px}.cmpbox .cmpt{font-size:13px}.cmpbox .cmpt th[scope=row] b{font-size:13.5px}.cmpbox .cmpt th[scope=row] small{font-size:12px}.cmpbox .cmpt thead th{font-size:11px}}
+.plan .badge.lt{background:#FFF1CF;color:#7A5200}.plan .ps b{color:var(--ink)}.plan.top .ps b{color:var(--mint)}.plan ul{align-content:start;align-items:start}
+.ciclo{display:flex;gap:4px;background:#fff;border-radius:16px;padding:5px;width:max-content;margin:28px auto 0;box-shadow:0 1px 3px rgb(27 29 42/.06)}.ciclo button{border:0;background:none;border-radius:12px;min-height:44px;padding:0 20px;font:inherit;font-weight:700;color:var(--mut);cursor:pointer}.ciclo button[aria-selected=true]{background:var(--ink);color:#fff}.ciclo span{font-size:11.5px;font-weight:800;background:var(--mint);color:#2B0E06;border-radius:999px;padding:2px 8px;margin-left:6px}
+.plan li.no{color:#A3A8B6;text-decoration:line-through}.plan li.no::before{content:'✕';color:#C7CCD4;font-weight:700}
+
+@media (max-width:420px){.vtg{display:none!important}}
+.vtg{font-size:11px;font-weight:800;letter-spacing:.14em;background:#C2412A;color:#fff;border-radius:999px;padding:4px 9px;margin-left:2px}
+.prod{display:flex;gap:2px;background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.14);border-radius:999px;padding:3px}
+.prod a{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;color:rgb(255 255 255/.75);font-weight:700;font-size:14px;text-decoration:none;transition:background .2s,color .2s}
+.prod a.on{background:#fff;color:#0F1115}.prod a:not(.on):hover{color:#fff}
+.navr{display:flex;align-items:center;gap:18px}
+.acd{background:radial-gradient(90% 120% at 0% 0%,#7A2E1C 0%,#2A1712 45%,#0D0F12 100%);color:#fff;border-radius:32px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.acd label{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 12px;font-size:15px;font-weight:700;color:#fff;margin-bottom:14px}
+.acd label i{width:30px;height:30px;border-radius:15px;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;color:#fff}
+.acd label b{font-variant-numeric:tabular-nums}.acd input{grid-column:1/-1;width:100%;accent-color:var(--mint);height:26px}
+.acout{background:rgb(255 255 255/.05);border:1px solid rgb(255 255 255/.1);border-radius:24px;padding:24px}
+.actot{display:flex;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid rgb(255 255 255/.1);margin-bottom:12px;font-size:14px;color:rgb(255 255 255/.7)}.actot b{display:block;color:#fff;font-size:22px;font-variant-numeric:tabular-nums}
+.tr{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:rgb(255 138 99/.12);margin-top:8px;font-weight:600;animation:pop .35s cubic-bezier(.2,.9,.25,1)}
+.tr .ar{opacity:.6}.tr b{margin-left:auto;font-variant-numeric:tabular-nums}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.acn{font-size:13px;color:rgb(255 255 255/.6);margin:14px 0 16px}.acout .btn{width:100%}
+.plans.two{grid-template-columns:repeat(2,minmax(0,380px));justify-content:center}
+.cross{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:var(--card);border-radius:28px;padding:28px 32px;text-decoration:none;box-shadow:0 1px 2px rgb(15 17 21/.04),0 10px 30px rgb(15 17 21/.05);transition:transform .25s cubic-bezier(.2,.9,.25,1)}
+.cross:hover{transform:translateY(-3px)}.cross .ci{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:#DDF5EE;color:#0B6E5D}
+.cross b{display:block;font-size:21px;letter-spacing:-.02em}.cross p{margin:4px 0 0;color:var(--mut)}.cross .go{font-weight:800;color:#0B6E5D;white-space:nowrap}
+.plane{position:absolute;top:110px;right:-60px;width:120px;opacity:.9;animation:fly 14s linear infinite;pointer-events:none}
+@keyframes fly{0%{transform:translate(0,0) rotate(-8deg)}100%{transform:translate(-130vw,60px) rotate(-8deg)}}
+@media (max-width:860px){.acd{grid-template-columns:1fr;padding:28px 20px;gap:24px}.plans.two{grid-template-columns:1fr}.cross{grid-template-columns:auto 1fr;padding:22px}.cross .go{grid-column:1/-1}.navr .in{display:none}.prod a{padding:7px 11px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.plane{display:none}.tr{animation:none}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="w"><a class="logo" href="#" aria-label="jirau viagem"><img class="wm" src="../../../viagem-wordmark.svg" alt="jirau"><span class="vtg">VIAGEM</span></a><div class="navr"><nav class="prod" aria-label="Produtos jirau"><a href="../">🏠 Casa</a><a class="on" href="./" aria-current="page">✈️ Viagem</a></nav><a class="in" href="../../../">Abrir o app</a></div></div></header>
+
+<div class="hero"><svg class="plane" viewBox="0 0 120 40" aria-hidden="true"><path d="M118 20 4 20" stroke="rgb(255 255 255/.35)" stroke-width="2" stroke-dasharray="3 7" fill="none" transform="translate(40 0)"/><path d="M8 20l26-6 8-12 6 1-4 12 22-5 6-6 4 1-3 9 4 6-4 1-6-4-23 2 4 11-6 1-8-11z" fill="#FF8A63" transform="scale(-1 1) translate(-80 0)"/></svg><div class="w">
+ <div class="txt">
+  <span class="tag"><i></i>Para viajar em grupo</span>
+  <h1>As contas da viagem,<br><em>acertadas sem confusão.</em></h1>
+  <p class="lead">Cada um lança o que pagou, até em peso ou dólar. No fim, o app mostra quem manda Pix para quem, com o menor número de transferências.</p>
+  <div class="ctas"><a class="btn pri" href="../../../">Criar uma viagem</a><a class="btn gh" href="#acerto">Testar o acerto</a></div>
+  <p class="note">✈️ Pago uma vez por viagem, sem mensalidade. A partir de R$ 7,90.</p>
+ </div>
+ <div class="phones" aria-hidden="true">
+  <div class="ph b"><img src="../img/acerto.webp" alt="" width="585" height="1266"></div>
+  <div class="ph a"><img src="../img/desp.webp" alt="Lista de despesas da viagem com quanto cada um pagou" width="585" height="1266"></div>
+ </div>
+</div></div>
+
+<div class="trust"><div class="w">
+ <span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Sem mensalidade</span><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Moeda estrangeira com câmbio do dia</span><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/></svg>Pagamento pela InfinitePay</span><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/></svg>Sem baixar nada</span>
+</div></div>
+
+<section><div class="w">
+ <p class="kick rv">Soa familiar?</p>
+ <h2 class="h2 rv">A viagem foi ótima. A conta no grupo, nem tanto.</h2>
+ <div class="dores">
+  <div class="dor rv"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></span><b>“Quem pagou o Uber?”</b><p>As despesas ficam espalhadas entre conversa, foto de nota e memória de cada um.</p></div>
+  <div class="dor rv"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><b>“Quanto deu o peso em real?”</b><p>Cada um converte de um jeito e a conta nunca fecha igual para todo mundo.</p></div>
+  <div class="dor rv"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg></span><b>“Faço Pix pra quem?”</b><p>Todo mundo manda para todo mundo. Com 5 pessoas, viram até 20 transferências.</p></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+ <p class="kick rv">Como o app ajuda</p>
+ <h2 class="h2 rv">Da primeira despesa ao último Pix, num lugar só.</h2>
+ <div class="feat rv">
+  <div class="shot"><div class="ph"><img src="../img/desp.webp" alt="Despesas da viagem com quem pagou e a parte de cada um" width="585" height="1266"></div></div>
+  <div><h3>Cada um lança o que pagou.</h3><p>Do próprio celular, na hora. Marque quem participou de cada despesa e o app calcula a parte de cada um.</p>
+   <ul><li>Divida entre todos, entre alguns ou por casal</li><li>Categorias, busca e filtros</li><li>Parcelas de passagem e hospedagem, mês a mês</li></ul></div>
+ </div>
+ <div class="feat rev rv">
+  <div class="shot"><div class="ph"><img src="../img/form.webp" alt="Despesa lançada em peso colombiano com conversão para real" width="585" height="1266"></div></div>
+  <div><h3>Pagou em peso, dólar ou euro? Tudo vira real.</h3><p>Escolha a moeda e o app busca o câmbio do dia. Se o cartão cobrou diferente, é só trocar o número.</p>
+   <ul><li>Peso, dólar, euro e outras moedas</li><li>Leia o valor pela foto do recibo</li><li>Guarde as fotos das notas na viagem</li></ul></div>
+ </div>
+ <div class="feat rv">
+  <div class="shot"><div class="ph"><img src="../img/acerto.webp" alt="Acerto mostrando quem paga quem e quanto" width="585" height="1266"></div></div>
+  <div><h3>No fim, o mínimo de Pix possível.</h3><p>O acerto mostra quanto cada um tem a receber ou a pagar, e já organiza as transferências para ninguém mandar Pix à toa.</p>
+   <ul><li>Copie a chave Pix de quem vai receber</li><li>Cobre no WhatsApp com a mensagem pronta</li><li>Marque o que já foi pago</li></ul></div>
+ </div>
+ <div class="feat rev rv">
+  <div class="shot"><div class="ph"><img src="../img/viagens.webp" alt="Tela de viagens com convite ao grupo e resumo" width="585" height="1266"></div></div>
+  <div><h3>Um link e o grupo todo está dentro.</h3><p>Mande o link no grupo do WhatsApp. Cada um escolhe o próprio nome, sem precisar criar conta.</p>
+   <ul><li>Várias viagens guardadas, cada uma com seu link</li><li>Resumo pronto para colar no grupo</li><li>Mesma conta do jirau casa, se quiser salvar</li></ul></div>
+ </div>
+</div></section>
+
+<section id="acerto" style="padding-top:0"><div class="w"><div class="acd rv">
+ <div>
+  <p class="kick" style="color:var(--mint)">Teste agora</p>
+  <h2 class="h2" style="font-size:clamp(28px,3.4vw,40px)">Quem paga quem?</h2>
+  <p class="cs" style="color:rgb(255 255 255/.65);margin:12px 0 22px">Quatro amigos, cada um pagou uma coisa. Mexa nos valores e veja o acerto.</p>
+  <div id="acin"></div>
+ </div>
+ <div class="acout">
+  <div class="actot"><span>Total da viagem<b id="actt"></b></span><span style="text-align:right">Cada um<b id="acpp"></b></span></div>
+  <div id="aclist" aria-live="polite"></div>
+  <p class="acn" id="acn"></p>
+  <a class="btn pri" href="../../../">Criar a nossa viagem</a>
+ </div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="w">
+ <p class="kick rv">Começar é rápido</p>
+ <h2 class="h2 rv">Em 1 minuto a viagem está criada.</h2>
+ <div class="steps">
+  <div class="step rv"><b>Crie a viagem</b><p>Dê um nome, coloque quem vai e escolha a moeda do destino.</p></div>
+  <div class="step rv"><b>Mande o link no grupo</b><p>Cada um abre, escolhe o próprio nome e já pode lançar o que pagou.</p></div>
+  <div class="step rv"><b>Acerte no fim</b><p>O app mostra quem paga quem. Copie a chave Pix ou cobre no WhatsApp.</p></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w"><div class="story rv" style="background:linear-gradient(135deg,#FFEDE5,#FFF7F2)">
+ <div class="em" style="color:#C2412A"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5l19-8-6.5 15-3-6.5z"/><path d="M12 14l9.5-8.5"/></svg></div>
+ <div><p class="kick" style="color:#9A3412;margin:0">Por que existe</p><h2 class="h2" style="font-size:clamp(26px,3vw,36px)">Nasceu numa viagem de amigos.</h2>
+ <p style="color:#5A2A1A">O jirau viagem foi criado para uma viagem de verdade, entre amigos de Manaus, para ninguém precisar abrir planilha no último dia. Deu tão certo que virou app, da mesma família do jirau casa.</p></div>
+</div></div></section>
+
+<section id="planos" style="padding-top:0"><div class="w">
+ <p class="kick rv" style="text-align:center">Planos</p>
+ <h2 class="h2 rv" style="margin:0 auto;text-align:center">Paga uma vez. Vale a viagem inteira.</h2>
+ <p class="sub rv" style="margin:16px auto 0;text-align:center">Sem mensalidade e sem cobrança automática. No Grupo, o valor entra no acerto e cada um paga a sua parte.</p>
+ <div class="plans two">
+  <div class="plan rv"><h3>Individual</h3><p class="ps"><b>1 viajante</b><br>Para controlar os gastos de quem viaja sozinho</p>
+   <div class="pr">R$ 7,90<small> por viagem</small></div><p class="pafter">Pago uma vez, sem mensalidade.</p>
+   <ul><li>Gastos, parcelas e recibos</li><li>Moeda estrangeira com câmbio do dia</li><li>Ler o valor pela foto do recibo</li><li>Resumo da viagem por categoria</li><li class="no">Dividir com outras pessoas</li><li class="no">Acerto de quem paga quem</li></ul><a class="btn dk" href="../../../">Criar viagem</a></div>
+  <div class="plan top rv"><span class="badge">MAIS ESCOLHIDO</span><h3>Grupo</h3><p class="ps"><b>2 ou mais pessoas</b><br>Liberado para todo mundo da viagem</p>
+   <div class="pr">R$ 14,90<small> por viagem</small></div><p class="pafter" style="color:rgb(255 255 255/.6)">Com 4 pessoas, sai R$ 3,73 para cada.</p>
+   <ul><li>Pessoas sem limite</li><li>Divisão entre todos, alguns ou por casal</li><li>Acerto com o menor número de Pix</li><li>Cobrança pronta no WhatsApp</li><li>Moeda estrangeira e foto do recibo</li><li>O valor entra sozinho no acerto</li></ul><a class="btn pri" href="../../../">Criar viagem</a></div>
+ </div>
+ <p class="free rv">Pagamento por Pix ou cartão, pela InfinitePay. Quem recebe o link não paga nada para entrar.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+ <h2 class="h2 rv" style="margin:0 auto;text-align:center">Perguntas frequentes</h2>
+ <div class="faq">
+  <details class="rv"><summary>Todo mundo precisa baixar o app ou criar conta?</summary><p>Não. Quem recebe o link abre no navegador, escolhe o próprio nome e pronto. A conta é opcional e serve para guardar suas viagens em qualquer celular.</p></details>
+  <details class="rv"><summary>Quem paga o plano?</summary><p>Quem cria a viagem paga uma vez. No plano Grupo, os R$ 14,90 entram como uma despesa da viagem, divididos entre todos no acerto.</p></details>
+  <details class="rv"><summary>Funciona com moeda estrangeira?</summary><p>Sim. Escolha a moeda na hora de lançar e o app converte para real com o câmbio do dia. Dá para ajustar pelo câmbio que o cartão cobrou.</p></details>
+  <details class="rv"><summary>E se for por casal?</summary><p>Na criação da viagem, escolha o par de cada pessoa. A divisão passa a ser por casal, e o acerto mostra quanto cada casal manda.</p></details>
+  <details class="rv"><summary>É a mesma conta do jirau casa?</summary><p>Sim. Se você já usa o jirau casa, entra no viagem com a mesma conta. São dois apps separados, da mesma família.</p></details>
+  <details class="rv"><summary>Meus dados ficam seguros?</summary><p>As despesas ficam guardadas em servidor protegido e só quem tem o link da viagem acessa. Não vendemos nem compartilhamos informações.</p></details>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w"><a class="cross rv" href="../"><span class="ci"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span><b>Em casa, o jirau também ajuda.</b><p>As contas da casa em dia e sem briga: o que vence, quem paga o quê e quanto sobra.</p></span><span class="go">Conheça o jirau casa →</span></a></div></section>
+
+<section style="padding-top:0"><div class="w"><div class="final rv">
+ <h2 class="h2">Próxima viagem, conta acertada.</h2>
+ <p>Crie a viagem e mande o link no grupo.</p>
+ <div class="ctas" style="justify-content:center"><a class="btn pri" href="../../../">Criar uma viagem</a><a class="btn gh" href="#acerto">Testar o acerto</a></div>
+</div></div></section>
+
+<footer><div class="w"><a href="../privacidade.html">Privacidade</a> · <a href="../termos.html">Termos de uso</a><br>jirau viagem · Feito por <a href="https://www.instagram.com/nosdoismkt/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">@nosdoismkt</a></div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+{const $=id=>document.getElementById(id),brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const G=[['Ana','#2F6BDB',1200],['Bruno','#D63384',180],['Carla','#13897A',640],['Davi','#8B3FE0',0]],O=['hospedagem','jantar','passeio','nada ainda'];
+ $('acin').innerHTML=G.map((g,i)=>`<label><i style="background:${g[1]}">${g[0][0]}</i>${g[0]} pagou<b id="acv${i}"></b><input type="range" min="0" max="2000" step="10" value="${g[2]}" data-i="${i}" aria-label="Quanto ${g[0]} pagou"></label>`).join('');
+ function calc(){const v=G.map((g,i)=>+document.querySelector(`[data-i="${i}"]`).value);v.forEach((x,i)=>$('acv'+i).textContent=brl(x));
+  const t=v.reduce((a,b)=>a+b,0),pp=t/G.length;$('actt').textContent=brl(t);$('acpp').textContent=brl(pp);
+  const bal=v.map((x,i)=>({i,s:Math.round((x-pp)*100)/100}));const cr=bal.filter(b=>b.s>0.004).sort((a,b)=>b.s-a.s),db=bal.filter(b=>b.s<-0.004).map(b=>({...b,s:-b.s})).sort((a,b)=>b.s-a.s),out=[];
+  let a=0,b=0;while(a<db.length&&b<cr.length){const m=Math.min(db[a].s,cr[b].s);out.push([db[a].i,cr[b].i,m]);db[a].s-=m;cr[b].s-=m;if(db[a].s<0.01)a++;if(cr[b].s<0.01)b++}
+  $('aclist').innerHTML=out.length?out.map(([d,c,m])=>`<div class="tr"><span>${G[d][0]}</span><span class="ar">→</span><span>${G[c][0]}</span><b>${brl(m)}</b></div>`).join(''):'<div class="tr"><span>Tudo certo: ninguém deve nada.</span></div>';
+  $('acn').textContent=out.length?`${out.length} Pix e está tudo acertado. Sem o app, poderiam ser até ${G.length*(G.length-1)} transferências.`:'';}
+ document.querySelectorAll('#acin input').forEach(x=>x.oninput=calc);calc()}
+</script>
+</body>
+</html>

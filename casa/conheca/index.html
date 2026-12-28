@@ -167,11 +167,18 @@ footer a{color:var(--mut)}
 .plan .badge.lt{background:#FFF1CF;color:#7A5200}.plan .ps b{color:var(--ink)}.plan.top .ps b{color:var(--mint)}.plan ul{align-content:start;align-items:start}
 .ciclo{display:flex;gap:4px;background:#fff;border-radius:16px;padding:5px;width:max-content;margin:28px auto 0;box-shadow:0 1px 3px rgb(27 29 42/.06)}.ciclo button{border:0;background:none;border-radius:12px;min-height:44px;padding:0 20px;font:inherit;font-weight:700;color:var(--mut);cursor:pointer}.ciclo button[aria-selected=true]{background:var(--ink);color:#fff}.ciclo span{font-size:11.5px;font-weight:800;background:var(--mint);color:#06231C;border-radius:999px;padding:2px 8px;margin-left:6px}
 .plan li.no{color:#A3A8B6;text-decoration:line-through}.plan li.no::before{content:'✕';color:#C7CCD4;font-weight:700}
+
+.prod{display:flex;gap:2px;background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.14);border-radius:999px;padding:3px}
+.prod a{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;color:rgb(255 255 255/.75);font-weight:700;font-size:14px;text-decoration:none;transition:background .2s,color .2s}
+.prod a.on{background:#fff;color:#0F1115}.prod a:not(.on):hover{color:#fff}
+.navr{display:flex;align-items:center;gap:18px}
+@media (max-width:860px){.navr .in{display:none}.prod a{padding:7px 11px;font-size:13px}}
+.cross{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:var(--card);border-radius:28px;padding:28px 32px;text-decoration:none;box-shadow:0 1px 2px rgb(15 17 21/.04),0 10px 30px rgb(15 17 21/.05);transition:transform .25s cubic-bezier(.2,.9,.25,1)}.cross:hover{transform:translateY(-3px)}.cross .ci{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:#FFE7DE;color:#C2412A}.cross b{display:block;font-size:21px;letter-spacing:-.02em}.cross p{margin:4px 0 0;color:var(--mut)}.cross .go{font-weight:800;color:#C2412A;white-space:nowrap}@media (max-width:860px){.cross{grid-template-columns:auto 1fr;padding:22px}.cross .go{grid-column:1/-1}}
 </style>
 <script>try{const r=new URLSearchParams(location.search).get('ref');if(r&&/^[a-z0-9]{4,12}$/.test(r))localStorage.setItem('jr-ref',r)}catch{}</script>
 </head>
 <body>
-<header class="nav"><div class="w"><a class="logo" href="#" aria-label="jirau"><img class="wm" src="../jirau-wordmark-claro.svg" alt="jirau"></a><a class="in" href="../">Já tenho conta</a></div></header>
+<header class="nav"><div class="w"><a class="logo" href="#" aria-label="jirau"><img class="wm" src="../jirau-wordmark-claro.svg" alt="jirau"></a><div class="navr"><nav class="prod" aria-label="Produtos jirau"><a class="on" href="./" aria-current="page">🏠 Casa</a><a href="viagem/">✈️ Viagem</a></nav><a class="in" href="../">Já tenho conta</a></div></div></header>
 
 <div class="hero"><div class="w">
  <div class="txt">
@@ -319,6 +326,8 @@ footer a{color:var(--mut)}
   <details class="rv"><summary>Meus dados ficam seguros?</summary><p>Os dados ficam guardados em servidor protegido, e só quem faz parte da casa tem acesso. Não vendemos nem compartilhamos informações de vocês.</p></details>
  </div>
 </div></section>
+
+<section style="padding-top:0"><div class="w"><a class="cross rv" href="viagem/"><span class="ci"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5l19-8-6.5 15-3-6.5z"/><path d="M12 14l9.5-8.5"/></svg></span><span><b>Vai viajar com a turma?</b><p>O jirau viagem divide as contas da viagem e mostra quem manda Pix para quem. Pago uma vez, sem mensalidade.</p></span><span class="go">Conheça o jirau viagem →</span></a></div></section>
 
 <section style="padding-top:0"><div class="w"><div class="final rv">
  <h2 class="h2">Comece o próximo mês organizado.</h2>
