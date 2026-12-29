@@ -25,6 +25,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .aseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--bg,#F3F1EC);margin:4px 0 14px}.aseg button{min-height:42px;border:0;border-radius:11px;background:transparent;font-weight:700;color:var(--mut,#6B6F80)}.aseg button.on{background:#fff;color:var(--ink,#1B1D2A);box-shadow:0 1px 3px rgb(0 0 0/.12)}
 .indica.jviag{background:linear-gradient(150deg,#FF7A55,#C2412A);box-shadow:0 10px 26px rgb(194 65 42/.22);text-decoration:none;box-sizing:border-box}.indica.jviag .jvgo{margin-left:auto;font-size:26px;opacity:.85}
+.segm{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:#EEF0F4}.segm button{min-height:42px;border:0;border-radius:11px;background:transparent;font-weight:700;color:var(--mut)}.segm button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.cvres{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--pril,#E3F3EE)}.cvres b{font-size:18px;color:var(--pri)}.cvres span{font-size:13.5px;color:var(--mut)}
 </style></head><body>
 
 <style>
@@ -363,8 +365,9 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 <div class="sheet" id="csheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="ch">
  <h3 id="ch">Conta fixa</h3>
  <label for="cn">Nome</label><input id="cn" placeholder="Ex.: Luz, Internet, Aluguel">
- <div class="g2"><div><label for="cv">Valor</label><input id="cv" inputmode="decimal" placeholder="Deixe vazio se varia"></div><div><label for="cd">Vence todo dia</label><select id="cd"></select></div></div>
+ <div class="g2"><div><label for="cv" id="cvl">Valor</label><input id="cv" inputmode="decimal" placeholder="Deixe vazio se varia"></div><div><label for="cd">Vence todo dia</label><select id="cd"></select></div></div>
  <div class="g2"><div><label for="cpar">Tem prazo para acabar?</label><select id="cpar"></select></div><div id="cdbox"><label for="cdes">1ª parcela em</label><input type="month" id="cdes"></div></div>
+ <div id="cvmbox" hidden><label>O valor que você digitou é</label><div class="segm" id="cvm"><button type="button" data-cvm="total">Total da compra</button><button type="button" data-cvm="parcela">De cada parcela</button></div><div class="cvres" id="cvres"></div></div>
  <p class="hint" id="cparh" style="margin-top:4px"></p>
  <label class="hl" data-hq="dono">Quem paga</label><div class="chips" id="cdono"></div>
  <label for="ccat">Categoria</label><select id="ccat"></select>
@@ -1535,7 +1538,7 @@ const optsDia=(el,v)=>{$(el).innerHTML=Array.from({length:31},(_,i)=>`<option va
 let ed=null;const arm=b=>{if(b.classList.contains('armed'))return true;b.classList.add('armed');const t=b.textContent;b.dataset.t=t;b.textContent='Toque de novo para confirmar';setTimeout(()=>{b.classList.remove('armed');b.textContent=b.dataset.t},3500);return false};
 function openUnica(u){ed=u?{...u}:{id:'',nome:'',valor:null,venc:ymd(new Date()),dono:EU,cat:'Outros'};$('uh').textContent=u?'Editar conta única':'Conta única';$('un').value=ed.nome;$('uv').value=fin(ed.valor);$('ud').value=ed.venc;chipsP('udono',ed.dono);optsCat('ucat',ed.cat);$('ux').hidden=!u;$('usheet').hidden=false}
 // conta fixa
-function openConta(c){ed=c?{...c}:{id:'',nome:'',valor:null,dia:10,dono:EU,cat:'Contas da casa'};$('cpar').innerHTML='<option value="0">Não, todo mês</option>'+Array.from({length:119},(_,i)=>`<option value="${i+2}">Sim, ${i+2} parcelas</option>`).join('');$('cpar').value=String(ed.parcelas||0);$('cdes').value=ed.desde||ym(new Date());cParH();$('ch').textContent=c?'Editar conta fixa':'Nova conta fixa';$('cn').value=ed.nome;$('cv').value=fin(ed.valor);optsDia('cd',ed.dia);chipsP('cdono',ed.dono);optsCat('ccat',ed.cat);$('ccard').innerHTML='<option value="">Boleto, Pix ou débito (conta separada)</option>'+of('cartao').map(k=>`<option value="${esc(k.id)}">No cartão ${esc(k.nome)} (entra na fatura)</option>`).join('');$('ccard').value=ed.cartao||'';$('cx').hidden=!c;$('cdel').hidden=!c;$('cxhint').hidden=!c;$('csheet').hidden=false}
+function openConta(c){ed=c?{...c}:{id:'',nome:'',valor:null,dia:10,dono:EU,cat:'Contas da casa'};$('cpar').innerHTML='<option value="0">Não, todo mês</option>'+Array.from({length:119},(_,i)=>`<option value="${i+2}">Sim, ${i+2} parcelas</option>`).join('');$('cpar').value=String(ed.parcelas||0);$('cdes').value=ed.desde||ym(new Date());cParH();$('ch').textContent=c?'Editar conta fixa':'Nova conta fixa';$('cn').value=ed.nome;CVM=ed.parcelas?(ed.total?'total':'parcela'):'total';$('cv').value=fin(ed.parcelas&&ed.total?ed.total:ed.valor);cvRes();optsDia('cd',ed.dia);chipsP('cdono',ed.dono);optsCat('ccat',ed.cat);$('ccard').innerHTML='<option value="">Boleto, Pix ou débito (conta separada)</option>'+of('cartao').map(k=>`<option value="${esc(k.id)}">No cartão ${esc(k.nome)} (entra na fatura)</option>`).join('');$('ccard').value=ed.cartao||'';$('cx').hidden=!c;$('cdel').hidden=!c;$('cxhint').hidden=!c;$('csheet').hidden=false}
 // cartão
 function openCard(k){ed=k?{...k}:{id:'',nome:'',dia:10,dono:EU,limite:null};ed._img=null;drawCor();$('kimgp').style.backgroundImage=ed.img?`url('${imgUrl(ed.img)}')`:'none';$('kh').textContent=k?'Editar cartão':'Novo cartão';$('kn').value=ed.nome;$('kl').value=fin(ed.limite);optsDia('kd',ed.dia);chipsP('kdono',ed.dono);$('kx').hidden=!k;$('ksheet').hidden=false}
 // compra
@@ -1615,7 +1618,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.28-2349';
+const APP_VERSION='2026.12.29-0001';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -1642,7 +1645,15 @@ document.addEventListener('click',async ev=>{
  const vs=ev.target.closest('[data-vsend]');if(vs){const v=of('convite').find(x=>x.id===vs.dataset.vsend);if(v)sendConv(v);return}
  const vo=ev.target.closest('[data-voff]');if(vo){if(!arm(vo))return;await del(vo.dataset.voff,'Link desativado. Quem tinha o link não vê mais o cartão.');drawShare()}});
 $('vc').onclick=()=>{$('vsheet').hidden=true};
-function cParH(){const n=+$('cpar').value,d=$('cdes').value;$('cdbox').style.visibility=n?'visible':'hidden';$('cparh').textContent=n&&d?`Termina em ${mLabel(addM(d,n-1)).toLowerCase()}. O app mostra em qual parcela vocês estão.`:''}
+let CVM='total';
+function cvRes(){const n=+$('cpar').value,v=parse($('cv').value);$('cvmbox').hidden=!n;$('cvl').textContent=n?(CVM==='total'?'Valor total':'Valor da parcela'):'Valor';$('cv').placeholder=n?(CVM==='total'?'Ex.: 399,95':'Ex.: 79,99'):'Deixe vazio se varia';
+ document.querySelectorAll('#cvm [data-cvm]').forEach(b=>b.classList.toggle('on',b.dataset.cvm===CVM));
+ if(!n||!v){$('cvres').innerHTML=n?'<span>Digite o valor para ver a parcela.</span>':'';return}
+ const p=CVM==='total'?Math.round(v/n*100)/100:v,t=CVM==='total'?v:Math.round(v*n*100)/100;
+ $('cvres').innerHTML=`<b>${n}x de ${brl(p)}</b><span>por mês · total ${brl(t)}</span>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cvm]');if(b){CVM=b.dataset.cvm;cvRes()}});
+$('cv').addEventListener('input',cvRes);
+function cParH(){const n=+$('cpar').value,d=$('cdes').value;$('cdbox').style.visibility=n?'visible':'hidden';cvRes();$('cparh').textContent=n&&d?`Termina em ${mLabel(addM(d,n-1)).toLowerCase()}. O app mostra em qual parcela vocês estão.`:''}
 $('cpar').addEventListener('change',cParH);$('cdes').addEventListener('input',cParH);
 let SEG=ls.get('cc-seg')||'car';
 function showSeg(k){SEG=k;ls.set('cc-seg',k);$('seg-car').hidden=k!=='car';$('seg-fix').hidden=k!=='fix';$('seg-avu').hidden=k!=='avu';$('seg-cat').hidden=k!=='cat';document.querySelectorAll('[data-seg]').forEach(b=>b.setAttribute('aria-selected',b.dataset.seg===k))}
@@ -1698,7 +1709,7 @@ $('cc').onclick=()=>{$('csheet').hidden=true};$('uc').onclick=()=>{$('usheet').h
 $('us').onclick=async()=>{const nome=$('un').value.trim(),v=$('ud').value;if(!nome||!v){toast('Preencha o nome e o vencimento.');return}const id=ed.id||newId('u');$('usheet').hidden=true;const anexo=await upAnexo(id);await put(id,'unica',{nome,valor:parse($('uv').value),venc:v,dono:ed.dono,cat:$('ucat').value,anexo},ed.id?'Conta atualizada.':'Conta única criada.');M=v.slice(0,7);render()};
 $('ux').onclick=async()=>{if(!arm($('ux')))return;$('usheet').hidden=true;const r=await sb.from('casa').delete().eq('viagem',CODE).in('id',[ed.id,'pag:'+ed.id]);if(r.error){toast('Não deu: '+r.error.message);return}toast('Conta excluída.');await load()};$('kc').onclick=()=>{$('ksheet').hidden=true};$('bc').onclick=()=>{$('bsheet').hidden=true};$('gc').onclick=()=>{$('gsheet').hidden=true};$('oc').onclick=()=>{$('osheet').hidden=true};
 $('cs').onclick=async()=>{const nome=$('cn').value.trim();if(!nome){toast('Dê um nome para a conta.');return}const id=ed.id||newId('c');
- const np=+$('cpar').value,des=$('cdes').value||ed.desde||ym(new Date()),{id:_c,...old}=ed;const d={...old,nome,valor:parse($('cv').value),dia:+$('cd').value,dono:ed.dono,cat:$('ccat').value,cartao:$('ccard').value,ativa:true,desde:des,parcelas:np||null};if(np)d.ate=addM(des,np-1);else if(old.parcelas)d.ate=null;$('csheet').hidden=true;await put(id,'conta',d,ed.id?'Conta atualizada.':'Conta fixa criada.')};
+ const np=+$('cpar').value,des=$('cdes').value||ed.desde||ym(new Date()),{id:_c,...old}=ed;const vv=parse($('cv').value),vp=np&&vv&&CVM==='total'?Math.round(vv/np*100)/100:vv;const d={...old,nome,valor:vp,total:np&&vv?(CVM==='total'?vv:Math.round(vv*np*100)/100):null,dia:+$('cd').value,dono:ed.dono,cat:$('ccat').value,cartao:$('ccard').value,ativa:true,desde:des,parcelas:np||null};if(np)d.ate=addM(des,np-1);else if(old.parcelas)d.ate=null;$('csheet').hidden=true;await put(id,'conta',d,ed.id?'Conta atualizada.':'Conta fixa criada.')};
 $('cx').onclick=async()=>{if(!arm($('cx')))return;$('csheet').hidden=true;const c=of('conta').find(x=>x.id===ed.id);if(!c)return;const {id,...d}=c;await put(id,'conta',{...d,ate:addM(M,-1)},`Conta encerrada a partir de ${mLabel(M)}. O histórico fica guardado.`)};
 $('cdel').onclick=async()=>{if(!arm($('cdel')))return;$('csheet').hidden=true;const ids=[ed.id,...ROWS.filter(r=>r.tipo==='pag'&&r.id.startsWith('pag:'+ed.id+':')).map(r=>r.id)];
  const r=await sb.from('casa').delete().eq('viagem',CODE).in('id',ids);if(r.error){toast('Não deu: '+r.error.message);return}toast('Conta excluída.');await load()};
