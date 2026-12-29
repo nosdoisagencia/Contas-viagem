@@ -63,6 +63,18 @@ body.mv .pri{background:#D24A2E;border-color:#D24A2E}body.mv a,body.mv .lk{color
 .cdh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px 14px;flex-wrap:wrap}
 code{background:#F4F1EF;border-radius:8px;padding:2px 8px;font-size:13px}
 .dlg label{font-size:13px;font-weight:700}
+
+.tright>div button{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;min-height:42px;padding:0 14px}
+.tright small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+@media (max-width:720px){
+ .top{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;padding:16px}
+ .brand{grid-column:1;grid-row:1;min-width:0}.bwm{height:26px}.btag{display:none}
+ .tright{display:contents}
+ .tright>div{grid-column:2;grid-row:1;gap:6px}
+ .tright>div button{width:42px;padding:0}.tright>div button .lb{display:none}
+ .modo{grid-column:1/-1;grid-row:2}.modo button{flex:1}
+ .tright small{grid-column:1/-1;grid-row:3;max-width:none;font-size:12.5px;margin-top:-4px}
+}
 </style></head><body>
 <main>
  <div id="vlogin" class="login" hidden>
@@ -74,7 +86,7 @@ code{background:#F4F1EF;border-radius:8px;padding:2px 8px;font-size:13px}
   <p class="msg" id="lmsg" role="alert"></p><button class="pri" id="lgo">Entrar</button>
  </div>
  <div id="vapp" hidden>
-  <div class="top"><div class="brand"><img src="jirau-wordmark-claro.svg" alt="jirau" class="bwm"><span class="btag" id="btag">painel</span></div><div class="modo" role="tablist" aria-label="Produto"><button data-m="casa" aria-selected="true">🏠 Casa</button><button data-m="viagem" aria-selected="false">✈️ Viagem</button></div><div class="tright"><small id="quem"></small><div style="display:flex;gap:8px;position:relative"><button id="nbell" class="nbell" aria-label="Notificações"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i id="nbadge" hidden></i></button><button id="avbtn" title="Mandar notificação para os celulares">📣 Avisar</button><button id="rel">Atualizar</button><button id="sair">Sair</button></div></div></div>
+  <div class="top"><div class="brand"><img src="jirau-wordmark-claro.svg" alt="jirau" class="bwm"><span class="btag" id="btag">painel</span></div><div class="modo" role="tablist" aria-label="Produto"><button data-m="casa" aria-selected="true">🏠 Casa</button><button data-m="viagem" aria-selected="false">✈️ Viagem</button></div><div class="tright"><small id="quem"></small><div style="display:flex;gap:8px;position:relative"><button id="nbell" class="nbell" aria-label="Notificações"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i id="nbadge" hidden></i></button><button id="avbtn" title="Mandar notificação para os celulares" aria-label="Avisar usuários">📣<span class="lb">Avisar</span></button><button id="rel" aria-label="Atualizar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg><span class="lb">Atualizar</span></button><button id="sair" aria-label="Sair"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg><span class="lb">Sair</span></button></div></div></div>
   <div class="npan" id="npan" hidden><div class="nph"><b>Novidades</b><span><button id="nall" class="lk">Marcar tudo como visto</button></span></div><div id="nlist"></div>
    <div class="npf" id="npf"></div></div>
   <div class="kpis" id="kpis"></div>
