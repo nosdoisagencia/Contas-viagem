@@ -1296,7 +1296,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-ajc]');if(
  if(k==='conta'&&USER){$('b-perf').click();return}if(k==='add')$('bplus').click();else if(k.startsWith('go-'))$('b-'+k.slice(3)).click();else if(k==='editar')openTripMenu();else if(['nova','link','resumo'].includes(k))fake('vv',k);else if(k==='planos')abrirPlanosV();else fake('pf',k==='planos'?'plano':k)});
 if(new URLSearchParams(location.search).has('ajuda'))setTimeout(()=>{if(!$('app').hidden)abrirAjuda()},3600);
 /* ---------- atualização silenciosa ---------- */
-const APP_VERSION='2026.12.29-1026';
+const APP_VERSION='2026.12.29-1038';
 async function checaVersao(){try{if([...document.querySelectorAll('.sheet')].some(x=>!x.hidden))return;const j=await fetch('casa/version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json());if(!j.v||j.v===APP_VERSION||sessionStorage.getItem('jv-up')===j.v)return;sessionStorage.setItem('jv-up',j.v);location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+location.hash)}catch{}}
 setTimeout(checaVersao,4000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checaVersao()});
 /* ---------- menu de baixo ---------- */
