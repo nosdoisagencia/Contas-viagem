@@ -1,6 +1,8 @@
 {
-  "v": "2026.12.29-1750",
-  "avisar": false,
+  "v": "2026.12.29-1754",
+  "avisar": true,
   "titulo": "Nova versão do app disponível",
-  "notas": []
+  "notas": [
+    "Conta com datas e valores personalizados: em Repete, escolha Personalizada e coloque cada pagamento (ótimo para antecipação do FGTS)"
+  ]
 }
