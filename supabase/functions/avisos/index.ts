@@ -39,13 +39,14 @@ function contasDoDia(rows: Row[]) {
   const dueDay = (p: any, dia: number) => p.venc && String(p.venc).slice(0, 7) === m ? Number(String(p.venc).slice(8, 10)) : Math.min(dia || 10, lastDay(m));
   for (const c of of("conta")) {
     const x = c.dados; if (x.ativa === false || x.cartao || (x.desde && x.desde > m) || (x.ate && x.ate < m)) continue;
+    const fq = +x.freq || 1; if (fq > 1 && x.desde && ((diffM(x.desde, m) % fq) + fq) % fq !== 0) continue; // conta anual/semestral: só no mês em que vence
     const p = pag(`pag:${c.id}:${m}`); its.push({ nome: x.nome, valor: p.valor ?? x.valor ?? null, dia: dueDay(p, x.dia), pago: !!p.pago });
   }
   for (const u of of("unica")) { const x = u.dados; if (!x.venc || String(x.venc).slice(0, 7) !== m) continue; const p = pag(`pag:${u.id}`); its.push({ nome: x.nome, valor: x.valor ?? null, dia: Number(String(x.venc).slice(8, 10)), pago: !!p.pago }); }
   for (const k of of("cartao")) {
     const parc = of("compra").filter((c) => !c.dados.pendente && c.dados.cartao === k.id).map((c) => { const i = diffM(c.dados.m1, m) + 1; return i >= 1 && i <= c.dados.n ? c.dados.valor / c.dados.n : 0; }).reduce((a, b) => a + b, 0);
     const gas = of("gasto").filter((g) => g.dados.cartao === k.id && String(g.dados.data).slice(0, 7) === m).reduce((a, g) => a + (+g.dados.valor || 0), 0);
-    const cts = of("conta").filter((c) => c.dados.cartao === k.id && c.dados.ativa !== false && (!c.dados.desde || c.dados.desde <= m) && (!c.dados.ate || c.dados.ate >= m)).reduce((a, c) => a + (+c.dados.valor || 0), 0);
+    const cts = of("conta").filter((c) => c.dados.cartao === k.id && c.dados.ativa !== false && (!c.dados.desde || c.dados.desde <= m) && (!c.dados.ate || c.dados.ate >= m)).filter((c) => { const fq = +c.dados.freq || 1; return fq === 1 || !c.dados.desde || ((diffM(c.dados.desde, m) % fq) + fq) % fq === 0; }).reduce((a, c) => a + (+c.dados.valor || 0), 0);
     const p = pag(`pag:fat-${k.id}:${m}`), tot = p.valor ?? (parc + gas + cts);
     if (!tot && !p.pago) continue;
     its.push({ nome: "Fatura " + k.dados.nome, valor: tot || null, dia: dueDay(p, k.dados.dia), pago: !!(p.pago || p.recebido) });

@@ -1397,6 +1397,7 @@ function monthItems(m){
 const START=()=>{const ms=ROWS.filter(r=>r.tipo==='pag'&&!(r.dados||{}).antes_app).map(r=>(r.id.match(/(\d{4}-\d{2})$/)||[])[1]).filter(Boolean).sort();return ms[0]||ym(new Date())};
 function statusOf(it){
  if(it.pago)return['ok','paga'];
+ if(it.kind==='fatura'&&!(+it.valor>0))return['na',it.valor===0||it.valor==='0'?'sem gastos':'sem valor ainda'];
  if(ym(it.due)<START())return['na','antes do app'];
  const t=new Date(ymd(new Date())+'T00:00'),d=new Date(ymd(it.due)+'T00:00'),dd=Math.round((d-t)/864e5);
  if(dd<0)return['late',`atrasada ${-dd} dia${dd<-1?'s':''}`];if(dd===0)return['soon','vence hoje'];if(dd<=3)return['soon',`vence em ${dd} dia${dd>1?'s':''}`];return['',`vence ${fdia(it.due)}`];
@@ -1639,7 +1640,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.29-1746';
+const APP_VERSION='2026.12.29-1750';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
