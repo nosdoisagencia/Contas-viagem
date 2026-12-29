@@ -27,6 +27,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .indica.jviag{background:linear-gradient(150deg,#FF7A55,#C2412A);box-shadow:0 10px 26px rgb(194 65 42/.22);text-decoration:none;box-sizing:border-box}.indica.jviag .jvgo{margin-left:auto;font-size:26px;opacity:.85}
 .segm{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:#EEF0F4}.segm button{min-height:42px;border:0;border-radius:11px;background:transparent;font-weight:700;color:var(--mut)}.segm button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
 .cvres{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--pril,#E3F3EE)}.cvres b{font-size:18px;color:var(--pri)}.cvres span{font-size:13.5px;color:var(--mut)}
+.hsrch{display:flex;align-items:center;gap:8px;padding:0 6px 0 14px;border-radius:16px;background:#EEF0F4;color:var(--mut);position:sticky;top:-2px;z-index:2}
+.hsrch input{flex:1;border:0!important;background:transparent!important;box-shadow:none!important;min-height:48px;font-size:16px;padding:0;outline:none;color:var(--ink)}.hsrch input::-webkit-search-cancel-button{display:none}
+.hsrch button{border:0;background:#D9DCE4;width:30px;height:30px;min-height:0;border-radius:15px;font-size:18px;line-height:1;padding:0;color:var(--ink)}
+.hcats{display:flex;gap:8px;overflow-x:auto;margin:12px -20px 4px;padding:0 20px 4px;scrollbar-width:none}.hcats::-webkit-scrollbar{display:none}
+.hcats button{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;white-space:nowrap;color:var(--ink)}
+.hcats button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.hgt{margin:18px 0 4px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.hgo{margin:0 0 14px;min-height:40px;padding:0 14px;border:0;border-radius:12px;background:var(--pril);color:var(--prid);font-size:14px}
+.hnot{display:grid;gap:4px;margin-top:16px;padding:16px;border-radius:18px;background:#FFF8E6}.hnot span{font-size:14px;color:var(--mut)}.hnot button{margin-top:8px;justify-self:start;padding:0 16px}
 </style></head><body>
 
 <style>
@@ -312,7 +321,7 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
  <h2 class="sl">Mensagem do dia</h2>
  <div class="card list"><label class="li" for="diapref" style="margin:0"><span class="ico" style="background:#E9E3FF;color:#4B3A99"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span><span class="tx"><b>No início do app</b><small>Dicas com as contas de vocês, versículos e frases</small></span><select id="diapref" class="dsel"><option value="tudo">Tudo</option><option value="dica">Só dicas</option><option value="verso">Só versículos</option><option value="off">Desligado</option></select></label></div>
  <h2 class="sl">Ajuda</h2>
- <div class="card list"><button class="li" data-faq="1"><span class="ico" style="background:#E3ECFA;color:#1F4FA8"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span><span class="tx"><b>Perguntas frequentes</b><small>Como usar cada parte do app</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+ <div class="card list"><button class="li" data-faq="1"><span class="ico" style="background:#E3ECFA;color:#1F4FA8"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span><span class="tx"><b>Central de ajuda</b><small>Pesquise e aprenda a usar cada função</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
  <button class="li" data-fb="1"><span class="ico" style="background:#FFF1CF;color:#7A5200"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></span><span class="tx"><b>Avaliar o app</b><small>Dê sua nota e conte o que achou</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
  <button class="li" data-tour="1"><span class="ico" style="background:#DDF5EE;color:#0B6E5D"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16l13-8z"/></svg></span><span class="tx"><b>Ver a introdução</b><small>O passo a passo de 30 segundos</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
  <p class="ver">Versão de teste · os dados ficam salvos na nuvem</p>
@@ -478,10 +487,13 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <div class="bar2"><button class="del grow" id="ex">Excluir</button><button id="ec">Cancelar</button><button class="pri" id="es">Salvar</button></div>
 </div></div>
 <div id="tour" class="tour" role="dialog" aria-modal="true" aria-label="Introdução" hidden></div>
-<div class="sheet" id="fqsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="fqh">
- <h3 id="fqh">Perguntas frequentes</h3><p class="sm mut" style="margin:0 0 8px">Toque numa pergunta para ver a resposta.</p>
+<div class="sheet" id="fqsheet" hidden><div class="pan hlp" role="dialog" aria-modal="true" aria-labelledby="fqh">
+ <h3 id="fqh">Central de ajuda</h3><p class="sm mut" style="margin:0 0 12px">Pesquise ou escolha um assunto. Muitas respostas levam direto para a função.</p>
+ <div class="hsrch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="fqq" type="search" placeholder="Ex.: parcela, cartão, dividir, meta" autocomplete="off" aria-label="Pesquisar na ajuda"><button id="fqqx" aria-label="Limpar" hidden>×</button></div>
+ <div class="hcats" id="fqcats"></div>
  <div id="fqlist"></div>
- <div class="bar2"><button class="soft" id="fqtour">Ver a introdução de novo</button><button class="grow" id="fqc">Fechar</button></div>
+ <div class="hnot" id="fqnot" hidden><b>Não achou o que procurava?</b><span>Conte para a gente o que você queria fazer. Isso ajuda a melhorar o app.</span><button class="soft" data-hact="fb">Mandar minha dúvida</button></div>
+ <div class="bar2"><button class="soft" id="fqtour">Ver a introdução</button><button class="grow" id="fqc">Fechar</button></div>
 </div></div>
 <div class="sheet" id="pwsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="pwh">
  <span class="dl" style="background:#FFF1CF;color:#7A5200">Premium</span>
@@ -1618,7 +1630,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.29-0001';
+const APP_VERSION='2026.12.29-1001';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -2191,22 +2203,64 @@ function openTour(){TI=0;drawTour();$('tour').hidden=false}
 function closeTour(){$('tour').hidden=true;ls.set('cc-tour','1')}
 let tx0=null;$('tour').addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});
 $('tour').addEventListener('touchend',e=>{if(tx0==null)return;const d=e.changedTouches[0].clientX-tx0;tx0=null;if(Math.abs(d)<50)return;if(d<0&&TI<TOUR.length-1)TI++;else if(d>0&&TI>0)TI--;else return;drawTour()});
-const FAQ=[
- ['Como marco uma conta como paga?','No Início, toque no círculo à direita da conta. Errou? Toque em “Desfazer” no aviso que aparece embaixo, ou toque de novo no círculo.'],
- ['O que quer dizer “Os dois”?','É uma conta dividida entre vocês. Por padrão fica meio a meio. No Perfil, em “Contas de Os dois”, dá para dividir pela renda de cada um ou escolher a porcentagem do jeito de vocês, como 60% e 40%.'],
- ['Preciso lançar todos os gastos do cartão?','Não. Lance só o que quer acompanhar, como parcelas e contas mensais. Depois informe o total da fatura: o app calcula o resto como “Outros gastos”.'],
- ['Como cadastro um financiamento ou carnê?','Crie uma conta fixa e, em “Tem prazo para acabar?”, escolha o número de parcelas e o mês da primeira. O app mostra em qual parcela vocês estão e quando termina.'],
- ['Como mudo o dia de vencimento?','Toque na conta e use o campo Vencimento. Dá para mudar só neste mês ou em todos os meses.'],
- ['Como a outra pessoa da casa entra?','No Perfil, toque em “Convidar” e mande o link. Ela abre, escolhe quem é e pronto. Se ela criar uma conta, a casa abre em qualquer celular.'],
- ['Como compartilho um cartão com alguém de fora?','Em Contas, no fim do cartão, toque em “Compartilhar com quem acompanha este cartão”. A pessoa vê só aquele cartão, pode confirmar quando receber e lançar contas para vocês aceitarem.'],
- ['Como leio um boleto pela foto?','Toque no + e em “Ler boleto ou recibo”. Tire uma foto ou cole o código do boleto. O app preenche o valor e o vencimento para você conferir. A leitura acontece no próprio celular.'],
- ['Como sei se posso comprar algo?','Toque no + e em “Calculadora de compras”. Coloque o valor e as parcelas: o app diz se cabe, se fica apertado ou se não cabe, mês a mês.'],
- ['Para que serve a renda?','Para o app mostrar quanto sobra no mês, quanto cada um compromete da renda e quanto dá para parcelar sem apertar.'],
- ['Como instalo o app no celular?','No Perfil, toque em “Instalar o app no celular”. No iPhone: Safari → Compartilhar → Adicionar à Tela de Início.'],
- ['Esqueci a senha. E agora?','Na tela de entrar, escreva seu e-mail e toque em “Esqueci a senha”. Chega um link para criar uma nova.'],
- ['Quanto custa?','Tem um plano grátis para sempre e três planos pagos: Essencial (R$ 9,90), Premium (R$ 15,90) e Família (R$ 29,90) por mês, para a casa toda. O plano grátis vale para sempre. No Premium, o primeiro mês da casa sai por R$ 7,95.'],
- ['Meus dados estão seguros?','O app está em fase de teste. Os dados ficam guardados na nuvem e só abre quem tem o link da casa ou uma conta ligada a ela. Não compartilhe o link da casa com quem não mora com vocês; para gente de fora, use o compartilhamento de cartão.']];
-function openFaq(){$('fqlist').innerHTML=FAQ.map(([q,a])=>`<details class="fq"><summary>${esc(q)}${svg('right',16,2)}</summary><p>${esc(a)}</p></details>`).join('');$('fqsheet').hidden=false}
+const HCAT=[['comeco','🚀','Começando'],['mes','📅','Contas do mês'],['lancar','➕','Lançar contas'],['cartao','💳','Cartões'],['divisao','👫','Divisão e renda'],['metas','🎯','Metas e planos'],['conta','⚙️','Conta e planos']];
+const HLP=[
+ ['comeco','O que dá para fazer no jirau?','Organizar as contas da casa a dois: o que vence, quem paga o quê, quanto sobra no mês, cartões, parcelas e metas para juntar dinheiro. A introdução mostra tudo em 30 segundos.','inicio comecar funciona','tour','Ver a introdução'],
+ ['comeco','Como a outra pessoa da casa entra?','No Perfil, toque em “Convidar” e mande o link. Ela abre, escolhe quem é e pronto. Se ela criar uma conta, a casa abre em qualquer celular.','convite parceiro esposa marido link entrar','inv','Convidar agora'],
+ ['comeco','Como instalo o app no celular?','No Android, toque em “Instalar o app no celular” em Ajustes. No iPhone: abra no Safari, toque em Compartilhar e em “Adicionar à Tela de Início”.','instalar icone tela inicial iphone android baixar','inst','Instalar'],
+ ['comeco','Preciso criar uma conta?','Não é obrigatório, mas é o jeito de abrir a casa em qualquer celular sem perder nada. Dá para entrar com Google ou com e-mail e senha.','login entrar senha google email cadastro','go-per','Ir para Ajustes'],
+ ['comeco','Esqueci a senha. E agora?','Na tela de entrar, escreva seu e-mail e toque em “Esqueci a senha”. Chega um link para criar uma nova.','senha recuperar esqueci',null,null],
+ ['mes','Como marco uma conta como paga?','No Início, toque no círculo à direita da conta. Errou? Toque em “Desfazer” no aviso que aparece embaixo, ou toque de novo no círculo.','pagar paga marcar desfazer','go-mes','Ir para o Início'],
+ ['mes','Como vejo o mês inteiro no calendário?','No Início, em Vencimentos, toque em “Mês inteiro”. Abre o calendário completo, e dá para arrastar uma conta para outro dia.','calendario vencimento dia arrastar mes inteiro','cal','Abrir o calendário'],
+ ['mes','Como pesquiso uma conta?','Toque na lupa no topo do Início e digite o nome, a categoria ou o valor.','buscar procurar pesquisar lupa','busca','Pesquisar agora'],
+ ['mes','Como vejo só as minhas contas?','No Início, use o seletor “Os dois · Minhas · nome da outra pessoa” acima da lista. Ele filtra as contas e os totais.','filtro minhas dele dela separar','go-mes','Ir para o Início'],
+ ['mes','Como mudo o dia de vencimento?','Toque na conta e use o campo Vencimento. Dá para mudar só neste mês ou em todos os meses. No calendário, também dá para arrastar.','vencimento dia mudar data','cal','Abrir o calendário'],
+ ['mes','O que são os avisos do sino?','O sino junta o que precisa de atenção: contas vencendo, atrasadas e faturas sem valor. Tocar num aviso abre a lista certa.','aviso sino alerta atrasada notificacao','bell','Ver avisos'],
+ ['mes','Como fecho o mês?','No começo do mês, o app chama para fechar o anterior: confere o que ficou pago, quanto sobrou e o que passa para o próximo. Aparece como um aviso no Início.','fechar mes fechamento balanco','go-mes','Ir para o Início'],
+ ['mes','Como ativo as notificações?','No Perfil, em “Este celular”, toque em “Receber notificações”. No iPhone, primeiro instale o app na tela inicial.','notificacao lembrete push avisar celular','go-prf','Abrir o Perfil'],
+ ['lancar','Qual a diferença entre conta fixa, única e gasto avulso?','Fixa repete todo mês (aluguel, internet). Única acontece uma vez com vencimento (IPVA, uma consulta). Gasto avulso é o que já foi pago no dia a dia (mercado, farmácia).','fixa unica avulso diferenca tipo','fab','Lançar algo'],
+ ['lancar','Como cadastro um financiamento, carnê ou compra parcelada no boleto?','Crie uma conta fixa e, em “Tem prazo para acabar?”, escolha o número de parcelas e o mês da primeira. Diga se o valor digitado é o total da compra ou o de cada parcela: o app calcula e lança só a parcela de cada mês.','parcela parcelado financiamento carne prestacao total','conta','Nova conta fixa'],
+ ['lancar','E conta que muda de valor, como luz e água?','Cadastre como fixa e deixe o valor vazio. Quando a conta chegar, toque nela no mês e informe o valor.','luz agua variavel valor muda','conta','Nova conta fixa'],
+ ['lancar','Como leio um boleto pela foto?','Toque no + e em “Ler boleto ou recibo”. Tire uma foto ou cole o código. O app preenche o valor e o vencimento para você conferir. A leitura acontece no próprio celular.','boleto foto codigo barras ler recibo','new:ler','Ler boleto'],
+ ['lancar','Como mudo uma conta para outra categoria?','Em Contas, na aba Categorias, toque na categoria, selecione as contas e use “Mover”. Também dá para renomear e criar categorias em Ajustes.','categoria mover renomear organizar','cats','Ver categorias'],
+ ['cartao','Como crio um cartão?','Em Contas, na aba Cartões, toque em “Novo cartão” embaixo dos cartões. Coloque o nome, o dia de vencimento, o limite e a cor.','cartao novo criar credito','card','Novo cartão'],
+ ['cartao','Preciso lançar todos os gastos do cartão?','Não. Lance só o que quer acompanhar, como parcelas e contas que caem no cartão. Depois informe o total da fatura: o app calcula o resto como “Outros gastos”.','fatura gastos cartao total','go-car','Ver cartões'],
+ ['cartao','Como lanço uma compra parcelada no cartão?','Toque no + e em “Compra parcelada”. Coloque o valor total e o número de parcelas: cada parcela entra na fatura do mês certo.','parcelado cartao compra vezes','new:compra','Compra parcelada'],
+ ['cartao','Como compartilho um cartão com alguém de fora?','Em Contas, no fim do cartão, toque em “Compartilhar com quem acompanha este cartão”. A pessoa vê só aquele cartão, pode confirmar quando receber e lançar contas para vocês aceitarem.','compartilhar cartao emprestado amigo mae','go-car','Ver cartões'],
+ ['divisao','O que quer dizer “Os dois”?','É uma conta dividida entre vocês. Por padrão fica meio a meio, mas dá para dividir pela renda de cada um ou numa porcentagem, como 60% e 40%.','os dois dividir meio porcentagem casal','div','Ajustar a divisão'],
+ ['divisao','Onde coloco quanto cada um ganha?','No Perfil, em “Minha renda”, ou em Ajustes, em “Quanto cada um ganha”. Com a renda, o app mostra quanto sobra, quanto cada um compromete e quanto dá para parcelar.','renda salario ganha entrada vale','renda','Cadastrar renda'],
+ ['divisao','O que são as sugestões?','São dicas feitas com as contas de vocês: atrasos, limite de gastos, quanto dá para parcelar e reserva de emergência. Dá para dispensar as que não servirem.','sugestao dica conselho','sug','Ver sugestões'],
+ ['metas','Como crio uma meta para juntar dinheiro?','Na aba Metas, toque em “Para que estão juntando?”. Coloque o valor, o prazo e o mês em que começam a guardar: o app mostra quanto separar por mês.','meta juntar guardar poupar objetivo viagem','go-orc','Ir para Metas'],
+ ['metas','Para que serve o Simulador de metas?','Para testar antes de criar: quanto dá para juntar guardando um valor por mês, ou quanto guardar para chegar num valor. Se gostar, vira meta com um toque.','simulador simular quanto guardar','new:simm','Abrir o simulador'],
+ ['metas','Como sei se posso comprar algo?','Toque no + e em “Calculadora de compras”. Coloque o valor e as parcelas: o app diz se cabe, se fica apertado ou se não cabe, mês a mês.','calculadora comprar cabe orcamento parcelar','new:sim','Abrir a calculadora'],
+ ['metas','O que são as conquistas?','A sequência conta os meses com tudo pago em dia, e os selos marcam momentos como a primeira meta batida. Ficam no Perfil.','conquista selo sequencia streak','conq','Ver conquistas'],
+ ['conta','Quanto custa?','O plano Grátis vale para sempre, para até 2 pessoas. Os pagos: Essencial R$ 9,90 (1 pessoa), Premium R$ 15,90 (casal) e Família R$ 29,90 (até 6 pessoas, em até 3 casas), por mês. O primeiro mês sai pela metade do preço, e no plano anual fica mais barato.','preco plano valor assinatura premium essencial familia anual gratis','planos','Ver os planos'],
+ ['conta','Como cancelo a assinatura?','Não existe cobrança automática: cada período é pago na hora. Em Ajustes, no seu plano, toque em “Cancelar assinatura” e a casa volta ao Grátis no fim do período pago.','cancelar assinatura cobranca renovar','planos','Ver meu plano'],
+ ['conta','Como indico o jirau para alguém?','No Perfil, toque em “Indicar o jirau” e mande a mensagem pronta no WhatsApp. Vai só o link, nada das contas de vocês.','indicar compartilhar amigo convidar app','ind','Indicar agora'],
+ ['conta','Meus dados estão seguros?','Os dados ficam guardados na nuvem e só abre quem tem o link da casa ou uma conta ligada a ela. Não compartilhe o link da casa com quem não mora com vocês; para gente de fora, use o compartilhamento de cartão.','seguranca dados privacidade link','go-per','Ir para Ajustes'],
+ ['conta','Como falo com vocês ou dou uma sugestão?','Em Ajustes, toque em “Avaliar o app”, dê sua nota e escreva o que achou ou o que faltou. A gente lê tudo.','contato falar sugestao reclamar suporte avaliar','fb','Mandar mensagem'],
+];
+let HC='',HQ='';
+const hnorm=t=>(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function drawHelp(){const q=hnorm(HQ).trim(),ws=q.split(/\s+/).filter(Boolean);
+ $('fqcats').innerHTML=`<button data-hcat="" class="${!HC&&!q?'on':''}">Tudo</button>`+HCAT.map(([k,e,n])=>`<button data-hcat="${k}" class="${HC===k&&!q?'on':''}">${e} ${n}</button>`).join('');
+ $('fqcats').hidden=!!q;$('fqqx').hidden=!q;
+ let L=HLP.map((h,i)=>({h,i}));
+ if(ws.length){L=L.map(o=>{const t=hnorm(o.h[1]),b=hnorm(o.h[2]+' '+o.h[3]);let sc=0;for(const w of ws){if(t.includes(w))sc+=3;else if(b.includes(w))sc+=1;else if(w.length>3&&(t+b).includes(w.slice(0,-1)))sc+=1;else{sc=-99;break}}return{...o,sc}}).filter(o=>o.sc>0).sort((a,b)=>b.sc-a.sc)}
+ else if(HC)L=L.filter(o=>o.h[0]===HC);
+ const grp=!ws.length&&!HC;
+ $('fqlist').innerHTML=L.length?L.map((o,k)=>{const [c,qq,a,,act,lb]=o.h,cat=HCAT.find(x=>x[0]===c);return `${grp&&(k===0||L[k-1].h[0]!==c)?`<p class="hgt">${cat[1]} ${cat[2]}</p>`:''}<details class="fq"${ws.length&&k===0?' open':''}><summary>${esc(qq)}${svg('right',16,2)}</summary><p>${esc(a)}</p>${act?`<button class="hgo" data-hact="${act}">${esc(lb)} →</button>`:''}</details>`}).join(''):`<p class="empty" style="padding:18px 0 4px">Nada encontrado para “${esc(HQ)}”.</p>`;
+ $('fqnot').hidden=!(ws.length||HC)}
+function openFaq(q){HC='';HQ=q||'';$('fqq').value=HQ;drawHelp();$('fqsheet').hidden=false}
+$('fqq').addEventListener('input',e=>{HQ=e.target.value;drawHelp()});
+$('fqqx').onclick=()=>{HQ='';$('fqq').value='';drawHelp();$('fqq').focus()};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-hcat]');if(c){HC=c.dataset.hcat;drawHelp();return}
+ const a=e.target.closest('[data-hact]');if(!a)return;const k=a.dataset.hact;$('fqsheet').hidden=true;
+ const go=v=>show(v),nw=t=>{const b=document.querySelector(`[data-new="${t}"]`);if(b)b.click()};
+ try{({tour:()=>openTour(),inv:()=>{show('per');$('pinv').click()},inst:()=>doInstall(),'go-per':()=>go('per'),'go-mes':()=>go('mes'),'go-car':()=>go('car'),'go-orc':()=>go('orc'),'go-prf':()=>go('prf'),
+  cal:()=>{go('mes');abrirCal()},busca:()=>{go('mes');$('busb').click()},bell:()=>$('bell').click(),fab:()=>{$('fsheet').hidden=false},conta:()=>openConta(null),card:()=>{go('car');openCard(null)},
+  'new:ler':()=>nw('ler'),'new:compra':()=>nw('compra'),'new:sim':()=>nw('sim'),'new:simm':()=>nw('simm'),cats:()=>$('catbtn').click(),div:()=>openDiv(),renda:()=>{go('prf');$('pfrenda').click()},
+  sug:()=>$('sugb').click(),conq:()=>openConq(),planos:()=>openPlanos(),ind:()=>abrirInd(0),fb:()=>openFb()})[k]?.()}catch(err){console.warn(err)}});
 $('fqc').onclick=()=>{$('fqsheet').hidden=true};$('fqtour').onclick=()=>{$('fqsheet').hidden=true;openTour()};
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-faq]'))openFaq();if(ev.target.closest('[data-tour]'))openTour()});
 

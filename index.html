@@ -1247,7 +1247,7 @@ document.addEventListener('click',async e=>{if(e.target.closest('[data-pf="codig
   $('cdmsg').textContent='Conferindo…';try{const d=await FN({modo:'viajante',token:c});if(d&&d.ate){ls.set('vj-token',c);VJ_ATE=d.ate;ls.set('vj-ate',VJ_ATE);$('cdsheet').hidden=true;if(USER)syncConta();await marcarAnual();render();renderPerfil();toast(vitalicio()?'Acesso vitalício liberado neste celular ✨':'Viajante anual liberado ✈️')}else $('cdmsg').textContent='Esse código não está ativo.'}catch{$('cdmsg').textContent='Sem conexão. Tente de novo.'}}});
 document.addEventListener('input',e=>{if(e.target.closest('#nppl'))setTimeout(precoNovo,0)});
 /* ---------- atualização silenciosa ---------- */
-const APP_VERSION='2026.12.29-0001';
+const APP_VERSION='2026.12.29-1001';
 async function checaVersao(){try{if([...document.querySelectorAll('.sheet')].some(x=>!x.hidden))return;const j=await fetch('casa/version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json());if(!j.v||j.v===APP_VERSION||sessionStorage.getItem('jv-up')===j.v)return;sessionStorage.setItem('jv-up',j.v);location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+location.hash)}catch{}}
 setTimeout(checaVersao,4000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checaVersao()});
 /* ---------- menu de baixo ---------- */
