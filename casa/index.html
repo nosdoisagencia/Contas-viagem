@@ -2250,7 +2250,7 @@ function drawHelp(){const q=hnorm(HQ).trim(),ws=q.split(/\s+/).filter(Boolean);
  else if(HC)L=L.filter(o=>o.h[0]===HC);
  const grp=!ws.length&&!HC;
  $('fqlist').innerHTML=L.length?L.map((o,k)=>{const [c,qq,a,,act,lb]=o.h,cat=HCAT.find(x=>x[0]===c);return `${grp&&(k===0||L[k-1].h[0]!==c)?`<p class="hgt">${cat[1]} ${cat[2]}</p>`:''}<details class="fq"${ws.length&&k===0?' open':''}><summary>${esc(qq)}${svg('right',16,2)}</summary><p>${esc(a)}</p>${act?`<button class="hgo" data-hact="${act}">${esc(lb)} →</button>`:''}</details>`}).join(''):`<p class="empty" style="padding:18px 0 4px">Nada encontrado para “${esc(HQ)}”.</p>`;
- $('fqnot').hidden=!(ws.length||HC)}
+ $('fqnot').hidden=false;$('fqnot').querySelector('b').textContent=ws.length?'Não achou o que procurava?':'Ainda com dúvida?'}
 if(new URLSearchParams(location.search).has('ajuda')){setTimeout(()=>{if($('app')&&!$('app').hidden)openFaq();history.replaceState(null,'',location.pathname+location.hash)},2600)}
 function openFaq(q){HC='';HQ=q||'';$('fqq').value=HQ;drawHelp();$('fqsheet').hidden=false}
 $('fqq').addEventListener('input',e=>{HQ=e.target.value;drawHelp()});
