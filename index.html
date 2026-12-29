@@ -518,7 +518,7 @@ label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
  <h3 id="ajh">Central de ajuda</h3><p class="sm mut" style="margin:0 0 12px">Pesquise ou escolha um assunto. Muitas respostas levam direto para a função.</p>
  <div class="hsrch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="ajq" type="search" placeholder="Ex.: moeda, casal, Pix, recibo" autocomplete="off" aria-label="Pesquisar na ajuda"><button id="ajqx" aria-label="Limpar" hidden>×</button></div>
  <div class="hcats" id="ajcats"></div><div id="ajlist"></div>
- <div class="hnot" id="ajnot" hidden><b>Não achou o que procurava?</b><span>Mande sua dúvida para a gente no Instagram @nosdoismkt.</span><a class="hgo" href="https://www.instagram.com/nosdoismkt/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;justify-self:start">Falar com a gente →</a></div>
+ <div class="hnot" id="ajnot" hidden><b>Não achou o que procurava?</b><span>Mande sua dúvida no WhatsApp. A gente responde e ainda melhora a ajuda.</span><a class="hgo" href="https://wa.me/5592982060673?text=Oi!%20Tenho%20uma%20d%C3%BAvida%20no%20jirau%20viagem%3A%20" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;justify-self:start">Chamar no WhatsApp →</a></div>
  <div class="bar2"><button class="grow" id="ajc">Fechar</button></div>
 </div></div>
 <div class="sheet" id="lgsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="lgh">
@@ -1296,7 +1296,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-ajc]');if(
  if(k==='conta'&&USER){$('b-perf').click();return}if(k==='add')$('bplus').click();else if(k.startsWith('go-'))$('b-'+k.slice(3)).click();else if(k==='editar')openTripMenu();else if(['nova','link','resumo'].includes(k))fake('vv',k);else if(k==='planos')abrirPlanosV();else fake('pf',k==='planos'?'plano':k)});
 if(new URLSearchParams(location.search).has('ajuda'))setTimeout(()=>{if(!$('app').hidden)abrirAjuda()},3600);
 /* ---------- atualização silenciosa ---------- */
-const APP_VERSION='2026.12.29-1015';
+const APP_VERSION='2026.12.29-1018';
 async function checaVersao(){try{if([...document.querySelectorAll('.sheet')].some(x=>!x.hidden))return;const j=await fetch('casa/version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json());if(!j.v||j.v===APP_VERSION||sessionStorage.getItem('jv-up')===j.v)return;sessionStorage.setItem('jv-up',j.v);location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+location.hash)}catch{}}
 setTimeout(checaVersao,4000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checaVersao()});
 /* ---------- menu de baixo ---------- */
