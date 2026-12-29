@@ -365,7 +365,7 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 <!-- detalhe do item do mês -->
 <div class="sheet" id="isheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="ih">
  <h3 id="ih"></h3><div class="big num" id="iamt"></div><div class="mut" id="imeta"></div>
- <div id="ivalbox"><label for="ival">Valor deste mês</label><div style="display:flex;gap:8px"><input id="ival" inputmode="decimal" style="flex:1"><button id="ivals">Salvar</button></div></div>
+ <div id="ivalbox"><label for="ival">Valor deste mês</label><div style="display:flex;gap:8px"><input id="ival" inputmode="decimal" style="flex:1"><button id="ivals">Salvar</button></div><button class="soft" id="ivalclr" hidden style="width:100%;margin-top:8px"></button><p class="hint" id="ivalh" hidden style="margin-top:6px"></p></div>
  <div id="ivencbox"><label for="ivenc">Vencimento</label><div style="display:flex;gap:8px"><input type="date" id="ivenc" style="flex:1"><button id="ivencs">Salvar</button></div>
  <label class="chk" id="iallbox"><input type="checkbox" id="iall"> <span id="ialltxt">Mudar o dia em todos os meses</span></label></div>
  <div id="icodbox"></div>
@@ -1489,7 +1489,7 @@ function renderCards(){
    ${gs.map(g=>`<div class="row" data-gasto="${esc(g.id)}" style="cursor:pointer">${ic(g.cat)}<span class="t"><b>${esc(g.desc)}</b><span>Gasto à vista no cartão</span></span><b class="num">${brl(g.valor)}</b></div>`).join('')}
    ${outros>0.01?`<div class="row">${ic('Outros')}<span class="t"><b class="hl">Outros gastos${hq('outros')}</b><span>O resto da fatura, sem detalhe</span></span><b class="num">${brl(outros)}</b></div>`:''}
    ${outros<-0.01?`<p class="sub" style="padding-top:8px;color:#B23A14">Os itens somam ${brl(-outros)} a mais que o valor informado da fatura. Confira os valores.</p>`:''}
-   ${fk?`<button class="shr" data-fatval="${esc(k.id)}">${svg('receipt',18)}<span>${informado?`Valor da fatura: <b>${brl(shown)}</b> · tocar para mudar`:'Informar o valor total da fatura'}</span>${svg('right',16,2)}</button>`:''}
+   ${fk?`<button class="shr" data-fatval="${esc(k.id)}">${svg('receipt',18)}<span>${informado?`Valor do banco: <b>${brl(shown)}</b> · tocar para mudar ou tirar`:tot>0?`Soma dos gastos: <b>${brl(tot)}</b> · informar o valor do banco`:'Informar o valor total da fatura'}</span>${svg('right',16,2)}</button>`:''}
    ${futuro>0.01?`<p class="sub" style="padding-top:8px">Ainda faltam ${brl(futuro)} em parcelas nos próximos meses.</p>`:''}
    ${(()=>{const cv=of('convite').filter(v=>v.cartao===k.id);return `<button class="shr" data-share="${esc(k.id)}">${svg('invite',18)}<span>${cv.length?'Acompanham este cartão: <b>'+cv.map(v=>esc(v.nome)).join(', ')+'</b>':'Compartilhar com quem acompanha este cartão'}</span>${svg('right',16,2)}</button>`})()}</div>`}).join(''):'<div class="card"><p class="empty">Nenhum cartão cadastrado. Cadastre para acompanhar faturas e parcelas.</p></div>';
 }
@@ -1541,7 +1541,7 @@ function openItem(i){
  $('ih').textContent=it.nome;$('iamt').textContent=it.valor!=null?brl(it.valor):'Valor a informar';
  $('imeta').innerHTML=`Paga: <b>${esc(nm(it.dono))}</b> · vence ${fdia(it.due)} · <span class="chip ${cl}">${st}</span>${it.pago&&it.pago_em?`<br>Paga em ${fdia(new Date(it.pago_em))}${it.pago_por?' por '+esc(nm(it.pago_por)):''}`:''}${it.recebido?`<br><span class="recv">${svg('check',14,3)}${esc(it.recebido_por||'O convidado')} confirmou que recebeu${it.recebido_em?' em '+fdia(new Date(it.recebido_em)):''}</span>`:''}`;
  $('imeta').innerHTML+=it.kind==='fatura'?`<div style="margin-top:10px">${it.ps.map(x=>`<div class="row" style="padding:8px 0"><span class="t"><b>${esc(x.c.desc)}</b><span>Parcela ${x.k} de ${x.c.n}</span></span><b class="num">${brl(x.amt)}</b></div>`).join('')}${it.gs.map(g=>`<div class="row" style="padding:8px 0"><span class="t"><b>${esc(g.desc)}</b><span>Gasto no cartão</span></span><b class="num">${brl(g.valor)}</b></div>`).join('')}${(it.cs||[]).map(x=>`<div class="row" style="padding:8px 0"><span class="t"><b>${esc(x.c.nome)}</b><span>Conta fixa no cartão</span></span><b class="num">${x.v!=null?brl(x.v):'—'}</b></div>`).join('')}</div>`:'';
- $('ivalbox').hidden=false;$('ival').value=fin(it.valor);document.querySelector('label[for=ival]').textContent=it.kind==='fatura'?'Valor total da fatura, como está no banco (R$)':'Valor deste mês (R$)';
+ $('ivalbox').hidden=false;$('ival').value=fin(it.valor);{const inf=it.kind==='fatura'&&((rowById(it.key)||{}).dados||{}).valor!=null;$('ivalclr').hidden=!inf;$('ivalh').hidden=it.kind!=='fatura';if(inf)$('ivalclr').textContent=(it.calc>0?`Tirar o valor e usar a soma dos gastos (${brl(it.calc)})`:'Tirar o valor informado');$('ivalh').textContent=inf?'Ao tirar, a fatura passa a ser a soma do que vocês lançaram no cartão. Dá para informar de novo quando quiser.':'Deixe vazio para usar a soma dos gastos lançados no cartão.'}document.querySelector('label[for=ival]').textContent=it.kind==='fatura'?'Valor total da fatura, como está no banco (R$)':'Valor deste mês (R$)';
  if(it.kind==='fatura'){const o=r2((+it.valor||0)-(it.calc||0));$('imeta').innerHTML+=(o>0.01?`<div class="row" style="padding:8px 0"><span class="t"><b>Outros gastos</b><span>O resto da fatura, sem detalhe</span></span><b class="num">${brl(o)}</b></div>`:'')+`<p class="sm mut" style="margin:8px 0 0">Coloque o total da fatura abaixo. O que não estiver detalhado vira “Outros gastos” e é dividido conforme o dono do cartão.</p>`}
  $('ivenc').value=ymd(it.due);$('iall').checked=it.kind==='unica';$('iallbox').hidden=it.kind==='unica';$('ialltxt').textContent=it.kind==='fatura'?'Mudar o vencimento do cartão em todos os meses':'Mudar o dia em todos os meses';
  $('idel').hidden=it.kind==='fatura';$('idel').classList.remove('armed');$('idel').textContent='Excluir';$('iedit').textContent=it.kind==='fatura'?'Editar cartão':'Editar';
@@ -1644,7 +1644,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.29-1754';
+const APP_VERSION='2026.12.29-1837';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -1729,7 +1729,9 @@ $('ivencs').onclick=async()=>{const v=$('ivenc').value;if(!v){toast('Escolha a d
  if($('iall').checked){const {id,...d}=it.ref;await put(id,it.kind==='conta'?'conta':'cartao',{...d,dia:day},`Agora vence todo dia ${day}.`);return}
  const base=(rowById(it.key)||{}).dados||{};await put(it.key,'pag',{...base,venc:v},'Vencimento deste mês atualizado.')};
 $('ipay').onclick=async()=>{const it=curIt;$('isheet').hidden=true;const v=parse($('ival').value);if(v!=null&&v!==it.valor)it.valor=v;await togglePay(it)};
-$('ivals').onclick=async()=>{const v=parse($('ival').value);if(v==null){toast('Valor inválido.');return}const it=curIt;$('isheet').hidden=true;const base=(rowById(it.key)||{}).dados||{};await put(it.key,'pag',{...base,valor:v},'Valor salvo.')};
+async function tirarValorFat(){const it=curIt;$('isheet').hidden=true;const {valor:_v,...base}=(rowById(it.key)||{}).dados||{};await put(it.key,'pag',base,it.calc>0?`Pronto: a fatura agora é a soma dos gastos (${brl(it.calc)}).`:'Valor da fatura removido.')}
+$('ivalclr').onclick=tirarValorFat;
+$('ivals').onclick=async()=>{const v=parse($('ival').value);if(v==null&&curIt&&curIt.kind==='fatura'&&!$('ival').value.trim()){await tirarValorFat();return}if(v==null){toast('Valor inválido.');return}const it=curIt;$('isheet').hidden=true;const base=(rowById(it.key)||{}).dados||{};await put(it.key,'pag',{...base,valor:v},'Valor salvo.')};
 document.addEventListener('click',ev=>{const t=ev.target.closest('[data-p]');if(t&&ed){ed[t.closest('#gquem')?'quem':'dono']=t.dataset.p;t.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t))}
  const n=ev.target.closest('[data-new]');if(n){$('fsheet').hidden=true;({sim:()=>{show('orc');showPseg('comprar');setTimeout(()=>$('simv').focus(),80)},simm:()=>abrirSimm(),ler:()=>gate(openScan),gasto:()=>openGasto(null),compra:()=>openBuy(null),conta:()=>openConta(null),unica:()=>openUnica(null)})[n.dataset.new]()}
  const g=ev.target.closest('[data-gasto]');if(g)openGasto(of('gasto').find(x=>x.id===g.dataset.gasto));
