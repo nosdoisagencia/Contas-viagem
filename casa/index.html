@@ -36,6 +36,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .hgt{margin:18px 0 4px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .hgo{margin:0 0 14px;min-height:40px;padding:0 14px;border:0;border-radius:12px;background:var(--pril);color:var(--prid);font-size:14px}
 .hnot{display:grid;gap:4px;margin-top:16px;padding:16px;border-radius:18px;background:#FFF8E6}.hnot span{font-size:14px;color:var(--mut)}.hnot button,.hnot a{justify-self:start}
+.fxfora{margin:18px 4px 8px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.fxo{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;margin-bottom:8px;opacity:.85}.fxo .t{flex:1;display:grid}.fxo .t span{font-size:13px;color:var(--mut)}.fxo .r{display:grid;justify-items:end}.fxo .r small{font-size:12px;color:var(--mut);white-space:nowrap}.fxo .t b{font-size:15px}
 </style></head><body>
 
 <style>
@@ -375,7 +376,8 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <h3 id="ch">Conta fixa</h3>
  <label for="cn">Nome</label><input id="cn" placeholder="Ex.: Luz, Internet, Aluguel">
  <div class="g2"><div><label for="cv" id="cvl">Valor</label><input id="cv" inputmode="decimal" placeholder="Deixe vazio se varia"></div><div><label for="cd">Vence todo dia</label><select id="cd"></select></div></div>
- <div class="g2"><div><label for="cpar">Tem prazo para acabar?</label><select id="cpar"></select></div><div id="cdbox"><label for="cdes">1ª parcela em</label><input type="month" id="cdes"></div></div>
+ <label for="cfq">Repete</label><select id="cfq"><option value="1">Todo mês</option><option value="3">A cada 3 meses</option><option value="6">A cada 6 meses</option><option value="12">Uma vez por ano</option></select>
+ <div class="g2"><div><label for="cpar">Tem prazo para acabar?</label><select id="cpar"></select></div><div id="cdbox"><label for="cdes" id="cdesl">1ª parcela em</label><input type="month" id="cdes"></div></div>
  <div id="cvmbox" hidden><label>O valor que você digitou é</label><div class="segm" id="cvm"><button type="button" data-cvm="total">Total da compra</button><button type="button" data-cvm="parcela">De cada parcela</button></div><div class="cvres" id="cvres"></div></div>
  <p class="hint" id="cparh" style="margin-top:4px"></p>
  <label class="hl" data-hq="dono">Quem paga</label><div class="chips" id="cdono"></div>
@@ -1366,7 +1368,13 @@ const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 
 /* ---------- modelo do mês ---------- */
 function parcelsIn(m){return of('compra').filter(c=>!c.pendente).flatMap(c=>{const k=diffM(c.m1,m)+1;if(k<1||k>c.n)return[];const base=r2(c.valor/c.n);return[{c,k,amt:k<c.n?base:r2(c.valor-base*(c.n-1))}]})}
-const activeContas=m=>of('conta').filter(c=>c.ativa!==false&&(!c.desde||c.desde<=m)&&(!c.ate||c.ate>=m));
+const activeContas=m=>of('conta').filter(c=>c.ativa!==false&&(!c.desde||c.desde<=m)&&(!c.ate||c.ate>=m)&&venceNoMes(c,m));
+const FQ=c=>+(c&&c.freq)||1;
+const venceNoMes=(c,m)=>FQ(c)===1||!c.desde||(diffM(c.desde,m)%FQ(c)+FQ(c))%FQ(c)===0;
+const FQN={1:'todo mês',2:'a cada 2 meses',3:'a cada 3 meses',6:'a cada 6 meses',12:'uma vez por ano'};
+const MESX=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+function quandoTxt(c){const f=FQ(c);if(f===1)return 'todo dia '+c.dia;if(f===12&&c.desde)return `todo ano em ${MESX[+c.desde.slice(5,7)-1]}, dia ${c.dia}`;return `${FQN[f]||'a cada '+f+' meses'}, dia ${c.dia}`}
+function proxVenc(c,m){if(FQ(c)===1)return m;let x=c.desde||m;if(x<m){const k=Math.ceil(diffM(x,m)/FQ(c));x=addM(x,k*FQ(c))}return (!c.ate||x<=c.ate)?x:null}
 const contaVal=(c,m)=>{const pg=(rowById(`pag:${c.id}:${m}`)||{}).dados||{};return pg.valor??c.valor??null};
 function monthItems(m){
  const out=[];
@@ -1378,7 +1386,8 @@ function monthItems(m){
   const ps=parcelsIn(m).filter(x=>x.c.cartao===k.id),gs=of('gasto').filter(g=>g.cartao===k.id&&g.data.slice(0,7)===m),cs=activeContas(m).filter(c=>c.cartao===k.id).map(c=>({c,v:contaVal(c,m)}));
   const tot=r2(ps.reduce((a,x)=>a+x.amt,0)+gs.reduce((a,g)=>a+g.valor,0)+cs.reduce((a,x)=>a+(+x.v||0),0));
   const pg=(rowById(`pag:fat-${k.id}:${m}`)||{}).dados||{};
-  if(tot>0||pg.pago)out.push({kind:'fatura',cat:'Cartões',key:`pag:fat-${k.id}:${m}`,ref:k,nome:'Fatura '+k.nome,dono:k.dono,cat:null,valor:pg.valor??tot,calc:tot,ps,gs,cs,due:pg.venc?new Date(pg.venc+'T12:00'):dueOf(m,k.dia),pago:!!(pg.pago||pg.recebido),recebido:!!pg.recebido,recebido_por:pg.recebido_por,recebido_em:pg.recebido_em,pago_em:pg.pago_em,pago_por:pg.pago_por});
+  const desdeK=k.criado_em?String(k.criado_em).slice(0,7):ym(new Date());
+  if(tot>0||pg.pago||pg.valor!=null||m>=desdeK)out.push({kind:'fatura',cat:'Cartões',key:`pag:fat-${k.id}:${m}`,ref:k,nome:'Fatura '+k.nome,dono:k.dono,cat:null,valor:pg.valor??(tot>0?tot:null),est:pg.valor==null&&!(tot>0),calc:tot,ps,gs,cs,due:pg.venc?new Date(pg.venc+'T12:00'):dueOf(m,k.dia),pago:!!(pg.pago||pg.recebido),recebido:!!pg.recebido,recebido_por:pg.recebido_por,recebido_em:pg.recebido_em,pago_em:pg.pago_em,pago_por:pg.pago_por});
  });
  of('unica').filter(u=>(u.venc||'').slice(0,7)===m).forEach(u=>{const pg=(rowById(`pag:${u.id}`)||{}).dados||{};
   out.push({kind:'unica',key:`pag:${u.id}`,ref:u,nome:u.nome,dono:u.dono,cat:u.cat,valor:pg.valor??u.valor??null,due:new Date(u.venc+'T12:00'),pago:!!pg.pago,pago_em:pg.pago_em,pago_por:pg.pago_por})});
@@ -1434,7 +1443,7 @@ function render(){
  const act=FM.st||FM.cat||FM.dono;
  $('fsum').innerHTML=act?`${vis.length} de ${its.length} contas · <b class="num">${brl(vis.reduce((a,x)=>a+(FM.dono?amtOf(x,FM.dono):(+x.valor||0)),0))}</b>${FM.dono?' (parte de '+esc(nm(FM.dono))+')':''} <button class="lnk" data-fclr="1">limpar filtros</button>`:'';
  const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
- const row=x=>{const i=its.indexOf(x),[cl,txt]=statusOf(x);return `<div class="it${x.pago?' paid':''}"><span class="db ${cl}" data-open="${i}"><b>${String(x.due.getDate()).padStart(2,'0')}</b><small>${MES[x.due.getMonth()]}</small></span><span class="t" data-open="${i}"><b>${x.kind==='fatura'?`<i class="fglyph" style="${ccBg(x.ref)}"></i>`:''}${esc(x.nome)}</b><span>${av(x.dono,'xs')} ${esc(nm(x.dono))} · ${x.kind==='conta'&&x.ref.parcelas?`parcela ${diffM(x.ref.desde,M)+1}/${x.ref.parcelas} · `:''}${x.pago?`paga${x.pago_em?' em '+fdia(new Date(x.pago_em)):''}`:txt}${x.valor==null?' · <b style="color:var(--a)">informar valor</b>':''}</span></span><span class="r" data-open="${i}"><b class="num">${x.valor!=null?brl(x.valor):'—'}</b></span><button class="ck" data-pay="${i}" aria-pressed="${x.pago}" aria-label="${x.pago?'Desmarcar':'Marcar'} ${esc(x.nome)} como paga">${x.pago?CKS:''}</button></div>`};
+ const row=x=>{const i=its.indexOf(x),[cl,txt]=statusOf(x);return `<div class="it${x.pago?' paid':''}"><span class="db ${cl}" data-open="${i}"><b>${String(x.due.getDate()).padStart(2,'0')}</b><small>${MES[x.due.getMonth()]}</small></span><span class="t" data-open="${i}"><b>${x.kind==='fatura'?`<i class="fglyph" style="${ccBg(x.ref)}"></i>`:''}${esc(x.nome)}</b><span>${av(x.dono,'xs')} ${esc(nm(x.dono))} · ${x.kind==='conta'&&x.ref.parcelas?`parcela ${parcN(x.ref,M)}/${x.ref.parcelas} · `:''}${x.kind==='conta'&&FQ(x.ref)>1&&!x.ref.parcelas?(FQ(x.ref)===12?'anual · ':FQN[FQ(x.ref)]+' · '):''}${x.pago?`paga${x.pago_em?' em '+fdia(new Date(x.pago_em)):''}`:txt}${x.valor==null?' · <b style="color:var(--a)">informar valor</b>':''}</span></span><span class="r" data-open="${i}"><b class="num">${x.valor!=null?brl(x.valor):'—'}</b></span><button class="ck" data-pay="${i}" aria-pressed="${x.pago}" aria-label="${x.pago?'Desmarcar':'Marcar'} ${esc(x.nome)} como paga">${x.pago?CKS:''}</button></div>`};
  const hj=new Date();hj.setHours(0,0,0,0);const fimSem=new Date(hj.getTime()+7*864e5),cmes=M===ym(new Date());
  if(DSEL&&!its.some(x=>x.due.getDate()===DSEL&&ym(x.due)===M))DSEL=0;
  const vis2=DSEL?vis.filter(x=>x.due.getDate()===DSEL&&ym(x.due)===M):vis,un=vis2.filter(x=>!x.pago),pagas=DSEL?[]:vis2.filter(x=>x.pago);
@@ -1550,7 +1559,7 @@ const optsDia=(el,v)=>{$(el).innerHTML=Array.from({length:31},(_,i)=>`<option va
 let ed=null;const arm=b=>{if(b.classList.contains('armed'))return true;b.classList.add('armed');const t=b.textContent;b.dataset.t=t;b.textContent='Toque de novo para confirmar';setTimeout(()=>{b.classList.remove('armed');b.textContent=b.dataset.t},3500);return false};
 function openUnica(u){ed=u?{...u}:{id:'',nome:'',valor:null,venc:ymd(new Date()),dono:EU,cat:'Outros'};$('uh').textContent=u?'Editar conta única':'Conta única';$('un').value=ed.nome;$('uv').value=fin(ed.valor);$('ud').value=ed.venc;chipsP('udono',ed.dono);optsCat('ucat',ed.cat);$('ux').hidden=!u;$('usheet').hidden=false}
 // conta fixa
-function openConta(c){ed=c?{...c}:{id:'',nome:'',valor:null,dia:10,dono:EU,cat:'Contas da casa'};$('cpar').innerHTML='<option value="0">Não, todo mês</option>'+Array.from({length:119},(_,i)=>`<option value="${i+2}">Sim, ${i+2} parcelas</option>`).join('');$('cpar').value=String(ed.parcelas||0);$('cdes').value=ed.desde||ym(new Date());cParH();$('ch').textContent=c?'Editar conta fixa':'Nova conta fixa';$('cn').value=ed.nome;CVM=ed.parcelas?(ed.total?'total':'parcela'):'total';$('cv').value=fin(ed.parcelas&&ed.total?ed.total:ed.valor);cvRes();optsDia('cd',ed.dia);chipsP('cdono',ed.dono);optsCat('ccat',ed.cat);$('ccard').innerHTML='<option value="">Boleto, Pix ou débito (conta separada)</option>'+of('cartao').map(k=>`<option value="${esc(k.id)}">No cartão ${esc(k.nome)} (entra na fatura)</option>`).join('');$('ccard').value=ed.cartao||'';$('cx').hidden=!c;$('cdel').hidden=!c;$('cxhint').hidden=!c;$('csheet').hidden=false}
+function openConta(c){ed=c?{...c}:{id:'',nome:'',valor:null,dia:10,dono:EU,cat:'Contas da casa'};$('cpar').innerHTML='<option value="0">Não, todo mês</option>'+Array.from({length:119},(_,i)=>`<option value="${i+2}">Sim, ${i+2} parcelas</option>`).join('');$('cpar').value=String(ed.parcelas||0);$('cfq').value=String(FQ(ed));$('cdes').value=ed.desde||ym(new Date());cParH();$('ch').textContent=c?'Editar conta fixa':'Nova conta fixa';$('cn').value=ed.nome;CVM=ed.parcelas?(ed.total?'total':'parcela'):'total';$('cv').value=fin(ed.parcelas&&ed.total?ed.total:ed.valor);cvRes();optsDia('cd',ed.dia);chipsP('cdono',ed.dono);optsCat('ccat',ed.cat);$('ccard').innerHTML='<option value="">Boleto, Pix ou débito (conta separada)</option>'+of('cartao').map(k=>`<option value="${esc(k.id)}">No cartão ${esc(k.nome)} (entra na fatura)</option>`).join('');$('ccard').value=ed.cartao||'';$('cx').hidden=!c;$('cdel').hidden=!c;$('cxhint').hidden=!c;$('csheet').hidden=false}
 // cartão
 function openCard(k){ed=k?{...k}:{id:'',nome:'',dia:10,dono:EU,limite:null};ed._img=null;drawCor();$('kimgp').style.backgroundImage=ed.img?`url('${imgUrl(ed.img)}')`:'none';$('kh').textContent=k?'Editar cartão':'Novo cartão';$('kn').value=ed.nome;$('kl').value=fin(ed.limite);optsDia('kd',ed.dia);chipsP('kdono',ed.dono);$('kx').hidden=!k;$('ksheet').hidden=false}
 // compra
@@ -1630,7 +1639,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.29-1038';
+const APP_VERSION='2026.12.29-1746';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -1662,26 +1671,30 @@ function cvRes(){const n=+$('cpar').value,v=parse($('cv').value);$('cvmbox').hid
  document.querySelectorAll('#cvm [data-cvm]').forEach(b=>b.classList.toggle('on',b.dataset.cvm===CVM));
  if(!n||!v){$('cvres').innerHTML=n?'<span>Digite o valor para ver a parcela.</span>':'';return}
  const p=CVM==='total'?Math.round(v/n*100)/100:v,t=CVM==='total'?v:Math.round(v*n*100)/100;
- $('cvres').innerHTML=`<b>${n}x de ${brl(p)}</b><span>por mês · total ${brl(t)}</span>`}
+ const f=+$('cfq').value||1;$('cvres').innerHTML=`<b>${n}x de ${brl(p)}</b><span>${f===1?'por mês':f===12?'por ano':'a cada '+f+' meses'} · total ${brl(t)}</span>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cvm]');if(b){CVM=b.dataset.cvm;cvRes()}});
+$('cfq').addEventListener('change',cParH);
 $('cv').addEventListener('input',cvRes);
-function cParH(){const n=+$('cpar').value,d=$('cdes').value;$('cdbox').style.visibility=n?'visible':'hidden';cvRes();$('cparh').textContent=n&&d?`Termina em ${mLabel(addM(d,n-1)).toLowerCase()}. O app mostra em qual parcela vocês estão.`:''}
+function cParH(){const n=+$('cpar').value,d=$('cdes').value,f=+$('cfq').value||1;$('cdbox').style.visibility=n||f>1?'visible':'hidden';$('cdesl').textContent=n?'1ª parcela em':'Primeiro pagamento em';cvRes();$('cparh').textContent=n&&d?`Termina em ${mLabel(addM(d,(n-1)*f)).toLowerCase()}. O app mostra em qual parcela vocês estão.`:f>1&&d?`Aparece só em ${f===12?mLabel(d).split(' ')[0].toLowerCase()+' de cada ano':'um mês a cada '+f+', começando em '+mLabel(d).toLowerCase()}. Nos outros meses fica em “Não vencem neste mês”.`:''}
 $('cpar').addEventListener('change',cParH);$('cdes').addEventListener('input',cParH);
 let SEG=ls.get('cc-seg')||'car';
 function showSeg(k){SEG=k;ls.set('cc-seg',k);$('seg-car').hidden=k!=='car';$('seg-fix').hidden=k!=='fix';$('seg-avu').hidden=k!=='avu';$('seg-cat').hidden=k!=='cat';document.querySelectorAll('[data-seg]').forEach(b=>b.setAttribute('aria-selected',b.dataset.seg===k))}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-seg]');if(b)showSeg(b.dataset.seg);const fp=ev.target.closest('[data-fxpay]');if(fp){fp.classList.add('pop');togglePay(window.__its[+fp.dataset.fxpay])}const fo=ev.target.closest('[data-fxopen]');if(fo)openItem(+fo.dataset.fxopen)});
 $('addfixa').onclick=()=>openConta(null);
-const parcN=(c,m)=>c.parcelas?diffM(c.desde,m)+1:null;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fxedit]');if(b){const c=of('conta').find(x=>x.id===b.dataset.fxedit);if(c)openConta(c)}});
+const parcN=(c,m)=>c.parcelas?Math.floor(diffM(c.desde,m)/FQ(c))+1:null;
 function renderFixas(){const its=window.__its||[],fx=its.filter(x=>x.kind==='conta');
  const tot=fx.reduce((a,x)=>a+(+x.valor||0),0),pg=fx.filter(x=>x.pago).reduce((a,x)=>a+(+x.valor||0),0);
  const MS=Array.from({length:6},(_,i)=>addM(M,i-5)),MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
  const head=fx.length?`<div class="card fxs"><div><span class="hl">Fixas de ${mLabel(M).split(' ')[0].toLowerCase()}${hq('fixas')}</span><b class="num">${brl(tot)}</b><small>${brl(pg)} pago · ${fx.filter(x=>!x.pago).length} em aberto</small></div><div class="fxr"><i style="width:${tot?pg/tot*100:0}%"></i></div></div>`:'';
+ const fora=of('conta').filter(c=>c.ativa!==false&&!c.cartao&&FQ(c)>1&&!venceNoMes(c,M)&&(!c.ate||c.ate>=M)).map(c=>[c,proxVenc(c,M)]).filter(x=>x[1]).sort((a,b)=>a[1]<b[1]?-1:1);
+ const foraH=fora.length?`<p class="fxfora">Não vencem em ${mLabel(M).split(' ')[0].toLowerCase()}</p>`+fora.map(([c,p])=>`<button class="card fxo" data-fxedit="${esc(c.id)}">${ic(c.cat)}<span class="t"><b>${esc(c.nome)}</b><span>${esc(quandoTxt(c))}</span></span><span class="r"><b class="num">${c.valor!=null?brl(c.valor):'—'}</b><small>próxima em ${mLabel(p).toLowerCase()}</small></span></button>`).join(''):'';
  $('fixas').innerHTML=head+(fx.length?fx.map(x=>{const c=x.ref,i=its.indexOf(x),[cl,st]=statusOf(x),k=parcN(c,M);
   const hist=MS.map(m=>{const h=monthItems(m).find(y=>y.kind==='conta'&&y.ref.id===c.id);const [hc]=h?statusOf(h):['na'];return `<span class="hd ${h?(h.pago?'ok':hc==='late'?'late':hc==='na'?'na2':''):'na'}${m===M?' cur':''}" title="${mLabel(m)}: ${h?(h.pago?'paga':hc==='late'?'atrasada':hc==='na'?'antes do app':'a vencer'):'não existia'}"><i></i><small>${MES[+m.slice(5)-1]}</small></span>`}).join('');
-  return `<div class="card fx${x.pago?' paid':''}"><div class="fxh">${ic(c.cat)}<span class="t" data-fxopen="${i}"><b>${esc(c.nome)}</b><span>${av(c.dono,'xs')} ${esc(nm(c.dono))} · todo dia ${c.dia}</span></span><span class="r"><b class="num">${x.valor!=null?brl(x.valor):'—'}</b><span class="chip ${cl}">${x.pago?'paga':st}</span></span></div>
+  return `<div class="card fx${x.pago?' paid':''}"><div class="fxh">${ic(c.cat)}<span class="t" data-fxopen="${i}"><b>${esc(c.nome)}</b><span>${av(c.dono,'xs')} ${esc(nm(c.dono))} · ${esc(quandoTxt(c))}</span></span><span class="r"><b class="num">${x.valor!=null?brl(x.valor):'—'}</b><span class="chip ${cl}">${x.pago?'paga':st}</span></span></div>
    ${k?`<div class="fxp"><div class="h"><span>Parcela <b>${k} de ${c.parcelas}</b></span><span>termina em ${mLabel(c.ate).toLowerCase()}</span></div><div class="bt"><i style="width:${Math.min(100,k/c.parcelas*100)}%"></i></div><small>Faltam ${c.parcelas-k} depois desta${c.valor?' · '+brl(c.valor*(c.parcelas-k)):''}</small></div>`:''}
    <div class="fxhist" aria-label="Últimos 6 meses">${hist}</div><div class="fxleg"><span><i class="o"></i>paga</span><span><i class="l"></i>atrasada</span><span><i class="n"></i>antes do app</span></div>
-   <div class="fxa"><button class="${x.pago?'done':'pri'}" data-fxpay="${i}">${x.pago?CKS+'Paga':'Marcar como paga'}</button><a class="fxcal" href="${calUrl(c)}" target="_blank" rel="noopener" aria-label="Lembrete de ${esc(c.nome)} no Google Agenda">${svg('cal',18)}</a><button data-fxopen="${i}">Detalhes</button></div></div>`}).join(''):'<div class="card"><p class="empty">Nenhuma conta fixa fora do cartão neste mês. Cadastre aluguel, carro, luz, internet…</p></div>');
+   <div class="fxa"><button class="${x.pago?'done':'pri'}" data-fxpay="${i}">${x.pago?CKS+'Paga':'Marcar como paga'}</button><a class="fxcal" href="${calUrl(c)}" target="_blank" rel="noopener" aria-label="Lembrete de ${esc(c.nome)} no Google Agenda">${svg('cal',18)}</a><button data-fxopen="${i}">Detalhes</button></div></div>`}).join(''):'<div class="card"><p class="empty">Nenhuma conta fixa fora do cartão neste mês. Cadastre aluguel, carro, luz, internet…</p></div>')+foraH;
 }
 document.addEventListener('click',ev=>{const f=ev.target.closest('[data-fatval]');if(!f)return;const i=(window.__its||[]).findIndex(x=>x.kind==='fatura'&&x.ref.id===f.dataset.fatval);if(i<0){toast('Sem fatura neste mês.');return}openItem(i);setTimeout(()=>{$('ival').focus();$('ival').select()},80)});
 document.addEventListener('click',async ev=>{const a=ev.target.closest('[data-acc]');if(a){const c=of('compra').find(x=>x.id===a.dataset.acc);if(!c)return;const {id,...d}=c;await put(id,'compra',{...d,pendente:false,aceito_por:EU,aceito_em:new Date().toISOString()},`${c.desc} entrou na conta.`);if(!$('nsheet').hidden)drawAvisos();return}
@@ -1721,7 +1734,7 @@ $('cc').onclick=()=>{$('csheet').hidden=true};$('uc').onclick=()=>{$('usheet').h
 $('us').onclick=async()=>{const nome=$('un').value.trim(),v=$('ud').value;if(!nome||!v){toast('Preencha o nome e o vencimento.');return}const id=ed.id||newId('u');$('usheet').hidden=true;const anexo=await upAnexo(id);await put(id,'unica',{nome,valor:parse($('uv').value),venc:v,dono:ed.dono,cat:$('ucat').value,anexo},ed.id?'Conta atualizada.':'Conta única criada.');M=v.slice(0,7);render()};
 $('ux').onclick=async()=>{if(!arm($('ux')))return;$('usheet').hidden=true;const r=await sb.from('casa').delete().eq('viagem',CODE).in('id',[ed.id,'pag:'+ed.id]);if(r.error){toast('Não deu: '+r.error.message);return}toast('Conta excluída.');await load()};$('kc').onclick=()=>{$('ksheet').hidden=true};$('bc').onclick=()=>{$('bsheet').hidden=true};$('gc').onclick=()=>{$('gsheet').hidden=true};$('oc').onclick=()=>{$('osheet').hidden=true};
 $('cs').onclick=async()=>{const nome=$('cn').value.trim();if(!nome){toast('Dê um nome para a conta.');return}const id=ed.id||newId('c');
- const np=+$('cpar').value,des=$('cdes').value||ed.desde||ym(new Date()),{id:_c,...old}=ed;const vv=parse($('cv').value),vp=np&&vv&&CVM==='total'?Math.round(vv/np*100)/100:vv;const d={...old,nome,valor:vp,total:np&&vv?(CVM==='total'?vv:Math.round(vv*np*100)/100):null,dia:+$('cd').value,dono:ed.dono,cat:$('ccat').value,cartao:$('ccard').value,ativa:true,desde:des,parcelas:np||null};if(np)d.ate=addM(des,np-1);else if(old.parcelas)d.ate=null;$('csheet').hidden=true;await put(id,'conta',d,ed.id?'Conta atualizada.':'Conta fixa criada.')};
+ const np=+$('cpar').value,des=$('cdes').value||ed.desde||ym(new Date()),{id:_c,...old}=ed;const vv=parse($('cv').value),vp=np&&vv&&CVM==='total'?Math.round(vv/np*100)/100:vv;const d={...old,nome,valor:vp,total:np&&vv?(CVM==='total'?vv:Math.round(vv*np*100)/100):null,dia:+$('cd').value,dono:ed.dono,cat:$('ccat').value,cartao:$('ccard').value,ativa:true,desde:des,parcelas:np||null,freq:+$('cfq').value||1};if(np)d.ate=addM(des,(np-1)*d.freq);else if(old.parcelas)d.ate=null;$('csheet').hidden=true;await put(id,'conta',d,ed.id?'Conta atualizada.':'Conta fixa criada.')};
 $('cx').onclick=async()=>{if(!arm($('cx')))return;$('csheet').hidden=true;const c=of('conta').find(x=>x.id===ed.id);if(!c)return;const {id,...d}=c;await put(id,'conta',{...d,ate:addM(M,-1)},`Conta encerrada a partir de ${mLabel(M)}. O histórico fica guardado.`)};
 $('cdel').onclick=async()=>{if(!arm($('cdel')))return;$('csheet').hidden=true;const ids=[ed.id,...ROWS.filter(r=>r.tipo==='pag'&&r.id.startsWith('pag:'+ed.id+':')).map(r=>r.id)];
  const r=await sb.from('casa').delete().eq('viagem',CODE).in('id',ids);if(r.error){toast('Não deu: '+r.error.message);return}toast('Conta excluída.');await load()};
@@ -1732,7 +1745,7 @@ $('kimg').onchange=async ev=>{const f=ev.target.files?.[0];ev.target.value='';if
 $('kimgx').onclick=()=>{ed._img=null;ed.img=null;$('kimgp').style.backgroundImage='none'};
 $('ks').onclick=async()=>{const nome=$('kn').value.trim();if(!nome){toast('Dê um nome para o cartão.');return}const id=ed.id||newId('k');let img=ed.img||null;
  if(ed._img){const path=`casa-${CODE}/cartao-${id}-${Date.now().toString(36)}.png`;const r=await sb.storage.from('recibos').upload(path,ed._img,{contentType:'image/png'});if(r.error){toast('Não deu para enviar a imagem: '+r.error.message);return}img=path}
- $('ksheet').hidden=true;await put(id,'cartao',{nome,dia:+$('kd').value,dono:ed.dono,limite:parse($('kl').value),cor:ed.cor??cDefault({nome}),img},'Cartão salvo.')};
+ $('ksheet').hidden=true;await put(id,'cartao',{criado_em:ed.criado_em||new Date().toISOString(),nome,dia:+$('kd').value,dono:ed.dono,limite:parse($('kl').value),cor:ed.cor??cDefault({nome}),img},'Cartão salvo.')};
 $('kx').onclick=async()=>{if(of('compra').some(c=>c.cartao===ed.id)){toast('Esse cartão tem compras. Exclua as compras antes.');return}if(!arm($('kx')))return;$('ksheet').hidden=true;await del(ed.id,'Cartão excluído.')};
 ['bv','bp','bm'].forEach(i=>$(i).addEventListener('input',bHint));
 $('bs').onclick=async()=>{const desc=$('bn').value.trim(),valor=parse($('bv').value);if(!desc||!valor||!$('bm').value){toast('Preencha o que foi, o valor e o mês da 1ª parcela.');return}const id=ed.id||newId('b');$('bsheet').hidden=true;
@@ -2220,6 +2233,7 @@ const HLP=[
  ['mes','Como ativo as notificações?','No Perfil, em “Este celular”, toque em “Receber notificações”. No iPhone, primeiro instale o app na tela inicial.','notificacao lembrete push avisar celular','go-prf','Abrir o Perfil'],
  ['lancar','Qual a diferença entre conta fixa, única e gasto avulso?','Fixa repete todo mês (aluguel, internet). Única acontece uma vez com vencimento (IPVA, uma consulta). Gasto avulso é o que já foi pago no dia a dia (mercado, farmácia).','fixa unica avulso diferenca tipo','fab','Lançar algo'],
  ['lancar','Como cadastro um financiamento, carnê ou compra parcelada no boleto?','Crie uma conta fixa e, em “Tem prazo para acabar?”, escolha o número de parcelas e o mês da primeira. Diga se o valor digitado é o total da compra ou o de cada parcela: o app calcula e lança só a parcela de cada mês.','parcela parcelado financiamento carne prestacao total','conta','Nova conta fixa'],
+ ['lancar','E conta anual, semestral ou trimestral?','Na conta fixa, em “Repete”, escolha “Uma vez por ano” (ou a cada 3 ou 6 meses) e o mês do primeiro pagamento. Serve para antecipação do FGTS, IPTU anual, seguro e anuidade. Ela só aparece no mês em que vence; nos outros, fica em “Não vencem neste mês”, com a data da próxima.','anual ano fgts antecipacao semestral trimestral iptu seguro anuidade','conta','Nova conta fixa'],
  ['lancar','E conta que muda de valor, como luz e água?','Cadastre como fixa e deixe o valor vazio. Quando a conta chegar, toque nela no mês e informe o valor.','luz agua variavel valor muda','conta','Nova conta fixa'],
  ['lancar','Como leio um boleto pela foto?','Toque no + e em “Ler boleto ou recibo”. Tire uma foto ou cole o código. O app preenche o valor e o vencimento para você conferir. A leitura acontece no próprio celular.','boleto foto codigo barras ler recibo','new:ler','Ler boleto'],
  ['lancar','Como mudo uma conta para outra categoria?','Em Contas, na aba Categorias, toque na categoria, selecione as contas e use “Mover”. Também dá para renomear e criar categorias em Ajustes.','categoria mover renomear organizar','cats','Ver categorias'],
@@ -2532,7 +2546,7 @@ if(OS==='ios'){const lb=document.createElement('label'),ip=document.createElemen
 const MESN=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const mesN=m=>MESN[+m.slice(5,7)-1];
 function itensCat(c,m){const out=[],k=x=>(x||'Outros')===c;
- activeContas(m).filter(x=>k(x.cat)).forEach(x=>out.push({tipo:'conta',id:x.id,nome:x.nome,sub:`Fixa · todo dia ${x.dia}${x.cartao?' · no cartão':''}${x.parcelas?' · parcelada':''}`,val:contaVal(x,m),dono:x.dono}));
+ activeContas(m).filter(x=>k(x.cat)).forEach(x=>out.push({tipo:'conta',id:x.id,nome:x.nome,sub:`Fixa · ${quandoTxt(x)}${x.cartao?' · no cartão':''}${x.parcelas?' · parcelada':''}`,val:contaVal(x,m),dono:x.dono}));
  parcelsIn(m).filter(x=>k(x.c.cat)).forEach(x=>out.push({tipo:'compra',id:x.c.id,nome:x.c.desc,sub:`Parcela ${x.k} de ${x.c.n}`,val:x.amt,dono:x.c.dono}));
  of('unica').filter(x=>k(x.cat)&&(x.venc||'').slice(0,7)===m).forEach(x=>out.push({tipo:'unica',id:x.id,nome:x.nome,sub:'Conta única',val:x.valor,dono:x.dono}));
  of('gasto').filter(x=>k(x.cat)&&(x.data||'').slice(0,7)===m).forEach(x=>out.push({tipo:'gasto',id:x.id,nome:x.desc,sub:'Gasto avulso',val:x.valor,dono:x.quem}));
@@ -2706,7 +2720,7 @@ document.addEventListener('click',ev=>{const d=ev.target.closest('#dstrip .dd');
 /* ---------- busca ---------- */
 const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function buscar(q){const n=norm(q).trim();if(!n)return[];const hit=(...ts)=>ts.some(t=>norm(t).includes(n));const out=[],hm=ym(new Date());
- of('conta').filter(c=>hit(c.nome,c.cat)).forEach(c=>out.push({g:'Contas fixas',ico:c.cat,nome:c.nome,sub:`${c.cat||'Outros'} · todo dia ${c.dia}${c.ativa===false||c.ate&&c.ate<hm?' · encerrada':''}`,val:c.valor,go:()=>openConta(of('conta').find(x=>x.id===c.id))}));
+ of('conta').filter(c=>hit(c.nome,c.cat)).forEach(c=>out.push({g:'Contas fixas',ico:c.cat,nome:c.nome,sub:`${c.cat||'Outros'} · ${quandoTxt(c)}${c.ativa===false||c.ate&&c.ate<hm?' · encerrada':''}`,val:c.valor,go:()=>openConta(of('conta').find(x=>x.id===c.id))}));
  of('compra').filter(c=>hit(c.desc,c.cat)).forEach(c=>{const k=diffM(c.m1,hm)+1;out.push({g:'Parceladas',ico:c.cat,nome:c.desc,sub:`${c.cat||'Outros'} · ${k<1?'começa '+mLabel(c.m1).toLowerCase():k>c.n?'quitada':`parcela ${k} de ${c.n}`}`,val:c.valor,go:()=>openBuy(of('compra').find(x=>x.id===c.id))})});
  of('unica').filter(c=>hit(c.nome,c.cat)).forEach(c=>out.push({g:'Contas únicas',ico:c.cat,nome:c.nome,sub:`${c.cat||'Outros'} · vence ${(c.venc||'').split('-').reverse().join('/')}`,val:c.valor,go:()=>openUnica(of('unica').find(x=>x.id===c.id))}));
  of('gasto').filter(c=>hit(c.desc,c.cat)).sort((a,b)=>(b.data||'').localeCompare(a.data||'')).slice(0,30).forEach(c=>out.push({g:'Gastos avulsos',ico:c.cat,nome:c.desc,sub:`${c.cat||'Outros'} · ${(c.data||'').split('-').reverse().join('/')}`,val:c.valor,go:()=>openGasto(of('gasto').find(x=>x.id===c.id))}));

@@ -1,6 +1,9 @@
 {
-  "v": "2026.12.29-1038",
-  "avisar": false,
+  "v": "2026.12.29-1746",
+  "avisar": true,
   "titulo": "Nova versão do app disponível",
-  "notas": []
+  "notas": [
+    "Contas anuais: em Repete, escolha uma vez por ano (FGTS, IPTU, seguro)",
+    "Cartão novo: já dá para informar o valor total da fatura mesmo sem lançar gastos"
+  ]
 }
