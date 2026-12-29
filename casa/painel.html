@@ -207,5 +207,13 @@ document.addEventListener('click',async e=>{if(e.target.closest('#nbell')){$('np
 setInterval(()=>{if(!$('vapp').hidden)carregar()},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!$('vapp').hidden)carregar()});
 }
+
+/* atualização sozinha: versão nova do painel e dados novos */
+const APP_VERSION='2026.12.29-1026';
+async function checaVersao(){try{const j=await fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json());if(j.v&&j.v!==APP_VERSION&&sessionStorage.getItem('pn-up')!==j.v){sessionStorage.setItem('pn-up',j.v);location.replace(location.pathname+'?v='+encodeURIComponent(j.v));return true}}catch{}return false}
+let ultimaCarga=Date.now();
+async function aoVoltar(){if(document.visibilityState!=='visible')return;if(await checaVersao())return;if(Date.now()-ultimaCarga>30000&&typeof carregar==='function'&&!document.querySelector('.dlg:not([hidden])')){ultimaCarga=Date.now();try{carregar()}catch{}}}
+document.addEventListener('visibilitychange',aoVoltar);window.addEventListener('focus',aoVoltar);
+setInterval(()=>{if(document.visibilityState==='visible')aoVoltar()},120000);setTimeout(checaVersao,3000);
 </script>
 </body></html>

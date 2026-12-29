@@ -6,7 +6,7 @@ set -e
 cd "$(dirname "$0")"
 AV=false; if [ "$1" = "--avisar" ]; then AV=true; shift; fi
 V=$(date +%Y.%m.%d-%H%M)
-sed -i "s/const APP_VERSION='[^']*'/const APP_VERSION='$V'/" casa/index.html index.html
+sed -i "s/const APP_VERSION='[^']*'/const APP_VERSION='$V'/" casa/index.html index.html casa/painel.html
 N=$(grep -o "const C='cc-v[0-9]*'" casa/sw.js | grep -o '[0-9]*'); sed -i "s/const C='cc-v$N'/const C='cc-v$((N+1))'/" casa/sw.js
 python3 - "$V" "$AV" "$@" <<'PY'
 import json,sys
