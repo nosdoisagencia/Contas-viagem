@@ -1288,7 +1288,7 @@ function drawAjuda(){const ws=hnv(AJQ).trim().split(/\s+/).filter(Boolean);
  let L=AJUDA.slice();if(ws.length){L=L.map(h=>{const t=hnv(h[1]),b=hnv(h[2]+' '+h[3]);let sc=0;for(const w of ws){if(t.includes(w))sc+=3;else if(b.includes(w))sc+=1;else{sc=-99;break}}return[h,sc]}).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}else if(AJC)L=L.filter(h=>h[0]===AJC);
  const grp=!ws.length&&!AJC;
  $('ajlist').innerHTML=L.length?L.map((h,k)=>{const c=HCV.find(x=>x[0]===h[0]);return `${grp&&(k===0||L[k-1][0]!==h[0])?`<p class="hgt">${c[1]} ${c[2]}</p>`:''}<details class="aj"${ws.length&&k===0?' open':''}><summary>${esc(h[1])}</summary><p>${esc(h[2])}</p>${h[4]?`<button class="hgo" data-ajgo="${h[4]}">${esc(h[5])} →</button>`:''}</details>`}).join(''):`<p class="sm mut" style="padding:16px 0 4px">Nada encontrado para “${esc(AJQ)}”.</p>`;
- $('ajnot').hidden=!(ws.length||AJC)}
+ $('ajnot').hidden=false;$('ajnot').querySelector('b').textContent=ws.length?'Não achou o que procurava?':'Ainda com dúvida?'}
 function abrirAjuda(){AJC='';AJQ='';$('ajq').value='';drawAjuda();$('ajsheet').hidden=false}
 $('ajq').addEventListener('input',e=>{AJQ=e.target.value;drawAjuda()});$('ajqx').onclick=()=>{AJQ='';$('ajq').value='';drawAjuda()};
 document.addEventListener('click',e=>{const c=e.target.closest('[data-ajc]');if(c){AJC=c.dataset.ajc;drawAjuda();return}
