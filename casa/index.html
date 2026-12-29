@@ -35,7 +35,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .hcats button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .hgt{margin:18px 0 4px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .hgo{margin:0 0 14px;min-height:40px;padding:0 14px;border:0;border-radius:12px;background:var(--pril);color:var(--prid);font-size:14px}
-.hnot{display:grid;gap:4px;margin-top:16px;padding:16px;border-radius:18px;background:#FFF8E6}.hnot span{font-size:14px;color:var(--mut)}.hnot button{margin-top:8px;justify-self:start;padding:0 16px}
+.hnot{display:grid;gap:4px;margin-top:16px;padding:16px;border-radius:18px;background:#FFF8E6}.hnot span{font-size:14px;color:var(--mut)}.hnot button,.hnot a{justify-self:start}
 </style></head><body>
 
 <style>
@@ -492,7 +492,7 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <div class="hsrch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="fqq" type="search" placeholder="Ex.: parcela, cartão, dividir, meta" autocomplete="off" aria-label="Pesquisar na ajuda"><button id="fqqx" aria-label="Limpar" hidden>×</button></div>
  <div class="hcats" id="fqcats"></div>
  <div id="fqlist"></div>
- <div class="hnot" id="fqnot" hidden><b>Não achou o que procurava?</b><span>Conte para a gente o que você queria fazer. Isso ajuda a melhorar o app.</span><button class="soft" data-hact="fb">Mandar minha dúvida</button></div>
+ <div class="hnot" id="fqnot" hidden><b>Não achou o que procurava?</b><span>Chame a gente no WhatsApp e responderemos o mais rápido possível. Para dar sua opinião sobre o app, use a avaliação.</span><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="soft" href="https://wa.me/5592982060673?text=Oi!%20Tenho%20uma%20d%C3%BAvida%20no%20jirau%3A%20" target="_blank" rel="noopener" style="text-decoration:none;padding:0 16px;border-radius:14px">Chamar no WhatsApp</a><button class="soft2" data-hact="fb" style="padding:0 16px">Avaliar o app</button></div></div>
  <div class="bar2"><button class="soft" id="fqtour">Ver a introdução</button><button class="grow" id="fqc">Fechar</button></div>
 </div></div>
 <div class="sheet" id="pwsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="pwh">
@@ -1630,7 +1630,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.29-1021';
+const APP_VERSION='2026.12.29-1024';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -2238,7 +2238,7 @@ const HLP=[
  ['conta','Como cancelo a assinatura?','Não existe cobrança automática: cada período é pago na hora. Em Ajustes, no seu plano, toque em “Cancelar assinatura” e a casa volta ao Grátis no fim do período pago.','cancelar assinatura cobranca renovar','planos','Ver meu plano'],
  ['conta','Como indico o jirau para alguém?','No Perfil, toque em “Indicar o jirau” e mande a mensagem pronta no WhatsApp. Vai só o link, nada das contas de vocês.','indicar compartilhar amigo convidar app','ind','Indicar agora'],
  ['conta','Meus dados estão seguros?','Os dados ficam guardados na nuvem e só abre quem tem o link da casa ou uma conta ligada a ela. Não compartilhe o link da casa com quem não mora com vocês; para gente de fora, use o compartilhamento de cartão.','seguranca dados privacidade link','go-per','Ir para Ajustes'],
- ['conta','Como falo com vocês ou dou uma sugestão?','Em Ajustes, toque em “Avaliar o app”, dê sua nota e escreva o que achou ou o que faltou. A gente lê tudo.','contato falar sugestao reclamar suporte avaliar','fb','Mandar mensagem'],
+ ['conta','Como falo com vocês?','Para tirar uma dúvida, chame a gente no WhatsApp pelo botão no fim da Central de ajuda. Para dar sua nota ou sugerir algo, use “Avaliar o app” em Ajustes. A gente lê tudo.','contato falar sugestao reclamar suporte avaliar whatsapp atendimento','fb','Avaliar o app'],
 ];
 let HC='',HQ='';
 const hnorm=t=>(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
