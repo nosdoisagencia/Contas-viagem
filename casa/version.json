@@ -1,6 +1,9 @@
 {
-  "v": "2026.12.29-1001",
-  "avisar": false,
+  "v": "2026.12.29-1015",
+  "avisar": true,
   "titulo": "Nova versão do app disponível",
-  "notas": []
+  "notas": [
+    "Central de ajuda: pesquise qualquer dúvida em Ajustes e vá direto para a função",
+    "Conta parcelada: diga se o valor é o total ou a parcela, e o app calcula"
+  ]
 }

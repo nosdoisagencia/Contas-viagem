@@ -1,6 +1,7 @@
 // Contas da casa: envia notificações para o celular (Web Push).
 // Modos: "diario" (resumo do dia, chamado pelo agendamento), "evento" (alguém marcou algo),
-// "convite" (convidado lançou ou confirmou), "teste" (botão de teste no app).
+// "convite" (convidado lançou ou confirmou), "teste" (botão de teste no app),
+// "novidade" (aviso para todos os celulares, enviado pelo painel por um administrador).
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -102,6 +103,22 @@ Deno.serve(async (req) => {
       await sb.from("casa").update({ dados: { ...d, notificado: true } }).eq("viagem", cv.viagem).eq("id", c.id);
     }
     return json({ enviados: n });
+  }
+  if (modo === "novidade") {
+    // só administrador: confere o login de quem chamou pelo próprio banco (is_admin)
+    const auth = req.headers.get("authorization") || "";
+    const u = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: auth } } });
+    const { data: adm } = await u.rpc("is_admin");
+    if (adm !== true) return json({ erro: "não autorizado" }, 401);
+    const titulo = String(b.titulo || "").trim().slice(0, 60), texto = String(b.texto || "").trim().slice(0, 160);
+    if (!titulo || !texto) return json({ erro: "faltam título e texto" }, 400);
+    const q = b.abrir === "ajuda" ? "?ajuda=1" : "";
+    const { data: subs } = await sb.from("casa_push").select("viagem");
+    const casas: string[] = Array.from(new Set((subs || []).map((s: any) => String(s.viagem))));
+    if (b.previa) return json({ casas: casas.length, celulares: (subs || []).length });
+    let n = 0;
+    for (const v of casas) n += await enviar(v, { title: titulo, body: texto, url: APP + q + "#" + v, tag: "novidade" });
+    return json({ casas: casas.length, enviados: n });
   }
   return json({ erro: "modo desconhecido" }, 400);
 });
