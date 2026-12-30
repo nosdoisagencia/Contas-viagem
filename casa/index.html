@@ -370,6 +370,7 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <div id="ivencbox"><label for="ivenc">Vencimento</label><div style="display:flex;gap:8px"><input type="date" id="ivenc" style="flex:1"><button id="ivencs">Salvar</button></div>
  <label class="chk" id="iallbox"><input type="checkbox" id="iall"> <span id="ialltxt">Mudar o dia em todos os meses</span></label></div>
  <div id="icodbox"></div>
+ <div id="iconv"></div>
  <div class="acts" id="iacts"></div>
  <div class="bar2"><button class="del" id="idel">Excluir</button><button id="iedit">Editar</button><button class="grow" id="iclose">Fechar</button><button class="pri" id="ipay"></button></div>
 </div></div>
@@ -893,6 +894,7 @@ main{padding:16px 16px 130px}
 .lockc{display:none;background:#fff;border-radius:22px;box-shadow:var(--sh);padding:16px;margin-bottom:12px;cursor:pointer;gap:4px}.lockc b{font-size:16px}.lockc small{color:var(--mut)}
 #v-orc.locked #ps-comprar .lockc,#v-orc.locked #ps-futuro .lockc,#v-orc.lockr #ps-mes .lockc{display:grid}#v-orc.lockr #bal,#v-orc.lockr #rlist,#v-orc.lockr #addrenda,#v-orc.lockr [data-hq=renda],#v-orc.locked #sglist,#v-orc.locked #projc,#v-orc.locked #simc,#v-orc.locked [data-hq=renda],#v-orc.locked [data-hq=sug],#v-orc.locked [data-hq=proj]{display:none!important}
 #app:has(#v-orc.locked) #sghome{display:none}
+.cvbox{margin:14px 0 4px;padding:12px;border-radius:16px;background:#F5F6FA}.cvt{display:block;font-size:14px;margin-bottom:6px}.cvl{display:flex;flex-direction:column;gap:8px;max-height:220px;overflow:auto;margin-bottom:8px}.cvm{display:flex;gap:6px;align-items:flex-end}.cvm.eu{justify-content:flex-end}.cvb{background:#fff;border-radius:16px 16px 16px 4px;padding:8px 12px;max-width:78%;font-size:15px;box-shadow:0 1px 2px rgb(0 0 0/.06)}.cvm.eu .cvb{background:#DDF5EE;border-radius:16px 16px 4px 16px}.cvb.emo{font-size:26px;background:none;box-shadow:none;padding:0 4px}.cvb small{display:block;font-size:11px;color:var(--mut);margin-top:2px}.cvb small .lnk{font-size:11px;padding:0}.cvr{display:flex;gap:6px;margin-bottom:8px}.cvr button{flex:1;height:40px;border-radius:12px;border:1.5px solid #E3E5EB;background:#fff;font-size:20px;padding:0;min-height:0}.cvi{display:flex;gap:8px}.cvi input{flex:1;min-width:0;height:44px;border-radius:12px;border:1.5px solid #D9DCE3;padding:0 12px;font-size:15px;background:#fff}.cvi button{width:48px;height:44px;min-height:0;border-radius:12px;padding:0;font-size:20px}.ncm{font-weight:700;color:var(--mut)}.ncm.nv{color:#0B6E5D}
 .qadd{display:flex;gap:8px;margin:12px 0 4px}.qadd input{flex:1;min-width:0;height:50px;border-radius:14px;border:1.5px solid #D9DCE3;padding:0 14px;font-size:16px;background:#fff}.qadd button{width:54px;height:50px;min-height:0;border-radius:14px;font-size:22px;padding:0}.qhint{margin:0 0 10px;font-size:13px}
 .acc{padding:16px}.acrow{display:flex;align-items:center;gap:8px}.acar{color:var(--mut);font-weight:800}.act{display:flex;flex-direction:column;margin-left:6px}.act small{color:var(--mut);font-size:13px}.act b{font-size:18px;line-height:1.25}.acok{width:40px;height:40px;border-radius:50%;background:#DDF5EE;color:#0B6E5D;display:flex;align-items:center;justify-content:center}.acdet{display:grid;gap:4px;margin-top:12px;font-size:14px;color:var(--mut)}.acdet b{color:var(--ink)}.acfe{display:grid;gap:4px;margin-top:10px;font-size:14px}.acw{color:#7A5200;background:#FFF6DD;border-radius:12px;padding:8px 10px;margin:10px 0 0}.acb{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.acb>*{flex:1;min-height:42px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700}.acit{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line,#eee)}.acit .t{flex:1;display:flex;flex-direction:column}.acit .t span{color:var(--mut);font-size:14px}.acp{display:flex;gap:6px}.acp button{border:1.5px solid var(--line,#ddd);background:none;border-radius:999px;padding:6px 12px;font-weight:700}.acp button.on{background:var(--pri,#0E8A74);border-color:var(--pri,#0E8A74);color:#fff}
 .tour{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;justify-content:center}
@@ -1462,7 +1464,7 @@ function render(){if(!window.__shr&&loaded&&CODE&&!DEMO()){window.__shr=1;setTim
  const act=FM.st||FM.cat||FM.dono;
  $('fsum').innerHTML=act?`${vis.length} de ${its.length} contas · <b class="num">${brl(vis.reduce((a,x)=>a+(FM.dono?amtOf(x,FM.dono):(+x.valor||0)),0))}</b>${FM.dono?' (parte de '+esc(nm(FM.dono))+')':''} <button class="lnk" data-fclr="1">limpar filtros</button>`:'';
  const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
- const row=x=>{const i=its.indexOf(x),[cl,txt]=statusOf(x);return `<div class="it${x.pago?' paid':''}"><span class="db ${cl}" data-open="${i}"><b>${String(x.due.getDate()).padStart(2,'0')}</b><small>${MES[x.due.getMonth()]}</small></span><span class="t" data-open="${i}"><b>${x.kind==='fatura'?`<i class="fglyph" style="${ccBg(x.ref)}"></i>`:''}${esc(x.nome)}</b><span>${av(x.dono,'xs')} ${esc(nm(x.dono))} · ${x.kind==='conta'&&x.ref.parcelas?`parcela ${parcN(x.ref,M)}/${x.ref.parcelas} · `:''}${x.kind==='conta'&&FQ(x.ref)>1&&!x.ref.parcelas&&!AG(x.ref)?(FQ(x.ref)===12?'anual · ':FQN[FQ(x.ref)]+' · '):''}${x.pago?`paga${x.pago_em?' em '+fdia(new Date(x.pago_em)):''}`:txt}${x.valor==null?' · <b style="color:var(--a)">informar valor</b>':''}</span></span><span class="r" data-open="${i}"><b class="num">${x.valor!=null?brl(x.valor):'—'}</b></span><button class="ck" data-pay="${i}" aria-pressed="${x.pago}" aria-label="${x.pago?'Desmarcar':'Marcar'} ${esc(x.nome)} como paga">${x.pago?CKS:''}</button></div>`};
+ const row=x=>{const i=its.indexOf(x),[cl,txt]=statusOf(x);return `<div class="it${x.pago?' paid':''}"><span class="db ${cl}" data-open="${i}"><b>${String(x.due.getDate()).padStart(2,'0')}</b><small>${MES[x.due.getMonth()]}</small></span><span class="t" data-open="${i}"><b>${x.kind==='fatura'?`<i class="fglyph" style="${ccBg(x.ref)}"></i>`:''}${esc(x.nome)}</b><span>${av(x.dono,'xs')} ${esc(nm(x.dono))} · ${x.kind==='conta'&&x.ref.parcelas?`parcela ${parcN(x.ref,M)}/${x.ref.parcelas} · `:''}${x.kind==='conta'&&FQ(x.ref)>1&&!x.ref.parcelas&&!AG(x.ref)?(FQ(x.ref)===12?'anual · ':FQN[FQ(x.ref)]+' · '):''}${x.pago?`paga${x.pago_em?' em '+fdia(new Date(x.pago_em)):''}`:txt}${x.valor==null?' · <b style="color:var(--a)">informar valor</b>':''}${(()=>{const n=notasDe(x.key),nv=n.filter(z=>z.de!==EU&&!lida(z)).length;return n.length?` · <span class="ncm${nv?' nv':''}">💬 ${n.length}</span>`:''})()}</span></span><span class="r" data-open="${i}"><b class="num">${x.valor!=null?brl(x.valor):'—'}</b></span><button class="ck" data-pay="${i}" aria-pressed="${x.pago}" aria-label="${x.pago?'Desmarcar':'Marcar'} ${esc(x.nome)} como paga">${x.pago?CKS:''}</button></div>`};
  const hj=new Date();hj.setHours(0,0,0,0);const fimSem=new Date(hj.getTime()+7*864e5),cmes=M===ym(new Date());
  if(DSEL&&!its.some(x=>x.due.getDate()===DSEL&&ym(x.due)===M))DSEL=0;
  const vis2=DSEL?vis.filter(x=>x.due.getDate()===DSEL&&ym(x.due)===M):vis,un=vis2.filter(x=>!x.pago),pagas=DSEL?[]:vis2.filter(x=>x.pago);
@@ -1550,6 +1552,24 @@ async function del(id,ok){const r=await sb.from('casa').delete().eq('viagem',COD
 
 function gporVis(){const on=!$('gk').value&&!SOLO(),b=$('gpor');if(!b)return;b.hidden=!on;if(b.previousElementSibling)b.previousElementSibling.hidden=!on}
 document.addEventListener('change',e=>{if(e.target.id==='gk')gporVis()});
+/* ---------- conversa em cada conta ---------- */
+const notasDe=k=>of('nota').filter(n=>n.k===k).sort((a,b)=>String(a.em).localeCompare(String(b.em)));
+const lida=n=>{try{return (ls.get('cc-lido')||'')>=String(n.em)||(JSON.parse(ls.get('cc-lidas')||'{}')[n.k]||'')>=String(n.em)}catch{return false}};
+function marcarLidas(k){try{const o=JSON.parse(ls.get('cc-lidas')||'{}');const ns=notasDe(k);if(ns.length){o[k]=String(ns[ns.length-1].em);ls.set('cc-lidas',JSON.stringify(o))}}catch{}}
+const REAC=['👍','✅','❓','💸'];
+function drawConv(it){const e=$('iconv');if(!e||!it)return;if(SOLO()){e.innerHTML='';return}const ns=notasDe(it.key);marcarLidas(it.key);
+ e.innerHTML=`<div class="cvbox"><b class="cvt">Conversa</b>${ns.length?`<div class="cvl">${ns.map(n=>`<div class="cvm${n.de===EU?' eu':''}">${n.de!==EU?av(n.de,'xs'):''}<span class="cvb${/^\p{Extended_Pictographic}+$/u.test(n.txt||'')?' emo':''}">${esc(n.txt)}<small>${n.de===EU?'você':esc(nm(n.de).split(' ')[0])} · ${n.em?fdia(new Date(n.em)):''}${n.de===EU?` · <button class="lnk" data-cvdel="${esc(n.id)}">apagar</button>`:''}</small></span></div>`).join('')}</div>`:`<p class="sm mut" style="margin:4px 0 8px">Pergunte ou avise algo sobre esta conta. ${esc(other().nome.split(' ')[0])} recebe no celular.</p>`}
+ <div class="cvr">${REAC.map(r=>`<button type="button" data-cvr="${r}">${r}</button>`).join('')}</div>
+ <div class="cvi"><input id="cvtxt" placeholder="Ex.: já paguei, falta o comprovante" maxlength="280" enterkeyhint="send"><button class="pri" id="cvsend" aria-label="Enviar">→</button></div></div>`}
+async function enviarNota(txt){const it=curIt;txt=String(txt||'').trim();if(!it||!txt)return;const id='nota:'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+ const ok=await put(id,'nota',{k:it.key,de:EU,txt,em:new Date().toISOString()});if(ok===false)return;drawConv(it);
+ avisar({modo:'evento',de:EU,titulo:`💬 ${nm(EU).split(' ')[0]} · ${it.nome}`.slice(0,60),texto:txt})}
+document.addEventListener('click',async e=>{
+ const r=e.target.closest('[data-cvr]');if(r){await enviarNota(r.dataset.cvr);return}
+ if(e.target.closest('#cvsend')){const v=$('cvtxt').value;$('cvtxt').value='';await enviarNota(v);return}
+ const d=e.target.closest('[data-cvdel]');if(d){if(!arm(d))return;await del(d.dataset.cvdel,'Mensagem apagada.');drawConv(curIt)}});
+document.addEventListener('keydown',e=>{if(e.target.id==='cvtxt'&&e.key==='Enter'){e.preventDefault();$('cvsend').click()}});
+
 /* ---------- lançamento rápido por texto ---------- */
 const QCAT=[[/mercad|feira|supermerc|atacad|hortifr|padaria|açougue|acougue/,'Mercado'],[/farm[aá]c|rem[eé]dio|m[eé]dic|consulta|exame|dentista/,'Saúde'],[/uber|99|t[aá]xi|gasolina|combust|posto|[oô]nibus|estacion|ped[aá]gio/,'Transporte'],[/ifood|restaur|lanche|jantar|almo[cç]o|pizza|bar\b|cinema|show|passeio|viagem/,'Lazer'],[/netflix|spotify|streaming|assinatura|prime|disney|youtube/,'Assinaturas'],[/luz|energia|[aá]gua|internet|g[aá]s\b|condom[ií]nio/,'Contas da casa'],[/aluguel/,'Moradia'],[/curso|escola|faculdade|livro/,'Educação'],[/roupa|loja|shopping|presente|t[eê]nis/,'Compras']];
 function parseRapido(t){const raw=String(t||'').trim(),low=raw.toLowerCase();if(!raw)return null;
@@ -1603,7 +1623,7 @@ document.addEventListener('click',async ev=>{
 /* ---------- ações ---------- */
 let curIt=null;
 function openItem(i){
- const it=window.__its[i];curIt=it;const [cl,st]=statusOf(it);
+ const it=window.__its[i];curIt=it;setTimeout(()=>drawConv(it),0);const [cl,st]=statusOf(it);
  $('ih').textContent=it.nome;$('iamt').textContent=it.valor!=null?brl(it.valor):'Valor a informar';
  $('imeta').innerHTML=`Paga: <b>${esc(nm(it.dono))}</b> · vence ${fdia(it.due)} · <span class="chip ${cl}">${st}</span>${it.pago&&it.pago_em?`<br>Paga em ${fdia(new Date(it.pago_em))}${it.pago_por&&!SOLO()?' por '+esc(nm(it.pago_por))+` · <button class="lnk" data-trocapor="1" style="font-size:inherit;padding:0">trocar</button>`:''}`:''}${it.recebido?`<br><span class="recv">${svg('check',14,3)}${esc(it.recebido_por||'O convidado')} confirmou que recebeu${it.recebido_em?' em '+fdia(new Date(it.recebido_em)):''}</span>`:''}`;
  $('imeta').innerHTML+=it.kind==='fatura'?`<div style="margin-top:10px">${it.ps.map(x=>`<div class="row" style="padding:8px 0"><span class="t"><b>${esc(x.c.desc)}</b><span>Parcela ${x.k} de ${x.c.n}</span></span><b class="num">${brl(x.amt)}</b></div>`).join('')}${it.gs.map(g=>`<div class="row" style="padding:8px 0"><span class="t"><b>${esc(g.desc)}</b><span>Gasto no cartão</span></span><b class="num">${brl(g.valor)}</b></div>`).join('')}${(it.cs||[]).map(x=>`<div class="row" style="padding:8px 0"><span class="t"><b>${esc(x.c.nome)}</b><span>Conta fixa no cartão</span></span><b class="num">${x.v!=null?brl(x.v):'—'}</b></div>`).join('')}</div>`:'';
@@ -1710,7 +1730,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.30-1513';
+const APP_VERSION='2026.12.30-1516';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
