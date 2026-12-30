@@ -12,11 +12,12 @@ const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
 const brl = (v: number) => "R$ " + (Math.round(v * 100) / 100).toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
-async function enviar(viagem: string, msg: { title: string; body: string; url?: string; tag?: string }, exceto?: string) {
+async function enviar(viagem: string, msg: { title: string; body: string; url?: string; tag?: string }, exceto?: string, so?: (p: string | null) => boolean) {
   const { data } = await sb.from("casa_push").select("*").eq("viagem", viagem);
   let n = 0;
   for (const s of data || []) {
     if (exceto && s.pessoa === exceto) continue;
+    if (so && !so(s.pessoa ?? null)) continue;
     try { await webpush.sendNotification(s.sub, JSON.stringify({ ...msg, url: msg.url || APP + "#" + viagem })); n++; }
     catch (e) { const c = (e as { statusCode?: number }).statusCode; if (c === 404 || c === 410) await sb.from("casa_push").delete().eq("endpoint", s.endpoint); }
   }
@@ -31,7 +32,9 @@ const diffM = (a: string, b: string) => { const [y1, m1] = a.split("-").map(Numb
 const lastDay = (m: string) => { const [y, mo] = m.split("-").map(Number); return new Date(Date.UTC(y, mo, 0)).getUTCDate(); };
 
 type Row = { id: string; tipo: string; dados: Record<string, any> };
-function contasDoDia(rows: Row[]) {
+// "só minha": a conta marcada com so=pessoa só entra nos avisos dessa pessoa
+function contasDoDia(rows0: Row[], pessoa: string | null = null) {
+  const rows = rows0.filter((r) => !r.dados?.so || r.dados.so === pessoa);
   const hoje = agora(), m = ymOf(hoje), d = hoje.getUTCDate();
   const of = (t: string) => rows.filter((r) => r.tipo === t);
   const pag = (k: string) => (rows.find((r) => r.id === k)?.dados) || {};
@@ -65,16 +68,19 @@ Deno.serve(async (req) => {
 
   if (modo === "diario") {
     if (req.headers.get("x-cron") !== Deno.env.get("CRON_SECRET")) return json({ erro: "não autorizado" }, 401);
-    const { data: subs } = await sb.from("casa_push").select("viagem");
+    const { data: subs } = await sb.from("casa_push").select("viagem,pessoa");
     const casas: string[] = Array.from(new Set((subs || []).map((s: any) => String(s.viagem))));
     let enviados = 0;
     for (const v of casas) {
       const { data: rows } = await sb.from("casa").select("id,tipo,dados").eq("viagem", v);
-      const r = contasDoDia((rows || []) as Row[]), partes: string[] = [];
-      if (r.hoje.length) partes.push("Vence hoje: " + lista(r.hoje));
-      if (r.amanha.length) partes.push("Amanhã: " + lista(r.amanha));
-      if (r.atrasadas.length) partes.push(`${r.atrasadas.length} atrasada${r.atrasadas.length > 1 ? "s" : ""}: ` + lista(r.atrasadas));
-      if (partes.length) enviados += await enviar(v, { title: r.hoje.length ? "Conta vencendo hoje" : r.atrasadas.length ? "Tem conta atrasada" : "Conta vence amanhã", body: partes.join(" · "), tag: "diario" });
+      const pessoas: (string | null)[] = Array.from(new Set((subs || []).filter((s: any) => String(s.viagem) === v).map((s: any) => s.pessoa ?? null)));
+      for (const pe of pessoas) {
+        const r = contasDoDia((rows || []) as Row[], pe), partes: string[] = [];
+        if (r.hoje.length) partes.push("Vence hoje: " + lista(r.hoje));
+        if (r.amanha.length) partes.push("Amanhã: " + lista(r.amanha));
+        if (r.atrasadas.length) partes.push(`${r.atrasadas.length} atrasada${r.atrasadas.length > 1 ? "s" : ""}: ` + lista(r.atrasadas));
+        if (partes.length) enviados += await enviar(v, { title: r.hoje.length ? "Conta vencendo hoje" : r.atrasadas.length ? "Tem conta atrasada" : "Conta vence amanhã", body: partes.join(" · "), tag: "diario" }, undefined, (p) => p === pe);
+      }
     }
     return json({ casas: casas.length, enviados });
   }
