@@ -1,10 +1,10 @@
 {
-  "v": "2026.12.30-1448",
+  "v": "2026.12.30-1513",
   "avisar": true,
   "titulo": "Nova versão do app disponível",
   "notas": [
     "Acerto do mês: veja quem deve para quem e marque quando fizerem o Pix",
-    "Agora dá para usar o jirau sozinho: ao criar a casa ou em Ajustes → Pessoas",
-    "No gasto avulso, diga quem pagou"
+    "Use o jirau sozinho: ao criar a casa ou em Ajustes → Pessoas",
+    "Lance um gasto escrevendo: toque no + e escreva “mercado 230 no nubank”"
   ]
 }

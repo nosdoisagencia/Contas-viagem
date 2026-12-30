@@ -9,6 +9,17 @@
  "orientation": "portrait",
  "background_color": "#101216",
  "theme_color": "#F5F6FA",
+ "share_target": {
+  "action": "./?compartilhar=1",
+  "method": "POST",
+  "enctype": "multipart/form-data",
+  "params": {
+   "title": "title",
+   "text": "text",
+   "url": "url",
+   "files": [{"name": "arquivo", "accept": ["image/*", "application/pdf"]}]
+  }
+ },
  "icons": [
   {
    "src": "icon-192.png",
