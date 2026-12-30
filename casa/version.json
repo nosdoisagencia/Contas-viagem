@@ -1,6 +1,9 @@
 {
-  "v": "2026.12.30-1819",
-  "avisar": false,
+  "v": "2026.12.30-1825",
+  "avisar": true,
   "titulo": "Nova versão do app disponível",
-  "notas": []
+  "notas": [
+    "Assistente do jirau: toque no botão ji no canto para tirar dúvidas ou pedir “luz 212”",
+    "Cartões: agora dá para colocar apelidos e o nome da Wallet"
+  ]
 }

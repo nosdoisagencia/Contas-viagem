@@ -1,6 +1,6 @@
 // Contas da casa: guarda a tela do app para abrir rápido e sem internet boa.
 // Dados (Supabase) nunca ficam guardados aqui.
-const C='cc-v98';
+const C='cc-v99';
 const SHELL=['./','./index.html','./convite.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-180.png'];
 self.addEventListener('message',e=>{if(e.data==='atualizar')self.skipWaiting()});
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
