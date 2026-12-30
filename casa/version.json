@@ -1,5 +1,5 @@
 {
-  "v": "2026.12.30-1531",
+  "v": "2026.12.30-1721",
   "avisar": true,
   "titulo": "Nova versão do app disponível",
   "notas": [
@@ -9,6 +9,7 @@
     "Converse em cada conta: pergunte, avise ou reaja com 👍",
     "Conta só minha: marque ao lançar e ela não aparece para a outra pessoa",
     "Importe a fatura do banco: em Contas, abra o cartão e escolha o PDF, CSV ou OFX",
-    "Atalho do iPhone: lance pela Siri ou ao pagar com Apple Pay (Ajustes)"
+    "Atalho do iPhone: lance pela Siri ou ao pagar com Apple Pay (Ajustes)",
+    "Android: segure o ícone do jirau e toque em “Lançar gasto”"
   ]
 }
