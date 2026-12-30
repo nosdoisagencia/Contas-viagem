@@ -1,5 +1,5 @@
 {
-  "v": "2026.12.30-1520",
+  "v": "2026.12.30-1524",
   "avisar": true,
   "titulo": "Nova versão do app disponível",
   "notas": [
@@ -7,6 +7,7 @@
     "Use o jirau sozinho: ao criar a casa ou em Ajustes → Pessoas",
     "Lance um gasto escrevendo: toque no + e escreva “mercado 230 no nubank”",
     "Converse em cada conta: pergunte, avise ou reaja com 👍",
-    "Conta só minha: marque ao lançar e ela não aparece para a outra pessoa"
+    "Conta só minha: marque ao lançar e ela não aparece para a outra pessoa",
+    "Importe a fatura do banco: em Contas, abra o cartão e escolha o PDF, CSV ou OFX"
   ]
 }

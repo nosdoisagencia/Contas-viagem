@@ -431,6 +431,17 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <h3 id="oh"></h3><label for="ov">Limite por mês</label><input id="ov" inputmode="decimal" placeholder="Deixe vazio para sem limite">
  <div class="bar2"><button class="grow" id="oc">Cancelar</button><button class="pri" id="os">Salvar</button></div>
 </div></div>
+<!-- importar fatura -->
+<div class="sheet" id="ifsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="ifh">
+ <h3 id="ifh">Importar fatura do banco</h3>
+ <p class="sm mut" style="margin:0">Baixe a fatura no app do banco (PDF, planilha CSV ou OFX) e escolha o arquivo. Você confere tudo antes de salvar. O arquivo é lido no seu celular e não é enviado para lugar nenhum.</p>
+ <div class="g2"><div><label for="ifk">Cartão</label><select id="ifk"></select></div><div><label for="ifm">Fatura de</label><select id="ifm"></select></div></div>
+ <label class="soft wide iffile" style="display:flex;align-items:center;justify-content:center;margin-top:14px;cursor:pointer">Escolher arquivo<input type="file" id="iff" accept=".pdf,.csv,.ofx,.qfx,.txt,application/pdf,text/csv" hidden></label>
+ <div id="ifpw" hidden><label for="ifpwi">Senha do PDF</label><div style="display:flex;gap:8px"><input id="ifpwi" type="password" autocomplete="off" placeholder="Muitos bancos usam o início do CPF" style="flex:1"><button class="pri" id="ifpwok">Abrir</button></div><p class="hint" style="margin-top:6px">A senha fica só neste celular, só para abrir o arquivo.</p></div>
+ <p class="amsg" id="ifmsg" role="status"></p>
+ <div id="ifres"></div>
+ <div class="bar2"><button class="grow" id="ifc">Cancelar</button><button class="pri" id="ifgo" hidden>Importar</button></div>
+</div></div>
 <!-- acerto -->
 <div class="sheet" id="acsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="ach3">
  <h3 id="ach3">Quem pagou cada conta</h3><p class="sm mut" style="margin:0">O acerto usa quem pagou de verdade. Se alguém marcou pelo outro, toque no nome certo.</p>
@@ -897,6 +908,7 @@ main{padding:16px 16px 130px}
 .lockc{display:none;background:#fff;border-radius:22px;box-shadow:var(--sh);padding:16px;margin-bottom:12px;cursor:pointer;gap:4px}.lockc b{font-size:16px}.lockc small{color:var(--mut)}
 #v-orc.locked #ps-comprar .lockc,#v-orc.locked #ps-futuro .lockc,#v-orc.lockr #ps-mes .lockc{display:grid}#v-orc.lockr #bal,#v-orc.lockr #rlist,#v-orc.lockr #addrenda,#v-orc.lockr [data-hq=renda],#v-orc.locked #sglist,#v-orc.locked #projc,#v-orc.locked #simc,#v-orc.locked [data-hq=renda],#v-orc.locked [data-hq=sug],#v-orc.locked [data-hq=proj]{display:none!important}
 #app:has(#v-orc.locked) #sghome{display:none}
+.ifsum{display:flex;justify-content:space-between;align-items:center;margin:12px 0 6px;font-size:14px}.ifl{max-height:46vh;overflow:auto;border-radius:14px;background:#F5F6FA;padding:4px 10px}.ifr{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #E6E8EE}.ifr:last-child{border:0}.ifr input{width:20px;height:20px;flex:none}.ifr .t{flex:1;min-width:0;display:flex;flex-direction:column}.ifr .t b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ifr .t span{font-size:12px;color:var(--mut)}.ifr .tg{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:#E9E3FF;color:#4B3A99;margin-left:4px}.ifr .tg.dup{background:#FFF1CF;color:#7A5200}.ifr.off{opacity:.5}
 .cvbox{margin:14px 0 4px;padding:12px;border-radius:16px;background:#F5F6FA}.cvt{display:block;font-size:14px;margin-bottom:6px}.cvl{display:flex;flex-direction:column;gap:8px;max-height:220px;overflow:auto;margin-bottom:8px}.cvm{display:flex;gap:6px;align-items:flex-end}.cvm.eu{justify-content:flex-end}.cvb{background:#fff;border-radius:16px 16px 16px 4px;padding:8px 12px;max-width:78%;font-size:15px;box-shadow:0 1px 2px rgb(0 0 0/.06)}.cvm.eu .cvb{background:#DDF5EE;border-radius:16px 16px 4px 16px}.cvb.emo{font-size:26px;background:none;box-shadow:none;padding:0 4px}.cvb small{display:block;font-size:11px;color:var(--mut);margin-top:2px}.cvb small .lnk{font-size:11px;padding:0}.cvr{display:flex;gap:6px;margin-bottom:8px}.cvr button{flex:1;height:40px;border-radius:12px;border:1.5px solid #E3E5EB;background:#fff;font-size:20px;padding:0;min-height:0}.cvi{display:flex;gap:8px}.cvi input{flex:1;min-width:0;height:44px;border-radius:12px;border:1.5px solid #D9DCE3;padding:0 12px;font-size:15px;background:#fff}.cvi button{width:48px;height:44px;min-height:0;border-radius:12px;padding:0;font-size:20px}.ncm{font-weight:700;color:var(--mut)}.ncm.nv{color:#0B6E5D}
 .qadd{display:flex;gap:8px;margin:12px 0 4px}.qadd input{flex:1;min-width:0;height:50px;border-radius:14px;border:1.5px solid #D9DCE3;padding:0 14px;font-size:16px;background:#fff}.qadd button{width:54px;height:50px;min-height:0;border-radius:14px;font-size:22px;padding:0}.qhint{margin:0 0 10px;font-size:13px}
 .acc{padding:16px}.acrow{display:flex;align-items:center;gap:8px}.acar{color:var(--mut);font-weight:800}.act{display:flex;flex-direction:column;margin-left:6px}.act small{color:var(--mut);font-size:13px}.act b{font-size:18px;line-height:1.25}.acok{width:40px;height:40px;border-radius:50%;background:#DDF5EE;color:#0B6E5D;display:flex;align-items:center;justify-content:center}.acdet{display:grid;gap:4px;margin-top:12px;font-size:14px;color:var(--mut)}.acdet b{color:var(--ink)}.acfe{display:grid;gap:4px;margin-top:10px;font-size:14px}.acw{color:#7A5200;background:#FFF6DD;border-radius:12px;padding:8px 10px;margin:10px 0 0}.acb{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.acb>*{flex:1;min-height:42px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700}.acit{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line,#eee)}.acit .t{flex:1;display:flex;flex-direction:column}.acit .t span{color:var(--mut);font-size:14px}.acp{display:flex;gap:6px}.acp button{border:1.5px solid var(--line,#ddd);background:none;border-radius:999px;padding:6px 12px;font-weight:700}.acp button.on{background:var(--pri,#0E8A74);border-color:var(--pri,#0E8A74);color:#fff}
@@ -1511,6 +1523,7 @@ function renderCards(){
    ${outros<-0.01?`<p class="sub" style="padding-top:8px;color:#B23A14">Os itens somam ${brl(-outros)} a mais que o valor informado da fatura. Confira os valores.</p>`:''}
    ${fk?`<button class="shr" data-fatval="${esc(k.id)}">${svg('receipt',18)}<span>${informado?`Valor do banco: <b>${brl(shown)}</b> · tocar para mudar ou tirar`:tot>0?`Soma dos gastos: <b>${brl(tot)}</b> · informar o valor do banco`:'Informar o valor total da fatura'}</span>${svg('right',16,2)}</button>`:''}
    ${futuro>0.01?`<p class="sub" style="padding-top:8px">Ainda faltam ${brl(futuro)} em parcelas nos próximos meses.</p>`:''}
+   <button class="shr" data-impfat="${esc(k.id)}">${svg('receipt',18)}<span>Importar a fatura do banco <small style="color:var(--mut)">PDF, planilha ou OFX</small></span>${svg('right',16,2)}</button>
    ${(()=>{const cv=of('convite').filter(v=>v.cartao===k.id);return `<button class="shr" data-share="${esc(k.id)}">${svg('invite',18)}<span>${cv.length?'Acompanham este cartão: <b>'+cv.map(v=>esc(v.nome)).join(', ')+'</b>':'Compartilhar com quem acompanha este cartão'}</span>${svg('right',16,2)}</button>`})()}</div>`}).join(''):'<div class="card"><p class="empty">Nenhum cartão cadastrado. Cadastre para acompanhar faturas e parcelas.</p></div>';
 }
 function renderHist(){const ms=Array.from({length:6},(_,i)=>addM(M,i-5)),vals=ms.map(m=>{const its=monthItems(m);return{m,t:its.reduce((a,x)=>a+(+x.valor||0),0),p:its.filter(x=>x.pago).reduce((a,x)=>a+(+x.valor||0),0)}}),mx=Math.max(1,...vals.map(v=>v.t));
@@ -1556,6 +1569,68 @@ async function del(id,ok){const r=await sb.from('casa').delete().eq('viagem',COD
 
 function gporVis(){const on=!$('gk').value&&!SOLO(),b=$('gpor');if(!b)return;b.hidden=!on;if(b.previousElementSibling)b.previousElementSibling.hidden=!on}
 document.addEventListener('change',e=>{if(e.target.id==='gk')gporVis()});
+/* ---------- importar fatura do banco ---------- */
+let IF=null;
+function openImpFat(kid){const ks=of('cartao');if(!ks.length)return;IF={rows:[],k:kid||ks[0].id,buf:null};
+ $('ifk').innerHTML=ks.map(k=>`<option value="${esc(k.id)}" ${k.id===IF.k?'selected':''}>${esc(k.nome)}</option>`).join('');
+ $('ifm').innerHTML=Array.from({length:8},(_,i)=>addM(ym(new Date()),1-i)).map(m=>`<option value="${m}" ${m===M?'selected':''}>${mLabel(m)}</option>`).join('');if(![...$('ifm').options].some(o=>o.selected))$('ifm').value=ym(new Date());
+ $('ifres').innerHTML='';$('ifmsg').textContent='';$('ifmsg').className='amsg';$('ifgo').hidden=true;$('ifpw').hidden=true;$('ifsheet').hidden=false}
+const ifNum=v=>{let x=String(v==null?'':v).replace(/[R$\s]/g,'').replace(/[−–]/g,'-');if(!x)return null;const neg=/^-|-$|^\(.*\)$/.test(x);x=x.replace(/[-()]/g,'');const lc=x.lastIndexOf(','),ld=x.lastIndexOf('.');if(lc>ld)x=x.replace(/\./g,'').replace(',','.');else x=x.replace(/,/g,'');const n=parseFloat(x);return isFinite(n)?(neg?-n:n):null};
+const MESB={jan:1,fev:2,mar:3,abr:4,mai:5,jun:6,jul:7,ago:8,set:9,out:10,nov:11,dez:12};
+function ifDia(t){t=String(t||'').trim().toLowerCase();let m=t.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return +m[3];m=t.match(/^(\d{1,2})[\/.-](\d{1,2})/);if(m)return +m[1];m=t.match(/^(\d{1,2})\s*(?:de\s*)?([a-zç]{3})/);if(m&&MESB[m[2]])return +m[1];m=t.match(/^(\d{4})(\d{2})(\d{2})/);if(m)return +m[3];return null}
+function ifCSV(txt){const lines=txt.replace(/\r/g,'').split('\n').filter(l=>l.trim());if(!lines.length)return[];const d=(lines[0].match(/;/g)||[]).length>(lines[0].match(/,/g)||[]).length?';':',';
+ const sp=l=>{const o=[];let c='',q=false;for(const ch of l){if(ch==='"'){q=!q;continue}if(ch===d&&!q){o.push(c);c='';continue}c+=ch}o.push(c);return o.map(x=>x.trim())};
+ const h=sp(lines[0]).map(x=>x.toLowerCase());let iD=h.findIndex(x=>/^(date|data)/.test(x)),iT=h.findIndex(x=>/title|descri|estabelec|lan[cç]amento|hist[oó]rico|nome/.test(x)),iV=h.findIndex(x=>/amount|valor/.test(x));let body=lines.slice(1);
+ if(iD<0||iV<0){iD=0;iT=1;iV=2;body=lines}
+ return body.map(sp).map(c=>({dia:ifDia(c[iD]),desc:(c[iT]||'').replace(/\s+/g,' ').trim(),v:ifNum(c[iV])})).filter(x=>x.desc&&x.v!=null)}
+function ifOFX(txt){return [...txt.matchAll(/<STMTTRN>([\s\S]*?)(?:<\/STMTTRN>|(?=<STMTTRN>)|<\/BANKTRANLIST>)/gi)].map(m=>{const b=m[1],g=t=>{const r=b.match(new RegExp('<'+t+'>([^<\\r\\n]*)','i'));return r?r[1].trim():''};return{dia:ifDia(g('DTPOSTED')),desc:(g('MEMO')||g('NAME')).replace(/\s+/g,' '),v:ifNum(g('TRNAMT'))}}).filter(x=>x.desc&&x.v!=null)}
+const loadPdf=()=>window.pdfjsLib?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';s.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';ok()};s.onerror=no;document.head.appendChild(s)});
+async function ifPDF(buf,password){await loadPdf();const doc=await window.pdfjsLib.getDocument({data:buf.slice(0),password}).promise;const out=[];
+ for(let p=1;p<=doc.numPages;p++){const tc=await (await doc.getPage(p)).getTextContent(),by={};tc.items.forEach(it=>{const y=Math.round(it.transform[5]/3);(by[y]=by[y]||[]).push(it)});
+  Object.keys(by).sort((a,b)=>b-a).forEach(y=>{const ln=by[y].sort((a,b)=>a.transform[4]-b.transform[4]).map(i=>i.str).join(' ').replace(/\s+/g,' ').trim();
+   const m=ln.match(/^(\d{1,2}[\/.]\d{1,2}(?:[\/.]\d{2,4})?|\d{1,2}\s*(?:de\s*)?(?:jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)[a-z]*\.?)\s+(.+?)\s+(-?\s*(?:R\$\s*)?-?\d{1,3}(?:\.\d{3})*,\d{2})\s*(-)?$/i);
+   if(m){const v=ifNum(m[3]+(m[4]||''));if(v!=null)out.push({dia:ifDia(m[1]),desc:m[2].replace(/\s+/g,' ').trim(),v})}})}
+ return out}
+function ifMontar(lst){const m=$('ifm').value,k=$('ifk').value,kk=of('cartao').find(x=>x.id===k)||{};
+ const neg=lst.filter(x=>x.v<0).length,pos=lst.filter(x=>x.v>0).length,compra=neg>pos?-1:1;
+ const ja=parcelsIn(m).filter(x=>x.c.cartao===k).map(x=>x.amt),jg=of('gasto').filter(g=>g.cartao===k&&String(g.data).slice(0,7)===m).map(g=>+g.valor);
+ IF.rows=lst.filter(x=>Math.sign(x.v)===compra&&!/pagamento|pgto\.?\s|estorno|cr[eé]dito\s(de|em)|ajuste|saldo\s(anterior|em\saberto)|total\s(da|de)\sfatura|encargos?\s/i.test(x.desc)).map(x=>{const v=r2(Math.abs(x.v));
+  const pm=x.desc.match(/(?:parc(?:ela)?\.?\s*)?\(?(\d{1,2})\s*(?:\/|de)\s*(\d{1,2})\)?\s*$/i)||x.desc.match(/parc(?:ela)?\.?\s*(\d{1,2})\s*(?:\/|de)\s*(\d{1,2})/i);
+  let par=null;if(pm){const a=+pm[1],n=+pm[2];if(n>=2&&n<=48&&a>=1&&a<=n)par={a,n}}
+  const desc=(par?x.desc.replace(pm[0],''):x.desc).replace(/\s*-\s*$/,'').trim()||x.desc;
+  const i1=ja.findIndex(a=>Math.abs(a-v)<0.015),i2=i1<0?jg.findIndex(a=>Math.abs(a-v)<0.015):-1;let dup=false;if(i1>=0){ja.splice(i1,1);dup=true}else if(i2>=0){jg.splice(i2,1);dup=true}
+  const low=desc.toLowerCase(),cl=catList();let cat=(QCAT.find(([re])=>re.test(low))||[])[1];if(!cat||!cl.includes(cat))cat=cl.includes('Outros')?'Outros':cl[0];
+  return{dia:x.dia,desc:desc.length>60?desc.slice(0,60):desc,v,par,dup,on:!dup,cat,dono:kk.dono||EU}});
+ drawIF()}
+function drawIF(){const on=IF.rows.filter(r=>r.on),tot=r2(on.reduce((a,r)=>a+r.v,0)),dups=IF.rows.filter(r=>r.dup).length;
+ if(!IF.rows.length){$('ifres').innerHTML='';$('ifgo').hidden=true;return}
+ $('ifres').innerHTML=`<div class="ifsum"><span><b>${on.length}</b> de ${IF.rows.length} lançamentos${dups?` · ${dups} já ${dups>1?'estavam':'estava'} no app`:''}</span><b class="num">${brl(tot)}</b></div>
+ <div class="ifl">${IF.rows.map((r,i)=>`<label class="ifr${r.on?'':' off'}"><input type="checkbox" data-ifon="${i}" ${r.on?'checked':''}><span class="t"><b>${esc(r.desc)}</b><span>${r.dia?'dia '+r.dia+' · ':''}${esc(r.cat)}${r.par?`<i class="tg">parcela ${r.par.a}/${r.par.n}</i>`:''}${r.dup?'<i class="tg dup">já está no app</i>':''}</span></span><b class="num">${brl(r.v)}</b></label>`).join('')}</div>
+ <p class="hint" style="margin-top:8px">Compras parceladas entram com todas as parcelas, cada uma no mês certo. O resto entra como gasto à vista nesta fatura.</p>`;
+ $('ifgo').hidden=!on.length;$('ifgo').textContent=`Importar ${on.length}`}
+async function ifLer(password){const f=IF.file;if(!f)return;$('ifmsg').className='amsg';$('ifmsg').textContent='Lendo o arquivo…';$('ifpw').hidden=true;
+ try{let lst;const fnm=(f.name||'').toLowerCase();
+  if(/\.pdf$/.test(fnm)||f.type==='application/pdf'){IF.buf=IF.buf||await f.arrayBuffer();lst=await ifPDF(IF.buf,password)}
+  else{const txt=await f.text();lst=/<OFX>|<STMTTRN>/i.test(txt)?ifOFX(txt):ifCSV(txt)}
+  if(!lst.length){$('ifmsg').className='amsg err';$('ifmsg').textContent='Não achei lançamentos neste arquivo. Se for PDF, tente a planilha (CSV) ou OFX que o banco oferece.';IF.rows=[];drawIF();return}
+  $('ifmsg').textContent='';ifMontar(lst)}
+ catch(e){if(e&&(e.name==='PasswordException'||/password/i.test(e.message||''))){$('ifmsg').className='amsg';$('ifmsg').textContent=password?'Senha errada. Tente de novo.':'Este PDF tem senha.';$('ifpw').hidden=false;$('ifpwi').value='';setTimeout(()=>$('ifpwi').focus(),60);return}
+  $('ifmsg').className='amsg err';$('ifmsg').textContent='Não consegui ler este arquivo. Tente a planilha (CSV) ou OFX do banco.'}}
+$('iff').onchange=ev=>{const f=ev.target.files?.[0];ev.target.value='';if(!f)return;IF.file=f;IF.buf=null;ifLer()};
+$('ifpwok').onclick=()=>{IF.pw=$('ifpwi').value;ifLer(IF.pw)};
+$('ifpwi').addEventListener('keydown',e=>{if(e.key==='Enter')$('ifpwok').click()});
+['ifk','ifm'].forEach(id=>$(id).addEventListener('change',()=>{if(IF&&IF.file)ifLer(IF.pw)}));
+$('ifc').onclick=()=>{$('ifsheet').hidden=true;IF=null};
+document.addEventListener('change',e=>{const c=e.target.closest('[data-ifon]');if(c&&IF){IF.rows[+c.dataset.ifon].on=c.checked;drawIF()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-impfat]');if(b)gate(()=>openImpFat(b.dataset.impfat),'ess')});
+$('ifgo').onclick=async()=>{const m=$('ifm').value,k=$('ifk').value,on=IF.rows.filter(r=>r.on);if(!on.length)return;$('ifgo').disabled=true;
+ const last=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate(),now=new Date().toISOString();
+ const rows=on.map(r=>r.par?{viagem:CODE,id:newId('b'),tipo:'compra',dados:{desc:r.desc,valor:r2(r.v*r.par.n),n:r.par.n,cartao:k,m1:addM(m,-(r.par.a-1)),cat:r.cat,dono:r.dono,importado:true},atualizado_em:now}
+  :{viagem:CODE,id:newId('g'),tipo:'gasto',dados:{desc:r.desc,valor:r.v,data:`${m}-${String(Math.min(last,Math.max(1,r.dia||1))).padStart(2,'0')}`,cartao:k,cat:r.cat,quem:r.dono,importado:true},atualizado_em:now});
+ const res=await sb.from('casa').upsert(rows);$('ifgo').disabled=false;
+ if(res.error){$('ifmsg').className='amsg err';$('ifmsg').textContent='Não deu para salvar: '+res.error.message;return}
+ $('ifsheet').hidden=true;IF=null;M=m;await load();show('car');toast(`${rows.length} lançamento${rows.length>1?'s':''} importado${rows.length>1?'s':''}.`)};
+
 /* ---------- só minha ---------- */
 function soSetup(p,chips){const box=$(p+'sobox'),cb=$(p+'so');if(!box)return;const ou=P.find(x=>x.id!==EU);box.hidden=SOLO()||!ou;if(box.hidden){cb.checked=false;return}
  box.querySelector('.sonm').textContent=ou.nome.split(' ')[0];cb.checked=!!ed.so;const sync=()=>{const card=p==='c'?$('ccard').value:p==='g'?$('gk').value:'';box.hidden=!!card;const on=cb.checked&&!card;const ch=$(chips);if(ch){ch.hidden=on;if(ch.previousElementSibling&&ch.previousElementSibling.tagName==='LABEL')ch.previousElementSibling.hidden=on}if(p==='g'){const gp=$('gpor');if(gp){const v=!on&&!card;gp.hidden=!v;if(gp.previousElementSibling)gp.previousElementSibling.hidden=!v}}};cb.onchange=sync;sync();if(p==='c')$('ccard').addEventListener('change',sync);if(p==='g')$('gk').addEventListener('change',sync)}
@@ -1583,7 +1658,7 @@ document.addEventListener('click',async e=>{
 document.addEventListener('keydown',e=>{if(e.target.id==='cvtxt'&&e.key==='Enter'){e.preventDefault();$('cvsend').click()}});
 
 /* ---------- lançamento rápido por texto ---------- */
-const QCAT=[[/mercad|feira|supermerc|atacad|hortifr|padaria|açougue|acougue/,'Mercado'],[/farm[aá]c|rem[eé]dio|m[eé]dic|consulta|exame|dentista/,'Saúde'],[/uber|99|t[aá]xi|gasolina|combust|posto|[oô]nibus|estacion|ped[aá]gio/,'Transporte'],[/ifood|restaur|lanche|jantar|almo[cç]o|pizza|bar\b|cinema|show|passeio|viagem/,'Lazer'],[/netflix|spotify|streaming|assinatura|prime|disney|youtube/,'Assinaturas'],[/luz|energia|[aá]gua|internet|g[aá]s\b|condom[ií]nio/,'Contas da casa'],[/aluguel/,'Moradia'],[/curso|escola|faculdade|livro/,'Educação'],[/roupa|loja|shopping|presente|t[eê]nis/,'Compras']];
+const QCAT=[[/mercad|feira|supermerc|atacad|hortifr|padaria|açougue|acougue/,'Mercado'],[/farm[aá]c|drogar|drogasil|raia|pague menos|panvel|rem[eé]dio|m[eé]dic|consulta|exame|dentista|hospital|cl[ií]nica/,'Saúde'],[/uber|99|t[aá]xi|gasolina|combust|posto|[oô]nibus|estacion|ped[aá]gio/,'Transporte'],[/ifood|restaur|lanche|jantar|almo[cç]o|pizza|bar\b|cinema|show|passeio|viagem/,'Lazer'],[/netflix|spotify|streaming|assinatura|prime|disney|youtube/,'Assinaturas'],[/luz|energia|[aá]gua|internet|g[aá]s\b|condom[ií]nio/,'Contas da casa'],[/aluguel/,'Moradia'],[/curso|escola|faculdade|livro/,'Educação'],[/roupa|loja|shopping|presente|t[eê]nis|amazon|magazine|magalu|casas bahia|mercado ?livre|shopee|americanas|shein|renner|riachuelo|c&a/,'Compras']];
 function parseRapido(t){const raw=String(t||'').trim(),low=raw.toLowerCase();if(!raw)return null;
  const mv=raw.match(/(?:r\$\s*)?(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)/i);let valor=null;if(mv){let x=mv[1];if(/\.\d{3}/.test(x))x=x.replace(/\./g,'');valor=parse(x.replace('.',','))}
  const ks=of('cartao'),k=ks.find(c=>low.includes((c.nome||'').toLowerCase()));
@@ -1742,7 +1817,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.30-1520';
+const APP_VERSION='2026.12.30-1524';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -2360,6 +2435,7 @@ const HLP=[
  ['cartao','Como lanço uma compra parcelada no cartão?','Toque no + e em “Compra parcelada”. Coloque o valor total e o número de parcelas: cada parcela entra na fatura do mês certo.','parcelado cartao compra vezes','new:compra','Compra parcelada'],
  ['cartao','Como compartilho um cartão com alguém de fora?','Em Contas, no fim do cartão, toque em “Compartilhar com quem acompanha este cartão”. A pessoa vê só aquele cartão, pode confirmar quando receber e lançar contas para vocês aceitarem.','compartilhar cartao emprestado amigo mae','go-car','Ver cartões'],
  ['lancar','Dá para lançar um gasto escrevendo?','Sim. Toque no + e escreva no campo do topo, do jeito que falaria: “mercado 230 no nubank”, “farmácia 86,40 ontem” ou “jantar 120 dos dois”. O app preenche o gasto e você confere antes de salvar. No Android, com o app instalado, também dá para compartilhar o print de um comprovante direto para o jirau.','escrever rapido texto lancar gasto compartilhar comprovante print','fab','Lançar agora'],
+ ['cartao','Dá para importar a fatura do banco?','Sim. Baixe a fatura no app do banco (PDF, planilha CSV ou OFX). No jirau, em Contas, abra o cartão e toque em “Importar a fatura do banco”. Escolha o cartão, o mês e o arquivo. O app mostra os lançamentos para você conferir, avisa o que já estava no app e lança as compras parceladas com todas as parcelas. Se o PDF tiver senha, o app pede.','importar fatura banco pdf csv ofx planilha extrato nubank','go-car','Ver cartões'],
  ['divisao','Dá para ter uma conta só minha?','Sim. Ao criar uma conta fixa, conta única ou gasto à vista, marque “Só minha”. Ela sai da lista, dos totais e do acerto da outra pessoa, que vê só um resumo do valor (“+ R$ 340 em contas pessoais”). Para você, tudo continua contando na sua sobra. Não vale para cartão, porque a fatura é de quem paga o cartão.','so minha pessoal privado separado individual esconder','fab','Lançar agora'],
  ['divisao','Como sei quem deve para quem?','Em Planejar → Mês, no “Acerto do mês”. O app olha as contas já pagas, a parte de cada um e quem pagou de verdade, e diz quem passa quanto para quem. Se alguém marcou uma conta como paga pelo outro, toque em “Quem pagou” e corrija. Depois do Pix, toque em “Acerto feito”.','acerto quem deve devendo pix acertar diferenca pagou mais','acerto','Ver o acerto'],
  ['divisao','Posso usar sozinho?','Pode. Ao criar a casa, deixe vazio o campo de quem divide as contas. Se a casa já tem outra pessoa, vá em Ajustes, toque em “Pessoas” e em “Tirar … da casa”. Tudo passa a contar como seu, e dá para adicionar alguém depois.','sozinho sozinha individual uma pessoa so eu tirar remover pessoa','pessoas','Abrir Pessoas da casa'],
