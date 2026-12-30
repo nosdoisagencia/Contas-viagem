@@ -314,6 +314,7 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
  <h2 class="sl">Quanto cada um ganha</h2><div class="card list" id="ganha"></div>
  <div class="card list" id="plano"></div>
  <button class="inst" id="pinst" hidden><span class="ico" style="background:#0E8A74;color:#fff"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg></span><span class="tx"><b>Instalar o app no celular</b><small>Ícone na tela inicial e tela cheia</small></span></button>
+ <div class="card list"><button class="li" id="atbtn"><span class="ico" style="background:#1B1D2A;color:#fff">⚡</span><span class="tx"><b>Atalho do iPhone</b><small>Lance um gasto pela Siri ou ao pagar com Apple Pay</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
  <h2 class="sl">Compartilhar</h2>
  <div class="card list">
   <button class="li" data-menu="resumo"><span class="ico" style="background:#DDF5EE;color:#0B6E5D"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7l-5.2 1.4 1.4-5.1A8 8 0 1 1 21 12z"/></svg></span><span class="tx"><b>Mandar resumo do mês</b><small>Pelo WhatsApp, com o que falta pagar</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -430,6 +431,13 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 <div class="sheet" id="osheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="oh">
  <h3 id="oh"></h3><label for="ov">Limite por mês</label><input id="ov" inputmode="decimal" placeholder="Deixe vazio para sem limite">
  <div class="bar2"><button class="grow" id="oc">Cancelar</button><button class="pri" id="os">Salvar</button></div>
+</div></div>
+<!-- atalho do iphone -->
+<div class="sheet" id="atsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="ath">
+ <h3 id="ath">Atalho do iPhone</h3>
+ <p class="sm mut" style="margin:0">Fale “Gastei” para a Siri ou toque no atalho, diga o gasto (“mercado 230 no nubank”) e ele entra no jirau na hora, sem abrir o app.</p>
+ <div id="atbody"></div>
+ <div class="bar2"><button class="grow" id="atc">Fechar</button></div>
 </div></div>
 <!-- importar fatura -->
 <div class="sheet" id="ifsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="ifh">
@@ -908,6 +916,7 @@ main{padding:16px 16px 130px}
 .lockc{display:none;background:#fff;border-radius:22px;box-shadow:var(--sh);padding:16px;margin-bottom:12px;cursor:pointer;gap:4px}.lockc b{font-size:16px}.lockc small{color:var(--mut)}
 #v-orc.locked #ps-comprar .lockc,#v-orc.locked #ps-futuro .lockc,#v-orc.lockr #ps-mes .lockc{display:grid}#v-orc.lockr #bal,#v-orc.lockr #rlist,#v-orc.lockr #addrenda,#v-orc.lockr [data-hq=renda],#v-orc.locked #sglist,#v-orc.locked #projc,#v-orc.locked #simc,#v-orc.locked [data-hq=renda],#v-orc.locked [data-hq=sug],#v-orc.locked [data-hq=proj]{display:none!important}
 #app:has(#v-orc.locked) #sghome{display:none}
+.atcode{display:flex;align-items:center;gap:8px;margin:14px 0 4px;padding:12px;border-radius:14px;background:#F5F6FA}.atcode code{flex:1;font-size:15px;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis}.atst{margin:14px 0 0;padding-left:20px}.atst li{margin:0 0 8px;line-height:1.4}.atbox{margin-top:14px;padding:12px;border-radius:14px;border:1.5px solid #E3E5EB}.atbox b.h{display:block;margin-bottom:4px}
 .ifsum{display:flex;justify-content:space-between;align-items:center;margin:12px 0 6px;font-size:14px}.ifl{max-height:46vh;overflow:auto;border-radius:14px;background:#F5F6FA;padding:4px 10px}.ifr{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #E6E8EE}.ifr:last-child{border:0}.ifr input{width:20px;height:20px;flex:none}.ifr .t{flex:1;min-width:0;display:flex;flex-direction:column}.ifr .t b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ifr .t span{font-size:12px;color:var(--mut)}.ifr .tg{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:#E9E3FF;color:#4B3A99;margin-left:4px}.ifr .tg.dup{background:#FFF1CF;color:#7A5200}.ifr.off{opacity:.5}
 .cvbox{margin:14px 0 4px;padding:12px;border-radius:16px;background:#F5F6FA}.cvt{display:block;font-size:14px;margin-bottom:6px}.cvl{display:flex;flex-direction:column;gap:8px;max-height:220px;overflow:auto;margin-bottom:8px}.cvm{display:flex;gap:6px;align-items:flex-end}.cvm.eu{justify-content:flex-end}.cvb{background:#fff;border-radius:16px 16px 16px 4px;padding:8px 12px;max-width:78%;font-size:15px;box-shadow:0 1px 2px rgb(0 0 0/.06)}.cvm.eu .cvb{background:#DDF5EE;border-radius:16px 16px 4px 16px}.cvb.emo{font-size:26px;background:none;box-shadow:none;padding:0 4px}.cvb small{display:block;font-size:11px;color:var(--mut);margin-top:2px}.cvb small .lnk{font-size:11px;padding:0}.cvr{display:flex;gap:6px;margin-bottom:8px}.cvr button{flex:1;height:40px;border-radius:12px;border:1.5px solid #E3E5EB;background:#fff;font-size:20px;padding:0;min-height:0}.cvi{display:flex;gap:8px}.cvi input{flex:1;min-width:0;height:44px;border-radius:12px;border:1.5px solid #D9DCE3;padding:0 12px;font-size:15px;background:#fff}.cvi button{width:48px;height:44px;min-height:0;border-radius:12px;padding:0;font-size:20px}.ncm{font-weight:700;color:var(--mut)}.ncm.nv{color:#0B6E5D}
 .qadd{display:flex;gap:8px;margin:12px 0 4px}.qadd input{flex:1;min-width:0;height:50px;border-radius:14px;border:1.5px solid #D9DCE3;padding:0 14px;font-size:16px;background:#fff}.qadd button{width:54px;height:50px;min-height:0;border-radius:14px;font-size:22px;padding:0}.qhint{margin:0 0 10px;font-size:13px}
@@ -1569,6 +1578,31 @@ async function del(id,ok){const r=await sb.from('casa').delete().eq('viagem',COD
 
 function gporVis(){const on=!$('gk').value&&!SOLO(),b=$('gpor');if(!b)return;b.hidden=!on;if(b.previousElementSibling)b.previousElementSibling.hidden=!on}
 document.addEventListener('change',e=>{if(e.target.id==='gk')gporVis()});
+/* ---------- atalho do iPhone ---------- */
+const ATALHO_ICLOUD=''; // link do atalho pronto no iCloud (pede o código ao instalar)
+const atRow=()=>rowById('atalho:'+EU);
+const atLink=(t,extra)=>`${SB_URL}/functions/v1/atalho?t=${t}${extra||'&q='}`;
+function drawAtalho(){const r=atRow(),t=r&&r.dados&&r.dados.token;const b=$('atbody');
+ if(!t){b.innerHTML=`<ol class="atst"><li>Crie o seu código abaixo. Ele é só seu e só serve para lançar gastos.</li><li>Instale o atalho e cole o código quando ele pedir.</li><li>Pronto: “E aí Siri, gastei”.</li></ol><button class="pri wide" id="atnew" style="margin-top:10px">Criar meu código</button>`;return}
+ b.innerHTML=`<div class="atcode"><code>${esc(t)}</code><button class="soft" data-atcopy="${esc(t)}">Copiar</button></div>
+ ${ATALHO_ICLOUD?`<a class="pri wide" href="${esc(ATALHO_ICLOUD)}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;margin-top:10px;text-decoration:none">Instalar o atalho “Gastei”</a><p class="hint" style="margin-top:6px">Ao instalar, cole o código acima.</p>`:''}
+ <div class="atbox"><b class="h">${ATALHO_ICLOUD?'Ou monte você mesmo':'Monte em 1 minuto'}</b><ol class="atst" style="margin-top:6px">
+  <li>Abra o app <b>Atalhos</b>, toque em <b>+</b> e dê o nome <b>Gastei</b>.</li>
+  <li>Adicione <b>Pedir Entrada</b> (Texto) com a pergunta “O que você gastou?”.</li>
+  <li>Adicione <b>Obter Conteúdo do URL</b>, cole o link abaixo e, no fim dele, toque e insira a variável <b>Entrada Fornecida</b>.</li>
+  <li>Adicione <b>Mostrar Resultado</b>. Pronto.</li></ol>
+  <button class="soft wide" data-atcopy="${esc(atLink(t))}">Copiar o link do atalho</button></div>
+ <div class="atbox"><b class="h">Automático ao pagar com Apple Pay</b><p class="sm mut" style="margin:0 0 8px">No Atalhos, vá em <b>Automação</b> → <b>+</b> → <b>Transação</b>, escolha os cartões e <b>Executar Imediatamente</b>. Adicione <b>Obter Conteúdo do URL</b> com o link abaixo e troque as palavras VALOR, LOJA e CARTAO pelas variáveis <b>Valor</b>, <b>Comerciante</b> e <b>Cartão</b>.</p>
+  <button class="soft wide" data-atcopy="${esc(atLink(t,'&valor=VALOR&desc=LOJA&cartao=CARTAO'))}">Copiar o link do Apple Pay</button></div>
+ <p class="hint" style="margin-top:12px">Os gastos entram como seus, com a data de hoje. Se o nome do cartão aparecer no texto (“no nubank”), ele vai para a fatura certa.</p>
+ <button class="lnk" id="atreset" style="margin-top:6px">Trocar o código (o atalho antigo para de funcionar)</button>`}
+async function novoToken(){const t=Array.from(crypto.getRandomValues(new Uint8Array(18)),x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');await put('atalho:'+EU,'atalho',{token:t,pessoa:EU,criado_em:new Date().toISOString()},'Código criado.');drawAtalho()}
+$('atbtn').onclick=()=>{if(DEMO()){toast('Disponível na sua casa, não na demonstração.');return}drawAtalho();$('atsheet').hidden=false};
+$('atc').onclick=()=>{$('atsheet').hidden=true};
+document.addEventListener('click',async e=>{if(e.target.closest('#atnew')){await novoToken();return}
+ const r=e.target.closest('#atreset');if(r){if(!arm(r))return;await novoToken();return}
+ const c=e.target.closest('[data-atcopy]');if(c){const v=c.dataset.atcopy;try{await navigator.clipboard.writeText(v);toast('Copiado.')}catch{toast(v)}}});
+
 /* ---------- importar fatura do banco ---------- */
 let IF=null;
 function openImpFat(kid){const ks=of('cartao');if(!ks.length)return;IF={rows:[],k:kid||ks[0].id,buf:null};
@@ -1817,7 +1851,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.30-1524';
+const APP_VERSION='2026.12.30-1531';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -2435,6 +2469,7 @@ const HLP=[
  ['cartao','Como lanço uma compra parcelada no cartão?','Toque no + e em “Compra parcelada”. Coloque o valor total e o número de parcelas: cada parcela entra na fatura do mês certo.','parcelado cartao compra vezes','new:compra','Compra parcelada'],
  ['cartao','Como compartilho um cartão com alguém de fora?','Em Contas, no fim do cartão, toque em “Compartilhar com quem acompanha este cartão”. A pessoa vê só aquele cartão, pode confirmar quando receber e lançar contas para vocês aceitarem.','compartilhar cartao emprestado amigo mae','go-car','Ver cartões'],
  ['lancar','Dá para lançar um gasto escrevendo?','Sim. Toque no + e escreva no campo do topo, do jeito que falaria: “mercado 230 no nubank”, “farmácia 86,40 ontem” ou “jantar 120 dos dois”. O app preenche o gasto e você confere antes de salvar. No Android, com o app instalado, também dá para compartilhar o print de um comprovante direto para o jirau.','escrever rapido texto lancar gasto compartilhar comprovante print','fab','Lançar agora'],
+ ['lancar','Dá para lançar pela Siri ou pelo Apple Pay?','Sim, no iPhone. Em Ajustes, toque em “Atalho do iPhone”, crie seu código e monte o atalho “Gastei” no app Atalhos (o passo a passo está lá). Depois é só dizer “E aí Siri, gastei” e falar o gasto. Também dá para lançar sozinho toda vez que pagar com Apple Pay, usando uma automação de Transação.','siri atalho atalhos shortcut apple pay automatico iphone gastei','go-per','Ir para Ajustes'],
  ['cartao','Dá para importar a fatura do banco?','Sim. Baixe a fatura no app do banco (PDF, planilha CSV ou OFX). No jirau, em Contas, abra o cartão e toque em “Importar a fatura do banco”. Escolha o cartão, o mês e o arquivo. O app mostra os lançamentos para você conferir, avisa o que já estava no app e lança as compras parceladas com todas as parcelas. Se o PDF tiver senha, o app pede.','importar fatura banco pdf csv ofx planilha extrato nubank','go-car','Ver cartões'],
  ['divisao','Dá para ter uma conta só minha?','Sim. Ao criar uma conta fixa, conta única ou gasto à vista, marque “Só minha”. Ela sai da lista, dos totais e do acerto da outra pessoa, que vê só um resumo do valor (“+ R$ 340 em contas pessoais”). Para você, tudo continua contando na sua sobra. Não vale para cartão, porque a fatura é de quem paga o cartão.','so minha pessoal privado separado individual esconder','fab','Lançar agora'],
  ['divisao','Como sei quem deve para quem?','Em Planejar → Mês, no “Acerto do mês”. O app olha as contas já pagas, a parte de cada um e quem pagou de verdade, e diz quem passa quanto para quem. Se alguém marcou uma conta como paga pelo outro, toque em “Quem pagou” e corrija. Depois do Pix, toque em “Acerto feito”.','acerto quem deve devendo pix acertar diferenca pagou mais','acerto','Ver o acerto'],

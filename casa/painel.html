@@ -382,7 +382,7 @@ function entrar(u){$('vlogin').hidden=true;$('vapp').hidden=false;$('quem').text
 setInterval(()=>{if(!$('vapp').hidden&&!$('ov')&&document.visibilityState==='visible')carregar()},60000);
 
 /* atualização sozinha: versão nova do painel e dados novos */
-const APP_VERSION='2026.12.30-1524';
+const APP_VERSION='2026.12.30-1531';
 async function checaVersao(){try{const j=await fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json());if(j.v&&j.v!==APP_VERSION&&sessionStorage.getItem('pn-up')!==j.v&&!$('ov')){sessionStorage.setItem('pn-up',j.v);location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+location.hash);return true}}catch{}return false}
 async function aoVoltar(){if(document.visibilityState!=='visible')return;if(await checaVersao())return;if(Date.now()-CARREGADO>30000&&!$('vapp').hidden&&!$('ov'))carregar()}
 document.addEventListener('visibilitychange',aoVoltar);window.addEventListener('focus',aoVoltar);

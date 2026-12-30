@@ -1,5 +1,5 @@
 {
-  "v": "2026.12.30-1524",
+  "v": "2026.12.30-1531",
   "avisar": true,
   "titulo": "Nova versão do app disponível",
   "notas": [
@@ -8,6 +8,7 @@
     "Lance um gasto escrevendo: toque no + e escreva “mercado 230 no nubank”",
     "Converse em cada conta: pergunte, avise ou reaja com 👍",
     "Conta só minha: marque ao lançar e ela não aparece para a outra pessoa",
-    "Importe a fatura do banco: em Contas, abra o cartão e escolha o PDF, CSV ou OFX"
+    "Importe a fatura do banco: em Contas, abra o cartão e escolha o PDF, CSV ou OFX",
+    "Atalho do iPhone: lance pela Siri ou ao pagar com Apple Pay (Ajustes)"
   ]
 }
