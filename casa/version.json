@@ -1,8 +1,6 @@
 {
-  "v": "2026.12.30-1900",
-  "avisar": true,
+  "v": "2026.12.30-1912",
+  "avisar": false,
   "titulo": "Nova versão do app disponível",
-  "notas": [
-    "Copie a mensagem de compra, Pix ou boleto do banco e cole no + (ou compartilhe no Android): o jirau entende e lança."
-  ]
+  "notas": []
 }
