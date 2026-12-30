@@ -1,6 +1,10 @@
 {
-  "v": "2026.12.30-1419",
-  "avisar": false,
+  "v": "2026.12.30-1448",
+  "avisar": true,
   "titulo": "Nova versão do app disponível",
-  "notas": []
+  "notas": [
+    "Acerto do mês: veja quem deve para quem e marque quando fizerem o Pix",
+    "Agora dá para usar o jirau sozinho: ao criar a casa ou em Ajustes → Pessoas",
+    "No gasto avulso, diga quem pagou"
+  ]
 }

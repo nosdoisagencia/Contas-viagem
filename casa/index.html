@@ -75,7 +75,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
   <p class="lead">Veja o que vence, quem paga o quê e quanto sobra no mês. Tudo num lugar só, para os dois.</p>
   <div id="wbtns" class="wstack"><button class="gbtn bigb" id="wgoogle"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continuar com Google</button><button class="pri bigb" id="wemail">Criar conta com e-mail</button><button class="ghost" id="wlogin" style="color:inherit">Já tenho conta: entrar</button><button class="soft bigb" id="wdemo">Ver uma demonstração</button><div class="wrow"><button class="ghost" id="whave">Tenho um convite</button><button class="ghost" id="wnew">Criar casa sem conta</button></div></div>
   <div class="wstack" id="wcode" hidden><label for="incode">Código ou link do convite</label><input id="incode" autocomplete="off" autocapitalize="off" placeholder="Cole aqui o link que recebeu"><button class="pri bigb" id="okcode">Entrar na casa</button><button class="ghost" data-wback>Voltar</button></div>
-  <div class="wstack" id="wform" hidden><label for="n1">Seu nome</label><input id="n1" autocomplete="given-name" placeholder="Ex.: Diego"><label for="n2">Com quem você divide as contas</label><input id="n2" placeholder="Ex.: Nathalia"><button class="pri bigb" id="wcreate">Criar a casa</button><button class="soft bigb" id="wjoin">Tenho um convite</button><button class="ghost" data-wback>Voltar</button></div>
+  <div class="wstack" id="wform" hidden><label for="n1">Seu nome</label><input id="n1" autocomplete="given-name" placeholder="Ex.: Diego"><label for="n2">Com quem você divide as contas <small style="font-weight:500;color:var(--mut)">(opcional)</small></label><input id="n2" placeholder="Deixe vazio se for usar sozinho"><button class="pri bigb" id="wcreate">Criar a casa</button><button class="soft bigb" id="wjoin">Tenho um convite</button><button class="ghost" data-wback>Voltar</button></div>
   <p class="sm" id="codemsg" style="margin:0;color:#FF8A6B;font-weight:600"></p>
  </div>
 </div>
@@ -249,6 +249,7 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
  <div class="card bal" id="bal"></div>
  <h2 class="sl hl" data-hq="pessoa">Quanto cada um paga</h2>
  <div class="who2" id="who2"></div>
+ <h2 class="sl hl" data-hq="acerto" id="ach">Acerto do mês</h2><div id="acerto"></div>
  <h2 class="sl hl" data-hq="renda">Renda do mês</h2><div class="card" id="rlist"></div>
  <button class="soft wide" id="addrenda" style="margin-bottom:6px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nova renda</button>
 
@@ -309,7 +310,7 @@ main{max-width:680px;margin:0 auto;padding:16px 12px 130px}
 <section id="v-per" hidden>
  <div class="ph"><h1>Ajustes</h1></div>
  <div class="card pc"><div class="pch"><span class="duo big" id="pduo"></span><div><b id="pnames"></b><small>Código da casa: <b id="pcode"></b></small></div></div>
-  <div class="g2b"><button class="soft" id="pinv"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5M19 8v6M16 11h6"/></svg>Convidar</button><button class="soft2" id="pedit"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Fotos</button></div></div>
+  <div class="g2b"><button class="soft" id="pinv"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5M19 8v6M16 11h6"/></svg>Convidar</button><button class="soft2" id="pedit"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Pessoas</button></div></div>
  <h2 class="sl">Quanto cada um ganha</h2><div class="card list" id="ganha"></div>
  <div class="card list" id="plano"></div>
  <button class="inst" id="pinst" hidden><span class="ico" style="background:#0E8A74;color:#fff"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg></span><span class="tx"><b>Instalar o app no celular</b><small>Ícone na tela inicial e tela cheia</small></span></button>
@@ -419,12 +420,19 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
  <label for="gk">Como pagou</label><select id="gk"></select>
  <label for="gcat">Categoria</label><select id="gcat"></select>
  <label>Quem gastou</label><div class="chips" id="gquem"></div>
+ <label>Quem pagou</label><div class="chips" id="gpor"></div>
  <div class="bar2"><button class="del grow" id="gx">Excluir</button><button id="gc">Cancelar</button><button class="pri" id="gs">Salvar</button></div>
 </div></div>
 <!-- orçamento -->
 <div class="sheet" id="osheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="oh">
  <h3 id="oh"></h3><label for="ov">Limite por mês</label><input id="ov" inputmode="decimal" placeholder="Deixe vazio para sem limite">
  <div class="bar2"><button class="grow" id="oc">Cancelar</button><button class="pri" id="os">Salvar</button></div>
+</div></div>
+<!-- acerto -->
+<div class="sheet" id="acsheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="ach3">
+ <h3 id="ach3">Quem pagou cada conta</h3><p class="sm mut" style="margin:0">O acerto usa quem pagou de verdade. Se alguém marcou pelo outro, toque no nome certo.</p>
+ <div id="aclist" style="margin-top:10px"></div>
+ <div class="bar2"><button class="pri grow" id="acok">Pronto</button></div>
 </div></div>
 <!-- conta única -->
 <div class="sheet" id="usheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="uh">
@@ -655,7 +663,7 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 </div></div>
 <!-- perfil -->
 <div class="sheet" id="psheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="ph">
- <h3 id="ph">Fotos e avatares</h3><p class="sm mut" style="margin:0 0 6px">Crie um avatar desenhado ou use uma foto.</p>
+ <h3 id="ph">Pessoas da casa</h3><p class="sm mut" style="margin:0 0 6px">Nomes, fotos e avatares. Dá para usar sozinho ou com mais alguém.</p>
  <div id="plist"></div>
  <div class="bar2"><button class="grow" id="pclose">Cancelar</button><button class="pri" id="psave">Salvar</button></div>
 </div></div>
@@ -883,6 +891,7 @@ main{padding:16px 16px 130px}
 .lockc{display:none;background:#fff;border-radius:22px;box-shadow:var(--sh);padding:16px;margin-bottom:12px;cursor:pointer;gap:4px}.lockc b{font-size:16px}.lockc small{color:var(--mut)}
 #v-orc.locked #ps-comprar .lockc,#v-orc.locked #ps-futuro .lockc,#v-orc.lockr #ps-mes .lockc{display:grid}#v-orc.lockr #bal,#v-orc.lockr #rlist,#v-orc.lockr #addrenda,#v-orc.lockr [data-hq=renda],#v-orc.locked #sglist,#v-orc.locked #projc,#v-orc.locked #simc,#v-orc.locked [data-hq=renda],#v-orc.locked [data-hq=sug],#v-orc.locked [data-hq=proj]{display:none!important}
 #app:has(#v-orc.locked) #sghome{display:none}
+.acc{padding:16px}.acrow{display:flex;align-items:center;gap:8px}.acar{color:var(--mut);font-weight:800}.act{display:flex;flex-direction:column;margin-left:6px}.act small{color:var(--mut);font-size:13px}.act b{font-size:18px;line-height:1.25}.acok{width:40px;height:40px;border-radius:50%;background:#DDF5EE;color:#0B6E5D;display:flex;align-items:center;justify-content:center}.acdet{display:grid;gap:4px;margin-top:12px;font-size:14px;color:var(--mut)}.acdet b{color:var(--ink)}.acfe{display:grid;gap:4px;margin-top:10px;font-size:14px}.acw{color:#7A5200;background:#FFF6DD;border-radius:12px;padding:8px 10px;margin:10px 0 0}.acb{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.acb>*{flex:1;min-height:42px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700}.acit{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line,#eee)}.acit .t{flex:1;display:flex;flex-direction:column}.acit .t span{color:var(--mut);font-size:14px}.acp{display:flex;gap:6px}.acp button{border:1.5px solid var(--line,#ddd);background:none;border-radius:999px;padding:6px 12px;font-weight:700}.acp button.on{background:var(--pri,#0E8A74);border-color:var(--pri,#0E8A74);color:#fff}
 .tour{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;justify-content:center}
 .tin{width:100%;max-width:520px;display:flex;flex-direction:column;padding:16px 24px calc(28px + env(safe-area-inset-bottom))}
 .tskip{align-self:flex-end;border:0;background:none;color:var(--mut);min-height:40px}
@@ -1353,8 +1362,9 @@ const diffM=(a,b)=>{const [y1,m1]=a.split('-').map(Number),[y2,m2]=b.split('-').
 const dueOf=(m,dia)=>{const [y,mo]=m.split('-').map(Number);const last=new Date(y,mo,0).getDate();return new Date(y,mo-1,Math.min(dia,last))};
 const mLabel=m=>{const [y,mo]=m.split('-').map(Number);const t=new Date(y,mo-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});return t[0].toUpperCase()+t.slice(1)};
 const fdia=d=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
-const nm=id=>id==='A'?'Os dois':(P.find(p=>p.id===id)||{}).nome||'';
-const sh=(d,pid)=>{if(d===pid)return 1;if(d!=='A')return 0;const m=divMode();if(m==='renda'){const t=rendaTot(M);if(t>0)return rendaDe(pid,M)/t}if(m==='custom'){const c=(rowById('cfg')||{}).dados||{},p=(typeof c.div_pct==='number'?c.div_pct:50)/100;return pid===P[0].id?p:1-p}return .5};
+const SOLO=()=>P.length<2;
+const nm=id=>SOLO()?((P.find(p=>p.id===id)||P[0]||{}).nome||''):id==='A'?'Os dois':(P.find(p=>p.id===id)||{}).nome||'';
+const sh=(d,pid)=>{if(SOLO())return 1;if(d===pid)return 1;if(d!=='A')return 0;const m=divMode();if(m==='renda'){const t=rendaTot(M);if(t>0)return rendaDe(pid,M)/t}if(m==='custom'){const c=(rowById('cfg')||{}).dados||{},p=(typeof c.div_pct==='number'?c.div_pct:50)/100;return pid===P[0].id?p:1-p}return .5};
 const share=(x,pid)=>sh(x.dono,pid);
 // parte de cada pessoa: na fatura, cada item segue o seu dono e o que não foi detalhado segue o dono do cartão
 function amtOf(x,pid){const v=+x.valor||0;if(x.kind!=='fatura')return v*sh(x.dono,pid);
@@ -1362,7 +1372,7 @@ function amtOf(x,pid){const v=+x.valor||0;if(x.kind!=='fatura')return v*sh(x.don
  const calc=parts.reduce((a,p)=>a+p[0],0),rest=v-calc;if(rest>=0)parts.push([rest,kd]);else if(calc>0)parts=parts.map(p=>[p[0]*v/calc,p[1]]);
  return parts.reduce((a,[q,d])=>a+q*sh(d,pid),0)}
 const fotoUrl=id=>{const f=(P.find(p=>p.id===id)||{}).foto;return f&&sb?sb.storage.from('recibos').getPublicUrl(f).data.publicUrl:''};
-const av=(id,c='')=>id==='A'&&P.every(p=>fotoUrl(p.id))?`<span class="av ${c}" style="background-image:url('${esc(fotoUrl(P[0].id))}'),url('${esc(fotoUrl(P[1].id))}');background-size:200% 100%,200% 100%;background-position:0 0,100% 0;background-repeat:no-repeat"></span>`:fotoUrl(id)?`<span class="av ${c}" style="background-image:url('${esc(fotoUrl(id))}')" role="img" aria-label="${esc(nm(id))}"></span>`:id==='A'?`<span class="av ${c}" style="background:linear-gradient(135deg,${PAL[0]} 50%,${PAL[1]} 50%)">2</span>`:`<span class="av ${c}" style="background:${PAL[Math.max(0,P.findIndex(p=>p.id===id))%PAL.length]}">${esc((nm(id)||'?')[0])}</span>`;
+const av=(id,c='')=>SOLO()&&P[0]&&id!==P[0].id?av(P[0].id,c):id==='A'&&P.length>1&&P.every(p=>fotoUrl(p.id))?`<span class="av ${c}" style="background-image:url('${esc(fotoUrl(P[0].id))}'),url('${esc(fotoUrl(P[1].id))}');background-size:200% 100%,200% 100%;background-position:0 0,100% 0;background-repeat:no-repeat"></span>`:fotoUrl(id)?`<span class="av ${c}" style="background-image:url('${esc(fotoUrl(id))}')" role="img" aria-label="${esc(nm(id))}"></span>`:id==='A'?`<span class="av ${c}" style="background:linear-gradient(135deg,${PAL[0]} 50%,${PAL[1]} 50%)">2</span>`:`<span class="av ${c}" style="background:${PAL[Math.max(0,P.findIndex(p=>p.id===id))%PAL.length]}">${esc((nm(id)||'?')[0])}</span>`;
 const other=()=>P.find(p=>p.id!==EU)||P[0];
 const of=t=>ROWS.filter(r=>r.tipo===t).map(r=>({id:r.id,...r.dados}));
 const rowById=id=>ROWS.find(r=>r.id===id);
@@ -1417,7 +1427,7 @@ function spentByCat(m){
 }
 
 /* ---------- tela ---------- */
-function render(){
+function render(){if(document.getElementById('divbtn'))document.getElementById('divbtn').hidden=P.length<2;
  if(!loaded)return;
  $('mename').textContent=nm(EU);{const h=new Date().getHours();$('greet').textContent=h<12?'Bom dia,':h<18?'Boa tarde,':'Boa noite,'}
  document.querySelectorAll('.mpl').forEach(e=>e.textContent=mLabel(M));$('mlabel').textContent=mLabel(M);
@@ -1438,6 +1448,7 @@ function render(){
  // por pessoa
  $('who2').innerHTML=P.map(p=>{const t=its.reduce((a,x)=>a+amtOf(x,p.id),0),pg=its.filter(x=>x.pago).reduce((a,x)=>a+amtOf(x,p.id),0);
   return `<div data-fd="${p.id}" class="${FM.dono===p.id?'sel':''}" role="button" tabindex="0" aria-pressed="${FM.dono===p.id}"><span class="hd">${av(p.id,'s')}${esc(p.nome)}</span><b class="num">${brl(t-pg)} <small>a pagar</small></b><small>${brl(pg)} de ${brl(t)} pago</small>${rendaDe(p.id,M)?`<small class="rp">${Math.round(t/rendaDe(p.id,M)*100)}% da renda comprometido</small>`:''}<div class="track"><i style="width:${t?pg/t*100:0}%"></i></div></div>`}).join('');
+ drawAcerto();
  // lista
  const stOf=x=>x.pago?'pagas':statusOf(x)[0]==='late'?'atrasadas':'apagar';
  const cats=[...new Set(its.map(x=>x.cat||'Outros'))];
@@ -1465,7 +1476,7 @@ function render(){
  const gs=of('gasto').filter(g=>g.data.slice(0,7)===M&&!g.cartao&&(!FM.cat||g.cat===FM.cat)&&(!FM.dono||g.quem===FM.dono||g.quem==='A')).sort((a,b)=>b.data.localeCompare(a.data));
  $('gbox').hidden=!gs.length&&!!act;
  $('glist').innerHTML=gs.length?gs.map(g=>`<div class="row" data-gasto="${esc(g.id)}" style="cursor:pointer">${ic(g.cat)}<span class="t"><b>${esc(g.desc)}</b><span>${fdia(new Date(g.data+'T12:00'))} · ${esc(g.cat)} · ${g.cartao?'cartão '+esc((of('cartao').find(k=>k.id===g.cartao)||{}).nome||''):'à vista / Pix'}</span></span><b class="num">${brl(g.valor)}</b></div>`).join(''):'<p class="empty">Nenhum gasto avulso. Toque no + para lançar.</p>';
- renderCards();renderOrc();renderRenda();renderSug();drawPlano();renderSim();renderAvulsas();renderMetas();renderCatGrid();renderGanha();pushBanner();promoCard();renderPerfil();if(!window.__vp&&loaded&&!DEMO()){window.__vp=1;setTimeout(voltaPagamento,400)}drawStreak();drawSlides();stackUp();walletUp();setTimeout(checarConq,300);{const ok=conqOk().length;$('cqtxt').textContent=`${ok} de ${CONQ.length} conquistas`+(sequencia()?` · 🔥 ${sequencia()} em dia`:'')}if(window.__animM!==M){window.__animM=M;$('mlist').classList.remove('anim');void $('mlist').offsetWidth;$('mlist').classList.add('anim')}{const fm=mesParaFechar()||ym(new Date()),f=fechDe(fm);$('fchb').dataset.fech=fm;$('fchb').innerHTML=`<span>📒</span><span class="tx"><b>${f?'Ver o balanço de ':'Fazer o balanço de '}${mLabel(fm).split(' ')[0].toLowerCase()}</b><small>${f?'Resumo do mês e quanto vocês guardaram':'Como foi o mês e guardar a sobra nas metas'}</small></span>${svg('right',18,2)}`}showPseg(PSEG);renderContas();renderFixas();{const d=divInfo(),t=rendaTot(M),[a,b]=P,pa=d.m==='renda'&&t?Math.round(rendaDe(a.id,M)/t*100):d.m==='custom'?d.pct:50;$('divtxt').textContent=(d.m==='meio'?'Meio a meio':d.m==='renda'?'Pela renda':'Do nosso jeito')+`: ${a.nome.split(' ')[0]} ${pa}%, ${b.nome.split(' ')[0]} ${100-pa}%`}showSeg(SEG);drawAcct();updInstall();if(!window.__push){window.__push=1;drawPush()}if(!window.__dia){window.__dia=1;drawDia();setTimeout(mostrarNovidades,1500);if(!ls.get('cc-tour'))setTimeout(openTour,500);else if(!ls.get('cc-fb-ask')&&+(ls.get('cc-visits')||0)>=6)setTimeout(()=>{if(document.querySelectorAll('.sheet:not([hidden])').length===0)openFb()},4000)}$('diapref').value=ls.get('cc-dia')||'geral';
+ renderCards();renderOrc();renderRenda();renderSug();drawPlano();renderSim();renderAvulsas();renderMetas();renderCatGrid();renderGanha();pushBanner();promoCard();renderPerfil();if(!window.__vp&&loaded&&!DEMO()){window.__vp=1;setTimeout(voltaPagamento,400)}drawStreak();drawSlides();stackUp();walletUp();setTimeout(checarConq,300);{const ok=conqOk().length;$('cqtxt').textContent=`${ok} de ${CONQ.length} conquistas`+(sequencia()?` · 🔥 ${sequencia()} em dia`:'')}if(window.__animM!==M){window.__animM=M;$('mlist').classList.remove('anim');void $('mlist').offsetWidth;$('mlist').classList.add('anim')}{const fm=mesParaFechar()||ym(new Date()),f=fechDe(fm);$('fchb').dataset.fech=fm;$('fchb').innerHTML=`<span>📒</span><span class="tx"><b>${f?'Ver o balanço de ':'Fazer o balanço de '}${mLabel(fm).split(' ')[0].toLowerCase()}</b><small>${f?'Resumo do mês e quanto vocês guardaram':'Como foi o mês e guardar a sobra nas metas'}</small></span>${svg('right',18,2)}`}showPseg(PSEG);renderContas();renderFixas();if(P.length>1){const d=divInfo(),t=rendaTot(M),[a,b]=P,pa=d.m==='renda'&&t?Math.round(rendaDe(a.id,M)/t*100):d.m==='custom'?d.pct:50;$('divtxt').textContent=(d.m==='meio'?'Meio a meio':d.m==='renda'?'Pela renda':'Do nosso jeito')+`: ${a.nome.split(' ')[0]} ${pa}%, ${b.nome.split(' ')[0]} ${100-pa}%`}showSeg(SEG);drawAcct();updInstall();if(!window.__push){window.__push=1;drawPush()}if(!window.__dia){window.__dia=1;drawDia();setTimeout(mostrarNovidades,1500);if(!ls.get('cc-tour'))setTimeout(openTour,500);else if(!ls.get('cc-fb-ask')&&+(ls.get('cc-visits')||0)>=6)setTimeout(()=>{if(document.querySelectorAll('.sheet:not([hidden])').length===0)openFb()},4000)}$('diapref').value=ls.get('cc-dia')||'geral';
 }
 const CCOL=[['#820ad1','#4b0a82'],['#ec7000','#a84b00'],['#1f4fa8','#0b2558'],['#0f766e','#134e4a'],['#334155','#0f172a'],['#be123c','#7f1d1d'],['#a16207','#713f12']];
 const cDefault=k=>/nubank|nu\b/i.test(k.nome)?0:/azul/i.test(k.nome)?2:/ita[uú]/i.test(k.nome)?1:/brenno/i.test(k.nome)?4:3;
@@ -1517,7 +1528,7 @@ function calUrl(c){const d=dueOf(ym(new Date())>=(c.desde||'')?ym(new Date()):c.
 function calOnce(it){const d=it.due,e=new Date(d);e.setDate(e.getDate()+1);const f=x=>`${x.getFullYear()}${pad(x.getMonth()+1)}${pad(x.getDate())}`;
  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Vence: '+it.nome)}&dates=${f(d)}/${f(e)}&details=${encodeURIComponent(`${it.valor!=null?brl(it.valor):''} · paga: ${nm(it.dono)}`)}`}
 function waText(it){const p=it.dono==='A'?nm(other().id):nm(it.dono).split(' ')[0],[,st]=statusOf(it);
- return it.dono===EU?`Lembrete: ${it.nome} (${it.valor!=null?brl(it.valor):'valor a confirmar'}) ${st}. Já anotei aqui no jirau.`:`Oi ${p}! 😊 A conta ${it.nome} (${it.valor!=null?brl(it.valor):'valor a confirmar'}) ${st}. Quando pagar, marca lá no jirau: ${location.origin+location.pathname}#${CODE}`}
+ return it.dono===EU||SOLO()?`Lembrete: ${it.nome} (${it.valor!=null?brl(it.valor):'valor a confirmar'}) ${st}. Já anotei aqui no jirau.`:`Oi ${p}! 😊 A conta ${it.nome} (${it.valor!=null?brl(it.valor):'valor a confirmar'}) ${st}. Quando pagar, marca lá no jirau: ${location.origin+location.pathname}#${CODE}`}
 
 /* ---------- dados ---------- */
 async function load(){
@@ -1534,18 +1545,44 @@ async function put(id,tipo,dados,ok){
 }
 async function del(id,ok){const r=await sb.from('casa').delete().eq('viagem',CODE).eq('id',id);if(r.error){toast('Não deu: '+r.error.message);return}toast(ok);await load()}
 
+/* ---------- acerto do mês ---------- */
+function acertoDe(m){if(P.length<2)return null;const a=P[0],b=P[1],L=[];
+ monthItems(m).filter(x=>x.pago&&+x.valor>0).forEach(x=>L.push({nome:x.nome,v:+x.valor,por:P.some(p=>p.id===x.pago_por)?x.pago_por:null,pa:amtOf(x,a.id),key:x.key,t:'pag'}));
+ of('gasto').filter(g=>!g.cartao&&(g.data||'').slice(0,7)===m&&+g.valor>0).forEach(g=>{const por=g.pago_por||(g.quem!=='A'?g.quem:null);L.push({nome:g.desc,v:+g.valor,por:P.some(p=>p.id===por)?por:null,pa:(+g.valor)*sh(g.quem,a.id),key:g.id,t:'gasto'})});
+ let net=0;const ok=L.filter(x=>x.por);ok.forEach(x=>{net+=(x.por===a.id?x.v:0)-x.pa});
+ const fe=of('acerto').filter(t=>t.m===m);fe.forEach(t=>{net+=t.de===a.id?+t.valor:-(+t.valor)});
+ const pagou=p=>r2(ok.filter(x=>x.por===p.id).reduce((s,x)=>s+x.v,0)),parte=p=>r2(ok.reduce((s,x)=>s+(p===a?x.pa:x.v-x.pa),0));
+ return{a,b,net:r2(net),L,ok,sem:L.length-ok.length,fe,pagou,parte}}
+function drawAcerto(){const e=$('acerto'),h=$('ach');if(!e)return;const r=acertoDe(M);e.hidden=!r;if(h)h.hidden=!r;if(!r){e.innerHTML='';return}
+ const {a,b,net}=r,dev=net>0.009?b:net<-0.009?a:null,rec=dev?(dev===a?b:a):null,v=Math.abs(net),f=p=>esc(p.nome.split(' ')[0]),mes=mLabel(M).split(' ')[0].toLowerCase();
+ if(!r.L.length){e.innerHTML=`<div class="card acc"><p class="sm mut" style="margin:0">Quando vocês marcarem contas como pagas, aparece aqui quem deve para quem em ${mes}.</p></div>`;return}
+ e.innerHTML=`<div class="card acc">${dev?`<div class="acrow">${av(dev.id,'s')}<span class="acar">→</span>${av(rec.id,'s')}<span class="act"><small>Para ficar justo em ${mes}</small><b>${f(dev)} passa <span class="num">${brl(v)}</span> para ${f(rec)}</b></span></div>`:`<div class="acrow"><span class="acok">${svg('check',20,2.6)}</span><span class="act"><small>Acerto de ${mes}</small><b>Tudo certo entre vocês</b></span></div>`}
+ <div class="acdet">${[a,b].map(p=>`<span><b>${f(p)}</b> pagou <b class="num">${brl(r.pagou(p))}</b> · parte de ${f(p)}: <b class="num">${brl(r.parte(p))}</b></span>`).join('')}</div>
+ ${r.fe.length?`<div class="acfe">${r.fe.map(t=>`<span>✅ ${esc(nm(t.de).split(' ')[0])} passou ${brl(+t.valor)} para ${esc(nm(t.para).split(' ')[0])}${t.em?' em '+fdia(new Date(t.em)):''} <button class="lnk" data-acdel="${esc(t.id)}">desfazer</button></span>`).join('')}</div>`:''}
+ ${r.sem?`<p class="sm acw">${r.sem} ${r.sem>1?'contas pagas estão':'conta paga está'} sem quem pagou e ${r.sem>1?'ficaram':'ficou'} de fora. Toque em “Quem pagou” para acertar.</p>`:''}
+ <div class="acb"><button class="soft" data-acver="1">Quem pagou</button>${dev?`<a class="soft" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(EU===rec.id?`Oi ${dev.nome.split(' ')[0]}! Pelo acerto de ${mes} no jirau, você me passa ${brl(v)} 😊`:`Oi ${rec.nome.split(' ')[0]}! Pelo acerto de ${mes} no jirau, te passo ${brl(v)} 😊`)}">WhatsApp</a><button class="pri" data-acfeito="1">Acerto feito</button>`:''}</div></div>`}
+function drawAcList(){const r=acertoDe(M);if(!r)return;$('aclist').innerHTML=r.L.length?r.L.map((x,i)=>`<div class="acit"><span class="t"><b>${esc(x.nome)}</b><span class="num">${brl(x.v)}</span></span><span class="acp">${P.map(p=>`<button type="button" class="${x.por===p.id?'on':''}" data-acpor="${i}" data-pid="${p.id}">${esc(p.nome.split(' ')[0])}</button>`).join('')}</span></div>`).join(''):'<p class="sm mut">Nenhuma conta paga neste mês.</p>'}
+document.addEventListener('click',async ev=>{
+ if(ev.target.closest('[data-acver]')){drawAcList();$('acsheet').hidden=false;return}
+ if(ev.target.closest('#acok')){$('acsheet').hidden=true;return}
+ const bp=ev.target.closest('[data-acpor]');if(bp){const r=acertoDe(M),x=r&&r.L[+bp.dataset.acpor];if(!x)return;const base=(rowById(x.key)||{}).dados||{};await put(x.key,x.t,{...base,pago_por:bp.dataset.pid});drawAcList();return}
+ const bf=ev.target.closest('[data-acfeito]');if(bf){if(!arm(bf))return;const r=acertoDe(M);if(!r||Math.abs(r.net)<0.01)return;const dev=r.net>0?r.b:r.a,rec=dev===r.a?r.b:r.a;await put('acerto:'+M+':'+Date.now().toString(36),'acerto',{m:M,de:dev.id,para:rec.id,valor:Math.abs(r.net),em:new Date().toISOString(),por:EU},'Acerto registrado.');return}
+ const bd=ev.target.closest('[data-acdel]');if(bd){if(!arm(bd))return;await del(bd.dataset.acdel,'Acerto desfeito.');return}
+ if(ev.target.closest('[data-trocapor]')&&curIt){const it=curIt,i=P.findIndex(p=>p.id===it.pago_por),nx=P[(i+1)%P.length];const base=(rowById(it.key)||{}).dados||{};$('isheet').hidden=true;await put(it.key,'pag',{...base,pago_por:nx.id},'Agora consta que '+nx.nome.split(' ')[0]+' pagou.')}
+});
+
 /* ---------- ações ---------- */
 let curIt=null;
 function openItem(i){
  const it=window.__its[i];curIt=it;const [cl,st]=statusOf(it);
  $('ih').textContent=it.nome;$('iamt').textContent=it.valor!=null?brl(it.valor):'Valor a informar';
- $('imeta').innerHTML=`Paga: <b>${esc(nm(it.dono))}</b> · vence ${fdia(it.due)} · <span class="chip ${cl}">${st}</span>${it.pago&&it.pago_em?`<br>Paga em ${fdia(new Date(it.pago_em))}${it.pago_por?' por '+esc(nm(it.pago_por)):''}`:''}${it.recebido?`<br><span class="recv">${svg('check',14,3)}${esc(it.recebido_por||'O convidado')} confirmou que recebeu${it.recebido_em?' em '+fdia(new Date(it.recebido_em)):''}</span>`:''}`;
+ $('imeta').innerHTML=`Paga: <b>${esc(nm(it.dono))}</b> · vence ${fdia(it.due)} · <span class="chip ${cl}">${st}</span>${it.pago&&it.pago_em?`<br>Paga em ${fdia(new Date(it.pago_em))}${it.pago_por&&!SOLO()?' por '+esc(nm(it.pago_por))+` · <button class="lnk" data-trocapor="1" style="font-size:inherit;padding:0">trocar</button>`:''}`:''}${it.recebido?`<br><span class="recv">${svg('check',14,3)}${esc(it.recebido_por||'O convidado')} confirmou que recebeu${it.recebido_em?' em '+fdia(new Date(it.recebido_em)):''}</span>`:''}`;
  $('imeta').innerHTML+=it.kind==='fatura'?`<div style="margin-top:10px">${it.ps.map(x=>`<div class="row" style="padding:8px 0"><span class="t"><b>${esc(x.c.desc)}</b><span>Parcela ${x.k} de ${x.c.n}</span></span><b class="num">${brl(x.amt)}</b></div>`).join('')}${it.gs.map(g=>`<div class="row" style="padding:8px 0"><span class="t"><b>${esc(g.desc)}</b><span>Gasto no cartão</span></span><b class="num">${brl(g.valor)}</b></div>`).join('')}${(it.cs||[]).map(x=>`<div class="row" style="padding:8px 0"><span class="t"><b>${esc(x.c.nome)}</b><span>Conta fixa no cartão</span></span><b class="num">${x.v!=null?brl(x.v):'—'}</b></div>`).join('')}</div>`:'';
  $('ivalbox').hidden=false;$('ival').value=fin(it.valor);{const inf=it.kind==='fatura'&&((rowById(it.key)||{}).dados||{}).valor!=null;$('ivalclr').hidden=!inf;$('ivalh').hidden=it.kind!=='fatura';if(inf)$('ivalclr').textContent=(it.calc>0?`Tirar o valor e usar a soma dos gastos (${brl(it.calc)})`:'Tirar o valor informado');$('ivalh').textContent=inf?'Ao tirar, a fatura passa a ser a soma do que vocês lançaram no cartão. Dá para informar de novo quando quiser.':'Deixe vazio para usar a soma dos gastos lançados no cartão.'}document.querySelector('label[for=ival]').textContent=it.kind==='fatura'?'Valor total da fatura, como está no banco (R$)':'Valor deste mês (R$)';
  if(it.kind==='fatura'){const o=r2((+it.valor||0)-(it.calc||0));$('imeta').innerHTML+=(o>0.01?`<div class="row" style="padding:8px 0"><span class="t"><b>Outros gastos</b><span>O resto da fatura, sem detalhe</span></span><b class="num">${brl(o)}</b></div>`:'')+`<p class="sm mut" style="margin:8px 0 0">Coloque o total da fatura abaixo. O que não estiver detalhado vira “Outros gastos” e é dividido conforme o dono do cartão.</p>`}
  $('ivenc').value=ymd(it.due);$('iall').checked=it.kind==='unica';$('iallbox').hidden=it.kind==='unica';$('ialltxt').textContent=it.kind==='fatura'?'Mudar o vencimento do cartão em todos os meses':'Mudar o dia em todos os meses';
  $('idel').hidden=it.kind==='fatura';$('idel').classList.remove('armed');$('idel').textContent='Excluir';$('iedit').textContent=it.kind==='fatura'?'Editar cartão':'Editar';
- $('iacts').innerHTML=`<a href="https://wa.me/?text=${encodeURIComponent(waText(it))}" target="_blank" rel="noopener">${svg('wa',18)}${it.dono===EU?'Lembrete no WhatsApp':'Cobrar '+esc(it.dono==='A'?nm(other().id):nm(it.dono))+' no WhatsApp'}</a><a href="${esc(calOnce(it))}" target="_blank" rel="noopener">${svg('cal',18)}Lembrete na agenda</a>`;
+ $('iacts').innerHTML=`<a href="https://wa.me/?text=${encodeURIComponent(waText(it))}" target="_blank" rel="noopener">${svg('wa',18)}${it.dono===EU||SOLO()?'Lembrete no WhatsApp':'Cobrar '+esc(it.dono==='A'?nm(other().id):nm(it.dono))+' no WhatsApp'}</a><a href="${esc(calOnce(it))}" target="_blank" rel="noopener">${svg('cal',18)}Lembrete na agenda</a>`;
  if(it.ref&&it.ref.anexo)$('iacts').innerHTML+=`<a href="${esc(imgUrl(it.ref.anexo))}" target="_blank" rel="noopener">${svg('receipt',18)}Ver boleto ou recibo</a>`;
  $('ipay').textContent=it.pago?'Desmarcar pagamento':'Marcar como paga';drawCod(it);$('isheet').hidden=false;
 }
@@ -1558,7 +1595,7 @@ async function togglePay(it){
  if(ok&&!was){vib(12);const cm=ym(it.due);if(quitado(cm)){setTimeout(()=>celebrar(`🏁 ${mLabel(cm).split(' ')[0]} quitado! Tudo pago.`),250);avisar({modo:'evento',de:EU,titulo:'Mês quitado 🏁',texto:`Todas as contas de ${mLabel(cm).split(' ')[0].toLowerCase()} estão pagas.`})}}
  if(ok)toast(was?'Pagamento desmarcado.':`${it.nome} paga. ${(()=>{const d=new Date();d.setHours(0,0,0,0);return it.due-d>=864e5?'Antes do vencimento, mandou bem!':ELOGIOS[Math.floor(Math.random()*ELOGIOS.length)]})()}`,{label:'Desfazer',fn:()=>before?put(it.key,'pag',before,'Desfeito.'):del(it.key,'Desfeito.')});
 }
-const chipsP=(el,sel)=>{$(el).innerHTML=[...P,{id:'A',nome:'Os dois'}].map(p=>`<button type="button" data-p="${p.id}" class="${sel===p.id?'on':''}">${av(p.id)}${esc(p.nome)}</button>`).join('')};
+const chipsP=(el,sel,semA)=>{const box=$(el),lb=box.previousElementSibling;if(SOLO()){box.hidden=true;if(lb&&lb.tagName==='LABEL')lb.hidden=true;return}box.hidden=false;if(lb&&lb.tagName==='LABEL')lb.hidden=false;box.innerHTML=(semA?[...P]:[...P,{id:'A',nome:'Os dois'}]).map(p=>`<button type="button" data-p="${p.id}" class="${sel===p.id?'on':''}">${av(p.id)}${esc(p.nome)}</button>`).join('')};
 const optsCat=(el,v)=>{const l=catList();if(v&&!l.includes(v))l.push(v);$(el).innerHTML=l.map(c=>`<option ${c===v?'selected':''}>${c}</option>`).join('')};
 const optsDia=(el,v)=>{$(el).innerHTML=Array.from({length:31},(_,i)=>`<option value="${i+1}" ${i+1===v?'selected':''}>${i+1}</option>`).join('')};
 let ed=null;const arm=b=>{if(b.classList.contains('armed'))return true;b.classList.add('armed');const t=b.textContent;b.dataset.t=t;b.textContent='Toque de novo para confirmar';setTimeout(()=>{b.classList.remove('armed');b.textContent=b.dataset.t},3500);return false};
@@ -1576,7 +1613,7 @@ function bHint(){const v=parse($('bv').value),n=+$('bp').value,m=$('bm').value;$
 // gasto
 function openGasto(g){const ks=of('cartao');ed=g?{...g}:{id:'',desc:'',valor:null,data:ymd(new Date()),cartao:'',cat:'Mercado',quem:EU};$('gh').textContent=g?'Editar gasto':'Gasto avulso';
  $('gn').value=ed.desc;$('gv').value=fin(ed.valor);$('gd').value=ed.data;$('gk').innerHTML=`<option value="">À vista / Pix / débito</option>`+ks.map(k=>`<option value="${esc(k.id)}" ${k.id===ed.cartao?'selected':''}>Cartão ${esc(k.nome)} (entra na fatura)</option>`).join('');$('gk').value=ed.cartao||'';
- optsCat('gcat',ed.cat);chipsP('gquem',ed.quem);$('gx').hidden=!g;$('gsheet').hidden=false}
+ optsCat('gcat',ed.cat);chipsP('gquem',ed.quem);ed.pago_por=ed.pago_por||(ed.quem&&ed.quem!=='A'?ed.quem:EU);chipsP('gpor',ed.pago_por,1);$('gx').hidden=!g;$('gsheet').hidden=false}
 
 /* ---------- eventos ---------- */
 const TABS=['mes','car','orc','per'];
@@ -1644,7 +1681,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.30-1419';
+const APP_VERSION='2026.12.30-1448';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -1732,7 +1769,7 @@ $('ipay').onclick=async()=>{const it=curIt;$('isheet').hidden=true;const v=parse
 async function tirarValorFat(){const it=curIt;$('isheet').hidden=true;const {valor:_v,...base}=(rowById(it.key)||{}).dados||{};await put(it.key,'pag',base,it.calc>0?`Pronto: a fatura agora é a soma dos gastos (${brl(it.calc)}).`:'Valor da fatura removido.')}
 $('ivalclr').onclick=tirarValorFat;
 $('ivals').onclick=async()=>{const v=parse($('ival').value);if(v==null&&curIt&&curIt.kind==='fatura'&&!$('ival').value.trim()){await tirarValorFat();return}if(v==null){toast('Valor inválido.');return}const it=curIt;$('isheet').hidden=true;const base=(rowById(it.key)||{}).dados||{};await put(it.key,'pag',{...base,valor:v},'Valor salvo.')};
-document.addEventListener('click',ev=>{const t=ev.target.closest('[data-p]');if(t&&ed){ed[t.closest('#gquem')?'quem':'dono']=t.dataset.p;t.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t))}
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-p]');if(t&&ed){ed[t.closest('#gquem')?'quem':t.closest('#gpor')?'pago_por':'dono']=t.dataset.p;t.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t))}
  const n=ev.target.closest('[data-new]');if(n){$('fsheet').hidden=true;({sim:()=>{show('orc');showPseg('comprar');setTimeout(()=>$('simv').focus(),80)},simm:()=>abrirSimm(),ler:()=>gate(openScan,'ess'),gasto:()=>openGasto(null),compra:()=>openBuy(null),conta:()=>openConta(null),unica:()=>openUnica(null)})[n.dataset.new]()}
  const g=ev.target.closest('[data-gasto]');if(g)openGasto(of('gasto').find(x=>x.id===g.dataset.gasto));
  const ec=ev.target.closest('[data-ec]');if(ec){$('isheet').hidden=true;}if(ec)openConta(of('conta').find(x=>x.id===ec.dataset.ec));
@@ -1769,7 +1806,7 @@ $('bs').onclick=async()=>{const desc=$('bn').value.trim(),valor=parse($('bv').va
  const {id:_i,...old}=ed;await put(id,'compra',{...old,desc,valor,n:+$('bp').value,cartao:$('bk').value,m1:$('bm').value,cat:$('bcat').value,dono:ed.dono},'Compra salva.')};
 $('bx').onclick=async()=>{if(!arm($('bx')))return;$('bsheet').hidden=true;await del(ed.id,'Compra excluída.')};
 $('gs').onclick=async()=>{const desc=$('gn').value.trim(),valor=parse($('gv').value);if(!desc||!valor||!$('gd').value){toast('Preencha o que foi, o valor e a data.');return}const id=ed.id||newId('g');$('gsheet').hidden=true;const anexo=await upAnexo(id);
- await put(id,'gasto',{desc,valor,data:$('gd').value,cartao:$('gk').value,cat:$('gcat').value,quem:ed.quem,anexo},'Gasto lançado.')};
+ await put(id,'gasto',{desc,valor,data:$('gd').value,cartao:$('gk').value,cat:$('gcat').value,quem:ed.quem,pago_por:ed.pago_por||EU,anexo},'Gasto lançado.')};
 $('gx').onclick=async()=>{if(!arm($('gx')))return;$('gsheet').hidden=true;await del(ed.id,'Gasto excluído.')};
 $('os').onclick=async()=>{const v=parse($('ov').value),cat=ed.cat,id='orc:'+cat;$('osheet').hidden=true;if(v==null){if(rowById(id))await del(id,'Limite removido.');return}await put(id,'orc',{cat,limite:v},'Limite salvo.')};
 $('chwho').onclick=askWho;
@@ -1781,8 +1818,9 @@ function monthSummary(){const its=monthItems(M);let t=`*Contas da casa · ${mLab
  return t+location.origin+location.pathname+'#'+CODE}
 let PF=null;
 function openPerfil(){PF=P.map(p=>({...p}));drawPerfil();$('psheet').hidden=false}
-function drawPerfil(){$('plist').innerHTML=PF.map((p,i)=>`<div class="pf">${p._prev?`<span class="av" style="background-image:url('${p._prev}')"></span>`:av(p.id)}<div class="pfm"><input data-pfn="${i}" value="${esc(p.nome)}" aria-label="Nome"><div class="pfb"><button type="button" class="soft" data-avopen="${i}">${svg('user',18)}${p.avatar?'Editar avatar':'Criar avatar'}</button><label class="pfl">${svg('cam',18)}Usar foto<input type="file" accept="image/*" data-pfi="${i}" hidden></label></div></div></div>`).join('')}
-$('plist').addEventListener('click',ev=>{const b=ev.target.closest('[data-avopen]');if(b)openAv(+b.dataset.avopen)});
+function drawPerfil(){$('plist').innerHTML=PFx()+PF.map((p,i)=>`<div class="pf">${p._prev?`<span class="av" style="background-image:url('${p._prev}')"></span>`:av(p.id)}<div class="pfm"><input data-pfn="${i}" value="${esc(p.nome)}" aria-label="Nome"><div class="pfb"><button type="button" class="soft" data-avopen="${i}">${svg('user',18)}${p.avatar?'Editar avatar':'Criar avatar'}</button><label class="pfl">${svg('cam',18)}Usar foto<input type="file" accept="image/*" data-pfi="${i}" hidden></label></div></div>${PF.length>1&&p.id!==EU?`<button type="button" class="lnk pfrm" data-pfrm="${i}">Tirar ${esc((p.nome||'').split(' ')[0]||'esta pessoa')} da casa</button>`:''}</div>`).join('')+(PF.length<2?`<button type="button" class="soft wide" data-pfadd="1" style="margin-top:10px">+ Adicionar quem divide as contas</button>`:'')}
+const PFx=()=>PF.length<P.length?`<p class="amsg" style="margin:0 0 8px">Ao salvar, a casa fica só com você. O que estava no nome da outra pessoa passa a contar como seu.</p>`:'';
+$('plist').addEventListener('click',ev=>{const b=ev.target.closest('[data-avopen]');if(b)openAv(+b.dataset.avopen);const r=ev.target.closest('[data-pfrm]');if(r){if(!arm(r))return;PF.splice(+r.dataset.pfrm,1);drawPerfil()}if(ev.target.closest('[data-pfadd]')){PF.push({id:'p'+Date.now().toString(36),nome:''});drawPerfil();setTimeout(()=>{const ins=$('plist').querySelectorAll('[data-pfn]');ins[ins.length-1]&&ins[ins.length-1].focus()},50)}});
 function shrinkImg(f,m=400){return new Promise(res=>{const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const s=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=Math.min(m,s);c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b),'image/jpeg',.85)};img.onerror=()=>res(null);img.src=u})}
 $('plist').addEventListener('change',async ev=>{const i=ev.target.dataset.pfi;if(i===undefined)return;const f=ev.target.files?.[0];if(!f)return;const b=await shrinkImg(f);if(!b){toast('Não deu para ler a foto.');return}PF[+i]._blob=b;PF[+i]._prev=URL.createObjectURL(b);delete PF[+i].avatar;drawPerfil()});
 $('plist').addEventListener('input',ev=>{const i=ev.target.dataset.pfn;if(i!==undefined)PF[+i].nome=ev.target.value});
@@ -2260,6 +2298,8 @@ const HLP=[
  ['cartao','Preciso lançar todos os gastos do cartão?','Não. Lance só o que quer acompanhar, como parcelas e contas que caem no cartão. Depois informe o total da fatura: o app calcula o resto como “Outros gastos”.','fatura gastos cartao total','go-car','Ver cartões'],
  ['cartao','Como lanço uma compra parcelada no cartão?','Toque no + e em “Compra parcelada”. Coloque o valor total e o número de parcelas: cada parcela entra na fatura do mês certo.','parcelado cartao compra vezes','new:compra','Compra parcelada'],
  ['cartao','Como compartilho um cartão com alguém de fora?','Em Contas, no fim do cartão, toque em “Compartilhar com quem acompanha este cartão”. A pessoa vê só aquele cartão, pode confirmar quando receber e lançar contas para vocês aceitarem.','compartilhar cartao emprestado amigo mae','go-car','Ver cartões'],
+ ['divisao','Como sei quem deve para quem?','Em Planejar → Mês, no “Acerto do mês”. O app olha as contas já pagas, a parte de cada um e quem pagou de verdade, e diz quem passa quanto para quem. Se alguém marcou uma conta como paga pelo outro, toque em “Quem pagou” e corrija. Depois do Pix, toque em “Acerto feito”.','acerto quem deve devendo pix acertar diferenca pagou mais','acerto','Ver o acerto'],
+ ['divisao','Posso usar sozinho?','Pode. Ao criar a casa, deixe vazio o campo de quem divide as contas. Se a casa já tem outra pessoa, vá em Ajustes, toque em “Pessoas” e em “Tirar … da casa”. Tudo passa a contar como seu, e dá para adicionar alguém depois.','sozinho sozinha individual uma pessoa so eu tirar remover pessoa','pessoas','Abrir Pessoas da casa'],
  ['divisao','O que quer dizer “Os dois”?','É uma conta dividida entre vocês. Por padrão fica meio a meio, mas dá para dividir pela renda de cada um ou numa porcentagem, como 60% e 40%.','os dois dividir meio porcentagem casal','div','Ajustar a divisão'],
  ['divisao','Onde coloco quanto cada um ganha?','No Perfil, em “Minha renda”, ou em Ajustes, em “Quanto cada um ganha”. Com a renda, o app mostra quanto sobra, quanto cada um compromete e quanto dá para parcelar.','renda salario ganha entrada vale','renda','Cadastrar renda'],
  ['divisao','O que são as sugestões?','São dicas feitas com as contas de vocês: atrasos, limite de gastos, quanto dá para parcelar e reserva de emergência. Dá para dispensar as que não servirem.','sugestao dica conselho','sug','Ver sugestões'],
@@ -2294,7 +2334,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-hcat]');if
  try{({tour:()=>openTour(),inv:()=>{show('per');$('pinv').click()},inst:()=>doInstall(),'go-per':()=>go('per'),'go-mes':()=>go('mes'),'go-car':()=>go('car'),'go-orc':()=>go('orc'),'go-prf':()=>go('prf'),
   cal:()=>{go('mes');abrirCal()},busca:()=>{go('mes');$('busb').click()},bell:()=>$('bell').click(),fab:()=>{$('fsheet').hidden=false},conta:()=>openConta(null),card:()=>{go('car');openCard(null)},
   'new:ler':()=>nw('ler'),'new:compra':()=>nw('compra'),'new:sim':()=>nw('sim'),'new:simm':()=>nw('simm'),cats:()=>$('catbtn').click(),div:()=>openDiv(),renda:()=>{go('prf');$('pfrenda').click()},
-  sug:()=>$('sugb').click(),conq:()=>openConq(),planos:()=>openPlanos(),ind:()=>abrirInd(0),fb:()=>openFb()})[k]?.()}catch(err){console.warn(err)}});
+  sug:()=>$('sugb').click(),conq:()=>openConq(),acerto:()=>{go('orc');showPseg('mes');setTimeout(()=>{const e=$('ach');e&&e.scrollIntoView({behavior:'smooth',block:'start'})},150)},pessoas:()=>openPerfil(),planos:()=>openPlanos(),ind:()=>abrirInd(0),fb:()=>openFb()})[k]?.()}catch(err){console.warn(err)}});
 $('fqc').onclick=()=>{$('fqsheet').hidden=true};$('fqtour').onclick=()=>{$('fqsheet').hidden=true;openTour()};
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-faq]'))openFaq();if(ev.target.closest('[data-tour]'))openTour()});
 
@@ -2305,7 +2345,7 @@ function sugestoes(){const m=M,its=monthItems(m),sai=its.reduce((a,x)=>a+(+x.val
  const pc=sai/ent;if(pc>.85)out.push({id:'alto',n:3,t:`As contas usam ${Math.round(pc*100)}% da renda`,x:'Sobra pouco para imprevistos. Vale olhar o Orçamento e ver o que dá para cortar ou adiar, e evitar novas parcelas este mês.',a:[['Ver orçamento','go-orc']]});
  else if(pc>.7)out.push({id:'medio',n:2,t:`As contas usam ${Math.round(pc*100)}% da renda`,x:'Ainda fecha, mas com pouca folga. Uma regra comum é manter as contas abaixo de 70% para sobrar dinheiro para guardar.',a:[]});
  const pp=P.map(p=>{const r=rendaDe(p.id,m),t=its.reduce((a,x)=>a+amtOf(x,p.id),0);return{p,r,t,pc:r?t/r:0}});
- if(pp.every(z=>z.r)){const [a,b]=[...pp].sort((x,y)=>y.pc-x.pc);if(a.pc-b.pc>.25){const on=divMode()==='renda';out.push({id:'desig',n:2,t:`${a.p.nome.split(' ')[0]} compromete ${Math.round(a.pc*100)}% da renda, ${b.p.nome.split(' ')[0]} ${Math.round(b.pc*100)}%`,x:on?'A divisão de “Os dois” já é pela renda. A diferença vem das contas que estão no nome de cada um. Vale conversar se alguma deveria passar para “Os dois”.':`Hoje as contas de “Os dois” são divididas meio a meio. Dividindo pela renda, cada um paga a parte proporcional ao que ganha.`,a:on?[]:[['Dividir pela renda','div-renda']]})}}
+ if(pp.length>1&&pp.every(z=>z.r)){const [a,b]=[...pp].sort((x,y)=>y.pc-x.pc);if(a.pc-b.pc>.25){const on=divMode()==='renda';out.push({id:'desig',n:2,t:`${a.p.nome.split(' ')[0]} compromete ${Math.round(a.pc*100)}% da renda, ${b.p.nome.split(' ')[0]} ${Math.round(b.pc*100)}%`,x:on?'A divisão de “Os dois” já é pela renda. A diferença vem das contas que estão no nome de cada um. Vale conversar se alguma deveria passar para “Os dois”.':`Hoje as contas de “Os dois” são divididas meio a meio. Dividindo pela renda, cada um paga a parte proporcional ao que ganha.`,a:on?[]:[['Dividir pela renda','div-renda']]})}}
  const vale=rendas(m).filter(r=>r.tipo==='vale').reduce((a,r)=>a+(+r.val||0),0);
  if(vale){const lm=(of('orc').find(o=>o.cat==='Mercado')||{}).limite;if(!lm)out.push({id:'vale',n:1,t:`O vale de ${brl(vale)} só serve para comida`,x:'Ele entra na renda, mas não paga aluguel nem cartão. Colocar um limite de Mercado com o valor do vale ajuda a não contar com ele para outras contas.',a:[[`Limite de Mercado em ${brl(vale)}`,'lim-vale']]})}
  const sp=spentByCat(m);of('orc').forEach(o=>{const s=sp[o.cat]||0;if(o.limite&&s>o.limite)out.push({id:'lim-'+o.cat,n:2,t:`${o.cat} passou ${brl(s-o.limite)} do limite`,x:'Vejam o que entrou nessa categoria este mês e se o limite ainda faz sentido.',a:[['Ajustar limite','lim:'+o.cat]]})});
@@ -2365,6 +2405,7 @@ document.addEventListener('change',async ev=>{if(ev.target.id==='divpref__'){if(
 /* ---------- ajuda "?" ---------- */
 const HELP={
  falta:['Falta pagar','É a soma das contas do mês que ainda não foram marcadas como pagas. O círculo mostra quanto do mês já foi pago.'],
+ acerto:['Acerto do mês','Mostra quem deve para quem, olhando as contas já pagas. Cada conta tem a parte de cada um (pelo dono e pela divisão de “Os dois”) e quem pagou de verdade. Se alguém pagou mais do que a própria parte, o outro passa a diferença. Quando fizerem o Pix, toquem em “Acerto feito”.'],
  pessoa:['Quanto cada um paga','Cada conta tem um dono. Conta de “Os dois” é dividida meio a meio, ou pela renda de cada um se vocês escolherem isso no Perfil. Na fatura do cartão, cada compra segue o seu dono, e o resto da fatura segue o dono do cartão.'],
  fatura:['Fatura do cartão','A fatura junta as parcelas, os gastos e as contas fixas que caem neste cartão. Se você informar o total que está no banco, o que não estiver detalhado vira “Outros gastos”.'],
  outros:['Outros gastos','É a diferença entre o total da fatura que você informou e os itens detalhados. Assim você não precisa lançar tudo do cartão, só o que quer acompanhar.'],
@@ -2512,7 +2553,7 @@ $('avok').onclick=()=>{const svgTxt=avSvg(AVC),b=new Blob([svgTxt],{type:'image/
 
 $('psave').onclick=async()=>{$('psave').disabled=true;
  for(const p of PF){if(p._blob){const isSvg=p._blob.type==='image/svg+xml',path=`casa-${CODE}/avatar-${p.id}-${Date.now().toString(36)}.${isSvg?'svg':'jpg'}`;const r=await sb.storage.from('recibos').upload(path,p._blob,{contentType:isSvg?'image/svg+xml':'image/jpeg'});if(r.error){toast('Não deu para enviar a foto: '+r.error.message);$('psave').disabled=false;return}p.foto=path}}
- const pessoas=PF.map(({_blob,_prev,...p})=>({...p,nome:(p.nome||'').trim()||nm(p.id)}));$('psave').disabled=false;$('psheet').hidden=true;
+ const pessoas=PF.filter(p=>(p.nome||'').trim()||P.some(q=>q.id===p.id)).map(({_blob,_prev,...p})=>({...p,nome:(p.nome||'').trim()||nm(p.id)}));$('psave').disabled=false;$('psheet').hidden=true;
  const cfg=(rowById('cfg')||{}).dados||{};await put('cfg','cfg',{...cfg,pessoas},'Pessoas atualizadas.')};
 document.addEventListener('click',ev=>{const m=ev.target.closest('[data-menu]');if(!m)return;const k=m.dataset.menu;
  if(k==='perfil')openPerfil();else if(k==='quem')askWho();else if(k==='contas')goTab('con');else if(k==='cartoes')goTab('car');
@@ -2520,7 +2561,8 @@ document.addEventListener('click',ev=>{const m=ev.target.closest('[data-menu]');
  else if(k==='resumo')window.open('https://wa.me/?text='+encodeURIComponent(monthSummary()),'_blank')});
 
 /* ---------- entrada ---------- */
-function askWho(){$('app').hidden=true;$('gwho').hidden=false;$('wholist').innerHTML=P.map(p=>`<button data-eu="${p.id}">${av(p.id)}${esc(p.nome)}</button>`).join('')}
+function askWho(){$('app').hidden=true;$('gwho').hidden=false;$('wholist').innerHTML=P.map(p=>`<button data-eu="${p.id}">${av(p.id)}${esc(p.nome)}</button>`).join('')+(SOLO()?`<div class="wnew2" style="display:flex;gap:8px;margin-top:8px;grid-column:1/-1;align-self:start;height:auto;padding:0;background:none;box-shadow:none"><input id="eunome" placeholder="Sou outra pessoa: seu nome" autocomplete="given-name" style="flex:1;height:52px;border-radius:14px;border:1.5px solid #D9DCE3;padding:0 14px;font-size:17px;background:#fff;min-width:0"><button class="pri" id="eunovo" style="height:52px;min-height:0;padding:0 20px;border-radius:14px;flex:none;width:auto">Entrar</button></div>`:'')}
+document.addEventListener('click',async ev=>{if(!ev.target.closest('#eunovo'))return;const n=($('eunome').value||'').trim();if(!n){toast('Escreva seu nome.');return}const id='p'+Date.now().toString(36);const cfg=(rowById('cfg')||{}).dados||{};const ok=await put('cfg','cfg',{...cfg,pessoas:[...P,{id,nome:n}]},'Bem-vindo à casa!');if(ok!==false){EU=id;ls.set(CODE==='demo'?'cc-eu-demo':'cc-eu',EU);$('gwho').hidden=true;$('app').hidden=false;render()}});
 $('wholist').onclick=ev=>{const b=ev.target.closest('[data-eu]');if(!b)return;EU=b.dataset.eu;ls.set(CODE==='demo'?'cc-eu-demo':'cc-eu',EU);$('gwho').hidden=true;$('app').hidden=false;render()};
 const T0=Date.now();function hideSplash(){const s=$('splash');if(!s||s.classList.contains('out'))return;setTimeout(()=>{s.classList.add('out');setTimeout(()=>s.remove(),550)},Math.max(0,2900-(Date.now()-T0)))}
 async function start(code){
@@ -2540,11 +2582,11 @@ function wstep(k){['wbtns','wcode','wform'].forEach(i=>$(i).hidden=i!==k);$('cod
 $('whave').onclick=()=>{wstep('wcode');$('incode').focus()};$('wjoin').onclick=()=>{wstep('wcode');$('incode').focus()};$('wnew').onclick=()=>{wstep('wform');$('n1').focus()};
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-wback]'))wstep('wbtns')});
 $('okcode').onclick=()=>{const c=$('incode').value.trim().split('#').pop().trim();if(c){location.hash=c;location.reload()}};
-$('wcreate').onclick=async()=>{const a=$('n1').value.trim(),b=$('n2').value.trim();if(!a||!b){$('codemsg').textContent='Preencha os dois nomes.';return}
+$('wcreate').onclick=async()=>{const a=$('n1').value.trim(),b=$('n2').value.trim();if(!a){$('codemsg').textContent='Preencha o seu nome.';return}
  if(!window.supabase){$('codemsg').textContent='Não carregou. Confira a internet.';return}
  const code=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
  const c=window.supabase.createClient(SB_URL,SB_KEY,{global:{headers:{'x-viagem':code}},auth:{persistSession:false}});
- $('wcreate').disabled=true;const r=await c.from('casa').insert({viagem:code,id:'cfg',tipo:'cfg',dados:{pessoas:[{id:'P',nome:a},{id:'Q',nome:b}],...(()=>{try{const r=localStorage.getItem('jr-ref');return r&&r!=='indicacao'&&r!=='demo'?{indicado_por:r}:{}}catch{return{}}})(),plano:'gratis',criado_em:new Date().toISOString()},atualizado_em:new Date().toISOString()});$('wcreate').disabled=false;
+ $('wcreate').disabled=true;const r=await c.from('casa').insert({viagem:code,id:'cfg',tipo:'cfg',dados:{pessoas:b?[{id:'P',nome:a},{id:'Q',nome:b}]:[{id:'P',nome:a}],...(()=>{try{const r=localStorage.getItem('jr-ref');return r&&r!=='indicacao'&&r!=='demo'?{indicado_por:r}:{}}catch{return{}}})(),plano:'gratis',criado_em:new Date().toISOString()},atualizado_em:new Date().toISOString()});$('wcreate').disabled=false;
  if(r.error){$('codemsg').textContent='Não deu para criar: '+r.error.message;return}
  if(USER){try{await au.from('casa_membros').insert({user_id:USER.id,viagem:code,nome:a})}catch{}}
  ls.set('cc-eu','P');ls.set('cc-tab','mes');ls.set('cc-code',code);location.hash=code;location.reload()};
@@ -2900,7 +2942,7 @@ document.addEventListener('visibilitychange',async()=>{if(document.visibilitySta
 
 /* ---------- ver só as minhas contas ---------- */
 try{const v=localStorage.getItem('jr-visao');if(v)FM.dono=v}catch{}
-function drawVisao(){const e=$('visao');if(!e)return;const ou=P.find(p=>p.id!==EU),ops=[['','Os dois',null],[EU,'Minhas',EU],...(ou?[[ou.id,ou.nome.split(' ')[0],ou.id]]:[])];
+function drawVisao(){const e=$('visao');if(!e)return;e.hidden=SOLO();if(SOLO()){FM.dono='';return}const ou=P.find(p=>p.id!==EU),ops=[['','Os dois',null],[EU,'Minhas',EU],...(ou?[[ou.id,ou.nome.split(' ')[0],ou.id]]:[])];
  e.innerHTML=ops.map(([id,t,a])=>`<button role="tab" aria-selected="${FM.dono===id}" data-visao="${id}">${a?av(a,'xs'):'<span class="vall">'+P.map(p=>av(p.id,'xs')).join('')+'</span>'}${esc(t)}</button>`).join('');
  const hl=document.querySelector('.kv .hl');if(hl&&hl.firstChild)hl.firstChild.textContent=FM.dono?(FM.dono===EU?'Sua parte a pagar':'Parte de '+nm(FM.dono).split(' ')[0]):'Falta pagar'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-visao]');if(!b)return;FM.dono=b.dataset.visao;vib(6);render();toast(FM.dono?(FM.dono===EU?'Mostrando só as suas contas e a sua parte das de “os dois”.':'Mostrando só as contas de '+nm(FM.dono).split(' ')[0]+'.'):'Mostrando as contas dos dois.')});
