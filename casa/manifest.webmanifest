@@ -48,9 +48,9 @@
  ],
  "shortcuts": [
   {
-   "name": "Lançar gasto",
-   "short_name": "Lançar",
-   "description": "Escreva o gasto e lance na hora",
+   "name": "Atualizar uma conta",
+   "short_name": "Escrever",
+   "description": "Escreva “luz 212” ou “paguei a internet”",
    "url": "./?lancar=1",
    "icons": [
     {

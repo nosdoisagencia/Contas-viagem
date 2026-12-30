@@ -1,26 +1,31 @@
-// jirau casa: lança um gasto a partir do app Atalhos do iPhone (ou de qualquer link).
-// Uso: GET/POST /functions/v1/atalho?t=CODIGO&q=mercado 230 nubank
-//   ou ?t=CODIGO&valor=R$ 23,40&desc=Padaria&cartao=Nubank   (automação do Apple Pay)
+// jirau casa: atualiza as contas a partir do app Atalhos do iPhone (ou de qualquer link).
+// Uso: GET/POST /functions/v1/atalho?t=CODIGO&q=TEXTO
+//   "luz 212"             → informa o valor da luz deste mês
+//   "paguei a internet"   → marca a internet deste mês como paga
+//   "IPVA 1200 dia 20"    → cria uma conta única com vencimento
+//   "tênis 300 no nubank" → compra à vista na fatura do cartão
+//   "mercado 80"          → gasto do dia a dia (só se a casa ligou "Acompanhar gastos")
+// Automação do Apple Pay: ?t=CODIGO&valor=...&desc=...&cartao=...
 // O CODIGO é criado no app (Ajustes → Atalho do iPhone) e pode ser trocado a qualquer momento.
-// Só cria gastos avulsos; não lê nem apaga nada da casa.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type" };
 const txt = (b: string, s = 200) => new Response(b, { status: s, headers: { ...cors, "Content-Type": "text/plain; charset=utf-8" } });
 const brl = (v: number) => "R$ " + v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const norm = (s: string) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 const CATS = ["Moradia", "Contas da casa", "Mercado", "Transporte", "Saúde", "Lazer", "Assinaturas", "Educação", "Compras", "Outros"];
 const QCAT: [RegExp, string][] = [
-  [/mercad|feira|supermerc|atacad|hortifr|padaria|açougue|acougue|assa[ií]/, "Mercado"],
-  [/farm[aá]c|drogar|drogasil|raia|pague menos|panvel|rem[eé]dio|m[eé]dic|consulta|exame|dentista|hospital|cl[ií]nica/, "Saúde"],
-  [/uber|\b99\b|t[aá]xi|gasolina|combust|posto|[oô]nibus|estacion|ped[aá]gio/, "Transporte"],
-  [/ifood|restaur|lanche|jantar|almo[cç]o|pizza|\bbar\b|cinema|show|passeio|viagem/, "Lazer"],
+  [/mercad|feira|supermerc|atacad|hortifr|padaria|acougue|assai/, "Mercado"],
+  [/farmac|drogar|drogasil|raia|pague menos|panvel|remedio|medic|consulta|exame|dentista|hospital|clinica/, "Saúde"],
+  [/uber|\b99\b|taxi|gasolina|combust|posto|onibus|estacion|pedagio/, "Transporte"],
+  [/ifood|restaur|lanche|jantar|almoco|pizza|\bbar\b|cinema|show|passeio|viagem/, "Lazer"],
   [/netflix|spotify|streaming|assinatura|prime|disney|youtube/, "Assinaturas"],
-  [/luz|energia|[aá]gua|internet|g[aá]s\b|condom[ií]nio/, "Contas da casa"],
+  [/luz|energia|agua|internet|\bgas\b|condominio/, "Contas da casa"],
   [/aluguel/, "Moradia"],
   [/curso|escola|faculdade|livro/, "Educação"],
-  [/roupa|loja|shopping|presente|t[eê]nis|amazon|magazine|magalu|casas bahia|mercado ?livre|shopee|americanas|shein|renner|riachuelo/, "Compras"],
+  [/roupa|loja|shopping|presente|tenis|amazon|magazine|magalu|casas bahia|mercado ?livre|shopee|americanas|shein|renner|riachuelo/, "Compras"],
 ];
 const num = (v: string | null | undefined) => {
   let x = String(v ?? "").replace(/[R$\s]/g, "");
@@ -30,7 +35,31 @@ const num = (v: string | null | undefined) => {
   const n = Math.abs(parseFloat(x));
   return isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : null;
 };
-const hoje = () => new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10); // Manaus
+const agora = () => new Date(Date.now() - 4 * 3600e3); // Manaus
+const ymd = (d: Date) => d.toISOString().slice(0, 10);
+const diffM = (a: string, b: string) => { const [y1, m1] = a.split("-").map(Number), [y2, m2] = b.split("-").map(Number); return (y2 - y1) * 12 + (m2 - m1); };
+const cap = (s: string) => s ? s[0].toUpperCase() + s.slice(1) : s;
+type Row = { id: string; tipo: string; dados: Record<string, any> };
+
+function itensDoMes(rows: Row[], m: string, pessoa: string) {
+  const vis = rows.filter((r) => !r.dados?.so || r.dados.so === pessoa);
+  const out: { nome: string; key: string; pago: boolean }[] = [];
+  const pag = (k: string) => rows.find((r) => r.id === k)?.dados || {};
+  for (const c of vis.filter((r) => r.tipo === "conta")) {
+    const x = c.dados; if (x.ativa === false || x.cartao || (x.desde && x.desde > m) || (x.ate && x.ate < m)) continue;
+    const ag = Array.isArray(x.agenda) && x.agenda.length ? x.agenda : null; if (ag && !ag.some((y: any) => y.m === m)) continue;
+    const fq = +x.freq || 1; if (!ag && fq > 1 && x.desde && ((diffM(x.desde, m) % fq) + fq) % fq !== 0) continue;
+    const k = `pag:${c.id}:${m}`; out.push({ nome: x.nome, key: k, pago: !!pag(k).pago });
+  }
+  for (const u of vis.filter((r) => r.tipo === "unica")) { if (String(u.dados.venc || "").slice(0, 7) !== m) continue; const k = `pag:${u.id}`; out.push({ nome: u.dados.nome, key: k, pago: !!pag(k).pago }); }
+  for (const k of vis.filter((r) => r.tipo === "cartao")) { const key = `pag:fat-${k.id}:${m}`; out.push({ nome: "Fatura " + k.dados.nome, key, pago: !!(pag(key).pago || pag(key).recebido) }); }
+  return out;
+}
+function achar(t: string, its: { nome: string; key: string; pago: boolean }[], soAbertas: boolean) {
+  const n = norm(t); let best: any = null, sc = 0;
+  for (const x of its) { if (soAbertas && x.pago) continue; const ws = norm(x.nome).split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && w !== "fatura"); const hit = ws.filter((w) => new RegExp("\\b" + w).test(n)).length; if (hit > sc) { sc = hit; best = x; } }
+  return best as { nome: string; key: string; pago: boolean } | null;
+}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
@@ -45,31 +74,66 @@ Deno.serve(async (req) => {
   if (!at) return txt("Este código não vale mais. Gere um novo no jirau: Ajustes → Atalho do iPhone.", 401);
   const viagem = at.viagem as string, pessoa = String((at.dados as any).pessoa || "");
 
-  const { data: rows } = await sb.from("casa").select("id,tipo,dados").eq("viagem", viagem).in("tipo", ["cartao", "cfg"]);
-  const cartoes = (rows || []).filter((r: any) => r.tipo === "cartao");
-  const cfg = ((rows || []).find((r: any) => r.tipo === "cfg")?.dados || {}) as any;
+  const { data: rowsAll } = await sb.from("casa").select("id,tipo,dados").eq("viagem", viagem).in("tipo", ["cartao", "cfg", "conta", "unica", "pag", "gasto"]);
+  const rows = (rowsAll || []) as Row[];
+  const cartoes = rows.filter((r) => r.tipo === "cartao" && (!r.dados?.so || r.dados.so === pessoa));
+  const cfg = (rows.find((r) => r.tipo === "cfg")?.dados || {}) as any;
+  const gastosOn = cfg.gastos === true || (cfg.gastos !== false && rows.some((r) => r.tipo === "gasto" && !r.dados?.cartao));
   const cats = [...CATS.filter((c) => !(Array.isArray(cfg.cats_off) ? cfg.cats_off : []).includes(c)), ...((Array.isArray(cfg.cats_extra) ? cfg.cats_extra : []) as string[]).filter((c) => !CATS.includes(c))];
+  const hoje = agora(), m = ymd(hoje).slice(0, 7), mes = hoje.toLocaleDateString("pt-BR", { month: "long", timeZone: "UTC" });
+  const its = itensDoMes(rows, m, pessoa);
+  const now = new Date().toISOString();
+  const up = async (id: string, tipo: string, dados: any) => { const { error } = await sb.from("casa").upsert({ viagem, id, tipo, dados, atualizado_em: now }); return !error; };
 
-  const q = String(p.q || p.texto || "").trim();
-  let valor = num(p.valor), desc = String(p.desc || p.comerciante || p.o_que || "").trim(), cartaoTxt = String(p.cartao || "").trim(), cat = String(p.cat || p.categoria || "").trim();
-  if (q) {
-    const mv = q.match(/(?:r\$\s*)?(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)/i);
-    if (!valor && mv) valor = num(mv[1]);
-    if (!desc) desc = (mv ? q.replace(mv[0], "") : q).replace(/r\$/ig, "");
+  const q = String(p.q || p.texto || "").trim(), nq = norm(q);
+  // 1) paguei X
+  const mp = nq.match(/^(paguei|pago|paga|pagamos|pagou|quitei)\s+(.+)/);
+  if (mp) {
+    const it = achar(mp[2], its, true);
+    if (!it) return txt(`Não achei conta aberta com esse nome em ${mes}.`, 404);
+    const base = rows.find((r) => r.id === it.key)?.dados || {};
+    if (!(await up(it.key, "pag", { ...base, pago: true, pago_em: now, pago_por: pessoa }))) return txt("Não deu para marcar agora. Tente de novo.", 500);
+    return txt(`✅ ${it.nome} de ${mes} marcada como paga.`);
   }
-  if (!valor) return txt("Não entendi o valor. Exemplo: mercado 230 no nubank", 400);
-  const low = (q + " " + desc + " " + cartaoTxt).toLowerCase();
-  const k = cartoes.find((c: any) => { const n = String(c.dados.nome || "").toLowerCase(); return n && low.includes(n); });
+  let valor = num(p.valor), desc = String(p.desc || p.comerciante || "").trim(), cartaoTxt = String(p.cartao || "").trim(), cat = String(p.cat || p.categoria || "").trim();
+  const mv = q.match(/(?:r\$\s*)?(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)/i);
+  if (q && !valor && mv) valor = num(mv[1]);
+  if (q && !desc) desc = (mv ? q.replace(mv[0], " ") : q).replace(/r\$/ig, "");
+  if (!valor) return txt("Não entendi o valor. Exemplos: luz 212 · paguei a internet · IPVA 1.200 dia 20", 400);
+  const low = norm(q + " " + desc + " " + cartaoTxt);
+  const k = cartoes.find((c) => { const n = norm(c.dados.nome); return n && low.includes(n); });
+  const md = q ? nq.match(/\bdia\s+(\d{1,2})(?:\/(\d{1,2}))?\b|\b(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?\b/) : null;
+  // 2) valor de uma conta do mês
+  if (q && !md) {
+    const resto = k ? norm(desc).replace(norm(k.dados.nome), " ").replace(/\b(fatura|no|na|do|da|de|cartao|valor|total)\b/g, " ").replace(/[^a-z]+/g, "") : "";
+    if (!(k && resto)) {
+      const it = achar(desc, its, false);
+      if (it) { const base = rows.find((r) => r.id === it.key)?.dados || {}; if (!(await up(it.key, "pag", { ...base, valor }))) return txt("Não deu para salvar agora. Tente de novo.", 500); return txt(`✅ ${it.nome} de ${mes}: ${brl(valor)}.`); }
+    }
+  }
+  // 3) conta única com dia
+  if (md) {
+    const dd = +(md[1] || md[3]), mm = md[2] || md[4]; let y = hoje.getUTCFullYear(), mo = mm ? +mm - 1 : hoje.getUTCMonth();
+    if (!mm && dd < hoje.getUTCDate()) mo++;
+    let v = new Date(Date.UTC(y, mo, 1)); const last = new Date(Date.UTC(v.getUTCFullYear(), v.getUTCMonth() + 1, 0)).getUTCDate(); v = new Date(Date.UTC(v.getUTCFullYear(), v.getUTCMonth(), Math.min(dd, last)));
+    if (mm && v < new Date(Date.UTC(hoje.getUTCFullYear(), hoje.getUTCMonth(), hoje.getUTCDate()))) v.setUTCFullYear(v.getUTCFullYear() + 1);
+    let nome = q.replace(/\bdia\s+\d{1,2}(\/\d{1,2})?\b|\b\d{1,2}\/\d{1,2}(\/\d{2,4})?\b/i, " ").replace(mv ? mv[0] : "", " ").replace(/r\$/ig, "").replace(/\b(vence|vencimento|no|na|em|de|do|da|para)\b/gi, " ").replace(/\s+/g, " ").trim();
+    nome = cap(nome) || "Conta";
+    const g = QCAT.find(([re]) => re.test(norm(nome)));
+    const id = "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    if (!(await up(id, "unica", { nome, valor, venc: ymd(v), dono: pessoa, cat: g && cats.includes(g[1]) ? g[1] : "Outros", via: "atalho" }))) return txt("Não deu para criar agora. Tente de novo.", 500);
+    return txt(`✅ Conta criada: ${nome} · ${brl(valor)} · vence ${ymd(v).slice(8, 10)}/${ymd(v).slice(5, 7)}.`);
+  }
+  // 4) compra no cartão ou 5) gasto do dia a dia
+  if (!k && !gastosOn) return txt("Não achei uma conta com esse nome. Para lançar gastos do dia a dia, ligue “Acompanhar gastos” em Ajustes no jirau.", 404);
   if (k) desc = desc.replace(new RegExp(String(k.dados.nome).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"), "");
   desc = desc.replace(/\b(reais|hoje|no pix|pix|no d[eé]bito|d[eé]bito|no cart[aã]o|cart[aã]o)\b/gi, " ").replace(/\s+/g, " ").trim();
   for (let i = 0; i < 4; i++) desc = desc.replace(/^(no|na|com|de|do|da|em)\s+/i, "").replace(/\s+(no|na|com|de|do|da|em)$/i, "").trim();
-  desc = desc ? desc[0].toUpperCase() + desc.slice(1) : "Gasto pelo atalho";
+  desc = cap(desc) || "Gasto pelo atalho";
   if (cat) { const c = cats.find((x) => x.toLowerCase() === cat.toLowerCase()); cat = c || ""; }
-  if (!cat) { const g = QCAT.find(([re]) => re.test(low)); cat = g && cats.includes(g[1]) ? g[1] : cats.find((c) => low.includes(c.toLowerCase())) || (cats.includes("Outros") ? "Outros" : cats[0]); }
-
+  if (!cat) { const g = QCAT.find(([re]) => re.test(low)); cat = g && cats.includes(g[1]) ? g[1] : cats.find((c) => low.includes(norm(c))) || (cats.includes("Outros") ? "Outros" : cats[0]); }
   const id = "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-  const dados = { desc: desc.slice(0, 60), valor, data: hoje(), cartao: k ? k.id : "", cat, quem: pessoa, pago_por: pessoa, via: "atalho" };
-  const { error } = await sb.from("casa").insert({ viagem, id, tipo: "gasto", dados, atualizado_em: new Date().toISOString() });
-  if (error) return txt("Não deu para lançar agora. Tente de novo em instantes.", 500);
-  return txt(`✅ Lançado no jirau: ${dados.desc} · ${brl(valor)}${k ? " no " + k.dados.nome : ""} (${cat})`);
+  const dados = { desc: desc.slice(0, 60), valor, data: ymd(hoje), cartao: k ? k.id : "", cat, quem: pessoa, pago_por: pessoa, via: "atalho" };
+  if (!(await up(id, "gasto", dados))) return txt("Não deu para lançar agora. Tente de novo em instantes.", 500);
+  return txt(`✅ ${k ? "Compra no " + k.dados.nome : "Gasto"}: ${dados.desc} · ${brl(valor)} (${cat})`);
 });
