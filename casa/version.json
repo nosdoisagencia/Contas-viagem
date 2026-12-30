@@ -1,8 +1,8 @@
 {
-  "v": "2026.12.30-1845",
+  "v": "2026.12.30-1849",
   "avisar": true,
   "titulo": "Nova versão do app disponível",
   "notas": [
-    "Agora dá para falar: toque no microfone no + e diga “luz 212”."
+    "No Android, segure o ícone do jirau: novo atalho “Falar com o jirau”."
   ]
 }
