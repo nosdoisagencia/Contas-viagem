@@ -1,8 +1,6 @@
 {
-  "v": "2026.12.30-1849",
-  "avisar": true,
+  "v": "2026.12.30-1853",
+  "avisar": false,
   "titulo": "Nova versão do app disponível",
-  "notas": [
-    "No Android, segure o ícone do jirau: novo atalho “Falar com o jirau”."
-  ]
+  "notas": []
 }
