@@ -403,6 +403,8 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 <div class="sheet" id="ksheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="kh">
  <h3 id="kh">Cartão</h3>
  <label for="kn">Nome do cartão</label><input id="kn" placeholder="Ex.: Nubank, Itaú">
+ <label for="kal">Também chamo de <small style="font-weight:500;color:var(--mut)">(opcional)</small></label><input id="kal" placeholder="Ex.: roxinho, nu, Nubank Mastercard">
+ <div class="hint">Apelidos e o nome que aparece na Wallet, separados por vírgula. Ajuda a Siri e o Apple Pay a acharem este cartão.</div>
  <div class="g2"><div><label for="kd">Fatura vence dia</label><select id="kd"></select></div><div><label for="kl">Limite (opcional)</label><input id="kl" inputmode="decimal"></div></div>
  <label>De quem é</label><div class="chips" id="kdono"></div>
  <label>Cor do cartão</label><div class="sw" id="kcor"></div>
@@ -1599,7 +1601,7 @@ function drawAtalho(){const r=atRow(),t=r&&r.dados&&r.dados.token;const b=$('atb
   <li>Adicione <b>Obter Conteúdo do URL</b>, cole o link abaixo e, no fim dele, toque e insira a variável <b>Entrada Fornecida</b>.</li>
   <li>Adicione <b>Mostrar Resultado</b>. Pronto.</li></ol>
   <button class="soft wide" data-atcopy="${esc(atLink(t))}">Copiar o link do atalho</button></div>
- ${GON()?`<div class="atbox"><b class="h">Gastos automáticos ao pagar com Apple Pay</b><p class="sm mut" style="margin:0 0 8px">No Atalhos, vá em <b>Automação</b> → <b>+</b> → <b>Transação</b>, escolha os cartões e <b>Executar Imediatamente</b>. Adicione <b>Obter Conteúdo do URL</b> com o link abaixo e troque as palavras VALOR, LOJA e CARTAO pelas variáveis <b>Valor</b>, <b>Comerciante</b> e <b>Cartão</b>.</p>
+ ${GON()?`<div class="atbox"><b class="h">Gastos automáticos ao pagar com Apple Pay</b><p class="sm mut" style="margin:0 0 8px">No Atalhos, vá em <b>Automação</b> → <b>+</b> → <b>Transação</b>, escolha <b>só os cartões de crédito</b> e <b>Executar Imediatamente</b>. Adicione <b>Obter Conteúdo do URL</b> com o link abaixo e troque as palavras VALOR, LOJA e CARTAO pelas variáveis <b>Valor</b>, <b>Comerciante</b> e <b>Cartão</b>. Se o nome do cartão na Wallet for diferente do nome no jirau, coloque-o em “Também chamo de”, no cadastro do cartão.</p>
   <button class="soft wide" data-atcopy="${esc(atLink(t,'&valor=VALOR&desc=LOJA&cartao=CARTAO'))}">Copiar o link do Apple Pay</button></div>`:''}
  <p class="hint" style="margin-top:12px">Também vale “fatura nubank 1.500” para informar a fatura, e “tênis 300 no nubank” para uma compra no cartão${GON()?'. Gastos como “mercado 80” entram em Planejar → Gastos':''}.</p>
  <button class="lnk" id="atreset" style="margin-top:6px">Trocar o código (o atalho antigo para de funcionar)</button>`}
@@ -1702,19 +1704,26 @@ document.addEventListener('keydown',e=>{if(e.target.id==='cvtxt'&&e.key==='Enter
 const QCAT=[[/mercad|feira|supermerc|atacad|hortifr|padaria|açougue|acougue/,'Mercado'],[/farm[aá]c|drogar|drogasil|raia|pague menos|panvel|rem[eé]dio|m[eé]dic|consulta|exame|dentista|hospital|cl[ií]nica/,'Saúde'],[/uber|99|t[aá]xi|gasolina|combust|posto|[oô]nibus|estacion|ped[aá]gio/,'Transporte'],[/ifood|restaur|lanche|jantar|almo[cç]o|pizza|bar\b|cinema|show|passeio|viagem/,'Lazer'],[/netflix|spotify|streaming|assinatura|prime|disney|youtube/,'Assinaturas'],[/luz|energia|[aá]gua|internet|g[aá]s\b|condom[ií]nio/,'Contas da casa'],[/aluguel/,'Moradia'],[/curso|escola|faculdade|livro/,'Educação'],[/roupa|loja|shopping|presente|t[eê]nis|amazon|magazine|magalu|casas bahia|mercado ?livre|shopee|americanas|shein|renner|riachuelo|c&a/,'Compras']];
 function parseRapido(t){const raw=String(t||'').trim(),low=raw.toLowerCase();if(!raw)return null;
  const mv=raw.match(/(?:r\$\s*)?(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)/i);let valor=null;if(mv){let x=mv[1];if(/\.\d{3}/.test(x))x=x.replace(/\./g,'');valor=parse(x.replace('.',','))}
- const ks=of('cartao'),k=ks.find(c=>low.includes((c.nome||'').toLowerCase()));
+ const mk=acharCartao(raw,EU),k=mk.k;
  const hj=new Date();let data=ymd(hj);if(/\bontem\b/.test(low)){const d=new Date(hj);d.setDate(d.getDate()-1);data=ymd(d)}else if(/\banteontem\b/.test(low)){const d=new Date(hj);d.setDate(d.getDate()-2);data=ymd(d)}
  const cl=catList();let cat=(QCAT.find(([re])=>re.test(low))||[])[1];if(cat&&!cl.includes(cat))cat=null;if(!cat)cat=cl.find(c=>low.includes(c.toLowerCase()))||(cl.includes('Outros')?'Outros':cl[0]);
  let quem=EU;if(!SOLO()){if(/\b(n[oó]s|dos dois|casal|juntos)\b/.test(low))quem='A';else{const p=P.find(p=>p.id!==EU&&low.includes(p.nome.split(' ')[0].toLowerCase()));if(p)quem=p.id}}
- let desc=raw.replace(mv?mv[0]:'','').replace(/r\$/ig,'');if(k)desc=desc.replace(new RegExp(k.nome.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),'');
+ let desc=raw.replace(mv?mv[0]:'','').replace(/r\$/ig,'');if(k){const set=new Set([k.nome,...(k.apelidos||[])].flatMap(x=>normT(x).split(/[^a-z0-9]+/)).filter(w=>w.length>=2));desc=desc.split(/\s+/).filter(w=>!set.has(normT(w).replace(/[^a-z0-9]/g,''))).join(' ')}
  desc=desc.replace(/\b(reais|ontem|anteontem|hoje|dos dois|no pix|pix|no d[eé]bito|d[eé]bito|no cart[aã]o|cart[aã]o)\b/gi,' ').replace(/\s+/g,' ').trim();for(let i=0;i<4;i++)desc=desc.replace(/^(no|na|com|de|do|da|em|n[oó]s)\s+/i,'').replace(/\s+(no|na|com|de|do|da|em|n[oó]s)$/i,'').trim();
  if(!SOLO())P.forEach(p=>{desc=desc.replace(new RegExp('\\b'+p.nome.split(' ')[0]+'\\b','i'),'').trim()});
- desc=desc?desc[0].toUpperCase()+desc.slice(1):'';return{desc,valor,cartao:k?k.id:'',data,cat,quem}}
+ desc=desc?desc[0].toUpperCase()+desc.slice(1):'';return{desc,valor,cartao:k?k.id:'',amb:mk.amb,data,cat,quem}}
 function lancarGasto(t){const r=parseRapido(t);if(!r)return;$('fsheet').hidden=true;openGasto(null);ed.quem=r.quem;ed.pago_por=r.quem==='A'?EU:r.quem;
  $('gn').value=r.desc;$('gv').value=fin(r.valor);$('gd').value=r.data;$('gk').value=r.cartao;optsCat('gcat',r.cat);chipsP('gquem',ed.quem);chipsP('gpor',ed.pago_por,1);gporVis();
+ if(r.amb&&r.amb.length){$('gk').value=r.amb[0].id;gporVis();toast(`Confira o cartão: ${r.amb.map(k=>k.nome).join(' ou ')}?`)}
  setTimeout(()=>{(!r.valor?$('gv'):!r.desc?$('gn'):$('gs')).focus()},80)}
 $('qgo').onclick=()=>{const v=$('qtxt').value;if(lancarRapido(v)!==false)$('qtxt').value=''};
 $('qtxt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('qgo').click()}});
+/* ---------- achar o cartão pelo texto (nome, parte do nome, apelido) ---------- */
+const KSTOP=new Set(['cartao','card','credito','debito','visa','master','mastercard','elo','amex','gold','black','platinum','infinite','signature','international','internacional','banco','the','dos','das','de','da','do']);
+function acharCartao(t,quem){const n=normT(t),ks=of('cartao');if(!ks.length)return{k:null,amb:[]};const sc=ks.map(k=>{let best=0;[k.nome,...(k.apelidos||[])].forEach(nm=>{const v=normT(nm).trim();if(!v)return;if(new RegExp('(^|[^a-z0-9])'+v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-z0-9])').test(n)){best=Math.max(best,100+v.length);return}const ws=v.split(/[^a-z0-9]+/).filter(w=>w.length>=2&&!KSTOP.has(w));const hit=ws.filter(w=>new RegExp('(^|[^a-z0-9])'+w+'($|[^a-z0-9])').test(n)).length;if(hit)best=Math.max(best,hit*10)});return{k,s:best}}).filter(x=>x.s>0);
+ if(!sc.length)return{k:null,amb:[]};const top=Math.max(...sc.map(x=>x.s));let tops=sc.filter(x=>x.s===top).map(x=>x.k);if(tops.length>1&&quem){const meu=tops.filter(k=>k.dono===quem);if(meu.length===1)tops=meu;else if(!meu.length){const dois=tops.filter(k=>k.dono==='A');if(dois.length===1)tops=dois}}
+ return tops.length===1?{k:tops[0],amb:[]}:{k:null,amb:tops}}
+
 /* ---------- lançamento rápido: entende contas (e gastos, se ligado) ---------- */
 const GON=()=>{const c=(rowById('cfg')||{}).dados||{};if(c.gastos===true)return true;if(c.gastos===false)return false;return ROWS.some(r=>r.tipo==='gasto'&&!(r.dados||{}).cartao)};
 const normT=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -1726,9 +1735,9 @@ function lancarRapido(t){t=String(t||'').trim();if(!t)return false;qmsg('');cons
  if(mp){const it=acharConta(mp[2],its,true);if(!it){qmsg(`Não achei conta aberta com esse nome em ${mLabel(hj).split(' ')[0].toLowerCase()}.`);return false}$('fsheet').hidden=true;togglePay(it);return}
  const mv=t.match(/(?:r\$\s*)?(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)/i);let valor=null;if(mv){let x=mv[1];if(/\.\d{3}/.test(x))x=x.replace(/\./g,'');valor=parse(x.replace('.',','))}
  const md=n.match(/\bdia\s+(\d{1,2})(?:\/(\d{1,2}))?\b|\b(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?\b/);
- const card=of('cartao').find(c=>n.includes(normT(c.nome)));
+ const mkc=acharCartao(t,EU),card=mkc.k||(mkc.amb[0]||null);
  // 2) valor de uma conta do mês (luz 212)
- const resto=card?normT(t.replace(mv?mv[0]:'',' ')).replace(normT(card.nome),' ').replace(/\b(fatura|no|na|do|da|de|cartao|valor|total|r\$)\b/g,' ').replace(/[^a-z]+/g,''):'';
+ const resto=card?[card.nome,...(card.apelidos||[])].flatMap(x=>[normT(x),...normT(x).split(/[^a-z0-9]+/)]).filter(w=>w.length>=2).sort((a,b)=>b.length-a.length).reduce((a,x)=>a.replace(new RegExp('(^|[^a-z0-9])'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=$|[^a-z0-9])','g'),' '),normT(t.replace(mv?mv[0]:'',' '))).replace(/\b(fatura|no|na|do|da|de|cartao|valor|total|r\$)\b/g,' ').replace(/[^a-z]+/g,''):'';
  if(valor&&!md&&!(card&&resto)){const it=acharConta(t.replace(mv[0],' '),its,false);if(it){$('fsheet').hidden=true;const base=(rowById(it.key)||{}).dados||{},antes=base.valor;put(it.key,'pag',{...base,valor},null).then(ok=>{if(ok!==false)toast(`${it.nome} de ${mLabel(hj).split(' ')[0].toLowerCase()}: ${brl(valor)}.`,{label:'Desfazer',fn:()=>put(it.key,'pag',{...base,valor:antes??null},'Desfeito.')})});return}}
  // 3) conta nova com dia (IPVA 1200 dia 20)
  if(md){const dd=+(md[1]||md[3]),mm=md[2]||md[4];const h=new Date();let y=h.getFullYear(),m=mm?+mm-1:h.getMonth();if(!mm&&dd<h.getDate())m++;if(mm&&new Date(y,m,dd)<new Date(h.getFullYear(),h.getMonth(),h.getDate()))y++;const v=new Date(y,m,Math.min(dd,28<dd?new Date(y,m+1,0).getDate():dd));
@@ -1828,7 +1837,7 @@ function openUnica(u){ed=u?{...u}:{id:'',nome:'',valor:null,venc:ymd(new Date())
 // conta fixa
 function openConta(c){ed=c?{...c}:{id:'',nome:'',valor:null,dia:10,dono:EU,cat:'Contas da casa'};$('cpar').innerHTML='<option value="0">Não, todo mês</option>'+Array.from({length:119},(_,i)=>`<option value="${i+2}">Sim, ${i+2} parcelas</option>`).join('');$('cpar').value=String(ed.parcelas||0);AGE=AG(ed)?AG(ed).map(a=>({...a})):[];$('cfq').value=AG(ed)?'p':String(FQ(ed));$('cfq').dataset.prev=String(FQ(ed));$('cdes').value=ed.desde||ym(new Date());cParH();$('ch').textContent=c?'Editar conta fixa':'Nova conta fixa';$('cn').value=ed.nome;CVM=ed.parcelas?(ed.total?'total':'parcela'):'total';$('cv').value=fin(ed.parcelas&&ed.total?ed.total:ed.valor);cvRes();optsDia('cd',ed.dia);setTimeout(()=>soSetup('c','cdono'),0);chipsP('cdono',ed.dono);optsCat('ccat',ed.cat);$('ccard').innerHTML='<option value="">Boleto, Pix ou débito (conta separada)</option>'+of('cartao').map(k=>`<option value="${esc(k.id)}">No cartão ${esc(k.nome)} (entra na fatura)</option>`).join('');$('ccard').value=ed.cartao||'';$('cx').hidden=!c;$('cdel').hidden=!c;$('cxhint').hidden=!c;$('csheet').hidden=false}
 // cartão
-function openCard(k){ed=k?{...k}:{id:'',nome:'',dia:10,dono:EU,limite:null};ed._img=null;drawCor();$('kimgp').style.backgroundImage=ed.img?`url('${imgUrl(ed.img)}')`:'none';$('kh').textContent=k?'Editar cartão':'Novo cartão';$('kn').value=ed.nome;$('kl').value=fin(ed.limite);optsDia('kd',ed.dia);chipsP('kdono',ed.dono);$('kx').hidden=!k;$('ksheet').hidden=false}
+function openCard(k){ed=k?{...k}:{id:'',nome:'',dia:10,dono:EU,limite:null};ed._img=null;drawCor();$('kimgp').style.backgroundImage=ed.img?`url('${imgUrl(ed.img)}')`:'none';$('kh').textContent=k?'Editar cartão':'Novo cartão';$('kn').value=ed.nome;$('kal').value=(ed.apelidos||[]).join(', ');$('kl').value=fin(ed.limite);optsDia('kd',ed.dia);chipsP('kdono',ed.dono);$('kx').hidden=!k;$('ksheet').hidden=false}
 // compra
 function openBuy(b){const ks=of('cartao');if(!ks.length){toast('Cadastre um cartão primeiro.');openCard(null);return}
  ed=b?{...b}:{id:'',desc:'',valor:null,n:2,cartao:ks[0].id,m1:addM(ym(new Date()),1),cat:'Compras'};$('bh').textContent=b?'Editar compra':'Compra parcelada';
@@ -1906,7 +1915,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.30-1747';
+const APP_VERSION='2026.12.30-1819';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
@@ -2024,7 +2033,7 @@ $('kimg').onchange=async ev=>{const f=ev.target.files?.[0];ev.target.value='';if
 $('kimgx').onclick=()=>{ed._img=null;ed.img=null;$('kimgp').style.backgroundImage='none'};
 $('ks').onclick=async()=>{const nome=$('kn').value.trim();if(!nome){toast('Dê um nome para o cartão.');return}const id=ed.id||newId('k');let img=ed.img||null;
  if(ed._img){const path=`casa-${CODE}/cartao-${id}-${Date.now().toString(36)}.png`;const r=await sb.storage.from('recibos').upload(path,ed._img,{contentType:'image/png'});if(r.error){toast('Não deu para enviar a imagem: '+r.error.message);return}img=path}
- $('ksheet').hidden=true;await put(id,'cartao',{criado_em:ed.criado_em||new Date().toISOString(),nome,dia:+$('kd').value,dono:ed.dono,limite:parse($('kl').value),cor:ed.cor??cDefault({nome}),img},'Cartão salvo.')};
+ $('ksheet').hidden=true;await put(id,'cartao',{criado_em:ed.criado_em||new Date().toISOString(),nome,apelidos:$('kal').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,8),dia:+$('kd').value,dono:ed.dono,limite:parse($('kl').value),cor:ed.cor??cDefault({nome}),img},'Cartão salvo.')};
 $('kx').onclick=async()=>{if(of('compra').some(c=>c.cartao===ed.id)){toast('Esse cartão tem compras. Exclua as compras antes.');return}if(!arm($('kx')))return;$('ksheet').hidden=true;await del(ed.id,'Cartão excluído.')};
 ['bv','bp','bm'].forEach(i=>$(i).addEventListener('input',bHint));
 $('bs').onclick=async()=>{const desc=$('bn').value.trim(),valor=parse($('bv').value);if(!desc||!valor||!$('bm').value){toast('Preencha o que foi, o valor e o mês da 1ª parcela.');return}const id=ed.id||newId('b');$('bsheet').hidden=true;

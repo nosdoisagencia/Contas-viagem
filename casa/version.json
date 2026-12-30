@@ -1,11 +1,6 @@
 {
-  "v": "2026.12.30-1747",
-  "avisar": true,
+  "v": "2026.12.30-1819",
+  "avisar": false,
   "titulo": "Nova versão do app disponível",
-  "notas": [
-    "Escreva para atualizar as contas: “luz 212”, “paguei a internet”, “IPVA 1.200 dia 20”",
-    "Gastos do dia a dia são opcionais: ligue em Ajustes e veja quanto dá para gastar por dia sem atrasar as metas",
-    "Acerto do mês, conversa em cada conta e conta só minha",
-    "Importe a fatura do banco: em Contas, abra o cartão"
-  ]
+  "notas": []
 }

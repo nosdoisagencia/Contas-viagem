@@ -55,6 +55,30 @@ function itensDoMes(rows: Row[], m: string, pessoa: string) {
   for (const k of vis.filter((r) => r.tipo === "cartao")) { const key = `pag:fat-${k.id}:${m}`; out.push({ nome: "Fatura " + k.dados.nome, key, pago: !!(pag(key).pago || pag(key).recebido) }); }
   return out;
 }
+// acha o cartão pelo nome, parte do nome ou apelido ("Também chamo de"); empate: o do dono, depois o dos dois
+const KSTOP = new Set(["cartao", "card", "credito", "debito", "visa", "master", "mastercard", "elo", "amex", "gold", "black", "platinum", "infinite", "signature", "international", "internacional", "banco", "the", "dos", "das", "de", "da", "do"]);
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function acharCartao(t: string, ks: Row[], quem: string) {
+  const n = norm(t);
+  const sc = ks.map((k) => {
+    let best = 0;
+    for (const nm of [k.dados.nome, ...((k.dados.apelidos || []) as string[])]) {
+      const v = norm(nm).trim(); if (!v) continue;
+      if (new RegExp("(^|[^a-z0-9])" + esc(v) + "($|[^a-z0-9])").test(n)) { best = Math.max(best, 100 + v.length); continue; }
+      const ws = v.split(/[^a-z0-9]+/).filter((w) => w.length >= 2 && !KSTOP.has(w));
+      const hit = ws.filter((w) => new RegExp("(^|[^a-z0-9])" + w + "($|[^a-z0-9])").test(n)).length;
+      if (hit) best = Math.max(best, hit * 10);
+    }
+    return { k, s: best };
+  }).filter((x) => x.s > 0);
+  if (!sc.length) return { k: null as Row | null, amb: [] as Row[] };
+  const top = Math.max(...sc.map((x) => x.s));
+  let tops = sc.filter((x) => x.s === top).map((x) => x.k);
+  if (tops.length > 1) { const meu = tops.filter((k) => k.dados.dono === quem); if (meu.length === 1) tops = meu; else if (!meu.length) { const dois = tops.filter((k) => k.dados.dono === "A"); if (dois.length === 1) tops = dois; } }
+  return tops.length === 1 ? { k: tops[0], amb: [] as Row[] } : { k: null as Row | null, amb: tops };
+}
+const tirarCartao = (s: string, k: Row) => { let o = norm(s); const ws = [k.dados.nome, ...((k.dados.apelidos || []) as string[])].flatMap((x) => [norm(x), ...norm(x).split(/[^a-z0-9]+/)]).filter((w) => w.length >= 2).sort((a, b) => b.length - a.length); for (const w of ws) o = o.replace(new RegExp("(^|[^a-z0-9])" + esc(w) + "(?=$|[^a-z0-9])", "g"), " "); return o; };
+
 function achar(t: string, its: { nome: string; key: string; pago: boolean }[], soAbertas: boolean) {
   const n = norm(t); let best: any = null, sc = 0;
   for (const x of its) { if (soAbertas && x.pago) continue; const ws = norm(x.nome).split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && w !== "fatura"); const hit = ws.filter((w) => new RegExp("\\b" + w).test(n)).length; if (hit > sc) { sc = hit; best = x; } }
@@ -101,11 +125,14 @@ Deno.serve(async (req) => {
   if (q && !desc) desc = (mv ? q.replace(mv[0], " ") : q).replace(/r\$/ig, "");
   if (!valor) return txt("Não entendi o valor. Exemplos: luz 212 · paguei a internet · IPVA 1.200 dia 20", 400);
   const low = norm(q + " " + desc + " " + cartaoTxt);
-  const k = cartoes.find((c) => { const n = norm(c.dados.nome); return n && low.includes(n); });
+  const apple = !q && !!cartaoTxt;
+  const mk = acharCartao(q ? q : cartaoTxt + " " + desc, cartoes, pessoa);
+  if (!mk.k && mk.amb.length && !apple) return txt(`Em qual cartão? ${mk.amb.map((x) => x.dados.nome).join(" ou ")}. Fale de novo com o nome completo.`, 409);
+  const k = mk.k || (apple && mk.amb.length ? mk.amb[0] : null);
   const md = q ? nq.match(/\bdia\s+(\d{1,2})(?:\/(\d{1,2}))?\b|\b(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?\b/) : null;
   // 2) valor de uma conta do mês
   if (q && !md) {
-    const resto = k ? norm(desc).replace(norm(k.dados.nome), " ").replace(/\b(fatura|no|na|do|da|de|cartao|valor|total)\b/g, " ").replace(/[^a-z]+/g, "") : "";
+    const resto = k ? tirarCartao(desc, k).replace(/\b(fatura|no|na|do|da|de|cartao|valor|total)\b/g, " ").replace(/[^a-z]+/g, "") : "";
     if (!(k && resto)) {
       const it = achar(desc, its, false);
       if (it) { const base = rows.find((r) => r.id === it.key)?.dados || {}; if (!(await up(it.key, "pag", { ...base, valor }))) return txt("Não deu para salvar agora. Tente de novo.", 500); return txt(`✅ ${it.nome} de ${mes}: ${brl(valor)}.`); }
@@ -126,7 +153,7 @@ Deno.serve(async (req) => {
   }
   // 4) compra no cartão ou 5) gasto do dia a dia
   if (!k && !gastosOn) return txt("Não achei uma conta com esse nome. Para lançar gastos do dia a dia, ligue “Acompanhar gastos” em Ajustes no jirau.", 404);
-  if (k) desc = desc.replace(new RegExp(String(k.dados.nome).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"), "");
+  if (k && q) { const set = new Set([k.dados.nome, ...((k.dados.apelidos || []) as string[])].flatMap((x) => norm(x).split(/[^a-z0-9]+/)).filter((w) => w.length >= 2)); desc = desc.split(/\s+/).filter((w) => !set.has(norm(w).replace(/[^a-z0-9]/g, ""))).join(" "); }
   desc = desc.replace(/\b(reais|hoje|no pix|pix|no d[eé]bito|d[eé]bito|no cart[aã]o|cart[aã]o)\b/gi, " ").replace(/\s+/g, " ").trim();
   for (let i = 0; i < 4; i++) desc = desc.replace(/^(no|na|com|de|do|da|em)\s+/i, "").replace(/\s+(no|na|com|de|do|da|em)$/i, "").trim();
   desc = cap(desc) || "Gasto pelo atalho";
