@@ -17,7 +17,15 @@
    "title": "title",
    "text": "text",
    "url": "url",
-   "files": [{"name": "arquivo", "accept": ["image/*", "application/pdf"]}]
+   "files": [
+    {
+     "name": "arquivo",
+     "accept": [
+      "image/*",
+      "application/pdf"
+     ]
+    }
+   ]
   }
  },
  "icons": [
@@ -36,6 +44,33 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Lançar gasto",
+   "short_name": "Lançar",
+   "description": "Escreva o gasto e lance na hora",
+   "url": "./?lancar=1",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Contas do mês",
+   "short_name": "Contas",
+   "url": "./",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
   }
  ]
 }
