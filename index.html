@@ -183,7 +183,7 @@ main{max-width:680px;margin:0 auto;padding:14px 12px 120px}
  <div class="tabs" role="tablist"><button role="tab" id="t-desp" aria-selected="true">Despesas</button><button role="tab" id="t-sald" aria-selected="false">Saldos</button><button role="tab" id="t-parc" aria-selected="false">Parcelas</button><button role="tab" id="t-resu" aria-selected="false">Resumo</button><button role="tab" id="t-foto" aria-selected="false">Recibos</button></div>
 </div></header>
 <main>
-<div class="vjlock" id="vjlock" data-vjplanos="1" role="button" tabindex="0" hidden><span class="i">🔒</span><span><b>Esta viagem passou de 4 pessoas</b><small>Libere com o Passe da viagem: R$ 9,90, uma vez, para o grupo todo.</small></span></div>
+<div class="vjlock" id="vjlock" data-vjplanos="1" role="button" tabindex="0" hidden><span class="i">🔒</span><span><b>Viagem ainda não liberada</b><small>Escolha o plano da viagem para lançar e editar.</small></span></div>
 
 <style>
 .filt{background:var(--card);border-radius:16px;padding:12px;margin-bottom:12px;display:grid;gap:10px}
@@ -411,7 +411,7 @@ th{font-size:13px;color:var(--mut);font-weight:700;border-top:0}
   <button data-mgo="parc"><span class="mi">🗓️</span><b>Parcelas</b><small>Compras parceladas da viagem</small></button>
   <button data-mgo="foto"><span class="mi">🧾</span><b>Recibos</b><small>Fotos das notas</small></button>
   <button data-mgo="link"><span class="mi">🔗</span><b>Link do grupo</b><small>Copiar e mandar no WhatsApp</small></button>
-  <button data-mgo="planos"><span class="mi">✈️</span><b>Planos</b><small>Passe da viagem e anual</small></button>
+  <button data-mgo="planos"><span class="mi">✈️</span><b>Planos</b><small>Individual ou Grupo, por viagem</small></button>
  </div>
  <button class="ghost" data-mgo="quem" style="width:100%;margin-top:12px">Trocar quem sou eu</button>
  <div class="bar2"><button class="grow" id="mclose">Fechar</button></div>
@@ -1124,7 +1124,7 @@ async function voltaPagamentoV(){let q;try{q=new URLSearchParams(sessionStorage.
  const anual=false;$('vjpg').hidden=false;$('vjpgt').textContent='Confirmando seu pagamento…';$('vjpgok').hidden=true;
  if(q.get('order_nsu')&&q.get('transaction_nsu'))FN({modo:'confirmar',order_nsu:q.get('order_nsu'),transaction_nsu:q.get('transaction_nsu'),slug:q.get('slug'),recibo:q.get('receipt_url'),metodo:q.get('capture_method')}).catch(()=>{});
  for(let i=0;i<20;i++){await new Promise(r=>setTimeout(r,2500));
-  if(anual){await checarViajante();if(viajante()){$('vjpgt').innerHTML=`<b>Viajante anual liberado ✈️</b><br>Todas as viagens que você abrir até ${new Date(VJ_ATE+'T12:00').toLocaleDateString('pt-BR')} ficam liberadas para o grupo.`;$('vjpgok').hidden=false;return}}
+  if(anual){await checarViajante();if(viajante()){$('vjpgt').innerHTML=`<b>Acesso liberado ✈️</b><br>Todas as viagens que você abrir até ${new Date(VJ_ATE+'T12:00').toLocaleDateString('pt-BR')} ficam liberadas para o grupo.`;$('vjpgok').hidden=false;return}}
   else{try{await load()}catch{}if(passe()&&!travada()){$('vjpgt').innerHTML=`<b>Viagem liberada ✈️</b><br>Já dá para lançar as despesas. ${CFG.tipo==='viagem_grupo'?'Os R$ 14,90 entram no acerto, divididos entre o grupo. ':''}Mande o link no grupo: todo mundo entra liberado.`;$('vjpgok').hidden=false;return}}}
  $('vjpgt').textContent='O pagamento ainda está sendo confirmado. Se você pagou, a viagem é liberada sozinha em alguns minutos.';$('vjpgok').hidden=false}
 $('vjpgok').onclick=()=>{$('vjpg').hidden=true};
@@ -1224,7 +1224,7 @@ function renderViagens(){if(!$('v-viag'))return;const r=calc(),tr=trips(), st=tr
 function renderPerfil(){if(!$('v-perf'))return;const eu=P.find(p=>p.id===EU)||{};
  $('pf-me').innerHTML=`<span class="pfav">${av(EU,'l')}</span><span class="tx"><b>${esc(eu.nome||'Você')}</b><small>Você nesta viagem${eu.pix?' · Pix cadastrado':''}</small></span><button data-pf="quem" class="sm2">Não sou eu</button>`;
  $('pf-pix').innerHTML=`<span class="ico">💠</span><span class="tx"><b>Minha chave Pix e foto</b><small>${eu.pix?esc(eu.pix):'Cadastre para receberem de você mais rápido'}</small></span>`;
- $('pf-plan').innerHTML=!vitalicio()&&!viajante()?`<span class="ico">✈️</span><span class="tx"><b>Planos</b><small>Individual R$ 7,90 · Grupo R$ 14,90, por viagem</small></span>`:vitalicio()?`<span class="ico">💎</span><span class="tx"><b>Acesso vitalício</b><small>Tudo liberado para você, em todas as viagens</small></span>`:viajante()?`<span class="ico">✈️</span><span class="tx"><b>Viajante anual ativo</b><small>Todas as viagens liberadas até ${new Date(VJ_ATE+'T12:00').toLocaleDateString('pt-BR')}</small></span>`:`<span class="ico">✈️</span><span class="tx"><b>Viajante anual</b><small>Todas as viagens do ano liberadas por R$ 39,90</small></span>`;
+ $('pf-plan').innerHTML=!vitalicio()&&!viajante()?`<span class="ico">✈️</span><span class="tx"><b>Planos</b><small>Individual R$ 7,90 · Grupo R$ 14,90, por viagem</small></span>`:vitalicio()?`<span class="ico">💎</span><span class="tx"><b>Acesso vitalício</b><small>Tudo liberado para você, em todas as viagens</small></span>`:viajante()?`<span class="ico">✈️</span><span class="tx"><b>Acesso especial ativo</b><small>Todas as viagens liberadas até ${new Date(VJ_ATE+'T12:00').toLocaleDateString('pt-BR')}</small></span>`:`<span class="ico">✈️</span><span class="tx"><b>Viajante anual</b><small>Todas as viagens do ano liberadas por R$ 39,90</small></span>`;
  const a=$('pf-conta');a.innerHTML=USER?`<span class="ico">👤</span><span class="tx"><b>${esc(nomeU())}</b><small>${esc(USER.email||'')} · viagens salvas na conta</small></span><span class="lk2">Sair</span>`:`<span class="ico">👤</span><span class="tx"><b>Entrar ou criar conta</b><small>Salve suas viagens em qualquer celular</small></span>`}
 const HCV=[['comeco','🚀','Começando'],['lancar','➕','Despesas'],['acerto','💸','Acerto'],['viagem','🧳','Viagens e grupo'],['plano','✈️','Planos e conta']];
 const AJUDA=[
@@ -1279,7 +1279,7 @@ document.addEventListener('click',e=>{if(!somenteVer())return;const t=e.target.c
 document.addEventListener('click',async e=>{if(e.target.closest('[data-pf="codigo"]')){$('cdin').value='';$('cdmsg').textContent='';$('cdsheet').hidden=false;setTimeout(()=>$('cdin').focus(),60);return}
  if(e.target.id==='cdc'){$('cdsheet').hidden=true;return}
  if(e.target.id==='cdok'){const c=$('cdin').value.trim().toLowerCase().replace(/\s/g,'');if(!/^vj[a-z0-9]{8,24}$/.test(c)){$('cdmsg').textContent='Código inválido. Confira e tente de novo.';return}
-  $('cdmsg').textContent='Conferindo…';try{const d=await FN({modo:'viajante',token:c});if(d&&d.ate){ls.set('vj-token',c);VJ_ATE=d.ate;ls.set('vj-ate',VJ_ATE);$('cdsheet').hidden=true;if(USER)syncConta();await marcarAnual();render();renderPerfil();toast(vitalicio()?'Acesso vitalício liberado neste celular ✨':'Viajante anual liberado ✈️')}else $('cdmsg').textContent='Esse código não está ativo.'}catch{$('cdmsg').textContent='Sem conexão. Tente de novo.'}}});
+  $('cdmsg').textContent='Conferindo…';try{const d=await FN({modo:'viajante',token:c});if(d&&d.ate){ls.set('vj-token',c);VJ_ATE=d.ate;ls.set('vj-ate',VJ_ATE);$('cdsheet').hidden=true;if(USER)syncConta();await marcarAnual();render();renderPerfil();toast(vitalicio()?'Acesso vitalício liberado neste celular ✨':'Acesso liberado ✈️')}else $('cdmsg').textContent='Esse código não está ativo.'}catch{$('cdmsg').textContent='Sem conexão. Tente de novo.'}}});
 document.addEventListener('input',e=>{if(e.target.closest('#nppl'))setTimeout(precoNovo,0)});
 /* ---------- central de ajuda ---------- */
 let AJC='',AJQ='';const hnv=t=>(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -1296,7 +1296,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-ajc]');if(
  if(k==='conta'&&USER){$('b-perf').click();return}if(k==='add')$('bplus').click();else if(k.startsWith('go-'))$('b-'+k.slice(3)).click();else if(k==='editar')openTripMenu();else if(['nova','link','resumo'].includes(k))fake('vv',k);else if(k==='planos')abrirPlanosV();else fake('pf',k==='planos'?'plano':k)});
 if(new URLSearchParams(location.search).has('ajuda'))setTimeout(()=>{if(!$('app').hidden)abrirAjuda()},3600);
 /* ---------- atualização silenciosa ---------- */
-const APP_VERSION='2026.12.29-1837';
+const APP_VERSION='2026.12.30-1415';
 async function checaVersao(){try{if([...document.querySelectorAll('.sheet')].some(x=>!x.hidden))return;const j=await fetch('casa/version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json());if(!j.v||j.v===APP_VERSION||sessionStorage.getItem('jv-up')===j.v)return;sessionStorage.setItem('jv-up',j.v);location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+location.hash)}catch{}}
 setTimeout(checaVersao,4000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checaVersao()});
 /* ---------- menu de baixo ---------- */
