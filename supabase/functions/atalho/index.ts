@@ -27,6 +27,30 @@ const QCAT: [RegExp, string][] = [
   [/curso|escola|faculdade|livro/, "Educação"],
   [/roupa|loja|shopping|presente|tenis|amazon|magazine|magalu|casas bahia|mercado ?livre|shopee|americanas|shein|renner|riachuelo/, "Compras"],
 ];
+// Números falados por extenso (a Siri às vezes escreve "duzentos e doze"): vira "212".
+const NU: Record<string, number> = { zero: 0, um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, treze: 13, catorze: 14, quatorze: 14, quinze: 15, dezesseis: 16, dezessete: 17, dezoito: 18, dezenove: 19, vinte: 20, trinta: 30, quarenta: 40, cinquenta: 50, sessenta: 60, setenta: 70, oitenta: 80, noventa: 90, cem: 100, cento: 100, duzentos: 200, duzentas: 200, trezentos: 300, trezentas: 300, quatrocentos: 400, quatrocentas: 400, quinhentos: 500, quinhentas: 500, seiscentos: 600, seiscentas: 600, setecentos: 700, setecentas: 700, oitocentos: 800, oitocentas: 800, novecentos: 900, novecentas: 900 };
+function extenso(q: string) {
+  const tk = q.split(/\s+/), out: string[] = [];
+  for (let i = 0; i < tk.length;) {
+    const w = (x: string) => norm(x).replace(/[^a-z]/g, "");
+    if (!(w(tk[i]) in NU) && w(tk[i]) !== "mil") { out.push(tk[i]); i++; continue; }
+    let tot = 0, cur = 0, j = i, cents = -1, dec = false;
+    while (j < tk.length) {
+      const x = w(tk[j]);
+      if (x in NU) { if (cents >= 0) cents += NU[x]; else cur += NU[x]; j++; continue; }
+      if (x === "mil") { tot += (cur || 1) * 1000; cur = 0; j++; continue; }
+      if (x === "e" && j + 1 < tk.length && (w(tk[j + 1]) in NU || w(tk[j + 1]) === "mil")) { j++; continue; }
+      if ((x === "reais" || x === "real") && j + 2 < tk.length && w(tk[j + 1]) === "e" && w(tk[j + 2]) in NU) { cents = 0; j += 2; continue; }
+      if (x === "virgula" && j + 1 < tk.length && w(tk[j + 1]) in NU) { cents = 0; dec = true; j++; continue; }
+      if (x === "centavos" || x === "centavo" || x === "reais" || x === "real") { j++; }
+      break;
+    }
+    const v = tot + cur;
+    out.push(cents >= 0 ? `${v},${String(Math.min(cents, 99)).padStart(2, "0")}` : String(v));
+    i = j;
+  }
+  return out.join(" ");
+}
 const num = (v: string | null | undefined) => {
   let x = String(v ?? "").replace(/[R$\s]/g, "");
   if (!x) return null;
@@ -109,7 +133,8 @@ Deno.serve(async (req) => {
   const now = new Date().toISOString();
   const up = async (id: string, tipo: string, dados: any) => { const { error } = await sb.from("casa").upsert({ viagem, id, tipo, dados, atualizado_em: now }); return !error; };
 
-  const q = String(p.q || p.texto || "").trim(), nq = norm(q);
+  const q = extenso(String(p.q || p.texto || "").replace(/\s+/g, " ").trim()), nq = norm(q);
+  if (!q && !p.valor) return txt("Não chegou nenhum texto. No atalho, confira se “Obter conteúdo de URL” termina com &q= seguido da Entrada Fornecida.", 400);
   // 1) paguei X
   const mp = nq.match(/^(paguei|pago|paga|pagamos|pagou|quitei)\s+(.+)/);
   if (mp) {
@@ -123,7 +148,7 @@ Deno.serve(async (req) => {
   const mv = q.match(/(?:r\$\s*)?(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)/i);
   if (q && !valor && mv) valor = num(mv[1]);
   if (q && !desc) desc = (mv ? q.replace(mv[0], " ") : q).replace(/r\$/ig, "");
-  if (!valor) return txt("Não entendi o valor. Exemplos: luz 212 · paguei a internet · IPVA 1.200 dia 20", 400);
+  if (!valor) { const so = q ? achar(q, its, false) : null; if (so) return txt(`Quanto veio ${so.nome}? Diga o nome e o valor: “${so.nome.toLowerCase()} 212”.`, 400); return txt(`Não entendi “${q.slice(0, 60)}”. Diga o nome da conta e o valor: luz 212 · paguei a internet · IPVA 1.200 dia 20`, 400); }
   const low = norm(q + " " + desc + " " + cartaoTxt);
   const apple = !q && !!cartaoTxt;
   const mk = acharCartao(q ? q : cartaoTxt + " " + desc, cartoes, pessoa);
