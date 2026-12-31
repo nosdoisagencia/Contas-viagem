@@ -135,14 +135,18 @@ Deno.serve(async (req) => {
 
   const q = extenso(String(p.q || p.texto || "").replace(/\s+/g, " ").trim()), nq = norm(q);
   if (!q && !p.valor) return txt("Não chegou nenhum texto. No atalho, confira se “Obter conteúdo de URL” termina com &q= seguido da Entrada Fornecida.", 400);
-  // 1) paguei X
-  const mp = nq.match(/^(paguei|pago|paga|pagamos|pagou|quitei)\s+(.+)/);
-  if (mp) {
-    const it = achar(mp[2], its, true);
-    if (!it) return txt(`Não achei conta aberta com esse nome em ${mes}.`, 404);
+  // 1) informar pagamento: "paguei a luz", "já paguei a internet", "pagamento do aluguel 1500", "luz paga"
+  const PAY = /\b(paguei|pagamos|pagou|pago|paga|quitei|quitado|quitada|quitamos|pagamento|pagei|paguemo)\b/;
+  if (PAY.test(nq) && !/\bdia\s+\d{1,2}\b/.test(nq)) {
+    const mvp = q.match(/(?:r\$\s*)?(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)/i);
+    const vp = mvp ? num(mvp[1]) : 0;
+    const nome = norm(mvp ? q.replace(mvp[0], " ") : q).replace(PAY, " ").replace(/\b(ja|eu|nos|a|o|as|os|da|do|das|dos|de|fiz|foi|ta|esta|estao|conta|contas|hoje|agora|reais|real|valor|r)\b/g, " ").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+    if (!nome) return txt("Qual conta você pagou? Diga, por exemplo: paguei a luz.", 400);
+    const it = achar(nome, its, true);
+    if (!it) { const ja = achar(nome, its, false); return txt(ja ? `${ja.nome} de ${mes} já estava paga.` : `Não achei a conta “${nome}” em ${mes}. Confira o nome no jirau.`, 404); }
     const base = rows.find((r) => r.id === it.key)?.dados || {};
-    if (!(await up(it.key, "pag", { ...base, pago: true, pago_em: now, pago_por: pessoa }))) return txt("Não deu para marcar agora. Tente de novo.", 500);
-    return txt(`✅ ${it.nome} de ${mes} marcada como paga.`);
+    if (!(await up(it.key, "pag", { ...base, ...(vp ? { valor: vp } : {}), pago: true, pago_em: now, pago_por: pessoa }))) return txt("Não deu para marcar agora. Tente de novo.", 500);
+    return txt(`✅ ${it.nome} de ${mes} marcada como paga${vp ? ` (R$ ${vp.toFixed(2).replace(".", ",")})` : ""}.`);
   }
   let valor = num(p.valor), desc = String(p.desc || p.comerciante || "").trim(), cartaoTxt = String(p.cartao || "").trim(), cat = String(p.cat || p.categoria || "").trim();
   const mv = q.match(/(?:r\$\s*)?(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)/i);

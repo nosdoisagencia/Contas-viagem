@@ -1601,7 +1601,7 @@ const ASTOP=new Set('a o e de da do das dos um uma como que eu meu minha para pr
 function asBusca(q){const ws=hnorm(q).split(/[^a-z0-9]+/).filter(w=>w.length>1&&!ASTOP.has(w));if(!ws.length)return[];
  return HLP.map((h,i)=>{const t=hnorm(h[1]),b=hnorm(h[2]),k=hnorm(h[3]);let sc=0;ws.forEach(w=>{const r=w.length>4?w.slice(0,-1):w;if(k.split(' ').some(x=>x.startsWith(r)))sc+=3;if(t.includes(r))sc+=2;else if(b.includes(r))sc+=1});return{h,sc:sc/Math.sqrt(ws.length)}}).filter(o=>o.sc>=1.5).sort((a,b)=>b.sc-a.sc).slice(0,3)}
 function asMsg(html,me){const e=document.createElement('div');e.className='asm '+(me?'me':'bot');e.innerHTML=html;$('aslog').appendChild(e);$('aslog').scrollTop=1e6}
-function asComando(t){const n=normT(t);if(/^(paguei|pago|paga|pagamos|quitei)\s+\S/.test(n))return true;if(/\d/.test(n)&&!/\?|como|onde|quanto custa|qual/.test(n))return true;return false}
+function asComando(t){const n=normT(t);if(/\b(paguei|pagamos|pagou|quitei|pagamento)\b/.test(n)&&!/\?|como|onde/.test(n))return true;if(/\d/.test(n)&&!/\?|como|onde|quanto custa|qual/.test(n))return true;return false}
 function asResponder(q){q=String(q||'').trim();if(!q)return;ls.set('cc-as-usou','1');asMsg(esc(q),true);
  if(asComando(q)){asMsg(`Entendi como um pedido: <b>${esc(q)}</b>. Quer que eu faça?<div class="asb"><button class="p" data-asdo="${esc(q)}">Fazer agora</button><button data-asnao="1">Não, era uma dúvida</button></div>`);return}
  const r=asBusca(q);
@@ -1818,9 +1818,13 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-qbk]
  if(a==='editar'){$('fsheet').hidden=true;openGasto(null);ed.quem=g.quem;ed.pago_por=EU;$('gn').value=g.desc;$('gv').value=fin(g.valor);$('gd').value=g.data;$('gk').value=g.cartao;optsCat('gcat',g.cat);chipsP('gquem',ed.quem);chipsP('gpor',ed.pago_por,1);gporVis();setTimeout(()=>$(g.cartao?'gs':'gk').focus(),80);return}
  if(a==='gasto'){$('fsheet').hidden=true;const id=newId('g');const ok=await put(id,'gasto',g,null);if(ok!==false)toast(`${g.desc}: ${brl(g.valor)}${g.cartao?' na fatura':''}.`,{label:'Desfazer',fn:()=>del(id,'Desfeito.')})}});
 function lancarRapido(t){t=String(t||'').trim();if(!t)return false;qmsg('');const bk=lerBanco(t);if(bk)return tratarBanco(bk,t);const hj=ym(new Date()),its=monthItems(hj),n=normT(t);
- // 1) paguei X
- const mp=n.match(/^(paguei|pago|paga|pagamos|pagou|quitei)\s+(.+)/);
- if(mp){const it=acharConta(mp[2],its,true);if(!it){qmsg(`Não achei conta aberta com esse nome em ${mLabel(hj).split(' ')[0].toLowerCase()}.`);return false}$('fsheet').hidden=true;togglePay(it);return}
+ // 1) informar pagamento: "paguei a luz", "já paguei a internet", "pagamento do aluguel 1500", "luz paga"
+ const PAY=/\b(paguei|pagamos|pagou|pago|paga|quitei|quitado|quitada|quitamos|pagamento|pagei|paguemo)\b/;
+ if(PAY.test(n)&&!/\bdia\s+\d{1,2}\b/.test(n)){const mvp=t.match(/(?:r\$\s*)?(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)/i);let vp=null;if(mvp){let x=mvp[1];if(/\.\d{3}/.test(x))x=x.replace(/\./g,'');vp=parse(x.replace('.',','))}
+  const nome=normT(mvp?t.replace(mvp[0],' '):t).replace(PAY,' ').replace(/\b(ja|eu|nos|a|o|as|os|da|do|das|dos|de|fiz|foi|ta|esta|estao|conta|contas|hoje|agora|reais|real|valor|r)\b/g,' ').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+  const mes=mLabel(hj).split(' ')[0].toLowerCase();if(!nome){qmsg('Qual conta você pagou? Escreva, por exemplo: paguei a luz.');return false}
+  const it=acharConta(nome,its,true);if(!it){const ja=acharConta(nome,its,false);qmsg(ja?`${esc(ja.nome)} de ${mes} já estava paga.`:`Não achei a conta “${esc(nome)}” em ${mes}.`);return false}
+  $('fsheet').hidden=true;if(vp){const base=(rowById(it.key)||{}).dados||{};put(it.key,'pag',{...base,valor:vp},null).then(()=>togglePay({...it,valor:vp}))}else togglePay(it);return}
  const mv=t.match(/(?:r\$\s*)?(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)/i);let valor=null;if(mv){let x=mv[1];if(/\.\d{3}/.test(x))x=x.replace(/\./g,'');valor=parse(x.replace('.',','))}
  const md=n.match(/\bdia\s+(\d{1,2})(?:\/(\d{1,2}))?\b|\b(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?\b/);
  const mkc=acharCartao(t,EU),card=mkc.k||(mkc.amb[0]||null);
@@ -2004,7 +2008,7 @@ $('ibx').onclick=()=>{ls.set('cc-inst-x','1');updInstall()};
 ls.set('cc-visits',String(+(ls.get('cc-visits')||0)+1));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 /* ---------- atualização do app ---------- */
-const APP_VERSION='2026.12.30-1912';
+const APP_VERSION='2026.12.30-2211';
 let NOVA=null;
 async function checarVersao(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!==APP_VERSION){NOVA=v;if(v.avisar){$('upbar').hidden=false;$('uptxt').textContent=v.titulo||'Nova versão disponível'}else if(silencioso())atualizar(true)}}catch{}}
 // atualização silenciosa: só recarrega quando ninguém está no meio de algo (sem janela aberta)
